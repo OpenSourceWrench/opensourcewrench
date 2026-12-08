@@ -2,6 +2,12 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 3,
+      "changes": [
+        "B7: how to tell if the case takes O-rings on the six main studs, and what to do if it doesn't."
+      ]
+    },
+    {
       "number": 2,
       "date": "2026-12-08",
       "changes": [

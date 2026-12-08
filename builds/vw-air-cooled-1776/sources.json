@@ -197,6 +197,15 @@
       ]
     },
     {
+      "id": "samba-case-o-rings",
+      "title": "TheSamba, O-rings between the case halves",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/viewtopic.php?p=1092824"
+    },
+    {
       "id": "samba-cylinder-numbering",
       "title": "TheSamba, cylinder numbering",
       "type": "forum",

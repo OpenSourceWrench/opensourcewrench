@@ -258,7 +258,7 @@
       "title": "Close the case",
       "goal": "Case halves sealed, torqued in order, crank turning freely.",
       "parts": [
-        "Case nuts and washers from the EMPI hardware kit (use 8mm head nuts and washers, not the kit's 10mm), sealant, six main studs, two cam studs.",
+        "Case nuts and washers from the EMPI hardware kit (use 8mm head nuts and washers, not the kit's 10mm), sealant, six main studs, two cam studs. Six stud O-rings (113-101-125) if the case is cut for them.",
         "From the parts list: {P1}, {P19}."
       ],
       "tools": [
@@ -271,7 +271,9 @@
         "Before you close the case, with it still open, check three things. This is the last time you can reach them easily.",
         "Jumping ahead: dry fit the oil pump ({B8}) in the left half, with no gaskets or sealant. Check that it fits and that its tang goes into the slot in the cam. {confirm:builder practice}",
         "With the pump still in place, turn the crank slowly by hand. The bolt heads on the cam gear must clear the pump body all the way around. Then take the pump out. {confirm:builder practice, no measurement recorded}",
-        "Check the studs for case O-rings. Fit an O-ring on any stud that needs one on this case. {confirm:which studs on this case need O-rings}",
+        "Check if the case takes stud O-rings. Look at the mating faces of both halves, right around the six big 12mm main studs and their holes. A recess cut around them, wider than the stud, means it does. Take out any old O-rings first. They go hard with age, so be careful not to scratch the case. {src:samba-case-o-rings}",
+        "If there is a recess, slide a new O-ring (113-101-125) down each of the six big studs and seat it in the recess. {src:vw-parts-list|crankcase studs}",
+        "If there is no recess, leave the O-rings out. They can hold the halves apart at the centre main bearing, which lowers oil pressure. VW used sealing nuts (113-101-131A) on the six big studs of those cases instead. {src:samba-case-o-rings} {src:vw-parts-list|crankcase studs}",
         "Coat both case half surfaces with aviation sealant.",
         "Apply sealant to the stud threads and under the washers.",
         "Check that the lifter retaining clips (5759) are holding the lifters in the right half. Set the right half on, with rods 1 and 2 and the lifters clear of the case.",
