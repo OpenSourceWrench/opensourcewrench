@@ -268,6 +268,10 @@
       ],
       "procedure": [
         "Install the crank and cam in the left half.",
+        "Before you close the case, with it still open, check three things. This is the last time you can reach them easily.",
+        "Jumping ahead: dry fit the oil pump ({B8}) in the left half, with no gaskets or sealant. Check that it fits and that its tang goes into the slot in the cam. {confirm:builder practice}",
+        "With the pump still in place, turn the crank slowly by hand. The bolt heads on the cam gear must clear the pump body all the way around. Then take the pump out. {confirm:builder practice, no measurement recorded}",
+        "Check the studs for case O-rings. Fit an O-ring on any stud that needs one on this case. {confirm:which studs on this case need O-rings}",
         "Coat both case half surfaces with aviation sealant.",
         "Apply sealant to the stud threads and under the washers.",
         "Check that the lifter retaining clips (5759) are holding the lifters in the right half. Set the right half on, with rods 1 and 2 and the lifters clear of the case.",
@@ -291,7 +295,7 @@
         ]
       },
       "checks": [
-        "Crank turns by hand. Remove lifter clips after the case is closed."
+        "Oil pump fit, cam gear bolt clearance and stud O-rings checked before the case was closed. Crank turns by hand. Remove lifter clips after the case is closed."
       ],
       "gotchas": [
         "Work fast with the sealant. If the crank binds, STOP, back off one stage and find the cause."
