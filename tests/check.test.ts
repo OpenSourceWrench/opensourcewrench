@@ -23,6 +23,11 @@ const G = 'type4-guide';
 const step = (f: Files, id: string) => f.steps.steps.find((s: any) => s.id === id);
 const cases: [string, string, (f: Files, raw: RawBuild) => void, string | RegExp][] = [
   ['a field that is not in the format', G, (f) => (f.build.extra = 1), /^type4-guide build\.json: .*extra/],
+  ['no revisions', G, (f) => (f.build.revisions = []), /build\.json: revisions/],
+  ['a gap in the revisions', 'marine-engine', (f) => (f.build.revisions[0].number = 3), /revisions: found 3 where 2 should be/],
+  ['an old revision with no date', 'marine-engine', (f) => delete f.build.revisions[1].date, /revisions: 1 has no date. Only the newest can be a draft/],
+  ['revisions with dates out of order', 'marine-engine', (f) => (f.build.revisions[0].date = '2025-01-01'), /revisions: 2 is dated before 1/],
+  ['a revision that says nothing', G, (f) => (f.build.revisions[0].changes = []), /build\.json: revisions\.0\.changes/],
   ['a missing category', G, (f) => delete f.build.categories.K, /build\.json: categories\.K/],
   ['an empty category', G, (f) => (f.build.categories.K = {}), /build\.json K: needs steps, or doneIn/],
   ['a category with an empty list of steps', G, (f) => (f.build.categories.K = { steps: [] }), /build\.json: categories\.K\.steps/],

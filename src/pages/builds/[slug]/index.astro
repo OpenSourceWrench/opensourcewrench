@@ -1,5 +1,6 @@
 ---
-import { longDate } from '../../../builds/labels';
+import { zipName } from '../../../builds/download';
+import { revisionLabel } from '../../../builds/labels';
 import { allBuilds, type BuildLookup } from '../../../builds/lookup';
 import Figure from '../../../components/Figure.astro';
 import RichText from '../../../components/RichText.astro';
@@ -17,7 +18,7 @@ const c = build.conventions;
     <h1 class="hero-title">{lookup.name}</h1>
     <p class="hero-summary"><RichText text={build.summary} lookup={lookup} /></p>
     <p><strong>Check every spec before you use it.</strong> Builds are contributions and can contain mistakes. <a href="#disclaimer">Read the disclaimer</a></p>
-    <p class="muted">Last updated {longDate(build.updated)}.</p>
+    <p class="muted"><a href={lookup.url('revisions')}>{revisionLabel(build.revisions[0])}</a></p>
   </header>
 
   <figure class="cover">
@@ -48,7 +49,7 @@ const c = build.conventions;
     <h2 id="download-h">Download</h2>
     <ul class="actions">
       <li><a href={lookup.url('print')}>Printable version</a></li>
-      <li><a href={lookup.url(`${lookup.slug}.zip`)} download>Build files (zip)</a></li>
+      <li><a href={lookup.url(`${zipName(lookup.full)}.zip`)} download>Build files (zip)</a></li>
     </ul>
   </section>
 

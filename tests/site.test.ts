@@ -141,7 +141,7 @@ describe('the 1776', () => {
     const p = doc(real, `${ENGINE}/print`);
     expect(p.querySelectorAll('.step')).toHaveLength(41);
     for (const id of ['T20', 'M9', 'S12']) expect(p.querySelector(`#${id}`), id).toBeTruthy();
-    expect(p.text).toMatch(/Last updated [A-Z][a-z]+ \d+, \d{4}/);
+    expect(p.text).toMatch(/Revision \d+(, [A-Z][a-z]+ \d+, \d{4}| \(draft\))/);
     expect(p.text).toContain('CC BY-SA 4.0');
     expect(p.querySelector('.sources')).toBeTruthy();
   });
@@ -166,11 +166,21 @@ describe('the fixtures', () => {
     expect(marine).toContain('222 ft-lb, then 90°');
     expect(marine).not.toContain('111');
   });
+  it('say which revision they are on every page, and list what changed', () => {
+    for (const f of files(fixture).filter((x) => x.startsWith('builds/marine-engine') && x.endsWith('.html'))) {
+      expect(words(doc(fixture, f.replace('.html', '')).querySelector('main')!.text), f).toContain('Revision 2');
+    }
+    const d = doc(fixture, 'builds/marine-engine/revisions');
+    expect(d.querySelectorAll('main h2').map((h) => h.text)).toEqual(expect.arrayContaining(['Revision 2', 'Revision 1']));
+    for (const t of ['February 3, 2026', 'C1: Clearer.']) expect(d.querySelector('#r2')!.text).toContain(t);
+    expect(words(doc(fixture, 'builds/type4-guide').querySelector('main')!.text)).toContain('Revision 1 (draft)');
+    expect(existsSync(join(fixture, 'builds/marine-engine/marine-engine-r2.zip'))).toBe(true);
+  });
   it('have no empty pages', () => {
     for (const p of ['diagrams', 'look-out-for']) expect(existsSync(join(fixture, `builds/twin-engine/${p}.html`)), p).toBe(false);
   });
   it('download without private paths', () => {
-    const zip = unzipSync(new Uint8Array(readFileSync(join(fixture, 'builds/type4-guide/type4-guide.zip'))));
+    const zip = unzipSync(new Uint8Array(readFileSync(join(fixture, 'builds/type4-guide/type4-guide-r1-draft.zip'))));
     expect(Object.keys(zip).sort()).toEqual(['LICENSE', 'README.txt', 'assets.json', 'assets/cover.svg', 'assets/nut-pattern.svg', 'build.json', 'sources.json', 'steps.json', 'values.json'].map((f) => `type4-guide/${f}`));
     expect(strFromU8(zip['type4-guide/sources.json'])).not.toContain('localFile');
     for (const f of files(fixture)) expect(readFileSync(join(fixture, f), 'utf8'), f).not.toContain('/somewhere/private');

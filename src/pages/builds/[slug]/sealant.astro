@@ -1,6 +1,7 @@
 ---
 import { allBuilds, type BuildLookup } from '../../../builds/lookup';
 import SealantTable from '../../../components/SealantTable.astro';
+import GuideName from '../../../components/GuideName.astro';
 import Build from '../../../layouts/Build.astro';
 
 export const getStaticPaths = () =>
@@ -10,7 +11,7 @@ const { lookup } = Astro.props;
 ---
 <Build lookup={lookup} title="Sealant and lube" description={`What goes on which surface, for ${lookup.name}.`} wide>
   <header class="page-head">
-    <p class="kicker">{lookup.name}</p>
+    <GuideName lookup={lookup} />
     <h1>Sealant and lube</h1>
   </header>
   <SealantTable lookup={lookup} />

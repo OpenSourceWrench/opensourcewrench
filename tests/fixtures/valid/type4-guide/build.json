@@ -1,7 +1,14 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
+  "revisions": [
+    {
+      "number": 1,
+      "changes": [
+        "The first revision."
+      ]
+    }
+  ],
   "summary": "A made-up guide for testing. Every value is fake.",
-  "updated": "2026-01-02",
   "engine": {
     "manufacturer": "Test VW",
     "name": "Type 4",

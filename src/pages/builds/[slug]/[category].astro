@@ -3,6 +3,7 @@ import { allBuilds, type BuildLookup, type CategoryView } from '../../../builds/
 import Figure from '../../../components/Figure.astro';
 import RichText from '../../../components/RichText.astro';
 import StepCard from '../../../components/StepCard.astro';
+import GuideName from '../../../components/GuideName.astro';
 import Build from '../../../layouts/Build.astro';
 
 export const getStaticPaths = () => allBuilds().flatMap((lookup) => lookup.categories().map((c) => ({ params: { slug: lookup.slug, category: c.slug }, props: { lookup, c } })));
@@ -17,7 +18,7 @@ const what = c.skip ? 'skipped for this engine' : c.steps.length ? c.steps.map((
   <header class="page-head cat-head">
     <p class="cat-letter" aria-hidden="true">{c.id}</p>
     <div>
-      <p class="kicker">{lookup.name}</p>
+      <GuideName lookup={lookup} />
       <h1>{c.name}</h1>
     </div>
   </header>

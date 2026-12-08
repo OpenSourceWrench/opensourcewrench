@@ -1,7 +1,14 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
+  "revisions": [
+    {
+      "number": 1,
+      "changes": [
+        "The first numbered revision."
+      ]
+    }
+  ],
   "summary": "This is a dual-port 1776 with a single 34 PICT-3 carburetor and a vacuum advance distributor. Dual-relief AS41 case (90.5mm bore, step cut, tapped for full-flow, 8mm case savers). Original German crank and rods, new bearings. EMPI 98-1952-B flat-top pistons and cylinders. EMPI GTV-2 98-1334-B dual-port, dual-spring heads. Engle W100 cam, Scat lifters and pushrods, stock German 1.1:1 rockers on solid shafts. Schadek 26mm flat-cam pump, with the stock oil strainer and no oil filter. Doghouse cooling.",
-  "updated": "2026-12-07",
   "engine": {
     "manufacturer": "VW",
     "name": "Air Cooled 1776",

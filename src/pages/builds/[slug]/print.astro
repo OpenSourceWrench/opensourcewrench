@@ -1,5 +1,5 @@
 ---
-import { longDate } from '../../../builds/labels';
+import { revisionLabel } from '../../../builds/labels';
 import { allBuilds, type BuildLookup } from '../../../builds/lookup';
 import Basics from '../../../components/Basics.astro';
 import ClearanceTable from '../../../components/ClearanceTable.astro';
@@ -27,7 +27,7 @@ const c = build.conventions;
       <h1 class="hero-title">{lookup.name}</h1>
       <p><RichText text={build.summary} lookup={lookup} /></p>
       <p><strong>Check every spec before you use it.</strong> Builds are contributions and can contain mistakes. <a href="#disclaimer">Read the disclaimer</a> at the end.</p>
-      <p>From opensourcewrench.com. Last updated {longDate(build.updated)}.</p>
+      <p>From opensourcewrench.com. {revisionLabel(build.revisions[0])}.</p>
     </header>
     <section><h2>Firing order and setup</h2><Basics lookup={lookup} /></section>
     <section>

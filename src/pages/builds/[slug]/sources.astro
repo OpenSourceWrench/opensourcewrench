@@ -1,6 +1,7 @@
 ---
 import { allBuilds, type BuildLookup } from '../../../builds/lookup';
 import SourceList from '../../../components/SourceList.astro';
+import GuideName from '../../../components/GuideName.astro';
 import Build from '../../../layouts/Build.astro';
 
 export const getStaticPaths = () =>
@@ -10,7 +11,7 @@ const { lookup } = Astro.props;
 ---
 <Build lookup={lookup} title="Sources" description={`Where the information for the ${lookup.name} comes from.`}>
   <header class="page-head">
-    <p class="kicker">{lookup.name}</p>
+    <GuideName lookup={lookup} />
     <h1>Sources</h1>
   </header>
   <SourceList lookup={lookup} />

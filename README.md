@@ -29,6 +29,8 @@ Every engine has the same 12 categories, and A to L is the order you build it in
   to be confirmed.
 - Values belong to one engine. Nothing is shared between builds, so a number from one
   can't end up in another.
+- Every guide has a revision number and a list of what changed, so you can tell which copy
+  you have. Old revisions are in this repository's tags.
 
 [docs/design.md](docs/design.md) has the whole format and the reasons for it.
 

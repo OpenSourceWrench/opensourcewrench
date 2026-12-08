@@ -1,6 +1,7 @@
 ---
 import { allBuilds, type BuildLookup } from '../../../builds/lookup';
 import Figure from '../../../components/Figure.astro';
+import GuideName from '../../../components/GuideName.astro';
 import Build from '../../../layouts/Build.astro';
 
 export const getStaticPaths = () =>
@@ -10,7 +11,7 @@ const { lookup } = Astro.props;
 ---
 <Build lookup={lookup} title="Diagrams" description={`Every diagram for ${lookup.name}.`}>
   <header class="page-head">
-    <p class="kicker">{lookup.name}</p>
+    <GuideName lookup={lookup} />
     <h1>Diagrams</h1>
   </header>
   <ul class="diagram-list">{lookup.diagrams().map((a) => <li><Figure id={a.id} lookup={lookup} anchor /></li>)}</ul>

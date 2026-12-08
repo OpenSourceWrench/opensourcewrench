@@ -13,6 +13,8 @@
     "preview": "astro preview",
     "test": "vitest run",
     "check:builds": "tsx scripts/check-builds.ts",
+    "check:revisions": "tsx scripts/check-revisions.ts",
+    "release": "tsx scripts/release.ts",
     "gen:schema": "tsx scripts/gen-schema.ts",
     "gen:diagrams": "tsx scripts/gen-diagrams.ts"
   },

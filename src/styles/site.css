@@ -130,6 +130,7 @@ a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
 .brand-logo { display: block; width: 3rem; height: 3rem; flex: none; }
 .brand-name { font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
 .nav-build { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.1; margin: 1.5rem 0.5rem 0; }
+.nav-revision { display: block; margin: 0.35rem 0.5rem 0; font-size: var(--t-sm); color: inherit; }
 .brand-link:hover { color: #fff; }
 .menu-btn { display: none; }
 
@@ -177,6 +178,7 @@ a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
   color: var(--ink-2);
   margin-bottom: 0.35rem;
 }
+.revision { display: block; font-family: var(--body, inherit); font-size: var(--t-sm); font-weight: 400; color: inherit; }
 .lede { font-size: var(--t-md); line-height: 1.45; max-width: var(--measure); }
 
 .cat-head { display: flex; gap: 1.25rem; align-items: center; max-width: none; }

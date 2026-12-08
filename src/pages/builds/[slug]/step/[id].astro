@@ -2,6 +2,7 @@
 import { allBuilds, type BuildLookup } from '../../../../builds/lookup';
 import type { Step } from '../../../../builds/schema';
 import StepCard from '../../../../components/StepCard.astro';
+import GuideName from '../../../../components/GuideName.astro';
 import Build from '../../../../layouts/Build.astro';
 
 export const getStaticPaths = () => allBuilds().flatMap((lookup) => lookup.orderedSteps().map((step) => ({ params: { slug: lookup.slug, id: step.id }, props: { lookup, step } })));
@@ -14,7 +15,7 @@ const [prev, next] = [all[i - 1], all[i + 1]];
 ---
 <Build lookup={lookup} title={`${step.title} (${step.id})`} description={`${step.title} on the ${lookup.name}: parts, tools, procedure and checks.`}>
   <header class="page-head">
-    <p class="kicker">{lookup.name}, <a href={category.href}>{category.id}. {category.name}</a></p>
+    <GuideName lookup={lookup}>, <a href={category.href}>{category.id}. {category.name}</a></GuideName>
     <h1 id={`${step.id}-h`}>{step.title}</h1>
   </header>
   <div class="steps"><StepCard step={step} lookup={lookup} alone /></div>

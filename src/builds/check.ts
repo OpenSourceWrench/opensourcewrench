@@ -57,6 +57,15 @@ export function checkBuild(raw: RawBuild): Problem[] {
   const sources = (valid['sources.json'] as { sources: Source[] } | undefined)?.sources;
   const assets = (valid['assets.json'] as { assets: Asset[] } | undefined)?.assets;
 
+  // ---------- Revisions ----------
+  build?.revisions.forEach((r, i, all) => {
+    const wanted = all.length - i;
+    if (r.number !== wanted) add('build.json', undefined, `revisions: found ${r.number} where ${wanted} should be. They go newest first, down to 1, with no gaps`);
+    if (i > 0 && !r.date) add('build.json', undefined, `revisions: ${r.number} has no date. Only the newest can be a draft`);
+    const older = all[i + 1]?.date;
+    if (r.date && older && r.date < older) add('build.json', undefined, `revisions: ${r.number} is dated before ${all[i + 1].number}`);
+  });
+
   // ---------- IDs ----------
   const rows = values && [...values.torque, ...values.measurements, ...values.sealant];
   const idLists: [string, { id: string }[] | undefined][] = [

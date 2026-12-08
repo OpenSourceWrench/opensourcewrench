@@ -74,6 +74,26 @@ run `npm run gen:diagrams` after changing them.
 To list an engine as "Coming soon", add a folder with only `stub.json` (its name and
 picture) and the picture in `assets/`. `tests/fixtures/valid/planned-engine` is an example.
 
+## Say what changed
+
+Every guide has a revision number, so people can tell which copy they have. Any change to a
+guide, even a typo, goes in its next revision.
+
+1. Look at the top of `revisions` in the guide's `build.json`.
+2. If the newest one has no date, it's a draft. Add a line to its `changes`.
+3. If it has a date, it's published and can't change. Add the next number above it, with no date:
+
+   ```json
+   { "number": 2, "changes": ["C8: say how to check coil bind."] }
+   ```
+
+4. Start each line with the step, value or diagram it's about. Never give an old number to
+   something new.
+5. Run `npm run check:revisions`. If your fork has no tags, get them first:
+   `git fetch --tags https://github.com/charlieCollins/opensourcewrench.git`
+
+A new engine starts with revision 1 as a draft. We add the date when we publish it.
+
 ## Change the format
 
 The format is [docs/design.md](docs/design.md), and `src/builds/schema.ts` and
@@ -88,7 +108,7 @@ For a big change, open an issue first so we can talk about it before you do the 
 ## Send the pull request
 
 1. Keep it to one engine or one change.
-2. Run `npm test` and `npm run build`. The same checks run on the pull request.
+2. Run `npm test`, `npm run check:revisions` and `npm run build`. The same checks run on the pull request.
 3. Say what you changed and where the numbers came from.
 
 By sending it, you agree to share your work under the project's licenses:

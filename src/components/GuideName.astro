@@ -1,0 +1,9 @@
+---
+import { revisionLabel } from '../builds/labels';
+import type { BuildLookup } from '../builds/lookup';
+
+/** The guide's name and revision, so every page and printout says which one it's from. */
+interface Props { lookup: BuildLookup }
+const { lookup } = Astro.props;
+---
+<p class="kicker">{lookup.name}<slot /> <a class="revision" href={lookup.url('revisions')}>{revisionLabel(lookup.build.revisions[0])}</a></p>

@@ -49,10 +49,14 @@ const NoteSchema = obj({
   groups: z.array(obj({ heading: Str.optional(), items: z.array(Text).min(1) })).min(1),
 });
 
+/** With a date it's published and never changes. Without one it's a draft. */
+const RevisionSchema = obj({ number: z.number().int().positive(), date: z.iso.date().optional(), changes: z.array(Str).min(1) });
+
 export const BuildSchema = obj({
-  formatVersion: z.literal(2),
+  formatVersion: z.literal(3),
+  /** Newest first. */
+  revisions: z.array(RevisionSchema).min(1),
   summary: Text,
-  updated: z.iso.date(),
   // A build's name on the site is the manufacturer and the name.
   engine: obj({
     manufacturer: Str,
@@ -203,6 +207,7 @@ export const FILES = {
 export type FileName = keyof typeof FILES;
 
 export type Build = z.infer<typeof BuildSchema>;
+export type Revision = z.infer<typeof RevisionSchema>;
 export type Part = z.infer<typeof PartSchema>;
 export type Category = z.infer<typeof CategorySchema>;
 export type Note = z.infer<typeof NoteSchema>;

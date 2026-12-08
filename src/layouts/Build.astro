@@ -1,5 +1,6 @@
 ---
 import Footer from '../components/Footer.astro';
+import { revisionLabel } from '../builds/labels';
 import type { BuildLookup } from '../builds/lookup';
 import Site from './Site.astro';
 
@@ -21,6 +22,7 @@ const reference = lookup.pages().map((p) => ({ ...p, href: lookup.url(p.path) })
       </div>
       <div id="site-nav" class="nav-wrap">
         <p class="nav-build">{lookup.name}</p>
+        <a class="nav-revision" href={lookup.url('revisions')} aria-current={current(lookup.url('revisions'))}>{revisionLabel(lookup.build.revisions[0])}</a>
         <nav class="nav" aria-label={lookup.name}>
           <a href={lookup.url()} class="nav-link" aria-current={current(lookup.url())}>Overview</a>
           <p class="nav-group">Build, in order</p>

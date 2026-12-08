@@ -1,0 +1,16 @@
+// npm run check:revisions compares every guide with its published revisions.
+// With --published it also fails if a guide is a draft. Use that before publishing the site.
+import { changedProblems } from '../src/builds/revisions';
+import { guides } from './guides';
+
+const all = guides();
+const problems = all.flatMap((g) => [
+  ...changedProblems(g.now, g.published),
+  ...(process.argv.includes('--published') && !g.now.revisions[0].date ? [`revision ${g.now.revisions[0].number} is a draft. Run npm run release first`] : []),
+].map((p) => `${g.slug}: ${p}`));
+if (problems.length) {
+  console.error(problems.join('\n'));
+  if (all.every((g) => g.published.length === 0)) console.error('\nThis copy has no revision tags. If you cloned it, run: git fetch --tags https://github.com/charlieCollins/opensourcewrench.git');
+  process.exit(1);
+}
+for (const g of all) console.log(`${g.slug}: revision ${g.now.revisions[0].number}${g.now.revisions[0].date ? '' : ' (draft)'} OK`);

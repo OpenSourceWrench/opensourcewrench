@@ -12,4 +12,5 @@
 - [ ] I checked every number and step against its source myself.
 - [ ] The words and pictures are mine, or have a license that fits.
 - [ ] There's nothing personal in it.
+- [ ] If I changed a guide, its draft revision says what changed.
 - [ ] `npm test` and `npm run build` pass.

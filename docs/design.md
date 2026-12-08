@@ -105,9 +105,9 @@ type Decimal = string;
 
 // ---------- build.json ----------
 interface Build {
-  formatVersion: 2;
+  formatVersion: 3;
+  revisions: Revision[];               // newest first, see 3.9
   summary: Text;
-  updated: string;                     // YYYY-MM-DD
   engine: {                            // manufacturer and name make the build's name: "VW: Air Cooled 1776"
     manufacturer: string;              // who made the engine, "VW"
     name: string;                      // "Air Cooled 1776". Details such as dual port go in summary.
@@ -139,6 +139,12 @@ interface Part {
   item: string;
   spec: Text;
   why?: Text;
+}
+
+interface Revision {
+  number: number;
+  date?: string;                       // YYYY-MM-DD, when it was published. None means a draft.
+  changes: string[];
 }
 
 /** Needs steps, doneIn or skip. A skipped category has no steps or doneIn. */
@@ -386,6 +392,34 @@ What each one asks of the format:
 
 `cylinders` can be any number, and nothing in the site may assume four cylinders, air cooling, spark ignition or a car.
 
+### 3.9 Revisions
+
+Every guide has a revision number, so people can tell which copy they have.
+
+- Each guide counts 1, 2, 3, with no gaps. The number is about that guide's content, not the site or the format. `formatVersion` is the format.
+- `revisions` in `build.json` lists them, newest first:
+
+  ```json
+  "revisions": [
+    { "number": 2, "changes": ["C8: say how to check coil bind."] },
+    { "number": 1, "date": "2026-12-08", "changes": ["The first numbered revision."] }
+  ]
+  ```
+
+- **A revision with a date is published and never changes again.** One without a date is a draft. Only the newest can be a draft. Revision 2 above is a draft.
+- Any change to a guide's files needs a new revision, even a typo. The exception is `diagrams-src/`, which is code. Changes made before the next publish share one draft.
+- Each change is one short line. Start it with the step, value or diagram it's about, such as `C8:`.
+- From revision 1 on, the number of a step, value, part or diagram is never given to something else. A removed one leaves a gap, and the changes name it.
+
+How it works:
+
+1. Someone changes a guide and adds a line to the draft's `changes`. If there's no draft, they start one.
+2. `npm run check:revisions` compares the guide with its published revisions. It fails if the guide changed without a draft, if a published revision was edited, if a date was typed in by hand, or if a number was dropped without a mention or used again. It runs on every pull request.
+3. `npm run release` publishes the drafts: it adds today's date, commits that, and adds a git tag for each, such as `vw-air-cooled-1776-r2`. It doesn't push.
+4. The site is only published when `npm run check:revisions -- --published` passes, so it never shows a draft.
+
+The revision is under the guide's name on every page, at the top of the printable version, and in the zip's README and file name. Any old revision can be downloaded from GitHub by its tag.
+
 ## 4. The site
 
 ### 4.1 Pages
@@ -399,6 +433,7 @@ What each one asks of the format:
 | `/builds/:slug/step/:id` | One step on its own page, so a search can land on it |
 | `/builds/:slug/basics` | Firing order, cylinder numbers, which end is which, and settings |
 | `/builds/:slug/torque`, `/clearance`, `/sealant`, `/parts`, `/diagrams`, `/look-out-for` | Reference pages for one build. Hidden from the menu when the build has no such data. |
+| `/builds/:slug/revisions` | Every revision and what changed. Linked from the revision under the guide's name. |
 | `/builds/:slug/sources` | Every source on one page. It's the last one under Reference in the menu. |
 
 - Home-page sketch:
@@ -425,7 +460,7 @@ OpenSourceWrench
 - React is only a development tool, to draw the diagrams. Each diagram's SVG carries its own styles, so a download looks right and a new build needs no site CSS. They're drawn with the flywheel end on the left and the pulley end on the right.
 - The only browser code is the phone menu. Everything else works with JavaScript off.
 - Every page has its own title and description, including the build's name.
-- Scripts: `dev`, `build`, `preview`, `test`, `check:builds`, `gen:diagrams`. The dev server uses port 5181.
+- Scripts: `dev`, `build`, `preview`, `test`, `check:builds`, `check:revisions`, `release`, `gen:schema`, `gen:diagrams`. The dev server uses port 5181.
 - Hosting settings and deploys live outside this repo. Pull requests here only run the tests and the build.
 
 ### 4.3 Text is for the reader
@@ -444,6 +479,7 @@ It fails when:
 - a step has no list of parts or tools, or no checks;
 - a part in the parts list is in no step;
 - there is no torque, measurement, sealant or source;
+- the revisions have a gap, are out of order, or an old one has no date;
 - an ID is used twice, or a step is in no category or listed twice;
 - a step's letter doesn't match its category;
 - a stub has more than a name and a picture;

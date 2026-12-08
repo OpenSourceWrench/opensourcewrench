@@ -1,6 +1,7 @@
 ---
 import { allBuilds, type BuildLookup } from '../../../builds/lookup';
 import PartsTable from '../../../components/PartsTable.astro';
+import GuideName from '../../../components/GuideName.astro';
 import Build from '../../../layouts/Build.astro';
 
 export const getStaticPaths = () =>
@@ -12,7 +13,7 @@ const prices = bought?.rows.some((r) => r.price);
 ---
 <Build lookup={lookup} title="Parts" description={`The parts used in ${lookup.name}.`} wide>
   <header class="page-head">
-    <p class="kicker">{lookup.name}</p>
+    <GuideName lookup={lookup} />
     <h1>Parts</h1>
   </header>
   <PartsTable lookup={lookup} parts={lookup.build.sheet} anchors />

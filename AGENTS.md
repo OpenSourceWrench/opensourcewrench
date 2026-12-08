@@ -50,8 +50,11 @@ npm run build
 - After changing `src/builds/schema.ts`, run `npm run gen:schema`.
 - After changing a build's `diagrams-src/`, run `npm run gen:diagrams`. Never edit the
   generated SVGs or `builds/build.schema.json` by hand.
-- Step, value and diagram numbers are never reused or renumbered, because other text and
-  links point to them.
-- Before you finish, run `npm test` and `npm run build`.
+- Any change to a guide needs a line in its draft revision: see "Say what changed" in
+  `CONTRIBUTING.md`. Never edit a published revision, and never add a date by hand.
+- Step, value, part and diagram numbers are never reused or renumbered, because other text,
+  links and people's own notes point to them.
+- Don't run `npm run release` unless the maintainer asks for it.
+- Before you finish, run `npm test`, `npm run check:revisions` and `npm run build`.
 
 Hosting and deploys are handled outside this repository.
