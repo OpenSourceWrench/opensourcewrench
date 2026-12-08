@@ -723,15 +723,14 @@
       "parts": [
         "Oil pressure sender",
         "T fitting and manual oil pressure gauge",
-        "Dipstick",
-        "Oil filler"
+        "Dipstick"
       ],
       "tools": [
         "Hand tools that fit the sender and fittings"
       ],
       "procedure": [
-        "Oil pressure sender and the gauge fitting (T fitting). A manual gauge on the engine is used to verify pressure before the first start. Dipstick, oil filler.",
-        "The oil filler bolts to the alternator stand, so fit it after {F4}."
+        "Oil pressure sender and the gauge fitting (T fitting). A manual gauge on the engine is used to verify pressure before the first start. Dipstick.",
+        "The oil filler is part of the alternator stand on this engine, so it goes on in {F4}."
       ],
       "checks": [
         "The manual gauge is connected, ready for {L1}."
@@ -791,7 +790,7 @@
       "title": "Fan shroud, alternator and fan",
       "parts": [
         "Fan shroud and wire holders ({P14})",
-        "{P20}, with its stand, oil deflector plate, backing plate and fan hub",
+        "{P20}, with its stand and oil filler, oil deflector plate, backing plate and fan hub",
         "36mm fan 98-2004 ({P15}), washer and fan nut"
       ],
       "tools": [
@@ -799,7 +798,7 @@
       ],
       "procedure": [
         "Fan shroud and wire holders. Alternator stand, oil deflector plate, alternator, backing plate, fan hub, 36mm fan (98-2004), washer and fan nut at {T17}. Center the shroud between the cylinder shrouds. No thermostat rod is used.",
-        "Fit the oil filler from {E2} to the alternator stand."
+        "The oil filler is part of the alternator stand, so it goes on here too."
       ],
       "torque": {
         "ids": [
