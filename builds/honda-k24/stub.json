@@ -1,0 +1,10 @@
+{
+  "engine": {
+    "manufacturer": "Honda",
+    "name": "K24"
+  },
+  "image": {
+    "file": "engine.png",
+    "alt": "Drawing of an inline four-cylinder engine: black valve cover with four ignition coils, orange fuel rail, four intake runners, and a belt around the pulleys at the front."
+  }
+}

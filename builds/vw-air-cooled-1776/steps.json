@@ -1,0 +1,1148 @@
+{
+  "steps": [
+    {
+      "id": "A1",
+      "title": "Take inventory, clean and inspect",
+      "goal": "Every part is here, clean and the right one before you start.",
+      "parts": [
+        "Everything in the parts list"
+      ],
+      "tools": [
+        "Parts cleaner",
+        "Compressed air"
+      ],
+      "procedure": [
+        "Lay out every part and check it off against the parts list. Check the part numbers and sizes too.",
+        "Clean every part with parts cleaner and blow it dry. Do not use rags that shed lint. You'll clean them again before final assembly.",
+        "Look over every part for damage, wear and debris. Sort out anything that isn't right now, not halfway through the build."
+      ],
+      "checks": [
+        "Nothing is missing, and every part is clean and the right one."
+      ]
+    },
+    {
+      "id": "B1",
+      "title": "Crank gears and main bearings #3 and #4 (front end)",
+      "goal": "#3 main bearing, timing gear, spacer, distributor drive gear, snap ring, #4 main bearing and oil slinger on the crank.",
+      "parts": [
+        "Crank ({P2})",
+        "#3 main bearing, crank timing gear, key, full-circle spacer, distributor drive gear, snap ring, #4 main bearing, oil slinger, thrust washer (AF-113105291A), pulley key.",
+        "From the parts list: {P3}, {P19}."
+      ],
+      "tools": [
+        "Parts cleaner, compressed air, magnet.",
+        "Snap ring pliers, punch and hammer. Heat source for the gears. Crank timing gear puller, if the original gears must come off."
+      ],
+      "procedure": [
+        "Clean the crank. Blow out every crank oil passage. Match the crank to the flywheel (eight-dowel or four-dowel pattern).",
+        "The #3 main bearing sits inboard of the timing gear and cannot pass over the gears. If the original gears are on the crank and tight, leave them only if the #3 bearing is not being replaced; otherwise pull them with the crank timing gear puller. If new gears are being fitted, JBugs heats the gear and distributor drive gear outdoors until they slide on, handling with tongs and a welding glove.",
+        "Coat the #3 main bearing and its journal with assembly lube and slide it on over the snout. The dowel pin hole goes over the dowel pin, which is down, and is offset toward the flywheel.",
+        "Set the key. Install the timing gear with the timing marks facing the pulley side. The gear can knock the key loose, so straighten it and tap the gear fully down.",
+        "Install the full-circle spacer, then the distributor drive gear, then the snap ring.",
+        "Coat the #4 main bearing and its journal with assembly lube and slide it on. The dowel pin hole must be offset toward the flywheel.",
+        "Install the disc-shaped oil slinger with the dish toward the pulley.",
+        "Tap the crank pulley key in and check that a stock pulley fits over it."
+      ],
+      "sealant": {
+        "ids": [
+          "S10"
+        ],
+        "note": "Assembly lube on bearings and journals."
+      },
+      "checks": [
+        "Crank journals smooth.",
+        "Timing gear fully seated against the shoulder. Two punch marks visible on the gear teeth."
+      ],
+      "gotchas": [
+        "Bearing dowel hole direction is easy to get backwards. #3 goes on before the gears and #4 after the snap ring. Heating gears is only for new gears. {src:jbugs-crank-rods-video} {src:vw-parts-list|fig. 34}"
+      ],
+      "assets": [
+        "crank-labeled",
+        "crank-front"
+      ]
+    },
+    {
+      "id": "B2",
+      "title": "Connecting rods on the crank",
+      "goal": "All four rods installed with correct orientation and torque, turning freely.",
+      "parts": [
+        "Four rods, Mahle Clevite STD rod bearings, rod nuts (and bolts, reused).",
+        "From the parts list: {P2}."
+      ],
+      "tools": [
+        "Parts cleaner, compressed air.",
+        "Torque wrench with 12-point socket."
+      ],
+      "procedure": [
+        "Clean the rods. Check that the rod caps match the rods by number.",
+        "Fit the new bearings with the tangs at the bottom of the rod, in the notch.",
+        "Lube bearings and journals.",
+        "Set each rod so that the stamped numbers on the rod ends face up, and every rod number faces the same side.",
+        "Seat the caps with matching numbers.",
+        "Lube the bolt threads and torque in stages, {T1.stages}.",
+        "Rotate each rod. It must swing freely.",
+        "JBugs order of rods from the flywheel end is number three, one, four, two: cylinders 1 and 3 share the pair of journals at the flywheel end, 2 and 4 the pair at the pulley end. {src:jbugs-crank-rods-video} {src:samba-cylinder-numbering}"
+      ],
+      "torque": {
+        "ids": [
+          "T1"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S10"
+        ],
+        "note": "Assembly lube on bearings. Blue thread locker on the rod nuts, and peen as well if there is a peen notch (builder's decision)."
+      },
+      "checks": [
+        "Rod numbers match the caps.",
+        "Each rod swings freely. All rod numbers on one side."
+      ],
+      "gotchas": [
+        "The stock rods in this build are tight and healthy. Open them anyway to fit the new bearings.",
+        "Aftermarket rods can need bolt head clearancing (JBugs ground the bolt heads). Stock rods with stock crank, as used here, do not. {src:jbugs-crank-rods-video}"
+      ],
+      "assets": [
+        "rod-orientation"
+      ]
+    },
+    {
+      "id": "B3",
+      "title": "Case clean, plugs and relief valves",
+      "goal": "Clean case with galleries plugged, relief pistons installed, dowel pins in.",
+      "parts": [
+        "Steel oil galley plug set 111-101-100, cam plug 113-101-157C, main bearing dowel pins 111-101-123 (set of 5), relief pistons, springs and plugs (cleaned), new case hardware.",
+        "From the parts list: {P1}, {P18}."
+      ],
+      "tools": [
+        "Brushes, parts cleaner, air."
+      ],
+      "procedure": [
+        "Clean both case halves and run brushes through every oil gallery.",
+        "Blow out and inspect for debris.",
+        "Install the galley plugs with thread sealant. Galley plug locations, ten on a late case: pulley end, the small plug on the #4 main bearing gallery, two 14mm plugs on the main oil gallery and the 12mm plug on the oil cooler gallery; top, the 12mm plug beside the oil pressure switch boss; left side, the small plug between the #3 and #4 cylinder spigot bores; flywheel end, two small plugs for the lifter galleries, the 14mm plug at the end of the main oil gallery and the small plug below it to the oil pressure control valve. {src:hoover-pulling-the-plug} With the standard pump, the oil pump outlet port in the pump bore must be open, and the port tapped for the full-flow filter return is plugged. Look into the pump bore before fitting the pump: the standard pump has no other outlet. {src:samba-full-flow} {src:samba-full-flow-plugs}",
+        "Install the main bearing dowel pins.",
+        "Dual relief: check that the relief pistons are flat on top and the seats in the case are flat. Both pistons are the same part (113115411, 16 x 19). The shorter spring (111115425A, 15 x 32.3) goes in the port next to the flywheel. The longer spring (111115421A, 15.3 x 82) goes in the port next to the oil pump. Each port takes the piston first, then the spring, then the plug. The stock piston is solid and not grooved, and the parts list draws both ends the same, so either end can go in first. Use 18 x 1.5 mm plugs with new C 18 x 22 sealing washers, {T19}. There is no factory torque. {src:vw-parts-list|p.67 and p.74 to 76} {src:jbugs-9200} {src:heritage-relief-piston}",
+        "Seal the cam plug in the case with sealant and seat it fully."
+      ],
+      "torque": {
+        "ids": [
+          "T19"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S3"
+        ],
+        "note": "Thread sealant on galley plugs. Aviation sealant on the cam plug."
+      },
+      "checks": [
+        "No debris in galleries. Dowels fully seated and standing proud by the correct amount."
+      ],
+      "gotchas": [
+        "Do not skip the relief pistons. Missing or wrong springs mean wrong oil pressure. {src:jbugs-9200}"
+      ],
+      "assets": [
+        "case-bottom-relief"
+      ]
+    },
+    {
+      "id": "B4",
+      "title": "Test fit main and cam bearings (left half, studs up)",
+      "goal": "Verify bearing fit and alignment before final assembly.",
+      "parts": [
+        "Left case half, Moresa main set, Kolbenschmidt cam bearings, crank assembly from {B2}.",
+        "From the parts list: {P1}, {P3}, {P4}."
+      ],
+      "tools": [
+        "Engine stand, marker."
+      ],
+      "procedure": [
+        "Mount the left half on the stand with the studs facing up.",
+        "Install the four main bearing dowel pins.",
+        "Set the number 2 half-circle bearing in the case with assembly lube.",
+        "Test fit the rear number 1 bearing. It is trimmed to match the case thrust surface, so mark its orientation for later.",
+        "Lube the number 1 bearing and slide it onto the rear of the crank, dowel hole offset toward the flywheel.",
+        "Lightly set the crank into the case while holding the number 1 and 2 rods up.",
+        "Rotate the full-circle bearings (#1, #3 and #4; only #2 is split) until they align with the case dowel pins. Spin the crank by hand and confirm the bearings are seated.",
+        "Set the center half-circle bearing at the number 2 journal and push it side to side. Any movement means a gap and misalignment.",
+        "Mark the bearings at the case side for alignment later.",
+        "Test fit cam bearings in both halves."
+      ],
+      "sealant": {
+        "ids": [
+          "S10"
+        ],
+        "note": "Assembly lube on bearings. No sealant yet."
+      },
+      "checks": [
+        "Crank spins with no drag. Bearing tabs seated. Cam bearing parting lines aligned."
+      ],
+      "gotchas": [
+        "Main bearing set is marked for case .020 line bore. Do not mix bearings between positions. {src:jbugs-crank-rods-video}"
+      ],
+      "assets": [
+        "case-top-left"
+      ]
+    },
+    {
+      "id": "B5",
+      "title": "Close-up test fit and rod clearance",
+      "goal": "Prove the rods clear the case before final assembly.",
+      "parts": [
+        "Both case halves ({P1}), with the crank and rods in place",
+        "Alignment dowel",
+        "Case washers and nuts"
+      ],
+      "tools": [
+        "Engine stand",
+        "Socket for the case nuts"
+      ],
+      "procedure": [
+        "Insert the alignment dowel in the right half. Set the right half on the left, keeping rods 1 and 2 upright. Install washers and nuts snug. Rotate the crank to check for interference. The rod bolt heads and nuts must clear the case at full stroke. This build uses the stock crank and rods, which clear."
+      ],
+      "checks": [
+        "No contact. Free rotation."
+      ],
+      "gotchas": [
+        "STOP if there is contact. Do not grind stock rod bolts without checking with the shop."
+      ],
+      "assets": [
+        "rod-clearance"
+      ]
+    },
+    {
+      "id": "B6",
+      "title": "Cam and lifters",
+      "goal": "Cam installed, timed, lifters held up for case closing.",
+      "parts": [
+        "Engle W100, EMPI 21-2500 gear, gear bolts, Scat SC 20018 lifters (8).",
+        "From the parts list: {P4}, {P5}."
+      ],
+      "tools": [
+        "Lifter retaining clips 5759 (pair)."
+      ],
+      "procedure": [
+        "Install the cam bearings.",
+        "Bolt the aluminum gear on the cam with blue thread locker. Check the bolt heads clear the oil pump body later.",
+        "Lube the lobes and journals with the cam lube.",
+        "Lube the lifters and put them in their bores in both case halves. Fit the lifter retaining clips (5759) to the lifters in the right half, so they do not fall out when that half is turned over onto the left half.",
+        "Install the cam so that the dot on the cam gear sits between the two marked teeth on the crank gear.",
+        "Check cam end play, {M6}."
+      ],
+      "torque": {
+        "ids": [
+          "T10"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S10"
+        ],
+        "note": "Cam lube on lobes and lifter faces. Blue thread locker on gear bolts."
+      },
+      "checks": [
+        "Timing marks aligned. Lifters free in the bores."
+      ],
+      "gotchas": [
+        "Flat tappet cams are not reusable with reused lifters. These lifters are new. Do not rotate the cam without lifters held up. {confirm:source not recorded}"
+      ],
+      "assets": [
+        "cam-timing"
+      ]
+    },
+    {
+      "id": "B7",
+      "title": "Close the case",
+      "goal": "Case halves sealed, torqued in order, crank turning freely.",
+      "parts": [
+        "Case nuts and washers from the EMPI hardware kit (use 8mm head nuts and washers, not the kit's 10mm), sealant, six main studs, two cam studs.",
+        "From the parts list: {P1}, {P19}."
+      ],
+      "tools": [
+        "Torque wrench",
+        "19mm and 13mm sockets",
+        "Brush for the sealant"
+      ],
+      "procedure": [
+        "Install the crank and cam in the left half.",
+        "Coat both case half surfaces with aviation sealant.",
+        "Apply sealant to the stud threads and under the washers.",
+        "Check that the lifter retaining clips (5759) are holding the lifters in the right half. Set the right half on, with rods 1 and 2 and the lifters clear of the case.",
+        "Thread all nuts on by hand.",
+        "Torque the two 13mm cam stud nuts to {T3}.",
+        "Torque the six 12mm main nuts in the pattern in {diagram:case-nut-sequence}, in stages {T2.stages}. Seen from the right half (cylinders 1 and 2 side) with the case top up, the pulley end on the left and the flywheel end on the right, the top row is 4-2-5 and the bottom row is 6-1-3. Nuts 1 and 2 are the centre pair between the cylinders, and the two cam stud nuts are low at the flywheel end. {src:dune-buggy-warehouse-torque} {src:zuczek-short-block}",
+        "Torque the perimeter nuts and bolts to {T4}.",
+        "Turn the crank after each stage. It must turn freely."
+      ],
+      "torque": {
+        "ids": [
+          "T2",
+          "T3",
+          "T4"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S1",
+          "S2"
+        ]
+      },
+      "checks": [
+        "Crank turns by hand. Remove lifter clips after the case is closed."
+      ],
+      "gotchas": [
+        "Work fast with the sealant. If the crank binds, STOP, back off one stage and find the cause."
+      ],
+      "assets": [
+        "case-nut-sequence"
+      ]
+    },
+    {
+      "id": "B8",
+      "title": "Oil pump",
+      "goal": "Pump installed flush with the cam drive engaged, no interference.",
+      "parts": [
+        "Schadek BA10-042 pump, cover, two gaskets, pump studs.",
+        "From the parts list: {P6}."
+      ],
+      "tools": [
+        "Torque wrench",
+        "Brush for the sealant"
+      ],
+      "procedure": [
+        "Clean the pump and confirm the gears spin freely.",
+        "JBugs sets all four pump studs to the same depth with blue thread locker.",
+        "Coat the inner gasket with a thin film of aviation sealant and slide it on.",
+        "Install the pump so that the cam drive tang aligns with the cam.",
+        "Put a thin film of aviation sealant on the outer gasket.",
+        "Install the cover.",
+        "Torque the sealing nuts, and the case nuts above the pump and nut and bolt below, to {T5}.",
+        "Check that the pump body clears the cam bolt heads."
+      ],
+      "torque": {
+        "ids": [
+          "T5"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S7"
+        ]
+      },
+      "checks": [
+        "Pump turns when the cam turns. No binding."
+      ],
+      "gotchas": [
+        "This is a flat-cam pump. Do not install a dished-cam pump. {confirm:source not recorded}"
+      ],
+      "assets": [
+        "oil-pump-exploded"
+      ]
+    },
+    {
+      "id": "B9",
+      "title": "Sump plate",
+      "parts": [
+        "Sump plate and strainer",
+        "New gaskets and 10mm copper washers"
+      ],
+      "tools": [
+        "Parts cleaner",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Clean the strainer and sump plate. Install new gaskets and 10mm copper washers. Torque the sealing nuts to {T6}."
+      ],
+      "torque": {
+        "ids": [
+          "T6"
+        ]
+      },
+      "checks": [
+        "The gaskets are flat, and no nut is tightened past {T6}."
+      ],
+      "gotchas": [
+        "Do not overtighten. These are sealing nuts."
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "Flywheel, end play and rear main seal",
+      "goal": "Crank end play .003 to .005\".",
+      "parts": [
+        "Flywheel, chromoly gland nut and gland nut washer, flywheel shims, O-ring, rear main seal (gasket set), dowel pin(s). The O-ring and rear main seal come in the gasket set.",
+        "From the parts list: {P17}, {P19}."
+      ],
+      "tools": [
+        "Flywheel lock tool 5003, crank end play measuring tool 5760, feeler gauges, flywheel seal installer tool 5775, torque multiplier."
+      ],
+      "procedure": [
+        "Set the flywheel on the crank and tap it on (no seal or O-ring yet).",
+        "Thread the gland nut and tighten with the flywheel lock.",
+        "Bolt the end play tool (5760) to the case. Pull the flywheel all the way out and set the tool's adjusting bolt so it just touches the flywheel face. Push the flywheel all the way in and measure the gap with feeler gauges. The gap is the end play. Follow the instructions that come with the tool. {src:jbugs-5760}",
+        "Add shims for the reading, targeting the middle of .003 to .005\". JBugs' crank read .044 at first and used about .040 of shims.",
+        "Remove the flywheel, mark the dowel and flywheel, install the shims between the crank and the flywheel, clean first.",
+        "Reinstall and recheck.",
+        "Remove the flywheel, install a lubed O-ring in the flywheel groove.",
+        "Lube the rear main seal inner diameter and start it square by hand, then pull it in with the flywheel seal installer (5775) and the gland nut. Do not hammer it in. It must sit slightly recessed, not flush.",
+        "Reinstall the flywheel with the offset dowel aligned to your marks.",
+        "Torque the gland nut with the flywheel lock.",
+        "Recheck end play with the end play tool (5760), {M1}."
+      ],
+      "torque": {
+        "ids": [
+          "T7"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M1"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S12"
+        ],
+        "note": "Oil on the O-ring and seal lip."
+      },
+      "checks": [
+        "Crank still turns freely after the gland nut is torqued."
+      ],
+      "gotchas": [
+        "Gland nut torque is {T7} (builder's decision). Do not exceed .006\". {src:jbugs-oil-pump-video}"
+      ],
+      "assets": [
+        "flywheel-end-play"
+      ]
+    },
+    {
+      "id": "C1",
+      "title": "Head studs",
+      "parts": [
+        "{P10}, EMPI E00-4020-0"
+      ],
+      "tools": [],
+      "procedure": [
+        "Install the E00-4020-0 studs hand tight only, no torque on the stud hex. Dune Buggy Warehouse suggests leaving the studs sticking out about 1/2\" above the cylinder when installing pushrod tubes and heads. Stock length studs may be long; check thread engagement on the nut and trim only if needed."
+      ],
+      "torque": {
+        "ids": [],
+        "note": "Hand tight."
+      },
+      "sealant": {
+        "ids": [],
+        "note": "None. Case savers are threaded inserts."
+      },
+      "checks": [
+        "Every stud is hand tight, with enough thread for its nut."
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Pistons and rings",
+      "goal": "Ring gaps indexed. Pistons oriented.",
+      "parts": [
+        "EMPI 98-1952-B pistons, rings, wrist pins, clips (clips come with the pistons).",
+        "From the parts list: {P7}."
+      ],
+      "tools": [],
+      "procedure": [
+        "The rings come installed on the pistons, so there is no gapping or filing. As installed: the expander ring in the bottom groove with the painted marks lined up, not overlapped; the upper and lower oil rails above and below the expander; the lower compression ring with its notch at the lower outer edge; the upper compression ring with the slanted edge on the upper inner side.",
+        "Lube pistons and rings with light oil.",
+        "Index the gaps: oil rails at the top of the cylinder and the two compression rings offset (JBugs: just above horizontal on the piston, about 120 degrees apart in factory manuals).",
+        "Note the arrow on the piston crown. It points toward the flywheel."
+      ],
+      "checks": [
+        "The ring gaps are offset, not lined up.",
+        "You know which way the arrow on each piston points."
+      ],
+      "gotchas": [
+        "No one can fix a backwards piston after the heads are on."
+      ],
+      "assets": [
+        "piston-rings"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Mock-up cylinders and measure deck (dry, before sealing)",
+      "goal": "Choose base shims for .045\" piston to head gap.",
+      "parts": [
+        "{P7}",
+        "{P8}"
+      ],
+      "tools": [
+        "Straightedge",
+        "Depth gauge",
+        "Clay, for the optional check"
+      ],
+      "procedure": [
+        "With no base shims, set each cylinder on the case dry (no sealant) with its piston and rod.",
+        "Turn the crank to TDC for that cylinder.",
+        "Lay a straightedge across the top of the cylinder and measure how far the piston crown sits below the cylinder top with a depth gauge. Do this on all four.",
+        "Gap = depth plus base shim thickness. Choose the shim stack so every cylinder has at least .045\" and as close to .045\" as possible. Shims for this build: .020\", .040\" (stack to .060\").",
+        "Optional clay check at TDC with the heads on confirms the gap (builder's call)."
+      ],
+      "measurements": {
+        "ids": [
+          "M2"
+        ]
+      },
+      "checks": [
+        "With 56cc chambers and flat tops: .045\" is about 8.0:1, .050\" about 7.9:1, .060\" about 7.7:1. Valve reliefs add a little volume."
+      ],
+      "gotchas": [
+        "Never go below .045\". If one cylinder needs a different shim stack, write the stack down per cylinder. No head shims will be used (builder's decision), so only the base shims count toward the gap."
+      ],
+      "assets": [
+        "deck-depth"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "Install pistons and cylinders (final)",
+      "parts": [
+        "{P7}, with wrist pins and clips",
+        "{P8}, in the stack you chose in {C3}"
+      ],
+      "tools": [
+        "Ring compressor",
+        "Clutch alignment tool 5302, for the wrist pins",
+        "Screwdriver",
+        "Brush for the sealant"
+      ],
+      "procedure": [
+        "Fit the first wrist pin clip in each piston before mounting, at the inside edge aligned with the flat of the cylinder, and check it sits in the groove.",
+        "Use a ring compressor around the piston, set the lubed cylinder over the piston and tap down past the bottom ring.",
+        "Brush sealant around the cylinder base and coat the base shim on both sides.",
+        "At the stand, set the cylinder over its rod, slide a lubed wrist pin through the piston, the rod and the other side, tap it fully in (clutch alignment tool 5302 works), and install the second clip. Check the clip with a screwdriver.",
+        "Push the cylinder into the case, keeping the shim in place.",
+        "Do cylinders 3 and 4 (or 1 and 2) first, rotate the crank 180 degrees, then the other pair."
+      ],
+      "sealant": {
+        "ids": [
+          "S4",
+          "S10"
+        ]
+      },
+      "checks": [
+        "Arrow toward the flywheel on all four. Clips seated. Crank still turns."
+      ],
+      "gotchas": [
+        "Cover open case holes while working. Wrist pin clips are the usual failure. {src:jbugs-top-end-video}"
+      ],
+      "assets": [
+        "install-order"
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "Cylinder cool tins",
+      "goal": "EMPI cylinder cool tins installed. They cannot go in after the heads and pushrod tubes.",
+      "parts": [
+        "EMPI cylinder cool tins EM-008877B ({P14})"
+      ],
+      "tools": [
+        "Hand tools that fit the tin's fasteners"
+      ],
+      "procedure": [
+        "Jumping ahead: these are cooling tin, but they go on now, before the pushrod tubes. The rest of the tin is in {F1} to {F4}.",
+        "Fit the EMPI cylinder cool tins (EM-008877B) under the cylinders on both sides. They replace the standard lower deflector tins, so leave those out."
+      ],
+      "checks": [
+        "The tins are on both sides before any pushrod tube goes in.",
+        "The standard lower deflector tins are left out."
+      ],
+      "gotchas": [
+        "STOP. Do not install pushrod tubes until the cool tins are on. This is the step most often forgotten. {src:jbugs-top-end-video}"
+      ],
+      "assets": [
+        "deflector-tin"
+      ]
+    },
+    {
+      "id": "C6",
+      "title": "Pushrod tubes",
+      "requires": [
+        "C5"
+      ],
+      "parts": [
+        "{P11}, EMPI 9096, with new seals"
+      ],
+      "tools": [
+        "Brush for the sealant"
+      ],
+      "procedure": [
+        "Install new seals on each end of the EMPI 9096 tubes. Brush aviation sealant onto the seals. Seat the tube ends in the case. The tubes are spring loaded; follow the kit sheet for the tube direction. If the stainless style tubes are used, the welded seam goes on top."
+      ],
+      "checks": [
+        "Every tube end is seated in the case."
+      ],
+      "gotchas": [
+        "Tubes must be seated before the heads go on. Leaks here are the common oil leak."
+      ]
+    },
+    {
+      "id": "C7",
+      "title": "Cylinder heads",
+      "requires": [
+        "C6"
+      ],
+      "parts": [
+        "{P9}",
+        "Head nuts and washers for 8mm studs"
+      ],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Set each head on its cylinders, aligning the four pushrod tubes. Rotate the tubes slightly for a good seal.",
+        "Apply assembly lube to the head studs and all head washers and set the washers.",
+        "Thread all eight nuts on by hand.",
+        "Pattern 1, to {T8.stage1}, top of the engine: 7 5 6 8 over 4 2 1 3.",
+        "Pattern 2, to {T8.stage2} for 8mm studs: 8 2 4 6 over 5 3 1 7.",
+        "Turn the crank by hand to confirm nothing binds."
+      ],
+      "torque": {
+        "ids": [
+          "T8"
+        ]
+      },
+      "checks": [
+        "All four pushrod tubes are lined up on each head.",
+        "The crank turns by hand and nothing binds."
+      ],
+      "gotchas": [
+        "Dune Buggy Warehouse and Paruzzi both give two patterns. If a nut is over-torqued, loosen all of that head and start the sequence over. {src:dune-buggy-warehouse-torque} {src:paruzzi-head-nuts}"
+      ],
+      "assets": [
+        "head-nut-pattern"
+      ]
+    },
+    {
+      "id": "C8",
+      "title": "Pushrods, rockers and geometry",
+      "parts": [
+        "{P12}",
+        "{P13}, with the shaft shims",
+        "Lash caps, EMPI 4006-0"
+      ],
+      "tools": [
+        "Sharpie",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Lube pushrod ends and drop them into the tubes. Put lash caps (EMPI 4006-0) on the valve tips.",
+        "Set the rocker shaft shims over the rocker studs and install the rocker assemblies with the stock German rockers on the solid shafts.",
+        "Hand tighten the nuts only.",
+        "Paint each valve tip with a Sharpie.",
+        "Turn the engine by hand three to four times, watching every valve for coil bind (see Look out for: Valvetrain and cam).",
+        "Inspect the witness mark on each tip. It must be centered.",
+        "If it is not centered, change the rocker shaft shims and recheck. Try both the Scat rods and the old stock rods.",
+        "When done, torque the rocker nuts.",
+        "Leave the valve covers off for now. They go on in {J4}. With them off you can watch the valves as you turn the engine, check that the rockers hit correctly, set the lash ({C9}) and find #1 for the distributor ({J1}).",
+        "Use the valves to picture what's happening inside. When a valve opens, a cam lobe is pushing its lifter and pushrod. When both valves on a cylinder are closed and its piston is at the top, that cylinder is ready to fire. The crank turns twice for each turn of the cam, so the pulley mark alone can't tell you if it's #1 or #3 that's ready to fire. The valves can."
+      ],
+      "torque": {
+        "ids": [
+          "T9"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M8"
+        ]
+      },
+      "checks": [
+        "The witness mark is centered on every valve tip.",
+        "Base shims lengthen the length needed, so the 11.050\" Scat rods may be short by .02\" to .04\". Shim the rockers rather than cutting pushrods."
+      ],
+      "assets": [
+        "rocker-witness"
+      ]
+    },
+    {
+      "id": "C9",
+      "title": "Valve lash",
+      "parts": [
+        "Crank pulley, fitted early"
+      ],
+      "tools": [
+        "Feeler gauge",
+        "Hand tools for the rocker adjusters and the pulley bolt"
+      ],
+      "procedure": [
+        "Do this with the engine fully cold and the valve covers off.",
+        "Jumping ahead: fit the crank pulley now, so you can turn the engine and use the mark. Either put the breast plate on first ({F3}) and leave the pulley on ({I1}), or fit the pulley for now and take it off again before the tin goes on.",
+        "Set #1 at firing point. The TDC notch on the crank pulley lines up with the crankcase split, with both valves closed on #1. The #3 intake valve is just opening and its exhaust valve just closing. The distributor isn't in yet, so go by the valves.",
+        "Set intake and exhaust to {M9} with a feeler gauge.",
+        "Rotate the crank pulley 180 degrees between cylinders and go in the firing order 1-4-3-2.",
+        "Check the lash again just before the valve covers go on ({J4}), and after break-in ({L4})."
+      ],
+      "checks": [
+        "Every valve is at {M9}, with the engine fully cold."
+      ],
+      "gotchas": [
+        "At TDC both valves of the cylinder being set are closed. If both are partly open, you are 360 degrees off. {src:jbugs-valve-adjustment} {src:samba-valve-adjustment}"
+      ],
+      "assets": [
+        "valve-order"
+      ]
+    },
+    {
+      "id": "E1",
+      "title": "Oil cooler and adapter",
+      "parts": [
+        "Doghouse oil cooler and adapter ({P15})",
+        "Four cooler seals: two at the adapter and two at the case",
+        "New washers and nylock nuts"
+      ],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Doghouse oil cooler adapter: shorter stud at the bottom, two longer studs at the top. Flush the new cooler and adapter. Two thinner, larger seals between the cooler and adapter, new washers and nylock nuts, {T12}. At the case, two more seals, washers and nylock nuts, {T11}. Confirm four doghouse seals are in the gasket kits."
+      ],
+      "torque": {
+        "ids": [
+          "T12",
+          "T11"
+        ]
+      },
+      "checks": [
+        "All four seals are in place."
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Oil system fittings",
+      "parts": [
+        "Oil pressure sender",
+        "T fitting and manual oil pressure gauge",
+        "Dipstick",
+        "Oil filler"
+      ],
+      "tools": [
+        "Hand tools that fit the sender and fittings"
+      ],
+      "procedure": [
+        "Oil pressure sender and the gauge fitting (T fitting). A manual gauge on the engine is used to verify pressure before the first start. Dipstick, oil filler.",
+        "The oil filler bolts to the alternator stand, so fit it after {F4}."
+      ],
+      "checks": [
+        "The manual gauge is connected, ready for {L1}."
+      ]
+    },
+    {
+      "id": "F1",
+      "title": "Small head deflector tin",
+      "parts": [
+        "Small head deflector tin ({P14})"
+      ],
+      "tools": [],
+      "procedure": [
+        "No thermostat rod or flaps are used (builder's decision). Fit the small head deflector tin (press the four legs between the head fins)."
+      ],
+      "checks": [
+        "All four legs are pressed between the head fins."
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Cylinder shrouds and heater channel tins",
+      "parts": [
+        "Dual-port cylinder shrouds 8990 ({P14})",
+        "Heater channel tins"
+      ],
+      "tools": [
+        "Screwdriver"
+      ],
+      "procedure": [
+        "Set the dual-port cylinder shrouds (8990) at each head. Install the heater channel tins, long single-piece on the 3-4 side, shorter two-piece on the 1-2 side. Confirm clearance at the exhaust ports before tightening the screws."
+      ],
+      "checks": [
+        "The tin clears the exhaust ports."
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "Breast plate and lower air deflector tin",
+      "parts": [
+        "Breast plate",
+        "Lower air deflector tin"
+      ],
+      "tools": [
+        "Screwdriver"
+      ],
+      "procedure": [
+        "If you put the breast plate on early for {C9}, it's already done.",
+        "Breast plate onto the case. Lower air deflector tin at the 1-2 head (screws loose until the other tin mounts)."
+      ],
+      "checks": [
+        "The deflector tin's screws are still loose, until the other tin is mounted."
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "Fan shroud, alternator and fan",
+      "parts": [
+        "Fan shroud and wire holders ({P14})",
+        "{P20}, with its stand, oil deflector plate, backing plate and fan hub",
+        "36mm fan 98-2004 ({P15}), washer and fan nut"
+      ],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Fan shroud and wire holders. Alternator stand, oil deflector plate, alternator, backing plate, fan hub, 36mm fan (98-2004), washer and fan nut at {T17}. Center the shroud between the cylinder shrouds. No thermostat rod is used.",
+        "Fit the oil filler from {E2} to the alternator stand."
+      ],
+      "torque": {
+        "ids": [
+          "T17"
+        ]
+      },
+      "checks": [
+        "The shroud is centered between the cylinder shrouds.",
+        "The fan turns without touching the shroud."
+      ]
+    },
+    {
+      "id": "G1",
+      "title": "Intake manifold and carburetor",
+      "parts": [
+        "Intake manifold, studs and base gasket",
+        "34 PICT-3 carburetor"
+      ],
+      "tools": [
+        "Torque wrench",
+        "10mm 12-point socket"
+      ],
+      "procedure": [
+        "Intake manifold studs with blue thread locker, base gasket, 34 PICT-3. Idle mixture screws start at 1.5 turns out. Throttle linkage may hit the fan shroud; flip the return spring and linkage arm to the other holes. Intake manifold nuts {T14}."
+      ],
+      "torque": {
+        "ids": [
+          "T14"
+        ]
+      },
+      "checks": [
+        "The throttle linkage moves freely and doesn't hit the fan shroud."
+      ]
+    },
+    {
+      "id": "H1",
+      "title": "Exhaust",
+      "requires": [
+        "C7"
+      ],
+      "parts": [
+        "Exhaust",
+        "New gaskets and lock nuts"
+      ],
+      "tools": [
+        "Hand tools that fit the exhaust nuts"
+      ],
+      "procedure": [
+        "Exhaust with new gaskets and lock nuts after the heads are on."
+      ],
+      "checks": [
+        "Every joint has a new gasket."
+      ]
+    },
+    {
+      "id": "I1",
+      "title": "Crank pulley and belt",
+      "parts": [
+        "Stock crank pulley",
+        "Shim set from the alternator kit ({P20})",
+        "Belt"
+      ],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "If you left the pulley on after {C9}, check the shims, the bolt torque and the belt tension here.",
+        "Stock crank pulley with the shim set from the alternator kit. Bolt at {T18}. Belt tension per the alternator kit."
+      ],
+      "torque": {
+        "ids": [
+          "T18"
+        ]
+      },
+      "checks": [
+        "The belt tension is what the alternator kit calls for."
+      ]
+    },
+    {
+      "id": "J1",
+      "title": "Distributor drive shaft and distributor",
+      "parts": [
+        "Distributor drive shaft, its two washers and the small coil spring",
+        "SVDA distributor",
+        "Clamp post and nut"
+      ],
+      "tools": [
+        "Long screwdriver",
+        "Grease",
+        "Torque wrench",
+        "Timing light, for once the engine runs"
+      ],
+      "procedure": [
+        "Set #1 at firing point: the TDC notch on the crank pulley lines up with the crankcase split and both #1 valves are shut (the #3 intake valve is just opening and its exhaust valve just closing). The valve covers are still off, so watch the valves as you turn the engine.",
+        "Coat the two washers liberally with grease, slide them down a long screwdriver into the drive shaft bore and nudge them onto their ledge. They cannot go on the drive shaft first because they foul the distributor drive gear on the crank. Do not let them drop into the case.",
+        "Insert the drive shaft, turning it slightly so it meshes with the distributor drive gear on the crank. Seen from above, the slot is at right angles to the crankcase split (parallel to the crank pulley) and the smaller segment is toward the crank pulley.",
+        "Drop the small coil spring into the top of the drive shaft. {src:intereurope-manual|p.16}",
+        "Install the distributor with the rotor at the #1 mark. Clamp post and nut, {T13}. Initial timing for the SVDA distributor: 7.5 degrees BTDC with the vacuum hose off and plugged, as a starting point. Then check with a timing light: 28 to 32 degrees BTDC above 3,500 rpm. {src:vw-resource}"
+      ],
+      "torque": {
+        "ids": [
+          "T13"
+        ]
+      },
+      "checks": [
+        "Both washers are flat on their ledge before the drive shaft goes in.",
+        "The rotor points to the #1 mark."
+      ],
+      "gotchas": [
+        "STOP. Watch a video of this before you try it, then go slowly. If you drop a washer into the case, you may have to tear the case back open to get it out. {src:paruzzi-drive-shaft-video}"
+      ],
+      "assets": [
+        "dist-drive"
+      ]
+    },
+    {
+      "id": "J2",
+      "title": "Fuel pump",
+      "requires": [
+        "J1"
+      ],
+      "parts": [
+        "Fuel pump, flange and drive rod",
+        "Lower gasket and spacer gaskets"
+      ],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Lower gasket with black RTV, flange, spacer gaskets, drive rod lubed point end first, pump nuts {T15}."
+      ],
+      "torque": {
+        "ids": [
+          "T15"
+        ]
+      },
+      "checks": [
+        "The drive rod went in point end first."
+      ]
+    },
+    {
+      "id": "J3",
+      "title": "Spark plugs",
+      "parts": [
+        "Four NGK D8EA spark plugs"
+      ],
+      "tools": [
+        "Spark plug gap gauge",
+        "Spark plug socket",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "NGK D8EA, 12mm. Set the gap to .030\" (.028\" to .030\" is fine). Torque to {T16}."
+      ],
+      "torque": {
+        "ids": [
+          "T16"
+        ]
+      },
+      "checks": [
+        "Every gap is set before the plug goes in."
+      ]
+    },
+    {
+      "id": "J4",
+      "title": "Valve covers",
+      "parts": [
+        "{P16}, EMPI 00-9152-0, with gaskets and hardware"
+      ],
+      "tools": [
+        "Feeler gauge",
+        "Hand tools that fit the cover hardware"
+      ],
+      "procedure": [
+        "The covers were left off since {C8} so you could see the valves while you set the lash and the distributor. Make sure both are done ({C9} and {J1}).",
+        "Turn the engine by hand two full turns and watch every valve open and close. Check the rocker geometry one last time.",
+        "Check the valve lash again, {M9}, with the engine fully cold. Set it the same way as in {C9}.",
+        "Install the EMPI bolt-on valve covers (00-9152-0) with their gaskets and hardware. Check cover clearance to the rockers. They stay on until the lash check after break-in ({L4})."
+      ],
+      "checks": [
+        "Every valve opens and closes, and the rockers hit correctly.",
+        "Every valve is at {M9}, with the engine fully cold.",
+        "The covers clear the rockers."
+      ]
+    },
+    {
+      "id": "J5",
+      "title": "Ignition and carburetor wiring",
+      "parts": [
+        "Blue Bosch 00012 coil",
+        "Wire and terminals"
+      ],
+      "tools": [
+        "Wire stripper and crimping tool",
+        "Test light or multimeter"
+      ],
+      "procedure": [
+        "Battery positive to the ignition switch.",
+        "Ignition switch to coil + (15).",
+        "Coil + to the automatic choke on the carburetor.",
+        "Coil + to the idle cutoff solenoid on the carburetor.",
+        "Coil - (1) to the distributor, the green wire.",
+        "Battery negative to ground. The coil is the blue Bosch 00012 and the distributor is the SVDA with the red cap. The choke and the solenoid get power only with the ignition on. Alternator wiring is {K1} and starter wiring is {K2}. {src:builder-wiring-diagram}"
+      ],
+      "checks": [
+        "The choke and the idle cutoff solenoid have power only with the ignition on."
+      ],
+      "assets": [
+        "ignition-wiring"
+      ]
+    },
+    {
+      "id": "K1",
+      "title": "Alternator wiring",
+      "goal": "The alternator charges the battery, and the warning light on the dash works.",
+      "parts": [
+        "Alternator with a built-in regulator ({P20}), and insulated butt splices that fit the wires."
+      ],
+      "tools": [
+        "Hand tools for the battery and alternator terminals",
+        "Wire stripper and crimping tool",
+        "Labels for the wires"
+      ],
+      "procedure": [
+        "Disconnect the battery ground strap. The large red wires have no fuse and stay live with the key off. {src:vw-wiring-1968-69}",
+        "Find the old regulator. From 1967 on it's under the rear seat, and before that it's on the generator. Label its wires by terminal (D+, DF, 61 and B+), then take the regulator out. {src:jbugs-alternator-wiring}",
+        "At the engine, the large red wire that was on the generator's D+ goes to the alternator's B+. {src:jbugs-alternator-wiring}",
+        "The small green wire that was on the generator's DF goes to the alternator's D+. {src:jbugs-alternator-wiring}",
+        "Where the regulator was, splice the green wire (DF) to the blue wire (61). The blue wire runs to the generator warning light in the speedometer. {src:jbugs-alternator-wiring}",
+        "Splice the large red wires together: the one from the alternator (D+) and the two from B+. One of those goes to battery positive. The other feeds terminal 30 on the light switch, which feeds terminal 30 on the ignition switch. {src:jbugs-alternator-wiring} {src:vw-wiring-1968-69}",
+        "Insulate both splices and fasten them where they can't rub on the body or the seat springs. Reconnect the ground strap after {K2}."
+      ],
+      "checks": [
+        "Key on, engine off: the warning light is on. Engine running: it goes out."
+      ],
+      "ifItFails": "If the light never comes on, check the bulb first, then the blue and green wires. The alternator needs that circuit to start charging.",
+      "gotchas": [
+        "STOP. D+ means something different on each one. On the generator it's the large charging wire. On the alternator it's the small warning light terminal. The large red wire goes to B+.",
+        "This is for a 12-volt car that came with a generator. A car that is still 6-volt has to be converted to 12 volts first. {src:jbugs-al82nec}",
+        "Use a standard incandescent bulb in the warning light, not an LED. An LED doesn't draw enough current to turn on the regulator. The other side of the bulb needs power with the key on. {src:jbugs-al82nec}",
+        "The original large red wires are 6.0 mm², sized for a generator. {src:vw-wiring-1968-69} {confirm:that the original 6.0 mm² charging wire is heavy enough for the 55 amp alternator}",
+        "Wire sizes here are from the US Beetle diagram for August 1967 to July 1969. For another year or model, use its own diagram. Go by the terminals, not only the colors, because wires may have been changed since the car was new. {src:vw-wiring-1968-69}"
+      ],
+      "assets": [
+        "charging-starting-wiring"
+      ]
+    },
+    {
+      "id": "K2",
+      "title": "Starter wiring",
+      "goal": "The starter cranks with the key and stops when the key is let go.",
+      "parts": [
+        "Battery cable, starter wire and both ground straps"
+      ],
+      "tools": [
+        "Hand tools for the battery and starter terminals"
+      ],
+      "procedure": [
+        "Keep the battery ground strap disconnected.",
+        "Follow {diagram:charging-starting-wiring} in {K1}.",
+        "Battery positive to terminal 30 on the starter, the large stud: the heavy black cable, 25 mm². {src:vw-wiring-1968-69}",
+        "Ignition switch terminal 50 to terminal 50 on the starter, the small one. The wire is red and black (2.5 mm²) at the switch and red (4.0 mm²) at the starter, with connectors between. {src:vw-wiring-1968-69}",
+        "Fit both ground straps, battery negative to the frame and transmission to the frame, on clean bare metal. The starter grounds through the transmission. {src:vw-wiring-1968-69}",
+        "Check that nothing on terminal 30 touches the case or the body, then reconnect the battery ground strap."
+      ],
+      "checks": [
+        "In neutral, the key cranks the engine. It stops when you let go of the key. Do this as part of {L1}, with the coil wire off."
+      ],
+      "ifItFails": "A click or slow cranking is usually a weak battery or a poor connection. Check both ground straps and the heavy cable.",
+      "gotchas": [
+        "STOP. Don't crank until the engine has oil in it and you're ready to prime it ({L1}).",
+        "Wire sizes and colors here are from the US Beetle diagram for August 1967 to July 1969. For another year or model, use its own diagram. {src:vw-wiring-1968-69}"
+      ]
+    },
+    {
+      "id": "L1",
+      "title": "Prime the oil system",
+      "parts": [
+        "Break-in oil that contains zinc (ZDDP)"
+      ],
+      "tools": [
+        "Manual oil pressure gauge, from {E2}"
+      ],
+      "procedure": [
+        "Fill with break-in oil that contains zinc (ZDDP). Remove the spark plug wires or coil wire. Crank until the manual oil pressure gauge reads pressure. Do not start without confirmed pressure."
+      ],
+      "checks": [
+        "The manual gauge shows oil pressure while the engine cranks."
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Final checks",
+      "parts": [],
+      "tools": [],
+      "procedure": [
+        "Make sure the valve lash was checked before the covers went on ({J4}).",
+        "Check plug wires on the correct cylinders (1-4-3-2, {diagram:firing-order}), fuel in the bowl, no leaks."
+      ],
+      "checks": [
+        "Everything here is done before you start the engine."
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "First start and break in",
+      "parts": [],
+      "tools": [
+        "Tachometer",
+        "Temperature and oil pressure gauges"
+      ],
+      "procedure": [
+        "Bring the engine to 1,500 to 2,500 rpm immediately and hold for 20 to 30 minutes. Do not idle. Watch temperature and oil pressure. This seats the flat tappet cam. {confirm:source not recorded}"
+      ],
+      "checks": [
+        "There's oil pressure the whole time, and the engine isn't overheating."
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "After break in",
+      "parts": [
+        "Fresh oil, and a filter or screen"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Feeler gauge"
+      ],
+      "procedure": [
+        "Shut down, let cool, change the oil and filter or screen. Check the head nut torque cold, recheck lash {confirm:builder practice}."
+      ],
+      "checks": [
+        "Head nuts are checked cold against {T8}, and valve lash cold against {M9}."
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Warming up, every start",
+      "parts": [],
+      "tools": [],
+      "procedure": [
+        "There is no thermostat or flaps, so the cylinders get full cooling air from the first second. Warm the engine up gently every start, keep the rpm and load low until oil temperature comes up, and do not run hard while cold."
+      ],
+      "checks": [
+        "Oil temperature is up before you work the engine hard."
+      ]
+    }
+  ]
+}

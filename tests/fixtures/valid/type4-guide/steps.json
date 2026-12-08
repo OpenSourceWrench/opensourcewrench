@@ -1,0 +1,83 @@
+{
+  "steps": [
+    {
+      "id": "A1",
+      "title": "Clean the case",
+      "procedure": [
+        "Clean it."
+      ],
+      "parts": [
+        "{P1}"
+      ],
+      "tools": [],
+      "checks": [
+        "It looks right."
+      ]
+    },
+    {
+      "id": "B1",
+      "title": "Close the case",
+      "procedure": [
+        "Fit the halves.",
+        "Torque the nuts to {T1}."
+      ],
+      "torque": {
+        "ids": [
+          "T1"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S1"
+        ]
+      },
+      "checks": [
+        "{M1}"
+      ],
+      "parts": [],
+      "tools": []
+    },
+    {
+      "id": "C1",
+      "title": "Set the heads",
+      "requires": [
+        "B1"
+      ],
+      "procedure": [
+        "Set each head on. {src:fake-manual|p.9}"
+      ],
+      "assets": [
+        "nut-pattern"
+      ],
+      "parts": [],
+      "tools": [],
+      "checks": [
+        "It looks right."
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Torque the heads",
+      "requires": [
+        "C1"
+      ],
+      "procedure": [
+        "First pass {T2.stage1}, see {diagram:nut-pattern}.",
+        "Turn the crank 180 degrees."
+      ],
+      "torque": {
+        "ids": [
+          "T2"
+        ]
+      },
+      "gotchas": [
+        "STOP if it binds. {confirm:fake check}"
+      ],
+      "parts": [],
+      "tools": [],
+      "checks": [
+        "It looks right."
+      ]
+    }
+  ]
+}

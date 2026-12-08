@@ -1,0 +1,18 @@
+{
+  "assets": [
+    {
+      "id": "cover",
+      "type": "drawing",
+      "file": "cover.svg",
+      "alt": "Grey box with the name of the test build"
+    },
+    {
+      "id": "nut-pattern",
+      "type": "diagram",
+      "file": "nut-pattern.svg",
+      "alt": "Fake nut pattern",
+      "caption": "Order for {T2}.",
+      "number": 1
+    }
+  ]
+}

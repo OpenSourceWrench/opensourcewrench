@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "id": "fake-manual",
+      "title": "Fake manual",
+      "type": "manual",
+      "appliesTo": [
+        "vw-type4"
+      ],
+      "localFile": "/somewhere/private/fake-manual.pdf"
+    },
+    {
+      "id": "fake-forum",
+      "title": "Fake forum thread",
+      "type": "forum",
+      "appliesTo": [
+        "any"
+      ],
+      "url": "https://example.com/thread"
+    }
+  ]
+}

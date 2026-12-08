@@ -1,0 +1,18 @@
+---
+import type { BuildLookup } from '../builds/lookup';
+import RichText from './RichText.astro';
+interface Props { lookup: BuildLookup }
+const { lookup } = Astro.props;
+---
+<table class="table">
+  <thead><tr><th scope="col">Location</th><th scope="col">Product</th><th scope="col">How</th></tr></thead>
+  <tbody>
+    {lookup.values.sealant.map((s) => (
+      <tr id={s.id}>
+        <th scope="row" data-label="Location">{s.location}</th>
+        <td data-label="Product">{s.product}</td>
+        <td data-label="How"><RichText text={s.how} lookup={lookup} /></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -1,0 +1,21 @@
+{
+  "steps": [
+    {
+      "id": "C1",
+      "title": "Head bolts",
+      "procedure": [
+        "Tighten to {T1.stages}."
+      ],
+      "torque": {
+        "ids": [
+          "T1"
+        ]
+      },
+      "parts": [],
+      "tools": [],
+      "checks": [
+        "It looks right."
+      ]
+    }
+  ]
+}

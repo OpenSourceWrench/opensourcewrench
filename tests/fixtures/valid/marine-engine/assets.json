@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {
+      "id": "cover",
+      "type": "drawing",
+      "file": "cover.svg",
+      "alt": "Grey box with the name of the test build"
+    }
+  ]
+}

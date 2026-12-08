@@ -1,0 +1,23 @@
+---
+import type { BuildLookup } from '../builds/lookup';
+import type { Measurement, Torque } from '../builds/schema';
+import RichText from './RichText.astro';
+
+interface Props { value: Torque | Measurement; lookup: BuildLookup }
+const { value, lookup } = Astro.props;
+const refs = ('sources' in value && value.sources) || [];
+---
+<div class="standing">
+  {value.status === 'decision' && <><span class="badge badge-decision"><b>Builder's choice</b></span> <RichText text={value.reason} lookup={lookup} /></>}
+  {value.status === 'confirm' && <><span class="badge badge-confirm"><b>CONFIRM</b></span> <RichText text={value.confirm} lookup={lookup} /></>}
+  {value.status === 'not-checked' && <><span class="badge badge-unchecked"><b>Not checked</b></span> <RichText text={value.reason} lookup={lookup} /></>}
+  {refs.length > 0 && (
+    <ul>
+      {refs.map((r) => {
+        const s = lookup.source(r.id)!;
+        const label = r.at ? `${s.title}, ${r.at}` : s.title;
+        return <li>{s.url ? <a href={s.url} class="badge badge-src" rel="noreferrer">{label}</a> : <span class="badge badge-src">{label}</span>}{r.says && ` says ${r.says}`}</li>;
+      })}
+    </ul>
+  )}
+</div>

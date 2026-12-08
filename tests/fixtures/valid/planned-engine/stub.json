@@ -1,0 +1,10 @@
+{
+  "engine": {
+    "manufacturer": "Fake",
+    "name": "Planned engine"
+  },
+  "image": {
+    "file": "cover.svg",
+    "alt": "A made-up engine."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 2,
+  "summary": "A made-up boat engine for testing.",
+  "updated": "2026-01-02",
+  "engine": {
+    "manufacturer": "Test Yanmar",
+    "name": "Marine diesel",
+    "family": "test-diesel",
+    "displacementCc": 777,
+    "cylinders": 3
+  },
+  "cover": "cover",
+  "conventions": {
+    "torqueUnit": "ft-lb",
+    "lengthUnit": "mm",
+    "cylinderNumbering": "1 at the flywheel.",
+    "firingOrder": "1-3-2",
+    "orientation": "Flywheel aft."
+  },
+  "sheet": [],
+  "categories": {
+    "A": {
+      "skip": "Not part of this test build."
+    },
+    "B": {
+      "skip": "Not part of this test build."
+    },
+    "C": {
+      "steps": [
+        "C1"
+      ]
+    },
+    "D": {
+      "skip": "Not part of this test build."
+    },
+    "E": {
+      "skip": "Not part of this test build."
+    },
+    "F": {
+      "skip": "Not part of this test build."
+    },
+    "G": {
+      "skip": "Not part of this test build."
+    },
+    "H": {
+      "skip": "Not part of this test build."
+    },
+    "I": {
+      "skip": "Not part of this test build."
+    },
+    "J": {
+      "skip": "Diesel: there is no spark ignition."
+    },
+    "K": {
+      "skip": "Not part of this test build."
+    },
+    "L": {
+      "skip": "Not part of this test build."
+    }
+  }
+}

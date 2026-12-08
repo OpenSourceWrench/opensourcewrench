@@ -1,0 +1,26 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Site from '../layouts/Site.astro';
+import { REPO } from '../site';
+---
+<Site title="About | OpenSourceWrench" description="What OpenSourceWrench is.">
+  <Header />
+  <main id="main" class="home">
+    <h1>About</h1>
+    <p><strong>This is a prototype and a work in progress.</strong></p>
+    <p>We have grand plans to provide an open platform for engine build guidelines for DIY mechanics. We're still working on the format, interface and approach.</p>
+    <p>More coming soon!</p>
+    <h2>It's open source</h2>
+    <p>Everything here is in <a href={REPO}>our GitHub repository</a>: the build files, the diagrams and the code for this site. Read it, copy it, change it and use it.</p>
+    <ul>
+      <li><a href={`${REPO}/blob/main/docs/design.md`}>The file format</a>: what every engine build has in it, and the rules that keep the numbers right.</li>
+      <li><a href={`${REPO}/blob/main/CONTRIBUTING.md`}>The process</a>: how to fix a build, add an engine or change the format.</li>
+    </ul>
+    <h2>Contributions are welcome</h2>
+    <p>Bring the pull requests! Please follow the guidance, so yours can be seriously considered. That mostly means using the format. If the format doesn't work for your engine, send a pull request to change the format. All of it is welcome. It's Open Source Wrench.</p>
+    <h2>About AI</h2>
+    <p>This isn't AI slop, but LLMs were used to create and curate the build files. Responsible LLM use is possible (prefer local AI!), and the human at the helm is still the responsible party (for now).</p>
+    <Footer />
+  </main>
+</Site>

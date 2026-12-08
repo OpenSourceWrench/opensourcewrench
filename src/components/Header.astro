@@ -1,0 +1,11 @@
+---
+// The bar across the top of every page that isn't inside a build.
+interface Props { home?: boolean }
+const { home } = Astro.props;
+---
+<header class="top">
+  <a href="/" class="top-link">
+    <img src="/logo-small.png" alt="" width="192" height="192" />
+    {home ? <h1>OpenSourceWrench</h1> : <span>OpenSourceWrench</span>}
+  </a>
+</header>

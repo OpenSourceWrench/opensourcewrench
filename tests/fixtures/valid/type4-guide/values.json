@@ -1,0 +1,70 @@
+{
+  "torque": [
+    {
+      "id": "T1",
+      "fastener": "Case nuts",
+      "final": {
+        "value": "111",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "fake-manual",
+          "at": "p.5",
+          "says": "111"
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "fastener": "Head nuts",
+      "stages": [
+        {
+          "value": "11"
+        },
+        {
+          "value": "22"
+        }
+      ],
+      "final": {
+        "value": "22",
+        "unit": "ft-lb"
+      },
+      "status": "confirm",
+      "confirm": "Not in the fake manual.",
+      "sources": [
+        {
+          "id": "fake-forum"
+        }
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": "M1",
+      "check": "End play",
+      "target": {
+        "range": [
+          ".111",
+          ".222"
+        ],
+        "unit": "in"
+      },
+      "limit": {
+        "value": ".333",
+        "unit": "in"
+      },
+      "status": "decision",
+      "reason": "Chosen for the test."
+    }
+  ],
+  "sealant": [
+    {
+      "id": "S1",
+      "location": "Case halves",
+      "product": "Fake sealant",
+      "how": "Thin film."
+    }
+  ]
+}

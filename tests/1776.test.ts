@@ -1,0 +1,80 @@
+import { expect, it } from 'vitest';
+import { loadBuilds } from '../src/builds/load';
+import { BuildLookup } from '../src/builds/lookup';
+
+const b = new BuildLookup(loadBuilds('builds').find((x) => x.slug === 'vw-air-cooled-1776')!);
+const ids = (letter: string, n: number) => Array.from({ length: n }, (_x, i) => `${letter}${i + 1}`);
+
+it('has every step, value, part and diagram, in order', () => {
+  expect(b.orderedSteps()).toHaveLength(41);
+  expect(b.values.torque.map((t) => t.id)).toEqual(ids('T', 20));
+  expect(b.values.measurements.map((m) => m.id)).toEqual(ids('M', 9));
+  expect(b.values.sealant.map((s) => s.id)).toEqual(ids('S', 12));
+  expect(b.build.sheet.map((p) => p.id)).toEqual(ids('P', 20));
+  expect(b.diagrams().map((d) => d.number)).toEqual(Array.from({ length: 24 }, (_x, i) => i + 1));
+});
+
+it('says which steps come first', () =>
+  expect(Object.fromEntries(b.full.steps.filter((s) => s.requires).map((s) => [s.id, s.requires]))).toEqual({ C6: ['C5'], C7: ['C6'], H1: ['C7'], J2: ['J1'] }));
+
+it('fits the crank nose parts in order, and only bearing #2 is split', () => {
+  const nose = b.step('B1')!.procedure.slice(2).join(' ');
+  const order = ['#3 main bearing', 'timing gear', 'full-circle spacer', 'distributor drive gear', 'snap ring', '#4 main bearing', 'oil slinger'].map((t) => nose.indexOf(t));
+  expect(order.every((i) => i >= 0)).toBe(true);
+  expect(order).toEqual([...order].sort((p, q) => p - q));
+  expect(b.step('B4')!.procedure.join(' ')).toContain('full-circle bearings (#1, #3 and #4; only #2 is split)');
+});
+
+it('wires the alternator by its own terminals, not the old generator letters', () => {
+  const wiring = b.plain(b.step('K1')!.procedure.join(' '));
+  expect(wiring).toContain("large red wire that was on the generator's D+ goes to the alternator's B+");
+  expect(wiring).toContain("small green wire that was on the generator's DF goes to the alternator's D+");
+  expect(b.step('K2')!.procedure.join(' ')).toMatch(/terminal 30.*terminal 50/s);
+});
+
+it('gives the same settings in the reference as in the steps', () => {
+  const numbers = (s: string) => b.plain(s).replace(/\[[^\]]*\]/g, '').replace(/\b[A-Z]\d+\b/g, '').match(/\d*\.?\d+(?:,\d{3})*/g) ?? [];
+  for (const s of b.build.conventions.setup!) {
+    const step = b.step(/See \{([A-Z]\d+)\}/.exec(s.text)![1])!;
+    const inStep = numbers([...step.procedure].join(' '));
+    for (const n of numbers(s.text)) expect(inStep, `${s.label}: ${n}`).toContain(n);
+  }
+});
+
+it('warns about dropping the distributor drive washers, in the step and on the look out for page', () => {
+  const note = b.build.notes![0].groups[0].items.join(' ');
+  for (const text of [b.step('J1')!.gotchas!.join(' '), note]) {
+    expect(text).toContain('tear the case back open');
+    expect(text).toContain('{src:paruzzi-drive-shaft-video}');
+  }
+});
+
+it('sets the valves in the top end without parts that go on later, and checks them again before the first start', () => {
+  const set = b.step('C9')!.procedure.join(' ');
+  expect(set).not.toMatch(/rotor/);
+  expect(set).toContain('Jumping ahead: fit the crank pulley now');
+  expect(b.step('C5')!.procedure[0]).toContain('Jumping ahead');
+  expect(set).toContain('{J4}');
+  const covers = b.step('J4')!.procedure;
+  const at = (s: string) => covers.findIndex((x) => x.includes(s));
+  expect(at('{M9}')).toBeGreaterThan(-1);
+  expect(at('Install the EMPI bolt-on valve covers')).toBeGreaterThan(at('{M9}'));
+  expect(b.step('L2')!.procedure.join(' ')).not.toMatch(/covers off/);
+});
+
+it('does every category, and nothing is skipped', () => {
+  for (const c of b.categories()) expect(c.steps.length + c.elsewhere.length, c.name).toBeGreaterThan(0);
+  expect(b.categories().find((c) => c.name === 'Cam and timing')).toMatchObject({ steps: [], elsewhere: [{ id: 'B1' }, { id: 'B6' }, { id: 'C8' }, { id: 'C9' }] });
+});
+
+it('keeps prep general: the crank and rods are in the bottom end', () => {
+  expect(JSON.stringify(b.step('A1'))).not.toMatch(/crank|rod/i);
+  expect(b.step('B1')!.procedure[0]).toContain('Blow out every crank oil passage');
+  expect(b.step('B2')!.procedure[0]).toContain('rod caps match the rods by number');
+});
+
+it('leaves the valve covers off until the valves and distributor are set', () => {
+  expect(b.step('C8')!.procedure.join(' ')).toContain('Leave the valve covers off for now. They go on in {J4}.');
+  expect(b.step('J1')!.procedure[0]).toContain('valve covers are still off');
+  expect(b.step('J4')!.procedure[0]).toContain('left off since {C8}');
+});

@@ -1,0 +1,96 @@
+{
+  "formatVersion": 2,
+  "summary": "A made-up guide for testing. Every value is fake.",
+  "updated": "2026-01-02",
+  "engine": {
+    "manufacturer": "Test VW",
+    "name": "Type 4",
+    "family": "vw-type4",
+    "displacementCc": 1999,
+    "cylinders": 4
+  },
+  "cover": "cover",
+  "conventions": {
+    "torqueUnit": "ft-lb",
+    "lengthUnit": "in",
+    "cylinderNumbering": "1 to 4, made up.",
+    "firingOrder": "1-4-3-2",
+    "orientation": "Left is left.",
+    "rules": [
+      "Do the steps in order."
+    ]
+  },
+  "sheet": [
+    {
+      "id": "P1",
+      "item": "Case",
+      "spec": "Fake case",
+      "why": "See {A1}."
+    }
+  ],
+  "categories": {
+    "A": {
+      "steps": [
+        "A1"
+      ]
+    },
+    "B": {
+      "steps": [
+        "B1"
+      ]
+    },
+    "C": {
+      "steps": [
+        "C1",
+        "C2"
+      ],
+      "intro": "After {B1}.",
+      "assets": [
+        "nut-pattern"
+      ]
+    },
+    "D": {
+      "doneIn": [
+        "B1"
+      ]
+    },
+    "E": {
+      "skip": "Not part of this test build."
+    },
+    "F": {
+      "skip": "Not part of this test build."
+    },
+    "G": {
+      "skip": "Not part of this test build."
+    },
+    "H": {
+      "skip": "Not part of this test build."
+    },
+    "I": {
+      "skip": "Not part of this test build."
+    },
+    "J": {
+      "skip": "Diesel: there is no spark ignition."
+    },
+    "K": {
+      "skip": "Not part of this test build."
+    },
+    "L": {
+      "skip": "Not part of this test build."
+    }
+  },
+  "notes": [
+    {
+      "id": "fake-notes",
+      "kind": "look-out-for",
+      "heading": "Fake notes",
+      "groups": [
+        {
+          "items": [
+            "Check {M1} twice."
+          ]
+        }
+      ]
+    }
+  ]
+}

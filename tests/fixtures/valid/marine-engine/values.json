@@ -1,0 +1,37 @@
+{
+  "torque": [
+    {
+      "id": "T1",
+      "fastener": "Head bolts",
+      "stages": [
+        {
+          "value": "222"
+        },
+        {
+          "angle": "90"
+        }
+      ],
+      "final": {
+        "text": "222 ft-lb, then 90 degrees"
+      },
+      "status": "confirm",
+      "confirm": "Fake value."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "M1",
+      "check": "Fake gap",
+      "status": "not-checked",
+      "reason": "Fake."
+    }
+  ],
+  "sealant": [
+    {
+      "id": "S1",
+      "location": "Fake joint",
+      "product": "Fake sealant",
+      "how": "Thinly."
+    }
+  ]
+}

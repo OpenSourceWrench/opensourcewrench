@@ -1,0 +1,18 @@
+---
+import type { BuildLookup } from '../builds/lookup';
+import Figure from './Figure.astro';
+import RichText from './RichText.astro';
+
+interface Props { lookup: BuildLookup }
+const { lookup } = Astro.props;
+const c = lookup.build.conventions;
+---
+<dl class="conventions">
+  <div><dt>Firing order</dt><dd><strong>{c.firingOrder}</strong></dd></div>
+</dl>
+{c.assets?.map((id) => <Figure id={id} lookup={lookup} />)}
+<dl class="conventions">
+  <div><dt>Cylinder numbering</dt><dd><RichText text={c.cylinderNumbering} lookup={lookup} /></dd></div>
+  <div><dt>Which end is which</dt><dd><RichText text={c.orientation} lookup={lookup} /></dd></div>
+  {c.setup?.map((s) => <div><dt>{s.label}</dt><dd><RichText text={s.text} lookup={lookup} /></dd></div>)}
+</dl>

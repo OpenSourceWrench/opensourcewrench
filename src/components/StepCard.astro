@@ -1,0 +1,78 @@
+---
+import { formatQuantity, formatRange, formatStages } from '../builds/format';
+import type { BuildLookup } from '../builds/lookup';
+import type { Step } from '../builds/schema';
+import Figure from './Figure.astro';
+import RichText from './RichText.astro';
+
+/** alone: the step is on its own page, which already has its title. */
+interface Props { step: Step; lookup: BuildLookup; alone?: boolean }
+const { step, lookup, alone = false } = Astro.props;
+const unit = lookup.build.conventions.torqueUnit;
+const needs: [string, string, string[]][] = [['Parts', 'parts', step.parts], ['Tools', 'tools', step.tools]];
+const after: [string, string, string[] | undefined][] = [
+  ['Checks', 'checks', step.checks], ['If it fails', 'fails', step.ifItFails ? [step.ifItFails] : undefined], ['Gotchas', 'gotchas', step.gotchas],
+];
+const torque = step.torque?.ids.map((id) => lookup.torque(id)!) ?? [];
+const measurements = step.measurements?.ids.map((id) => lookup.measurement(id)!) ?? [];
+const sealant = step.sealant?.ids.map((id) => lookup.sealant(id)!) ?? [];
+---
+<section id={step.id} class="step" aria-labelledby={`${step.id}-h`}>
+  <div class="step-rail"><a href={lookup.url(`step/${step.id}`)} class="step-id" aria-label={`Step ${step.id} on its own page`}>{step.id}</a></div>
+  <div class="step-body">
+    {!alone && <h3 id={`${step.id}-h`} class="step-title">{step.title}</h3>}
+    {step.requires && <p class="do-first">Do first: {step.requires.map((id, i) => <>{i > 0 && ', '}<a class="ref" href={lookup.find(id)!.href}>{id}</a> {lookup.find(id)!.label}</>)}</p>}
+    <dl class="fields">
+      {step.goal && <div class="field"><dt>Goal</dt><dd><RichText text={step.goal} lookup={lookup} /></dd></div>}
+      {needs.map(([label, key, items]) => (
+        <div class={`field field-${key}`}>
+          <dt>{label}</dt>
+          <dd>{items.length === 0 ? 'None' : items.length === 1 ? <RichText text={items[0]} lookup={lookup} /> : <ul class="value-list">{items.map((t) => <li><RichText text={t} lookup={lookup} /></li>)}</ul>}</dd>
+        </div>
+      ))}
+      <div class="field field-procedure">
+        <dt>Procedure</dt>
+        <dd>{step.procedure.length === 1 ? <RichText text={step.procedure[0]} lookup={lookup} /> : <ol class="procedure">{step.procedure.map((t) => <li><RichText text={t} lookup={lookup} /></li>)}</ol>}</dd>
+      </div>
+      {step.torque && (
+        <div class="field field-torque">
+          <dt>Torque</dt>
+          <dd>
+            {torque.length > 0 && <ul class="value-list">{torque.map((t) => (
+              <li><a class="ref" href={lookup.find(t.id)!.href}>{t.id}</a> {t.stages ? formatStages(t, unit) : formatQuantity(t.final)}{'range' in t.final && 'value' in t.final && t.final.range && ` (${formatRange(t.final.range, t.final.unit)})`} <span class="soft">{t.fastener}</span></li>
+            ))}</ul>}
+            {step.torque.note && <p class="cell-text"><RichText text={step.torque.note} lookup={lookup} /></p>}
+          </dd>
+        </div>
+      )}
+      {step.measurements && (
+        <div class="field field-torque">
+          <dt>Measure</dt>
+          <dd>
+            <ul class="value-list">{measurements.map((m) => (
+              <li><a class="ref" href={lookup.find(m.id)!.href}>{m.id}</a> {m.target ? formatQuantity(m.target) : 'not checked'} <span class="soft">{m.check}</span></li>
+            ))}</ul>
+            {step.measurements.note && <p><RichText text={step.measurements.note} lookup={lookup} /></p>}
+          </dd>
+        </div>
+      )}
+      {step.sealant && (
+        <div class="field">
+          <dt>Sealant and lube</dt>
+          <dd>
+            {step.sealant.note ? <p class="cell-text"><RichText text={step.sealant.note} lookup={lookup} /></p> : (
+              <ul class="value-list">{sealant.map((s) => <li><a class="ref" href={lookup.find(s.id)!.href}>{s.location}</a>: {s.product}</li>)}</ul>
+            )}
+          </dd>
+        </div>
+      )}
+      {after.map(([label, key, items]) => items && (
+        <div class={`field field-${key}`}>
+          <dt>{label}</dt>
+          <dd>{items.length === 1 ? <RichText text={items[0]} lookup={lookup} /> : <ul class="value-list">{items.map((t) => <li><RichText text={t} lookup={lookup} /></li>)}</ul>}</dd>
+        </div>
+      ))}
+    </dl>
+    {step.assets?.map((id) => <Figure id={id} lookup={lookup} />)}
+  </div>
+</section>

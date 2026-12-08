@@ -1,0 +1,280 @@
+{
+  "sources": [
+    {
+      "id": "intereurope-manual",
+      "title": "Intereurope Workshop Manual for Volkswagen Beetle from 1968",
+      "type": "manual",
+      "appliesTo": [
+        "vw-type1"
+      ]
+    },
+    {
+      "id": "bentley-tolerances",
+      "title": "Bentley 1600 tolerances, as listed on j-thorn.se",
+      "type": "manual",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://j-thorn.se/vw/index.php?%2Fpage%2F41="
+    },
+    {
+      "id": "vw-parts-list",
+      "title": "VW Type 1 parts catalogue, USA, 1973 onward",
+      "type": "parts-list",
+      "appliesTo": [
+        "vw-type1"
+      ]
+    },
+    {
+      "id": "ngk-torque-chart",
+      "title": "NGK spark plug installation torque chart",
+      "type": "part-maker",
+      "appliesTo": [
+        "any"
+      ]
+    },
+    {
+      "id": "jbugs-torque-table",
+      "title": "JBugs engine torque specifications",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.jbugs.com/VW-Tech-Article-Engine-Torque-Specifications.html"
+    },
+    {
+      "id": "dune-buggy-warehouse-torque",
+      "title": "Dune Buggy Warehouse VW Type 1 engine torque specs",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://dunebuggywarehouse.com/blogs/news/vw-type-1-engine-torque-specs"
+    },
+    {
+      "id": "paruzzi-head-nuts",
+      "title": "Paruzzi cylinder head nut instructions",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ]
+    },
+    {
+      "id": "jbugs-9200",
+      "title": "JBugs 9200, dual relief pistons and springs",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.jbugs.com/9200.html"
+    },
+    {
+      "id": "jbugs-5760",
+      "title": "JBugs 5760, crank end play tool",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ]
+    },
+    {
+      "id": "heritage-relief-piston",
+      "title": "Heritage Parts Centre 113115411, relief piston",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.heritagepartscentre.com/us/113115411-oil-pressure-relief-piston-solid-type-16-x-19mm-csp.html"
+    },
+    {
+      "id": "kustom1-cam-gear-bolts",
+      "title": "Kustom1 Warehouse 21-4310, cam gear bolts",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.kustom1warehouse.net/Aluminum_camshaft_gear_bolts_for_VW_Volkswagen_p/21-4310.htm"
+    },
+    {
+      "id": "ss-aircooled-w100",
+      "title": "S&S Aircooled 6100, Engle W100 cam",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.ssaircooled.com/engle-cams-vw-camshaft-w100-383-cam-lift-276-duration-108-lobe-center-6100"
+    },
+    {
+      "id": "jbugs-crank-rods-video",
+      "title": "JBugs crank and rods assembly video",
+      "type": "video",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://jbugs.com/product/video-vw-super-beetle-crank-rods-assembly.html"
+    },
+    {
+      "id": "jbugs-short-block-video",
+      "title": "JBugs short block assembly video",
+      "type": "video",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.jbugs.com/jbugsvideo-vw-super-beetle-short-block-assembly.html"
+    },
+    {
+      "id": "paruzzi-drive-shaft-video",
+      "title": "Paruzzi video, install the distributor drive shaft",
+      "type": "video",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.paruzzi.com/en/videos/engine-overhaul-video-05-install-the-distributor-drive-shaft"
+    },
+    {
+      "id": "jbugs-oil-pump-video",
+      "title": "JBugs oil pump and crank end play video",
+      "type": "video",
+      "appliesTo": [
+        "vw-type1"
+      ]
+    },
+    {
+      "id": "jbugs-top-end-video",
+      "title": "JBugs top end assembly video",
+      "type": "video",
+      "appliesTo": [
+        "vw-type1"
+      ]
+    },
+    {
+      "id": "jbugs-turn-key-video",
+      "title": "JBugs turn-key assembly video, part 1",
+      "type": "video",
+      "appliesTo": [
+        "vw-type1"
+      ]
+    },
+    {
+      "id": "jbugs-valve-adjustment",
+      "title": "JBugs valve adjustment",
+      "type": "video",
+      "appliesTo": [
+        "vw-type1"
+      ]
+    },
+    {
+      "id": "zuczek-short-block",
+      "title": "zuczek1302 short block guide",
+      "type": "builder",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://zuczek1302.com/reference/reference-vw-type-1-engine-building-short-block/"
+    },
+    {
+      "id": "hoover-pulling-the-plug",
+      "title": "Bob Hoover, Pulling the Plug",
+      "type": "builder",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://bobhooversblog.blogspot.com/2006/12/vw-pulling-plug.html"
+    },
+    {
+      "id": "vw-resource",
+      "title": "vw-resource.com tune-up and timing pages",
+      "type": "builder",
+      "appliesTo": [
+        "vw-type1"
+      ]
+    },
+    {
+      "id": "builder-wiring-diagram",
+      "title": "Builder's wiring diagram",
+      "type": "builder",
+      "appliesTo": [
+        "vw-type1"
+      ]
+    },
+    {
+      "id": "samba-cylinder-numbering",
+      "title": "TheSamba, cylinder numbering",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/viewtopic.php?t=398114"
+    },
+    {
+      "id": "samba-full-flow",
+      "title": "TheSamba, full-flow setup",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/archive/index.php/o-t--t-252566--.html"
+    },
+    {
+      "id": "samba-full-flow-plugs",
+      "title": "TheSamba, plugging the pump and case",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/viewtopic.php?t=697039"
+    },
+    {
+      "id": "samba-relief-plugs",
+      "title": "TheSamba, relief plug torque",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/viewtopic.php?t=349252"
+    },
+    {
+      "id": "samba-valve-adjustment",
+      "title": "TheSamba, valve adjustment",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ]
+    },
+    {
+      "id": "vw-wiring-1968-69",
+      "title": "VW Beetle wiring diagram, 1968-69 US",
+      "type": "manual",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/archives/info/wiring/bug_6869.jpg"
+    },
+    {
+      "id": "jbugs-alternator-wiring",
+      "title": "JBugs alternator and generator wiring diagrams",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.jbugs.com/VW-Tech-Article-Generator-Alternator-Wiring.html"
+    },
+    {
+      "id": "jbugs-al82nec",
+      "title": "JBugs AL82NEC, 55 amp alternator",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.jbugs.com/product/AL82NEC.html"
+    },
+    {
+      "id": "heritage-timing",
+      "title": "Heritage Parts Centre, ignition timing",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.heritagepartscentre.com/uk/blog/understanding-aircooled-vw-ignition-timing.html"
+    }
+  ]
+}

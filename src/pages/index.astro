@@ -1,0 +1,46 @@
+---
+import { allBuilds } from '../builds/lookup';
+import { engineName } from '../builds/labels';
+import { loadStubs } from '../builds/load';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Site from '../layouts/Site.astro';
+const builds = allBuilds();
+const planned = loadStubs();
+const description = 'Mechanical reference guides anyone can read, download, and use.';
+---
+<Site title="OpenSourceWrench" description={description}>
+  <Header home />
+  <main id="main" class="home">
+    <p class="home-lead">Mechanical reference guides anyone can read, download, and use.</p>
+    <section aria-labelledby="builds-h">
+      <h2 id="builds-h">Builds</h2>
+      <ul class="cards">
+        {builds.map((b) => (
+          <li>
+            <a class="card" href={b.url()}>
+              <img src={b.assetUrl(b.asset(b.build.cover)!)} alt={b.asset(b.build.cover)!.alt} />
+              <div class="card-body">
+                <h3>{b.name}</h3>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    {planned.length > 0 && (
+      <section class="planned" aria-labelledby="planned-h">
+        <h2 id="planned-h">Coming soon</h2>
+        <ul class="cards">
+          {planned.map((s) => (
+            <li class="card card-planned">
+              <img src={`/builds/${s.slug}/assets/${s.image.file}`} alt={s.image.alt} loading="lazy" />
+              <div class="card-body"><h3>{engineName(s)}</h3></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <Footer />
+  </main>
+</Site>

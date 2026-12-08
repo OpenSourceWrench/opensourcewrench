@@ -1,0 +1,18 @@
+---
+import type { BuildLookup } from '../builds/lookup';
+import RichText from './RichText.astro';
+interface Props { lookup: BuildLookup }
+const { lookup } = Astro.props;
+---
+{(lookup.build.notes ?? []).map((n) => (
+  <section id={n.id} class="note-section">
+    <h2>{n.heading}</h2>
+    {n.intro && <p class="note-intro"><RichText text={n.intro} lookup={lookup} /></p>}
+    {n.groups.map((g) => (
+      <div class="note-group">
+        {g.heading && <h3>{g.heading}</h3>}
+        <ul class="note-items">{g.items.map((t) => <li><RichText text={t} lookup={lookup} /></li>)}</ul>
+      </div>
+    ))}
+  </section>
+))}

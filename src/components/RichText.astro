@@ -1,0 +1,23 @@
+---
+import type { BuildLookup } from '../builds/lookup';
+import { parseText } from '../builds/text';
+
+interface Props { text: string; lookup: BuildLookup }
+const { text, lookup } = Astro.props;
+---
+{parseText(text).map((t) => {
+  switch (t.type) {
+    case 'text': return t.text;
+    case 'stop': return <span class="badge badge-stop"><b>STOP</b></span>;
+    case 'url': return <a href={t.href} rel="noreferrer">{t.href}</a>;
+    case 'ref': return <a href={lookup.find(t.id)!.href} class="ref" title={lookup.find(t.id)!.label}>{lookup.refText(t)}</a>;
+    case 'diagram': return <a href={lookup.diagramUrl(lookup.asset(t.id)!)} class="ref">{`Diagram ${lookup.asset(t.id)!.number}`}</a>;
+    case 'src': {
+      const s = lookup.source(t.id)!;
+      const label = t.at ? `${s.title}, ${t.at}` : s.title;
+      return s.url ? <a class="badge badge-src" href={s.url} rel="noreferrer">{label}</a> : <span class="badge badge-src">{label}</span>;
+    }
+    case 'confirm': return <span class="badge badge-confirm"><b>CONFIRM</b> {t.text}</span>;
+    case 'bad': throw new Error(`${lookup.slug}: ${t.raw} is not a reference`);
+  }
+})}

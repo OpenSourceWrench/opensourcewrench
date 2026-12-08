@@ -1,0 +1,7 @@
+---
+import type { BuildLookup } from '../builds/lookup';
+interface Props { id: string; lookup: BuildLookup }
+const { id, lookup } = Astro.props;
+const steps = lookup.citedBy(id);
+---
+{steps.length > 0 ? <span class="cited">{steps.map((s) => <a class="ref" href={lookup.find(s.id)!.href} title={s.title}>{s.id}</a>)}</span> : <span class="soft">No step</span>}

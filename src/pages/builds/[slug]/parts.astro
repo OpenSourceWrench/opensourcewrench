@@ -1,0 +1,28 @@
+---
+import { allBuilds, type BuildLookup } from '../../../builds/lookup';
+import PartsTable from '../../../components/PartsTable.astro';
+import Build from '../../../layouts/Build.astro';
+
+export const getStaticPaths = () =>
+  allBuilds().filter((b) => b.pages().some((p) => p.path === 'parts')).map((lookup) => ({ params: { slug: lookup.slug }, props: { lookup } }));
+interface Props { lookup: BuildLookup }
+const { lookup } = Astro.props;
+const bought = lookup.full.purchased;
+const prices = bought?.rows.some((r) => r.price);
+---
+<Build lookup={lookup} title="Parts" description={`The parts used in ${lookup.name}.`} wide>
+  <header class="page-head">
+    <p class="kicker">{lookup.name}</p>
+    <h1>Parts</h1>
+  </header>
+  <PartsTable lookup={lookup} parts={lookup.build.sheet} anchors />
+  {bought && (
+    <section class="purchased">
+      <h2>{bought.sheet.title}</h2>
+      <table class="table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Part number</th><th scope="col">Quantity</th>{prices && <th scope="col">Price</th>}<th scope="col">From</th><th scope="col">Notes</th></tr></thead>
+        <tbody>{bought.rows.map((r) => <tr><th scope="row" data-label="Part">{r.part}</th><td data-label="Part number">{r.partNumber}</td><td data-label="Quantity">{r.qty}</td>{prices && <td data-label="Price">{r.price}</td>}<td data-label="From">{r.provider}</td><td data-label="Notes">{r.notes}</td></tr>)}</tbody>
+      </table>
+    </section>
+  )}
+</Build>

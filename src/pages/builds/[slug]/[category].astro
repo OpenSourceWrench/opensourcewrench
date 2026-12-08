@@ -1,0 +1,39 @@
+---
+import { allBuilds, type BuildLookup, type CategoryView } from '../../../builds/lookup';
+import Figure from '../../../components/Figure.astro';
+import RichText from '../../../components/RichText.astro';
+import StepCard from '../../../components/StepCard.astro';
+import Build from '../../../layouts/Build.astro';
+
+export const getStaticPaths = () => allBuilds().flatMap((lookup) => lookup.categories().map((c) => ({ params: { slug: lookup.slug, category: c.slug }, props: { lookup, c } })));
+interface Props { lookup: BuildLookup; c: CategoryView }
+const { lookup, c } = Astro.props;
+const all = lookup.categories();
+const i = all.findIndex((x) => x.id === c.id);
+const [prev, next] = [all[i - 1], all[i + 1]];
+const what = c.skip ? 'skipped for this engine' : c.steps.length ? c.steps.map((s) => s.title).join(', ') : 'done in other categories';
+---
+<Build lookup={lookup} title={c.name} description={`${c.name} on the ${lookup.name}: ${what}.`}>
+  <header class="page-head cat-head">
+    <p class="cat-letter" aria-hidden="true">{c.id}</p>
+    <div>
+      <p class="kicker">{lookup.name}</p>
+      <h1>{c.name}</h1>
+    </div>
+  </header>
+  {c.steps.length > 0 && <nav class="step-index" aria-label={`Steps in ${c.name}`}>{c.steps.map((s) => <a href={`#${s.id}`} title={s.title}>{s.id}</a>)}</nav>}
+  {c.skip && <p class="lede"><strong>Skipped for this engine.</strong> <RichText text={c.skip} lookup={lookup} /></p>}
+  {c.intro && <p class="lede"><RichText text={c.intro} lookup={lookup} /></p>}
+  {c.elsewhere.length > 0 && (
+    <section class="elsewhere" aria-labelledby="elsewhere-h">
+      <h2 id="elsewhere-h">{c.steps.length ? 'Also part of this, done in another category' : 'Done in other categories'}</h2>
+      <ul>{c.elsewhere.map((s) => <li><a class="ref" href={lookup.find(s.id)!.href}>{s.id}</a> {s.title}</li>)}</ul>
+    </section>
+  )}
+  {c.assets.map((id) => <Figure id={id} lookup={lookup} />)}
+  <div class="steps">{c.steps.map((step) => <StepCard step={step} lookup={lookup} />)}</div>
+  <nav class="pager" aria-label="Categories">
+    {prev ? <a href={prev.href}><span>Previous</span> {prev.id}. {prev.name}</a> : <span></span>}
+    {next ? <a href={next.href} class="pager-next"><span>Next</span> {next.id}. {next.name}</a> : <a href={lookup.url()} class="pager-next"><span>Back to</span> Overview</a>}
+  </nav>
+</Build>

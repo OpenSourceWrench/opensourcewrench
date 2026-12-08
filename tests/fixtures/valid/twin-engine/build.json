@@ -1,0 +1,67 @@
+{
+  "formatVersion": 2,
+  "summary": "A made-up motorcycle for testing.",
+  "updated": "2026-01-02",
+  "engine": {
+    "manufacturer": "Test Honda",
+    "name": "Twin",
+    "family": "test-twin",
+    "displacementCc": 333,
+    "cylinders": 2
+  },
+  "cover": "cover",
+  "conventions": {
+    "torqueUnit": "Nm",
+    "lengthUnit": "mm",
+    "cylinderNumbering": "Left and right.",
+    "firingOrder": "1-2",
+    "orientation": "As seen from the seat."
+  },
+  "sheet": [
+    {
+      "id": "P1",
+      "item": "Pistons",
+      "spec": "Two fake pistons"
+    }
+  ],
+  "categories": {
+    "A": {
+      "skip": "Not part of this test build."
+    },
+    "B": {
+      "skip": "Not part of this test build."
+    },
+    "C": {
+      "steps": [
+        "C1"
+      ]
+    },
+    "D": {
+      "skip": "Not part of this test build."
+    },
+    "E": {
+      "skip": "Not part of this test build."
+    },
+    "F": {
+      "skip": "Not part of this test build."
+    },
+    "G": {
+      "skip": "Not part of this test build."
+    },
+    "H": {
+      "skip": "Not part of this test build."
+    },
+    "I": {
+      "skip": "Not part of this test build."
+    },
+    "J": {
+      "skip": "Not part of this test build."
+    },
+    "K": {
+      "skip": "Not part of this test build."
+    },
+    "L": {
+      "skip": "Not part of this test build."
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "assets": [
+    {
+      "id": "engine-drawing",
+      "type": "drawing",
+      "file": "engine-drawing.svg",
+      "alt": "Drawing of the finished engine from the rear of the car: black shroud, tins and two-tip muffler, blue alternator backing plate, blue coil, red distributor cap, chrome pulleys and valve covers, orange intake boots, and a single carburetor with a round chrome air cleaner."
+    },
+    {
+      "id": "crank-exploded",
+      "type": "diagram",
+      "file": "diagrams/crank-exploded.svg",
+      "alt": "Crank exploded view (front gears, main bearings, rods)",
+      "caption": "Crank exploded view (front gears, main bearings, rods).",
+      "number": 1
+    },
+    {
+      "id": "crank-labeled",
+      "type": "diagram",
+      "file": "diagrams/crank-labeled.svg",
+      "alt": "Labeled crank with journals and main bearing positions",
+      "caption": "Labeled crank with journals and main bearing positions.",
+      "number": 2
+    },
+    {
+      "id": "crank-front",
+      "type": "diagram",
+      "file": "diagrams/crank-front.svg",
+      "alt": "Exploded front of crank",
+      "caption": "Exploded front of crank, from the pulley end: slinger, #4 main bearing, snap ring, distributor gear, spacer, crank gear (key under it), #3 main bearing.",
+      "number": 3
+    },
+    {
+      "id": "rod-orientation",
+      "type": "diagram",
+      "file": "diagrams/rod-orientation.svg",
+      "alt": "Rod and cap orientation, tang position, numbers up",
+      "caption": "Rod and cap orientation, tang position, numbers up.",
+      "number": 4
+    },
+    {
+      "id": "case-bottom-relief",
+      "type": "diagram",
+      "file": "diagrams/case-bottom-relief.svg",
+      "alt": "Bottom view of the case with the two relief ports",
+      "caption": "Bottom view of the case with the two relief ports labeled \"oil pump side\" and \"flywheel side\", and the galley plug locations.",
+      "number": 5
+    },
+    {
+      "id": "case-top-left",
+      "type": "diagram",
+      "file": "diagrams/case-top-left.svg",
+      "alt": "Top view of the left half with bearing positions 1 to 4",
+      "caption": "Top view of the left half with bearing positions 1 to 4, dowel pin locations and the thrust surface.",
+      "number": 6
+    },
+    {
+      "id": "rod-clearance",
+      "type": "diagram",
+      "file": "diagrams/rod-clearance.svg",
+      "alt": "Cross section showing rod bolt head swing against the case wall",
+      "caption": "Cross section showing rod bolt head swing against the case wall.",
+      "number": 7
+    },
+    {
+      "id": "cam-timing",
+      "type": "diagram",
+      "file": "diagrams/cam-timing.svg",
+      "alt": "Timing mark close-up",
+      "caption": "Timing mark close-up: one dot on the cam gear centered between two punch marks on the crank gear.",
+      "number": 8
+    },
+    {
+      "id": "case-nut-sequence",
+      "type": "diagram",
+      "file": "diagrams/case-nut-sequence.svg",
+      "alt": "Case nut sequence",
+      "caption": "Case nut sequence with positions numbered and the cam studs marked.",
+      "number": 9
+    },
+    {
+      "id": "oil-pump-exploded",
+      "type": "diagram",
+      "file": "diagrams/oil-pump-exploded.svg",
+      "alt": "Pump exploded view with gasket order",
+      "caption": "Pump exploded view with gasket order.",
+      "number": 10
+    },
+    {
+      "id": "flywheel-end-play",
+      "type": "diagram",
+      "file": "diagrams/flywheel-end-play.svg",
+      "alt": "End play tool setup on the flywheel face and the shim stack location",
+      "caption": "End play tool setup on the flywheel face and the shim stack location.",
+      "number": 11
+    },
+    {
+      "id": "piston-rings",
+      "type": "diagram",
+      "file": "diagrams/piston-rings.svg",
+      "alt": "Piston crown with arrow, ring groove stack and gap indexing positions",
+      "caption": "Piston crown with arrow, ring groove stack and gap indexing positions.",
+      "number": 12
+    },
+    {
+      "id": "deck-depth",
+      "type": "diagram",
+      "file": "diagrams/deck-depth.svg",
+      "alt": "Cross section showing deck depth, base shim, cylinder, piston and 56cc chamber",
+      "caption": "Cross section showing deck depth, base shim, cylinder, piston and 56cc chamber.",
+      "number": 13
+    },
+    {
+      "id": "install-order",
+      "type": "diagram",
+      "file": "diagrams/install-order.svg",
+      "alt": "Order: ring compressor, cylinder over piston, shim, wrist pin, clip",
+      "caption": "Order: ring compressor, cylinder over piston, shim, wrist pin, clip.",
+      "number": 14
+    },
+    {
+      "id": "deflector-tin",
+      "type": "diagram",
+      "file": "diagrams/deflector-tin.svg",
+      "alt": "Cylinder with the cool tin in place and the air path through the fins",
+      "caption": "Cylinder with the cool tin in place and the air path through the fins. Install before pushrod tubes.",
+      "number": 15
+    },
+    {
+      "id": "head-nut-pattern",
+      "type": "diagram",
+      "file": "diagrams/head-nut-pattern.svg",
+      "alt": "Eight-nut pattern, both passes, with numbers",
+      "caption": "Eight-nut pattern, both passes, with numbers.",
+      "number": 16
+    },
+    {
+      "id": "rocker-witness",
+      "type": "diagram",
+      "file": "diagrams/rocker-witness.svg",
+      "alt": "Rocker tip contact pattern: centered, inboard, outboard",
+      "caption": "Rocker tip contact pattern: centered, inboard, outboard.",
+      "number": 17
+    },
+    {
+      "id": "valve-order",
+      "type": "diagram",
+      "file": "diagrams/valve-order.svg",
+      "alt": "Valve adjustment order 1-4-3-2",
+      "caption": "Valve adjustment order 1-4-3-2.",
+      "number": 18
+    },
+    {
+      "id": "tin-order",
+      "type": "diagram",
+      "file": "diagrams/tin-order.svg",
+      "alt": "Tin installation order",
+      "caption": "Tin installation order.",
+      "number": 19
+    },
+    {
+      "id": "sealant-map",
+      "type": "diagram",
+      "file": "diagrams/sealant-map.svg",
+      "alt": "Sealant map overlay on the case halves and cylinder base",
+      "caption": "Sealant map overlay on the case halves and cylinder base.",
+      "number": 20
+    },
+    {
+      "id": "dist-drive",
+      "type": "diagram",
+      "file": "diagrams/dist-drive.svg",
+      "alt": "Distributor drive shaft",
+      "caption": "Distributor drive shaft: two washers on their ledge, slot at right angles to the crankcase split, smaller segment toward the crank pulley.",
+      "number": 21
+    },
+    {
+      "id": "ignition-wiring",
+      "type": "diagram",
+      "file": "diagrams/ignition-wiring.svg",
+      "alt": "Ignition and carburetor wiring",
+      "caption": "Ignition and carburetor wiring: battery, ignition switch, coil, choke, idle cutoff solenoid and distributor.",
+      "number": 22
+    },
+    {
+      "id": "charging-starting-wiring",
+      "type": "diagram",
+      "file": "diagrams/charging-starting-wiring.svg",
+      "alt": "Alternator and starter wiring",
+      "caption": "Alternator and starter wiring: the old regulator is removed and its wires are joined with two splices. The warning light gets power with the key on.",
+      "number": 23
+    },
+    {
+      "id": "firing-order",
+      "type": "diagram",
+      "file": "diagrams/firing-order.svg",
+      "alt": "Firing order 1-4-3-2: cylinder 1 fires first, cylinder 4 fires second, cylinder 3 fires third and cylinder 2 fires fourth",
+      "caption": "Engine and distributor cap, both seen from above. The wires go clockwise from the #1 mark, with the coil wire in the center.",
+      "number": 24
+    }
+  ]
+}

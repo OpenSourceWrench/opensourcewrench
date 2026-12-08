@@ -1,0 +1,25 @@
+---
+import { formatQuantity } from '../builds/format';
+import type { BuildLookup } from '../builds/lookup';
+import RichText from './RichText.astro';
+import Standing from './Standing.astro';
+import UsedIn from './UsedIn.astro';
+
+interface Props { lookup: BuildLookup }
+const { lookup } = Astro.props;
+---
+<table class="table">
+  <thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Target</th><th scope="col">Limit</th><th scope="col">Notes and sources</th><th scope="col">Used in</th></tr></thead>
+  <tbody>
+    {lookup.values.measurements.map((m) => (
+      <tr id={m.id}>
+        <th scope="row" class="row-id" data-label="ID">{m.id}</th>
+        <td data-label="Check">{m.check}</td>
+        <td data-label="Target"><strong>{m.target ? formatQuantity(m.target) : 'None'}</strong></td>
+        <td data-label="Limit">{m.limit ? formatQuantity(m.limit) : 'None'}</td>
+        <td data-label="Notes and sources" class="notes-cell">{m.action && <p class="cell-text"><RichText text={m.action} lookup={lookup} /></p>}<Standing value={m} lookup={lookup} /></td>
+        <td data-label="Used in"><UsedIn id={m.id} lookup={lookup} /></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -1,0 +1,18 @@
+---
+import { allBuilds, type BuildLookup } from '../../../builds/lookup';
+import TorqueTable from '../../../components/TorqueTable.astro';
+import Build from '../../../layouts/Build.astro';
+
+export const getStaticPaths = () =>
+  allBuilds().filter((b) => b.pages().some((p) => p.path === 'torque')).map((lookup) => ({ params: { slug: lookup.slug }, props: { lookup } }));
+interface Props { lookup: BuildLookup }
+const { lookup } = Astro.props;
+---
+<Build lookup={lookup} title="Torque" description={`Every torque value, its stages and its source, for ${lookup.name}.`} wide>
+  <header class="page-head">
+    <p class="kicker">{lookup.name}</p>
+    <h1>Torque</h1>
+  </header>
+  {lookup.build.conventions.threads && <p class="lede">{lookup.plain(lookup.build.conventions.threads)}</p>}
+  <TorqueTable lookup={lookup} />
+</Build>

@@ -1,0 +1,17 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { BuildLookup } from '../builds/lookup';
+import RichText from './RichText.astro';
+
+interface Props { id: string; lookup: BuildLookup; anchor?: boolean }
+const { id, lookup, anchor = false } = Astro.props;
+const asset = lookup.asset(id)!;
+const isDiagram = asset.type === 'diagram';
+const svg = isDiagram && asset.file.endsWith('.svg') ? readFileSync(join(lookup.full.dir, 'assets', asset.file), 'utf8') : undefined;
+---
+<figure class="figure" id={anchor && isDiagram ? `diagram-${asset.number}` : undefined}>
+  {isDiagram && <a href={lookup.diagramUrl(asset)} class="figure-num">Diagram {asset.number}</a>}
+  {svg ? <div class="figure-art" set:html={svg} /> : <div class="figure-art"><img src={lookup.assetUrl(asset)} alt={asset.alt} loading="lazy" /></div>}
+  {asset.caption && <figcaption><RichText text={asset.caption} lookup={lookup} /></figcaption>}
+</figure>

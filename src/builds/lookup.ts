@@ -1,0 +1,124 @@
+// Finds and links things inside one build. Nothing here looks at another build.
+import { formatQuantity, formatStage, formatStages } from './format';
+import { engineName } from './labels';
+import { loadBuilds, type FullBuild } from './load';
+import { CATEGORIES, type Asset, type CategoryId, type Source, type Step } from './schema';
+import { parseText, type Token } from './text';
+
+type Ref = Extract<Token, { type: 'ref' }>;
+export interface Found { kind: 'torque' | 'measurement' | 'part' | 'sealant' | 'step'; label: string; href: string }
+
+function* strings(v: unknown): Generator<string> {
+  if (typeof v === 'string') yield v;
+  else if (Array.isArray(v)) for (const x of v) yield* strings(x);
+  else if (v && typeof v === 'object') for (const x of Object.values(v)) yield* strings(x);
+}
+
+export type CategoryView = ReturnType<BuildLookup['categories']>[number];
+
+export class BuildLookup {
+  readonly slug: string;
+  constructor(readonly full: FullBuild) {
+    this.slug = full.slug;
+  }
+  get build() { return this.full.build; }
+  get name() { return engineName(this.build); }
+  get values() { return this.full.values; }
+
+  url(path = '') { return `/builds/${this.slug}${path && `/${path}`}`; }
+  torque(id: string) { return this.values.torque.find((t) => t.id === id); }
+  measurement(id: string) { return this.values.measurements.find((m) => m.id === id); }
+  sealant(id: string) { return this.values.sealant.find((s) => s.id === id); }
+  step(id: string) { return this.full.steps.find((s) => s.id === id); }
+  source(id: string): Source | undefined { return this.full.sources.find((s) => s.id === id); }
+  asset(id: string): Asset | undefined { return this.full.assets.find((a) => a.id === id); }
+  assetUrl(a: Asset) { return this.url(`assets/${a.file}`); }
+  diagrams() { return this.full.assets.filter((a) => a.type === 'diagram').sort((a, b) => a.number! - b.number!); }
+  diagramUrl(a: Asset) { return this.url(`diagrams#diagram-${a.number}`); }
+
+  /** All of the categories, in build order. */
+  categories() {
+    const steps = (ids: string[] = []) => ids.map((id) => this.step(id)!);
+    return CATEGORIES.map((c) => {
+      const entry = this.build.categories[c.id];
+      return { ...c, href: this.categoryUrl(c.id), skip: entry.skip, intro: entry.intro, assets: entry.assets ?? [], steps: steps(entry.steps), elsewhere: steps(entry.doneIn) };
+    });
+  }
+  categoryUrl(id: CategoryId) { return this.url(CATEGORIES.find((c) => c.id === id)!.slug); }
+
+  find(id: string): Found | undefined {
+    const t = this.torque(id);
+    if (t) return { kind: 'torque', label: t.fastener, href: this.url(`torque#${id}`) };
+    const m = this.measurement(id);
+    if (m) return { kind: 'measurement', label: m.check, href: this.url(`clearance#${id}`) };
+    const s = this.sealant(id);
+    if (s) return { kind: 'sealant', label: s.location, href: this.url(`sealant#${id}`) };
+    const p = this.build.sheet.find((x) => x.id === id);
+    if (p) return { kind: 'part', label: p.item, href: this.url(`parts#${id}`) };
+    const step = this.step(id);
+    if (step) return { kind: 'step', label: step.title, href: `${this.categoryUrl(id[0] as CategoryId)}#${id}` };
+    return undefined;
+  }
+
+  /** A reference as the reader sees it. The checker has already proved it exists. */
+  refText({ id, part }: Ref): string {
+    const unit = this.build.conventions.torqueUnit;
+    const t = this.torque(id);
+    if (t) {
+      const text = part === 'stages' ? formatStages(t, unit) : part ? formatStage(t, part.stage, unit)! : formatQuantity(t.final);
+      return `${text} (${id})`;
+    }
+    const m = this.measurement(id);
+    if (m) return m.target ? `${formatQuantity(m.target)} (${id})` : `${id}, not checked`;
+    const found = this.find(id);
+    if (!found) throw new Error(`${this.slug}: {${id}} does not exist`);
+    return found.kind === 'step' ? id : found.label;
+  }
+
+  /** Text with its references filled in and no markup. */
+  plain(text: string): string {
+    return parseText(text).map((t) => {
+      switch (t.type) {
+        case 'text': return t.text;
+        case 'stop': return 'STOP';
+        case 'url': return t.href;
+        case 'ref': return this.refText(t);
+        case 'diagram': return `Diagram ${this.asset(t.id)!.number}`;
+        case 'src': return `[${this.source(t.id)!.title}${t.at ? `, ${t.at}` : ''}]`;
+        case 'confirm': return `CONFIRM: ${t.text}`;
+        case 'bad': throw new Error(`${this.slug}: ${t.raw} is not a reference`);
+      }
+    }).join('');
+  }
+
+  orderedSteps(): Step[] { return this.categories().flatMap((c) => c.steps); }
+
+  citedBy(id: string): Step[] {
+    return this.orderedSteps().filter((s) =>
+      [s.torque, s.measurements, s.sealant].some((r) => r?.ids.includes(id)) ||
+      [...strings(s)].some((text) => parseText(text).some((t) => t.type === 'ref' && t.id === id)));
+  }
+
+  /** The reference pages this build has something to put on. */
+  pages(): { path: string; title: string }[] {
+    const { torque, measurements, sealant } = this.values;
+    const all: [string, string, boolean][] = [
+      ['basics', 'Firing order and setup', true],
+      ['torque', 'Torque', torque.length > 0],
+      ['clearance', 'Clearances', measurements.length > 0],
+      ['sealant', 'Sealant and lube', sealant.length > 0],
+      ['parts', 'Parts', this.build.sheet.length > 0 || !!this.full.purchased],
+      ['diagrams', 'Diagrams', this.diagrams().length > 0],
+      ['look-out-for', 'Look out for', !!this.build.notes?.length],
+      ['sources', 'Sources', this.full.sources.length > 0],
+    ];
+    return all.filter(([, , has]) => has).map(([path, title]) => ({ path, title }));
+  }
+}
+
+let cache: BuildLookup[] | undefined;
+/** Every build. Read once in a production build, and every time while developing. */
+export function allBuilds(): BuildLookup[] {
+  if (!cache || process.env.NODE_ENV === 'development') cache = loadBuilds().map((b) => new BuildLookup(b));
+  return cache;
+}

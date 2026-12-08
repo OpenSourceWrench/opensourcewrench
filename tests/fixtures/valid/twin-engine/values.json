@@ -1,0 +1,30 @@
+{
+  "torque": [
+    {
+      "id": "T1",
+      "fastener": "Fake nuts",
+      "final": {
+        "value": "333",
+        "unit": "Nm"
+      },
+      "status": "confirm",
+      "confirm": "Fake value."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "M1",
+      "check": "Fake gap",
+      "status": "not-checked",
+      "reason": "Fake."
+    }
+  ],
+  "sealant": [
+    {
+      "id": "S1",
+      "location": "Fake joint",
+      "product": "Fake sealant",
+      "how": "Thinly."
+    }
+  ]
+}

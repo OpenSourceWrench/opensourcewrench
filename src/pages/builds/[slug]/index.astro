@@ -1,0 +1,65 @@
+---
+import { longDate } from '../../../builds/labels';
+import { allBuilds, type BuildLookup } from '../../../builds/lookup';
+import Figure from '../../../components/Figure.astro';
+import RichText from '../../../components/RichText.astro';
+import Build from '../../../layouts/Build.astro';
+
+export const getStaticPaths = () => allBuilds().map((lookup) => ({ params: { slug: lookup.slug }, props: { lookup } }));
+interface Props { lookup: BuildLookup }
+const { lookup } = Astro.props;
+const { build } = lookup;
+const cover = lookup.asset(build.cover)!;
+const c = build.conventions;
+---
+<Build lookup={lookup} description={`How to build the ${lookup.name}: steps, torque, clearances, parts and sources.`}>
+  <header class="hero">
+    <h1 class="hero-title">{lookup.name}</h1>
+    <p class="hero-summary"><RichText text={build.summary} lookup={lookup} /></p>
+    <p><strong>Check every spec before you use it.</strong> Builds are contributions and can contain mistakes. <a href="#disclaimer">Read the disclaimer</a></p>
+    <p class="muted">Last updated {longDate(build.updated)}.</p>
+  </header>
+
+  <figure class="cover">
+    <img src={lookup.assetUrl(cover)} alt={cover.alt} />
+    {cover.caption && <figcaption><RichText text={cover.caption} lookup={lookup} /></figcaption>}
+  </figure>
+
+  <section class="section" aria-labelledby="build-h">
+    <h2 id="build-h">The build, in order</h2>
+    <ol class="outline">
+      {lookup.categories().map((c) => (
+        <li>
+          <span class="outline-letter" aria-hidden="true">{c.id}</span>
+          <div>
+            <h3><a href={c.href}>{c.name}</a></h3>
+            {c.skip && <p class="muted">Skipped for this engine. <RichText text={c.skip} lookup={lookup} /></p>}
+            {c.steps.length > 0 && <ul>{c.steps.map((s) => <li><a href={lookup.url(`step/${s.id}`)}>{s.title}</a></li>)}</ul>}
+            {c.elsewhere.length > 0 && <p class="muted">{c.steps.length > 0 ? 'Also see' : 'Done in'} {c.elsewhere.map((s, i) => <>{i > 0 && ', '}<a href={lookup.url(`step/${s.id}`)}>{s.id} {s.title}</a></>)}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {(build.gallery ?? []).map((g) => <section class="section"><h2>{g.heading}</h2>{g.assets.map((id) => <Figure id={id} lookup={lookup} />)}</section>)}
+
+  <section class="section" aria-labelledby="download-h">
+    <h2 id="download-h">Download</h2>
+    <ul class="actions">
+      <li><a href={lookup.url('print')}>Printable version</a></li>
+      <li><a href={lookup.url(`${lookup.slug}.zip`)} download>Build files (zip)</a></li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="conventions-h">
+    <h2 id="conventions-h">Before you start</h2>
+    <dl class="conventions">
+      <div><dt>Units</dt><dd>Torque in {c.torqueUnit}. Lengths in {c.lengthUnit === 'in' ? 'inches' : 'millimeters'} unless marked.</dd></div>
+      <div><dt>Firing order</dt><dd>{c.firingOrder}. Cylinder numbers, which end is which, and settings are on <a href={lookup.url('basics')}>Firing order and setup</a>.</dd></div>
+      {c.threads && <div><dt>Threads</dt><dd><RichText text={c.threads} lookup={lookup} /></dd></div>}
+      {c.rules && <div><dt>Rules</dt><dd><ul class="howto">{c.rules.map((r) => <li><RichText text={r} lookup={lookup} /></li>)}</ul></dd></div>}
+      <div><dt>Badges</dt><dd><span class="badge badge-confirm"><b>CONFIRM</b></span> marks something that still needs checking. Don't rely on it until you have. <span class="badge badge-decision"><b>Builder's choice</b></span> marks a value picked for this engine.</dd></div>
+    </dl>
+  </section>
+</Build>

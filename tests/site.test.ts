@@ -1,0 +1,186 @@
+// Reads the HTML of two real builds of the site: the real builds, and the fixtures.
+import { REPO } from '../src/site';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { strFromU8, unzipSync } from 'fflate';
+import { parse } from 'node-html-parser';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { DISCLAIMER } from '../src/builds/disclaimer';
+
+const root = mkdtempSync(join(tmpdir(), 'osw-site-'));
+const real = join(root, 'real');
+const fixture = join(root, 'fixture');
+const ENGINE = 'builds/vw-air-cooled-1776';
+
+beforeAll(() => {
+  const run = (out: string, dir: string) =>
+    execFileSync('npx', ['astro', 'build', '--outDir', out], { env: { ...process.env, BUILDS_DIR: dir, NODE_ENV: 'production' }, stdio: 'pipe' });
+  run(real, 'builds');
+  run(fixture, 'tests/fixtures/valid');
+});
+
+const doc = (site: string, path: string) => parse(readFileSync(join(site, `${path}.html`), 'utf8'));
+const files = (site: string) => readdirSync(site, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html'));
+const words = (s: string) => s.replace(/\s+/g, ' ').trim();
+
+describe.each([['real', real], ['fixture', fixture]])('every page of the %s site', (_name, site) => {
+  it('has its own title and description, one h1, no raw references and no form fields', () => {
+    const titles = new Set<string>();
+    for (const f of files(site)) {
+      const d = doc(site, f.replace('.html', ''));
+      const title = d.querySelector('title')!.text;
+      expect(titles.has(title), `${f}: ${title}`).toBe(false);
+      titles.add(title);
+      expect(d.querySelector('meta[name=description]')?.getAttribute('content'), f).toBeTruthy();
+      expect(d.querySelectorAll('h1').length, f).toBe(1);
+      if (!/404/.test(f)) for (const p of DISCLAIMER) expect(words(d.querySelector('#disclaimer')!.text), f).toContain(p);
+      d.querySelectorAll('script, style').forEach((x) => x.remove());
+      expect(d.text, f).not.toMatch(/[{}]|undefined|\[object/);
+      expect(d.querySelectorAll('input, textarea, select').length, f).toBe(0);
+    }
+  });
+  it('has no duplicate IDs and no dead links', () => {
+    const idsOf = new Map<string, Set<string>>();
+    for (const f of files(site)) {
+      const list = doc(site, f.replace('.html', '')).querySelectorAll('[id]').map((x) => x.id);
+      expect(list.filter((x, i) => list.indexOf(x) !== i), f).toEqual([]);
+      idsOf.set(f, new Set(list));
+    }
+    for (const f of files(site)) {
+      const d = doc(site, f.replace('.html', ''));
+      const links = [...d.querySelectorAll('a[href]').map((a) => a.getAttribute('href')!), ...d.querySelectorAll('img[src]').map((i) => i.getAttribute('src')!)];
+      for (const href of links.filter((h) => /^[/#]/.test(h))) {
+        const [path, hash] = href.split('#');
+        const target = path === '' ? f : path === '/' ? 'index.html' : path.slice(1);
+        const page = existsSync(join(site, `${target}.html`)) ? `${target}.html` : target;
+        expect(existsSync(join(site, page)), `${f} -> ${href}`).toBe(true);
+        if (hash) expect(idsOf.get(page)?.has(hash), `${f} -> ${href}`).toBe(true);
+      }
+    }
+  });
+});
+
+it('links to About and Contact from the bottom of every page', () => {
+  for (const f of files(real).filter((x) => !/404/.test(x))) {
+    expect(doc(real, f.replace('.html', '')).querySelectorAll('.foot-links a').map((a) => a.getAttribute('href')), f).toEqual(['/', '/about', '/contact']);
+  }
+  expect(doc(real, 'about').querySelector('h1')!.text).toBe('About');
+  expect(words(doc(real, 'about').querySelector('main')!.text)).toContain('This is a prototype and a work in progress.');
+  expect(words(doc(real, 'about').querySelector('main')!.text)).toContain('LLMs were used to create and curate the build files');
+  const links = doc(real, 'about').querySelectorAll('main a').map((x) => x.getAttribute('href'));
+  for (const file of ['docs/design.md', 'CONTRIBUTING.md']) {
+    expect(links).toContain(`${REPO}/blob/main/${file}`);
+    expect(existsSync(file), file).toBe(true);
+  }
+  expect(doc(real, 'contact').querySelector('h1')!.text).toBe('Contact');
+  expect(doc(real, 'contact').querySelector('main a[href^=mailto]')!.getAttribute('href')).toBe('mailto:contact@opensourcewrench.com');
+});
+
+describe('the 1776', () => {
+  it('shows the top end in order, with what comes first', () => {
+    const d = doc(real, `${ENGINE}/top-end`);
+    expect(d.querySelectorAll('.step').map((s) => s.id)).toEqual(['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9']);
+    expect(words(d.querySelector('#C6 .do-first')!.text)).toBe('Do first: C5 Cylinder cool tins');
+    expect(d.querySelector('#C5 .badge-stop')).toBeTruthy();
+    expect(doc(real, `${ENGINE}/wrap-up`).querySelector('#L4 .badge-confirm')).toBeTruthy();
+  });
+  it('has all 12 categories in the menu, and links to steps done elsewhere', () => {
+    const letters = doc(real, ENGINE).querySelectorAll('.nav-cat-id').map((x) => x.text).join('');
+    expect(letters).toBe('ABCDEFGHIJKL');
+    expect(doc(real, `${ENGINE}/cooling`).querySelector('.elsewhere')!.text).toContain('Cylinder cool tins');
+    const cam = doc(real, `${ENGINE}/cam-and-timing`);
+    expect(cam.querySelectorAll('.step')).toHaveLength(0);
+    expect(cam.querySelector('.elsewhere')!.text).toContain('Valve lash');
+  });
+  it('lists every step on the overview by name', () => {
+    expect(doc(real, ENGINE).querySelectorAll('.outline ul a')).toHaveLength(41);
+  });
+  it('fills in torque from the table', () => {
+    expect(words(doc(real, `${ENGINE}/bottom-end`).querySelector('#B7 .field-torque')!.text)).toContain('T2 15, 20, 25 ft-lb');
+    const t = doc(real, `${ENGINE}/torque`);
+    expect(t.querySelectorAll('tbody tr')).toHaveLength(20);
+    expect(words(t.querySelector('#T16')!.text)).toMatch(/about 12 ft-lb.*10\.8 to 14\.5 ft-lb/);
+    expect(words(t.querySelector('#T7')!.text)).toContain("Builder's choice");
+    expect(t.querySelector('#T1 .cited')!.text).toBe('B2');
+  });
+  it('lists every diagram', () => {
+    expect(doc(real, `${ENGINE}/diagrams`).querySelectorAll('.figure').map((f) => f.id)).toEqual(Array.from({ length: 24 }, (_x, i) => `diagram-${i + 1}`));
+    expect(existsSync(join(real, `${ENGINE}/open-questions.html`))).toBe(false);
+  });
+  it('gives every step its own page', () => {
+    const d = doc(real, `${ENGINE}/step/C5`);
+    expect(d.querySelector('h1')!.text).toBe('Cylinder cool tins');
+    expect(d.querySelectorAll('.step').map((s) => s.id)).toEqual(['C5']);
+    expect(d.querySelector('.page-head a')!.getAttribute('href')).toBe(`/${ENGINE}/top-end`);
+    expect(d.querySelectorAll('.pager a').map((a) => a.getAttribute('href'))).toEqual([`/${ENGINE}/step/C4`, `/${ENGINE}/step/C6`]);
+  });
+  it('has firing order and settings in the reference menu', () => {
+    const d = doc(real, `${ENGINE}/basics`);
+    expect(d.querySelector('.nav')!.text).toContain('Firing order and setup');
+    expect(d.querySelector('main .figure')!.text).toContain('Diagram 24');
+    for (const s of ['1-4-3-2', '7.5 degrees BTDC', 'NGK D8EA', '.004']) expect(d.querySelector('main')!.text, s).toContain(s);
+  });
+  it('is named for the engine and says nothing about one car or its progress', () => {
+    const d = doc(real, ENGINE);
+    expect(d.querySelector('h1')!.text).toBe('VW: Air Cooled 1776');
+    for (const page of [d, doc(real, 'index')]) expect(page.querySelectorAll('.hero, .card').map((x) => x.text).join(' ')).not.toMatch(/1969|being (re)?built|in progress/i);
+  });
+  it('has every source on its own page, after Reference in the menu, and not on the overview', () => {
+    const { sources } = JSON.parse(readFileSync(join(ENGINE, 'sources.json'), 'utf8')) as { sources: { title: string; url?: string }[] };
+    const d = doc(real, `${ENGINE}/sources`);
+    const items = d.querySelectorAll('.sources li');
+    expect(items).toHaveLength(sources.length);
+    sources.forEach((s) => expect(items.some((i) => words(i.text).includes(s.title) && (!s.url || i.querySelector('a')?.getAttribute('href') === s.url)), s.title).toBe(true));
+    const menu = words(d.querySelector('.nav')!.text);
+    expect(menu.indexOf('Sources')).toBeGreaterThan(menu.indexOf('Look out for'));
+    expect(doc(real, ENGINE).querySelector('.sources')).toBeNull();
+  });
+  it('prints whole', () => {
+    const p = doc(real, `${ENGINE}/print`);
+    expect(p.querySelectorAll('.step')).toHaveLength(41);
+    for (const id of ['T20', 'M9', 'S12']) expect(p.querySelector(`#${id}`), id).toBeTruthy();
+    expect(p.text).toMatch(/Last updated [A-Z][a-z]+ \d+, \d{4}/);
+    expect(p.text).toContain('CC BY-SA 4.0');
+    expect(p.querySelector('.sources')).toBeTruthy();
+  });
+});
+
+describe('the fixtures', () => {
+  it('each have a card, and planned engines have one with no link', () => {
+    const d = doc(fixture, 'index');
+    expect(d.querySelectorAll('a.card')).toHaveLength(3);
+    expect(d.querySelectorAll('.card-planned').map((x) => words(x.text))).toEqual(['Fake: Planned engine']);
+    expect(existsSync(join(fixture, 'builds/planned-engine/assets/cover.svg'))).toBe(true);
+    expect(existsSync(join(fixture, 'builds/planned-engine.html'))).toBe(false);
+  });
+  it('show a skipped category in the menu, with the reason on its page', () => {
+    const d = doc(fixture, 'builds/marine-engine/ignition');
+    expect(d.querySelector('main')!.text).toContain('Diesel: there is no spark ignition.');
+    expect(words(d.querySelector('.nav')!.text)).toContain('Ignition (skipped)');
+  });
+  it('keep their own values', () => {
+    expect(doc(fixture, 'builds/type4-guide/torque').querySelector('#T1')!.text).toContain('111 ft-lb');
+    const marine = doc(fixture, 'builds/marine-engine/torque').querySelector('#T1')!.text;
+    expect(marine).toContain('222 ft-lb, then 90°');
+    expect(marine).not.toContain('111');
+  });
+  it('have no empty pages', () => {
+    for (const p of ['diagrams', 'look-out-for']) expect(existsSync(join(fixture, `builds/twin-engine/${p}.html`)), p).toBe(false);
+  });
+  it('download without private paths', () => {
+    const zip = unzipSync(new Uint8Array(readFileSync(join(fixture, 'builds/type4-guide/type4-guide.zip'))));
+    expect(Object.keys(zip).sort()).toEqual(['LICENSE', 'README.txt', 'assets.json', 'assets/cover.svg', 'assets/nut-pattern.svg', 'build.json', 'sources.json', 'steps.json', 'values.json'].map((f) => `type4-guide/${f}`));
+    expect(strFromU8(zip['type4-guide/sources.json'])).not.toContain('localFile');
+    for (const f of files(fixture)) expect(readFileSync(join(fixture, f), 'utf8'), f).not.toContain('/somewhere/private');
+    for (const t of ['CC BY-SA 4.0', ...DISCLAIMER]) expect(strFromU8(zip['type4-guide/README.txt'])).toContain(t);
+    for (const p of DISCLAIMER) expect(readFileSync('README.md', 'utf8')).toContain(p);
+  });
+});
+
+it('src/ has no form fields, no saved data and nothing about one build', () => {
+  for (const f of readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((x) => /\.(ts|astro|css)$/.test(x))) {
+    expect(readFileSync(join('src', f), 'utf8'), f).not.toMatch(/<input|<textarea|<select|localStorage|1776|vw-type/);
+  }
+});

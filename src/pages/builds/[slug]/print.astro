@@ -1,0 +1,59 @@
+---
+import { longDate } from '../../../builds/labels';
+import { allBuilds, type BuildLookup } from '../../../builds/lookup';
+import Basics from '../../../components/Basics.astro';
+import ClearanceTable from '../../../components/ClearanceTable.astro';
+import Figure from '../../../components/Figure.astro';
+import Footer from '../../../components/Footer.astro';
+import Notes from '../../../components/Notes.astro';
+import PartsTable from '../../../components/PartsTable.astro';
+import RichText from '../../../components/RichText.astro';
+import SealantTable from '../../../components/SealantTable.astro';
+import SourceList from '../../../components/SourceList.astro';
+import StepCard from '../../../components/StepCard.astro';
+import TorqueTable from '../../../components/TorqueTable.astro';
+import Site from '../../../layouts/Site.astro';
+
+export const getStaticPaths = () => allBuilds().map((lookup) => ({ params: { slug: lookup.slug }, props: { lookup } }));
+interface Props { lookup: BuildLookup }
+const { lookup } = Astro.props;
+const { build, values } = lookup;
+const c = build.conventions;
+---
+<Site title={`Printable version | ${lookup.name} | OpenSourceWrench`} description={`The whole of ${lookup.name} on one page, for printing.`}>
+  <main id="main" class="print-page">
+    <p class="no-print"><a href={lookup.url()}>Back to {lookup.name}</a></p>
+    <header class="hero">
+      <h1 class="hero-title">{lookup.name}</h1>
+      <p><RichText text={build.summary} lookup={lookup} /></p>
+      <p><strong>Check every spec before you use it.</strong> Builds are contributions and can contain mistakes. <a href="#disclaimer">Read the disclaimer</a> at the end.</p>
+      <p>From opensourcewrench.com. Last updated {longDate(build.updated)}.</p>
+    </header>
+    <section><h2>Firing order and setup</h2><Basics lookup={lookup} /></section>
+    <section>
+      <h2>Before you start</h2>
+      <dl class="conventions">
+        <div><dt>Units</dt><dd>Torque in {c.torqueUnit}. Lengths in {c.lengthUnit === 'in' ? 'inches' : 'millimeters'} unless marked.</dd></div>
+        {c.threads && <div><dt>Threads</dt><dd><RichText text={c.threads} lookup={lookup} /></dd></div>}
+        {c.rules && <div><dt>Rules</dt><dd><ul class="howto">{c.rules.map((r) => <li><RichText text={r} lookup={lookup} /></li>)}</ul></dd></div>}
+      </dl>
+    </section>
+    {build.sheet.length > 0 && <section><h2>Parts</h2><PartsTable lookup={lookup} parts={build.sheet} /></section>}
+    {values.torque.length > 0 && <section><h2>Torque</h2><TorqueTable lookup={lookup} /></section>}
+    {values.measurements.length > 0 && <section><h2>Clearances</h2><ClearanceTable lookup={lookup} /></section>}
+    {values.sealant.length > 0 && <section><h2>Sealant and lube</h2><SealantTable lookup={lookup} /></section>}
+    {lookup.categories().map((c) => (
+      <section>
+        <h2>{c.id}. {c.name}</h2>
+        {c.skip && <p>Skipped for this engine. <RichText text={c.skip} lookup={lookup} /></p>}
+        {c.intro && <p><RichText text={c.intro} lookup={lookup} /></p>}
+        {c.elsewhere.length > 0 && <p>{c.steps.length ? 'Also see' : 'Done in'} {c.elsewhere.map((s) => `${s.id} ${s.title}`).join(', ')}.</p>}
+        {c.assets.map((id) => <Figure id={id} lookup={lookup} />)}
+        {c.steps.map((step) => <StepCard step={step} lookup={lookup} />)}
+      </section>
+    ))}
+    <Notes lookup={lookup} />
+    {lookup.full.sources.length > 0 && <section><h2>Sources</h2><SourceList lookup={lookup} /></section>}
+    <Footer />
+  </main>
+</Site>

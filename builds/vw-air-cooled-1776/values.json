@@ -1,0 +1,589 @@
+{
+  "torque": [
+    {
+      "id": "T1",
+      "fastener": "Rod nuts, stock German rods (12-point)",
+      "thread": "M9",
+      "stages": [
+        {
+          "value": "15"
+        },
+        {
+          "value": "20"
+        },
+        {
+          "value": "24"
+        }
+      ],
+      "final": {
+        "value": "24",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "jbugs-crank-rods-video",
+          "says": "15/20/24 for stock rods"
+        },
+        {
+          "id": "dune-buggy-warehouse-torque",
+          "says": "22 to 25"
+        }
+      ],
+      "notes": "Final 24 is inside both. Builder's decision: blue thread locker, and peen as well if the rod nut has a peen notch."
+    },
+    {
+      "id": "T2",
+      "fastener": "Main case nuts, 12mm studs (six, 19mm socket)",
+      "thread": "M12",
+      "stages": [
+        {
+          "value": "15"
+        },
+        {
+          "value": "20"
+        },
+        {
+          "value": "25"
+        }
+      ],
+      "final": {
+        "value": "25",
+        "unit": "ft-lb"
+      },
+      "status": "decision",
+      "reason": "Final 25 is the builder's decision. The JBugs short block video uses staged mains.",
+      "sources": [
+        {
+          "id": "dune-buggy-warehouse-torque",
+          "says": "18 to 25"
+        },
+        {
+          "id": "jbugs-torque-table",
+          "says": "18"
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "fastener": "Cam stud nuts, 13mm (two, at the cam)",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "jbugs-short-block-video",
+          "says": "14"
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "fastener": "Case perimeter nuts and M8 bolts",
+      "thread": "M8",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "dune-buggy-warehouse-torque",
+          "says": "14"
+        },
+        {
+          "id": "jbugs-torque-table",
+          "says": "14"
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "fastener": "Oil pump sealing nuts, plus case nuts above pump and nut and bolt below",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "jbugs-oil-pump-video",
+          "says": "14"
+        },
+        {
+          "id": "jbugs-torque-table",
+          "says": "14 for M8"
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "fastener": "Sump plate (oil strainer) sealing nuts",
+      "final": {
+        "value": "5",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "jbugs-torque-table",
+          "says": "5"
+        }
+      ],
+      "notes": "Use new copper washers."
+    },
+    {
+      "id": "T7",
+      "fastener": "Flywheel gland nut",
+      "final": {
+        "value": "220",
+        "unit": "ft-lb"
+      },
+      "status": "decision",
+      "reason": "Factory is 217 and JBugs quotes 235.",
+      "sources": [
+        {
+          "id": "jbugs-torque-table",
+          "says": "235"
+        }
+      ],
+      "notes": "Use a torque multiplier and the flywheel lock tool."
+    },
+    {
+      "id": "T8",
+      "fastener": "Cylinder head nuts, 8mm studs",
+      "thread": "M8",
+      "stages": [
+        {
+          "value": "7",
+          "note": "pattern 1"
+        },
+        {
+          "value": "18",
+          "note": "pattern 2"
+        }
+      ],
+      "final": {
+        "value": "18",
+        "unit": "ft-lb"
+      },
+      "status": "confirm",
+      "confirm": "The chromoly stud kit's own sheet hasn't been checked.",
+      "sources": [
+        {
+          "id": "jbugs-torque-table",
+          "says": "18 for 8mm studs, 23 for 10mm"
+        }
+      ],
+      "notes": "10mm studs would be 23. These are 8mm. Oil threads and washers lightly. If one nut is over-torqued, loosen all and restart."
+    },
+    {
+      "id": "T9",
+      "fastener": "Rocker shaft nuts (rocker stand nuts)",
+      "final": {
+        "value": "18",
+        "range": [
+          "14",
+          "18"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "dune-buggy-warehouse-torque"
+        },
+        {
+          "id": "jbugs-torque-table",
+          "says": "14 to 18"
+        }
+      ],
+      "notes": "Hand-tight only until geometry is checked."
+    },
+    {
+      "id": "T10",
+      "fastener": "Cam gear bolts",
+      "thread": "5/16\"-24",
+      "final": {
+        "range": [
+          "15",
+          "18"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "kustom1-cam-gear-bolts",
+          "says": "15-18 according to Engle cam instructions"
+        },
+        {
+          "id": "jbugs-torque-table",
+          "says": "18 with thread locker"
+        }
+      ],
+      "notes": "For the 21-4310 bolts (5/16\"-24, grade 8). The forum range of 14 to 18 agrees. The 24 to 26 one builder gives is for a steel gear and does not apply to the aluminum gear. Use blue thread locker."
+    },
+    {
+      "id": "T11",
+      "fastener": "Oil cooler to case, nylock nuts",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "jbugs-turn-key-video",
+          "says": "14"
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "fastener": "Oil cooler to adapter nuts",
+      "final": {
+        "value": "5",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "jbugs-turn-key-video",
+          "says": "5"
+        },
+        {
+          "id": "jbugs-torque-table",
+          "says": "5"
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "fastener": "Distributor clamp post and nut",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "jbugs-turn-key-video",
+          "says": "14"
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "fastener": "Intake manifold nuts, 10mm 12-point",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "jbugs-turn-key-video",
+          "says": "14"
+        },
+        {
+          "id": "jbugs-torque-table",
+          "says": "14"
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "fastener": "Fuel pump and alternator stand nuts",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "jbugs-turn-key-video",
+          "says": "14"
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "fastener": "Spark plugs, 12mm flat seat, aluminum head",
+      "thread": "M12",
+      "final": {
+        "value": "12",
+        "range": [
+          "10.8",
+          "14.5"
+        ],
+        "about": true,
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "ngk-torque-chart",
+          "says": "10.8 to 14.5"
+        }
+      ],
+      "notes": "Finger tight until the gasket seats, then about 1/2 to 2/3 turn. Do not use anti-seize."
+    },
+    {
+      "id": "T17",
+      "fastener": "Fan nut",
+      "final": {
+        "value": "43",
+        "unit": "ft-lb"
+      },
+      "status": "confirm",
+      "confirm": "The source for exactly 43 is not recorded. It is inside the range JBugs gives.",
+      "sources": [
+        {
+          "id": "jbugs-torque-table",
+          "says": "40 to 47"
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "fastener": "Crank pulley bolt",
+      "final": {
+        "value": "33",
+        "unit": "ft-lb"
+      },
+      "status": "confirm",
+      "confirm": "The source for exactly 33 is not recorded. It is inside the range JBugs gives.",
+      "sources": [
+        {
+          "id": "jbugs-torque-table",
+          "says": "29 to 36"
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "fastener": "Oil relief plugs (dual relief)",
+      "thread": "M18 x 1.5",
+      "final": {
+        "text": "snug"
+      },
+      "status": "confirm",
+      "confirm": "No factory torque was found. Forum posts say the Bentley and Chilton manuals give none.",
+      "sources": [
+        {
+          "id": "samba-relief-plugs"
+        }
+      ],
+      "notes": "Plug is M18 x 1.5 with a C 18 x 22 sealing washer. {src:vw-parts-list} Tighten with a new crush washer until it crushes and seals. The 15 ft-lb value is for an aftermarket Vanagon plug and does not apply."
+    },
+    {
+      "id": "T20",
+      "fastener": "Oil drain plug",
+      "final": {
+        "value": "25",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "jbugs-torque-table",
+          "says": "25"
+        }
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": "M1",
+      "check": "Crank end play (flywheel installed, gland nut torqued)",
+      "target": {
+        "range": [
+          ".003",
+          ".005"
+        ],
+        "unit": "in"
+      },
+      "limit": {
+        "value": ".006",
+        "unit": "in"
+      },
+      "action": "Adjust with flywheel shims. Measure with the end play tool (5760) and feeler gauges.",
+      "status": "confirm",
+      "confirm": "The source for exactly .003 is not recorded. Bentley gives .0027 to .005\".",
+      "sources": [
+        {
+          "id": "bentley-tolerances",
+          "says": ".0027 to .005\""
+        },
+        {
+          "id": "jbugs-oil-pump-video"
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "check": "Piston to head gap (deck plus base shim)",
+      "target": {
+        "value": ".045",
+        "unit": "in"
+      },
+      "limit": {
+        "text": ".045\" minimum"
+      },
+      "action": "Never below .045\". About 8.0:1 with 56cc chambers and flat tops. See step {C3}.",
+      "status": "confirm",
+      "confirm": "Source not recorded."
+    },
+    {
+      "id": "M3",
+      "check": "Rod bearing oil clearance",
+      "status": "not-checked",
+      "reason": "New bearings on the original crank."
+    },
+    {
+      "id": "M4",
+      "check": "Rod side clearance",
+      "status": "not-checked",
+      "reason": "Original rods and crank."
+    },
+    {
+      "id": "M5",
+      "check": "Ring end gap",
+      "status": "not-checked",
+      "reason": "The rings come installed on the pistons."
+    },
+    {
+      "id": "M6",
+      "check": "Cam end play",
+      "target": {
+        "range": [
+          ".0016",
+          ".005"
+        ],
+        "unit": "in"
+      },
+      "limit": {
+        "value": ".0063",
+        "unit": "in"
+      },
+      "action": "In metric, 0.04 to 0.13 mm, with a wear limit of 0.16 mm. Check with the case assembled. Tapping the cam fore and aft with a drift squares the thrust shoulders.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "bentley-tolerances",
+          "says": ".0016 to .005\", wear limit .0063\""
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "check": "Oil pump gear end clearance",
+      "status": "not-checked",
+      "reason": "New pump, set as supplied."
+    },
+    {
+      "id": "M8",
+      "check": "Pushrod length and rocker geometry",
+      "target": {
+        "text": "witness mark centered on the valve tip"
+      },
+      "action": "Sharpie method. Adjust with rocker shaft shims.",
+      "status": "confirm",
+      "confirm": "Source not recorded."
+    },
+    {
+      "id": "M9",
+      "check": "Valve lash (cold), intake and exhaust",
+      "target": {
+        "value": ".004",
+        "unit": "in"
+      },
+      "action": "Feeler gauge between valve tip (lash cap) and adjuster screw. Check it often.",
+      "status": "decision",
+      "reason": "Builder's decision for the W100, and it matches the Engle cam card. Zero lash is too tight and .006\" is noisier.",
+      "sources": [
+        {
+          "id": "ss-aircooled-w100",
+          "says": ".006\" with aluminum pushrods, .000\" with lash caps"
+        }
+      ]
+    }
+  ],
+  "sealant": [
+    {
+      "id": "S1",
+      "location": "Case half mating surfaces",
+      "product": "Aviation sealant (brush-on)",
+      "how": "Thin, even film on both halves. Keep out of bearing bores, oil galleries and the cam and crank bores. Assemble while wet."
+    },
+    {
+      "id": "S2",
+      "location": "Case stud threads and under every case nut washer",
+      "product": "Aviation sealant",
+      "how": "Coat the stud threads and the washer faces so the studs do not weep oil. Applies to the six main studs, the two cam studs and the perimeter fasteners."
+    },
+    {
+      "id": "S3",
+      "location": "Cam plug",
+      "product": "Aviation sealant",
+      "how": "Coat the plug bore and the plug rim. Seat square and fully."
+    },
+    {
+      "id": "S4",
+      "location": "Cylinder base and base shims",
+      "product": "Aviation sealant",
+      "how": "Brush around the cylinder base sealing edge. Coat the shim on both sides. Keep the shim in place while sliding the cylinder on. No paper base gasket. Metal shims only."
+    },
+    {
+      "id": "S5",
+      "location": "Pushrod tube seals",
+      "product": "Aviation sealant",
+      "how": "Brush onto the new seals at both ends."
+    },
+    {
+      "id": "S6",
+      "location": "Cylinder to head",
+      "product": "None",
+      "how": "Metal to metal. No gasket, no sealant. Lap in with valve compound only if the machine work needs it."
+    },
+    {
+      "id": "S7",
+      "location": "Oil pump gaskets",
+      "product": "Thin film of aviation sealant on the inner and outer gaskets",
+      "how": "Pump body to case gasket seals only."
+    },
+    {
+      "id": "S8",
+      "location": "Fuel pump lower gasket",
+      "product": "Black RTV",
+      "how": "Per JBugs."
+    },
+    {
+      "id": "S9",
+      "location": "Intake and rocker stand studs",
+      "product": "Blue thread locker",
+      "how": "Per JBugs."
+    },
+    {
+      "id": "S10",
+      "location": "Bearings, journals, cam lobes, lifter faces, wrist pins, rings",
+      "product": "Assembly lube or light oil",
+      "how": "Cam and lifters use the cam maker's lube. Pistons and rings get light oil."
+    },
+    {
+      "id": "S11",
+      "location": "Head studs, head nut washers",
+      "product": "Assembly lube or light oil",
+      "how": "JBugs: assembly lube on studs and all washers."
+    },
+    {
+      "id": "S12",
+      "location": "Flywheel O-ring, rear main seal inner diameter",
+      "product": "Oil",
+      "how": "Do not use sealant on the seal lip."
+    }
+  ]
+}

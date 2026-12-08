@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "id": "fake-manual",
+      "title": "Fake manual",
+      "type": "manual",
+      "appliesTo": [
+        "any"
+      ]
+    }
+  ]
+}

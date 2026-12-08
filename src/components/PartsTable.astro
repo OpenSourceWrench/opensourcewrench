@@ -1,0 +1,21 @@
+---
+import type { BuildLookup } from '../builds/lookup';
+import type { Part } from '../builds/schema';
+import RichText from './RichText.astro';
+import UsedIn from './UsedIn.astro';
+interface Props { lookup: BuildLookup; parts: Part[]; anchors?: boolean }
+const { lookup, parts, anchors = false } = Astro.props;
+---
+<table class="table">
+  <thead><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Why it matters</th><th scope="col">Used in</th></tr></thead>
+  <tbody>
+    {parts.map((p) => (
+      <tr id={anchors ? p.id : undefined}>
+        <th scope="row" data-label="Item">{p.item}</th>
+        <td data-label="Part"><RichText text={p.spec} lookup={lookup} /></td>
+        <td data-label="Why it matters">{p.why && <RichText text={p.why} lookup={lookup} />}</td>
+        <td data-label="Used in"><UsedIn id={p.id} lookup={lookup} /></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

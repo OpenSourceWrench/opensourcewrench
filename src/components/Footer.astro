@@ -1,0 +1,15 @@
+---
+import { DISCLAIMER, DISCLAIMER_TITLE } from '../builds/disclaimer';
+---
+<footer class="foot">
+  <section id="disclaimer" class="disclaimer" aria-labelledby="disclaimer-h">
+    <h2 id="disclaimer-h">{DISCLAIMER_TITLE}</h2>
+    {DISCLAIMER.map((p) => <p>{p}</p>)}
+  </section>
+  <p>Build content is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: use it for anything, give credit, and share your changes under the same license.</p>
+  <nav class="foot-links no-print" aria-label="Site">
+    <a href="/">All builds</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </nav>
+</footer>

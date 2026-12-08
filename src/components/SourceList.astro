@@ -1,0 +1,15 @@
+---
+import { SOURCE_TYPE } from '../builds/labels';
+import type { BuildLookup } from '../builds/lookup';
+
+interface Props { lookup: BuildLookup }
+const { sources } = Astro.props.lookup.full;
+---
+<ul class="sources">
+  {sources.map((s) => (
+    <li>
+      {s.url ? <a href={s.url} rel="noreferrer">{s.title}</a> : s.title}{s.edition && `, ${s.edition}`}
+      <span class="source-type">{SOURCE_TYPE[s.type]}</span>
+    </li>
+  ))}
+</ul>
