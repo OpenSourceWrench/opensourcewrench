@@ -88,7 +88,7 @@ Every build has its identity, a cover picture, parts, conventions, all 12 catego
 
 Every step has parts, tools, a procedure and checks. An empty list of parts or tools means none, and the site says "None". Torque, measurements, sealant, gotchas and pictures are there when they apply. Every part in the parts list is used in at least one step.
 
-A build names one exact engine in one setup. A marine C240 and a forklift C240 would be two builds.
+A build is about one exact engine, wherever it's used. If the same engine goes in a boat, a forklift and a jeepney, it's one build, and the steps that differ say which one they're for.
 
 ### 3.4 The interface
 
@@ -365,7 +365,7 @@ C6 (pushrod tubes) then has `"requires": ["C5"]`, and C6 shows "Do first: C5".
 
 ### 3.8 Other builds, and how they fit
 
-The starting menu we want is the VW 1776, a Honda K24, a Chevy small block, a Ford small block, a Yanmar YSM12 marine diesel, a Honda CB360 motorcycle twin and an Isuzu C240 marine diesel. The format was worked out against all seven. The six that aren't written yet are stubs.
+The starting menu we want is the VW 1776, a Honda K24, a Chevy small block, a Ford small block, a Yanmar YSM12 marine diesel, a Honda CB360 motorcycle twin and an Isuzu C240 diesel. The format was worked out against all seven. The six that aren't written yet are stubs.
 
 Engines that may come later: a bigger VW Type 1 and a Porsche 914/6.
 
@@ -380,7 +380,7 @@ What each one asks of the format:
 - **The diesels:** no spark ignition and no carburetor, so J is skipped, with the reason. The injection pump, its timing and the injectors go in G, and glow plugs go in K.
 - **The Yanmar:** the raw water side goes in F. The marine gear isn't part of the engine, so it's left out.
 - **The CB360:** the engine only, not the whole bike. The clutch and gearbox are built into the engine, so they go in B.
-- **The C240:** the same engine is in boats and forklifts, with different cooling. Each setup is its own build.
+- **The C240:** the same engine is in boats, forklifts and jeepneys, so it's one build without "marine" in the name. Cooling differs, so F says which steps are for a boat.
 - **The K24:** a liquid-cooled four with chain-driven double overhead cams. Modern engines like this tighten some bolts to a torque and then by an angle, which is why `stages` allows `angle`. There are several K24 versions, so record the engine code.
 - **The 914/6:** a Porsche flat six, family `porsche-914-6`, and not the Type 4 in the four-cylinder 914. It has chain-driven overhead cams in separate housings, so D and C differ from the VW's, but the categories still hold.
 

@@ -1,0 +1,10 @@
+{
+  "engine": {
+    "manufacturer": "Chevy",
+    "name": "Small Block"
+  },
+  "image": {
+    "file": "engine.png",
+    "alt": "Drawing of an orange V8 with chrome valve covers, a round air cleaner, the distributor at the back, and a belt around the crank, water pump and alternator pulleys."
+  }
+}

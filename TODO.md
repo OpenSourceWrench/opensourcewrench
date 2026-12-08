@@ -18,10 +18,10 @@ These are stubs: a name and a picture.
 - Ford small block
 - Yanmar YSM12 marine diesel
 - Honda CB360 motorcycle twin
-- Isuzu C240 marine diesel
+- Isuzu C240 diesel
 
 Still to find out, from a service manual:
 
 - Yanmar YSM12: cam drive, lubrication, cooling, belt and starting
-- Isuzu C240: cam drive, belt and the marine cooling parts
+- Isuzu C240: cam drive and belt, and what differs between a boat, a forklift and a jeepney
 - Honda CB360: case layout, and whether it has any belt

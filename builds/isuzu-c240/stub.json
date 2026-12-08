@@ -1,0 +1,10 @@
+{
+  "engine": {
+    "manufacturer": "Isuzu",
+    "name": "C240"
+  },
+  "image": {
+    "file": "engine.png",
+    "alt": "Drawing of an upright four-cylinder diesel with four injectors, steel fuel lines from the injection pump, a blue oil filter and a blue tank along the top."
+  }
+}

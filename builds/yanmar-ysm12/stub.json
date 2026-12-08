@@ -1,0 +1,10 @@
+{
+  "engine": {
+    "manufacturer": "Yanmar",
+    "name": "YSM12"
+  },
+  "image": {
+    "file": "engine.png",
+    "alt": "Drawing of a single-cylinder marine diesel with the cylinder lying flat, a large flywheel housing, one fuel line to one injector, and a belt across the front."
+  }
+}

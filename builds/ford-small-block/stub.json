@@ -1,0 +1,10 @@
+{
+  "engine": {
+    "manufacturer": "Ford",
+    "name": "Small Block"
+  },
+  "image": {
+    "file": "engine.png",
+    "alt": "Drawing of a blue V8 with a round air cleaner, a red distributor cap at the front, and a belt around the crank, water pump and alternator pulleys."
+  }
+}
