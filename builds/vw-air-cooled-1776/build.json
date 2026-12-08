@@ -2,6 +2,12 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 2,
+      "changes": [
+        "B7: before closing the case, check the oil pump fit, the stud O-rings and the clearance between the cam gear and the oil pump gear."
+      ]
+    },
+    {
       "number": 1,
       "date": "2026-12-07",
       "changes": [
