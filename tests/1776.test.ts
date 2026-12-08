@@ -78,3 +78,9 @@ it('leaves the valve covers off until the valves and distributor are set', () =>
   expect(b.step('J1')!.procedure[0]).toContain('valve covers are still off');
   expect(b.step('J4')!.procedure[0]).toContain('left off since {C8}');
 });
+
+it('has the stock strainer and no oil filter, and keeps the pump outlet open', () => {
+  expect(b.build.summary).toContain('no oil filter');
+  expect(b.step('B3')!.procedure.join(' ')).toContain('the oil pump outlet port in the pump bore must be open');
+  expect(JSON.stringify(b.step('L4'))).not.toMatch(/filter/i);
+});

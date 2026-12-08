@@ -1,6 +1,6 @@
 {
   "formatVersion": 2,
-  "summary": "This is a dual-port 1776 with a single 34 PICT-3 carburetor and a vacuum advance distributor. Dual-relief AS41 case (90.5mm bore, step cut, tapped for full-flow, 8mm case savers). Original German crank and rods, new bearings. EMPI 98-1952-B flat-top pistons and cylinders. EMPI GTV-2 98-1334-B dual-port, dual-spring heads. Engle W100 cam, Scat lifters and pushrods, stock German 1.1:1 rockers on solid shafts. Schadek 26mm flat-cam pump (standard, not full-flow filtered). Doghouse cooling.",
+  "summary": "This is a dual-port 1776 with a single 34 PICT-3 carburetor and a vacuum advance distributor. Dual-relief AS41 case (90.5mm bore, step cut, tapped for full-flow, 8mm case savers). Original German crank and rods, new bearings. EMPI 98-1952-B flat-top pistons and cylinders. EMPI GTV-2 98-1334-B dual-port, dual-spring heads. Engle W100 cam, Scat lifters and pushrods, stock German 1.1:1 rockers on solid shafts. Schadek 26mm flat-cam pump, with the stock oil strainer and no oil filter. Doghouse cooling.",
   "updated": "2026-12-07",
   "engine": {
     "manufacturer": "VW",
@@ -53,7 +53,7 @@
       "id": "P1",
       "item": "Case",
       "spec": "AS41 dual relief, 8mm case savers, step cut, tapped for full-flow",
-      "why": "Two relief pistons and springs. With the standard pump, the full-flow return port is plugged and the oil pump outlet port in the pump bore stays open (see {B3})."
+      "why": "Two relief pistons and springs. This build uses the stock strainer and no oil filter, so the full-flow return port is plugged and the oil pump outlet port in the pump bore stays open (see {B3})."
     },
     {
       "id": "P2",

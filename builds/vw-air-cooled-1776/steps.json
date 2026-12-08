@@ -120,7 +120,8 @@
       "procedure": [
         "Clean both case halves and run brushes through every oil gallery.",
         "Blow out and inspect for debris.",
-        "Install the galley plugs with thread sealant. Galley plug locations, ten on a late case: pulley end, the small plug on the #4 main bearing gallery, two 14mm plugs on the main oil gallery and the 12mm plug on the oil cooler gallery; top, the 12mm plug beside the oil pressure switch boss; left side, the small plug between the #3 and #4 cylinder spigot bores; flywheel end, two small plugs for the lifter galleries, the 14mm plug at the end of the main oil gallery and the small plug below it to the oil pressure control valve. {src:hoover-pulling-the-plug} With the standard pump, the oil pump outlet port in the pump bore must be open, and the port tapped for the full-flow filter return is plugged. Look into the pump bore before fitting the pump: the standard pump has no other outlet. {src:samba-full-flow} {src:samba-full-flow-plugs}",
+        "Install the galley plugs with thread sealant. Galley plug locations, ten on a late case: pulley end, the small plug on the #4 main bearing gallery, two 14mm plugs on the main oil gallery and the 12mm plug on the oil cooler gallery; top, the 12mm plug beside the oil pressure switch boss; left side, the small plug between the #3 and #4 cylinder spigot bores; flywheel end, two small plugs for the lifter galleries, the 14mm plug at the end of the main oil gallery and the small plug below it to the oil pressure control valve. {src:hoover-pulling-the-plug}",
+        "The case is tapped for full flow, but this build uses the stock strainer and no oil filter. Plug the port tapped for the full-flow filter return. With the standard pump, the oil pump outlet port in the pump bore must be open, so don't plug that one. Look into the pump bore before fitting the pump: the standard pump has no other outlet. {src:samba-full-flow} {src:samba-full-flow-plugs}",
         "Install the main bearing dowel pins.",
         "Dual relief: check that the relief pistons are flat on top and the seats in the case are flat. Both pistons are the same part (113115411, 16 x 19). The shorter spring (111115425A, 15 x 32.3) goes in the port next to the flywheel. The longer spring (111115421A, 15.3 x 82) goes in the port next to the oil pump. Each port takes the piston first, then the spring, then the plug. The stock piston is solid and not grooved, and the parts list draws both ends the same, so either end can go in first. Use 18 x 1.5 mm plugs with new C 18 x 22 sealing washers, {T19}. There is no factory torque. {src:vw-parts-list|p.67 and p.74 to 76} {src:jbugs-9200} {src:heritage-relief-piston}",
         "Seal the cam plug in the case with sealant and seat it fully."
@@ -137,7 +138,8 @@
         "note": "Thread sealant on galley plugs. Aviation sealant on the cam plug."
       },
       "checks": [
-        "No debris in galleries. Dowels fully seated and standing proud by the correct amount."
+        "No debris in galleries. Dowels fully seated and standing proud by the correct amount.",
+        "The full-flow return port is plugged, and the oil pump outlet port in the pump bore is open."
       ],
       "gotchas": [
         "Do not skip the relief pistons. Missing or wrong springs mean wrong oil pressure. {src:jbugs-9200}"
@@ -342,7 +344,7 @@
     },
     {
       "id": "B9",
-      "title": "Sump plate",
+      "title": "Sump plate and strainer",
       "parts": [
         "Sump plate and strainer",
         "New gaskets and 10mm copper washers"
@@ -352,6 +354,7 @@
         "Torque wrench"
       ],
       "procedure": [
+        "This build has no oil filter, so the stock strainer goes in here.",
         "Clean the strainer and sump plate. Install new gaskets and 10mm copper washers. Torque the sealing nuts to {T6}."
       ],
       "torque": {
@@ -1119,16 +1122,22 @@
       "id": "L4",
       "title": "After break in",
       "parts": [
-        "Fresh oil, and a filter or screen"
+        "Fresh oil",
+        "New sump plate gaskets and 10mm copper washers"
       ],
       "tools": [
         "Torque wrench",
-        "Feeler gauge"
+        "Feeler gauge",
+        "Parts cleaner"
       ],
       "procedure": [
-        "Shut down, let cool, change the oil and filter or screen. Check the head nut torque cold, recheck lash {confirm:builder practice}."
+        "Shut down, let cool and drain the oil.",
+        "Take off the sump plate, clean the strainer and put it back with new gaskets and washers, the same way as in {B9}. Torque the sealing nuts to {T6}.",
+        "Fill with fresh oil.",
+        "Check the head nut torque cold, recheck lash {confirm:builder practice}."
       ],
       "checks": [
+        "The strainer is clean and the sump plate doesn't leak.",
         "Head nuts are checked cold against {T8}, and valve lash cold against {M9}."
       ]
     },
