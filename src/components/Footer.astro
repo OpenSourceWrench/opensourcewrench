@@ -1,5 +1,6 @@
 ---
 import { DISCLAIMER, DISCLAIMER_TITLE } from '../builds/disclaimer';
+import { KOFI } from '../site';
 ---
 <footer class="foot">
   <section id="disclaimer" class="disclaimer" aria-labelledby="disclaimer-h">
@@ -7,6 +8,7 @@ import { DISCLAIMER, DISCLAIMER_TITLE } from '../builds/disclaimer';
     {DISCLAIMER.map((p) => <p>{p}</p>)}
   </section>
   <p>Build content is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: use it for anything, give credit, and share your changes under the same license.</p>
+  <p class="support">Hey, if this is helpful to you, your support in any way helps me keep it going. Thanks! <a href={KOFI}>Support OpenSourceWrench on Ko-fi</a></p>
   <nav class="foot-links no-print" aria-label="Site">
     <a href="/">All builds</a>
     <a href="/about">About</a>
