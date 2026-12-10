@@ -11,17 +11,20 @@ People use these numbers to build real engines. A wrong torque value can wreck o
 
 ## Rules
 
-- **Never guess a torque, clearance, part number or source.** Don't fill one in from memory.
+- **Never guess a torque, clearance, part number, or source.** Don't fill one in from memory.
   If you can't find it in a source, mark it `confirm` and say what needs checking.
 - **Never cite a source you haven't opened.** Record what it says, with the page.
 - **Never take a value from another build or a similar engine.**
-- Don't copy text or pictures from manuals, books or other sites.
+- Don't copy text or pictures from manuals, books, or other sites.
 - Everything here is public, with its history. Never commit manual scans, prices, keys, or
-  anything personal such as names, emails and places.
+  anything personal such as names, emails, and places.
 - In text, point to values: `{T1}`, not "24 ft-lb". The checker rejects typed torque.
 - Put a step where the builder is when they do it. Check that every part and tool a step
   uses is there by then. If it isn't, say "Jumping ahead" and why.
 - Text on the site is for the reader, not for whoever builds the site. Use plain words.
+- Always use the Oxford comma: "boats, engines, motorcycles, and cars", not "motorcycles and cars".
+- The maintainer is named only as Charlie, on the About page. Never add a surname anywhere: a test
+  fails if one is on the built site. Commit as `OpenSourceWrench <noreply@opensourcewrench.com>`.
 - Don't loosen a test or the checker to make a build pass. Fix the build, or propose a
   change to the format.
 - Tell the person you're working for which numbers and steps they need to check themselves.
@@ -29,8 +32,9 @@ People use these numbers to build real engines. A wrong torque value can wreck o
 
 ## Where things are
 
+- The repository is <https://github.com/OpenSourceWrench/opensourcewrench>.
 - `builds/<slug>/`: one engine. `steps.json`, `values.json`, `build.json`, `sources.json`,
-  `assets.json` and `assets/`.
+  `assets.json`, and `assets/`.
 - `src/builds/schema.ts`: the format. `src/builds/check.ts`: the rules a schema can't express.
 - `src/builds/lookup.ts`: how pages get at a build. Nothing in `src/` may be about one engine.
 - `src/pages/`, `src/components/`, `src/layouts/`: the Astro site. It's static, and the only
@@ -52,9 +56,9 @@ npm run build
   generated SVGs or `builds/build.schema.json` by hand.
 - Any change to a guide needs a line in its draft revision: see "Say what changed" in
   `CONTRIBUTING.md`. Never edit a published revision, and never add a date by hand.
-- Step, value, part and diagram numbers are never reused or renumbered, because other text,
-  links and people's own notes point to them.
+- Step, value, part, and diagram numbers are never reused or renumbered, because other text,
+  links, and people's own notes point to them.
 - Don't run `npm run release` unless the maintainer asks for it.
-- Before you finish, run `npm test`, `npm run check:revisions` and `npm run build`.
+- Before you finish, run `npm test`, `npm run check:revisions`, and `npm run build`.
 
 Hosting and deploys are handled outside this repository.

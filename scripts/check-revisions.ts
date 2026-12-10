@@ -10,7 +10,7 @@ const problems = all.flatMap((g) => [
 ].map((p) => `${g.slug}: ${p}`));
 if (problems.length) {
   console.error(problems.join('\n'));
-  if (all.every((g) => g.published.length === 0)) console.error('\nThis copy has no revision tags. If you cloned it, run: git fetch --tags https://github.com/charlieCollins/opensourcewrench.git');
+  if (all.every((g) => g.published.length === 0)) console.error('\nThis copy has no revision tags. If you cloned it, run: git fetch --tags https://github.com/OpenSourceWrench/opensourcewrench.git');
   process.exit(1);
 }
 for (const g of all) console.log(`${g.slug}: revision ${g.now.revisions[0].number}${g.now.revisions[0].date ? '' : ' (draft)'} OK`);

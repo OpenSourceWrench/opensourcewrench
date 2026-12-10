@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] I followed [CONTRIBUTING.md](https://github.com/charlieCollins/opensourcewrench/blob/main/CONTRIBUTING.md).
+- [ ] I followed [CONTRIBUTING.md](https://github.com/OpenSourceWrench/opensourcewrench/blob/main/CONTRIBUTING.md).
 - [ ] I checked every number and step against its source myself.
 - [ ] The words and pictures are mine, or have a license that fits.
 - [ ] There's nothing personal in it.

@@ -1,4 +1,4 @@
-// A build as a zip: its JSON, its pictures, the license and a short README.
+// A build as a zip: its JSON, its pictures, the license, and a short README.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { strToU8, zipSync, type Zippable } from 'fflate';
