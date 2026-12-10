@@ -20,7 +20,7 @@ const { lookup } = Astro.props;
 const { build, values } = lookup;
 const c = build.conventions;
 ---
-<Site title={`Printable version | ${lookup.name} | OpenSourceWrench`} description={`The whole of ${lookup.name} on one page, for printing.`}>
+<Site title={`Printable version | ${lookup.name} | OpenSourceWrench`} description={`The whole of ${lookup.name} on one page, for printing.`} noindex>
   <main id="main" class="print-page">
     <p class="no-print"><a href={lookup.url()}>Back to {lookup.name}</a></p>
     <header class="hero">

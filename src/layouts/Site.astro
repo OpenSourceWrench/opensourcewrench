@@ -7,8 +7,21 @@ import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-700.css';
 import '../styles/site.css';
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+import { SITE, canonicalUrl, type ShareImage } from '../seo';
+
+interface Props {
+  title: string;
+  description: string;
+  /** A picture for shares. Without one, the logo is used. */
+  image?: ShareImage;
+  /** Keep the page out of search: the 404 page and the printable versions. */
+  noindex?: boolean;
+  /** Structured data for search engines, one script per object. */
+  jsonLd?: object[];
+}
+const { title, description, image, noindex = false, jsonLd = [] } = Astro.props;
+const canonical = noindex ? undefined : canonicalUrl(Astro.url.pathname);
+const share = image ?? { src: '/logo.png', alt: 'OpenSourceWrench logo' };
 ---
 <!doctype html>
 <html lang="en">
@@ -19,6 +32,17 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenSourceWrench" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={`${SITE}${share.src}`} />
+    <meta property="og:image:alt" content={share.alt} />
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>

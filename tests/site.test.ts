@@ -62,6 +62,51 @@ describe.each([['real', real], ['fixture', fixture]])('every page of the %s site
   });
 });
 
+const meta = (d: ReturnType<typeof parse>, key: string) =>
+  d.querySelector(`meta[property="${key}"], meta[name="${key}"]`)?.getAttribute('content');
+const noindex = (d: ReturnType<typeof parse>) => d.querySelector('meta[name=robots]')?.getAttribute('content') === 'noindex';
+
+describe.each([['real', real], ['fixture', fixture]])('search and share tags on the %s site', (_name, site) => {
+  it('gives every indexable page one canonical address, and keeps 404 and print pages out of search', () => {
+    const canonicals = new Set<string>();
+    for (const f of files(site)) {
+      const d = doc(site, f.replace('.html', ''));
+      const links = d.querySelectorAll('link[rel=canonical]');
+      if (/(^|\/)(404|print)\.html$/.test(f)) {
+        expect(noindex(d), f).toBe(true);
+        expect(links, f).toHaveLength(0);
+        continue;
+      }
+      expect(noindex(d), f).toBe(false);
+      expect(links, f).toHaveLength(1);
+      const href = links[0].getAttribute('href')!;
+      expect(href, f).toMatch(/^https:\/\/opensourcewrench\.com\//);
+      expect(href, f).not.toMatch(/\.html|www\./);
+      expect(canonicals.has(href), `${f}: ${href}`).toBe(false);
+      canonicals.add(href);
+    }
+  });
+  it('has share tags that match the page', () => {
+    for (const f of files(site)) {
+      const d = doc(site, f.replace('.html', ''));
+      expect(meta(d, 'og:title'), f).toBe(d.querySelector('title')!.text);
+      expect(meta(d, 'og:description'), f).toBe(meta(d, 'description'));
+      expect(meta(d, 'og:site_name'), f).toBe('OpenSourceWrench');
+      expect(meta(d, 'twitter:card'), f).toMatch(/^summary(_large_image)?$/);
+      const image = meta(d, 'og:image')!;
+      expect(image, f).toMatch(/^https:\/\/opensourcewrench\.com\//);
+      expect(existsSync(join(site, decodeURI(new URL(image).pathname))), `${f}: ${image}`).toBe(true);
+      const canonical = d.querySelector('link[rel=canonical]')?.getAttribute('href');
+      expect(meta(d, 'og:url'), f).toBe(canonical);
+    }
+  });
+});
+
+it('points the torque page at its own address', () => {
+  expect(doc(real, `${ENGINE}/torque`).querySelector('link[rel=canonical]')!.getAttribute('href'))
+    .toBe(`https://opensourcewrench.com/${ENGINE}/torque`);
+});
+
 it('links to About and Contact from the bottom of every page', () => {
   for (const f of files(real).filter((x) => !/404/.test(x))) {
     expect(doc(real, f.replace('.html', '')).querySelectorAll('.foot-links a').map((a) => a.getAttribute('href')), f).toEqual(['/', '/about', '/contact']);
