@@ -72,7 +72,8 @@ describe.each([['real', real], ['fixture', fixture]])('search and share tags on 
     for (const f of files(site)) {
       const d = doc(site, f.replace('.html', ''));
       const links = d.querySelectorAll('link[rel=canonical]');
-      if (/(^|\/)(404|print)\.html$/.test(f)) {
+      // Out of search: the 404 page, printable versions, and every page of a guide that's still a draft.
+      if (/(^|\/)(404|print)\.html$/.test(f) || d.querySelector('.draft-banner')) {
         expect(noindex(d), f).toBe(true);
         expect(links, f).toHaveLength(0);
         continue;
@@ -149,6 +150,35 @@ describe.each([['real', real], ['fixture', fixture]])('search and share tags on 
       const canonical = d.querySelector('link[rel=canonical]')?.getAttribute('href');
       expect(meta(d, 'og:url'), f).toBe(canonical);
     }
+  });
+});
+
+describe('a guide that has never been released', () => {
+  const DRAFT = 'builds/type4-guide';
+  const pages = () => files(fixture).filter((f) => f.startsWith(`${DRAFT}.html`) || f.startsWith(`${DRAFT}/`));
+  it('says DRAFT at the top of every page, print included', () => {
+    expect(pages().length).toBeGreaterThan(5);
+    for (const f of pages()) {
+      const banner = doc(fixture, f.replace('.html', '')).querySelector('.draft-banner');
+      expect(banner, f).toBeTruthy();
+      expect(banner!.text, f).toMatch(/^DRAFT/);
+      expect(banner!.text, f).toMatch(/hasn't been checked/);
+    }
+  });
+  it('stays out of search and out of the sitemap', () => {
+    for (const f of pages()) expect(noindex(doc(fixture, f.replace('.html', ''))), f).toBe(true);
+    expect(readFileSync(join(fixture, 'sitemap.xml'), 'utf8')).not.toContain('type4-guide');
+  });
+  it('is tagged Draft on the home page', () => {
+    const card = doc(fixture, 'index').querySelectorAll('.card').find((c) => c.getAttribute('href') === `/${DRAFT}`)!;
+    expect(card.querySelector('.card-draft')?.text).toBe('Draft');
+  });
+  it('leaves released guides alone', () => {
+    const released: [string, string][] = [[real, 'vw-air-cooled-1776'], [fixture, 'marine-engine'], [fixture, 'twin-engine']];
+    for (const [site, slug] of released) for (const f of files(site).filter((x) => x.startsWith(`builds/${slug}`))) {
+      expect(doc(site, f.replace('.html', '')).querySelector('.draft-banner'), f).toBeNull();
+    }
+    expect(doc(fixture, 'index').querySelectorAll('.card-draft')).toHaveLength(1);
   });
 });
 

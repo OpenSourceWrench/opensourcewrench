@@ -24,6 +24,8 @@ export class BuildLookup {
   get build() { return this.full.build; }
   get name() { return engineName(this.build); }
   get values() { return this.full.values; }
+  /** Never released: no revision has a date yet. Its numbers haven't been checked. */
+  get draft() { return !this.build.revisions.some((r) => r.date); }
 
   url(path = '') { return `/builds/${this.slug}${path && `/${path}`}`; }
   torque(id: string) { return this.values.torque.find((t) => t.id === id); }

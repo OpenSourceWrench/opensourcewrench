@@ -62,7 +62,8 @@ it('releases a draft: a date, a commit and a tag, and then changes need a new dr
   git('add', '-A'); git('commit', '-qm', 'Start');
 
   expect(run('check-revisions.ts').ok).toBe(true);
-  expect(run('check-revisions.ts', '--published').out).toMatch(/twin-engine: revision 1 is a draft/);
+  // Never released: it can go on the site, shown as DRAFT.
+  expect(run('check-revisions.ts', '--published')).toEqual({ ok: true, out: expect.stringMatching(/twin-engine: revision 1 \(draft, never released/) });
   expect(run('release.ts').out).toContain('twin-engine-r1');
   expect(git('tag').trim()).toBe('twin-engine-r1');
   expect(git('status', '--short')).toBe('');
@@ -74,6 +75,8 @@ it('releases a draft: a date, a commit and a tag, and then changes need a new dr
   expect(run('release.ts').ok).toBe(false);
   edit((b) => b.revisions.unshift({ number: 2, changes: ['Overview: new summary.'] }));
   expect(run('check-revisions.ts').ok).toBe(true);
+  // Released, with unreleased changes on top: the site must wait for the release.
+  expect(run('check-revisions.ts', '--published').out).toMatch(/twin-engine: revision 2 is a draft/);
   expect(run('release.ts').out).toMatch(/Commit your changes first/);
   git('commit', '-qam', 'Change');
   expect(run('release.ts').ok).toBe(true);
