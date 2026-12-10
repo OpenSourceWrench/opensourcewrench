@@ -28,6 +28,25 @@ export function breadcrumbs(items: { name: string; url: string }[]): object {
   };
 }
 
+/** Items as a phrase in a sentence, in at most `room` characters: "a", "a and b", "a, b, and c", or
+ *  "a, b, and more" when the rest won't fit. Words are lowercased; abbreviations like "TDC" aren't. */
+export function listUpTo(items: string[], room: number): string {
+  const lower = items.map((s) => {
+    const first = s.split(' ')[0];
+    return first.length > 1 && first === first.toUpperCase() ? s : s.charAt(0).toLowerCase() + s.slice(1);
+  });
+  const say = (xs: string[], more: boolean) => {
+    if (more) return `${xs.join(', ')}, and more`;
+    if (xs.length < 3) return xs.join(' and ');
+    return `${xs.slice(0, -1).join(', ')}, and ${xs.at(-1)}`;
+  };
+  for (let n = lower.length; n > 0; n--) {
+    const text = say(lower.slice(0, n), n < lower.length);
+    if (text.length <= room) return text;
+  }
+  return say(lower.slice(0, 1), lower.length > 1);
+}
+
 /** The address a page should be known by. The site answers at /about, /about.html, and with a
  *  trailing slash; this picks one so search engines don't count them as different pages. */
 export function canonicalUrl(pathname: string): string {

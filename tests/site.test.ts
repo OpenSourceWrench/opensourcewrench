@@ -99,7 +99,8 @@ describe.each([['real', real], ['fixture', fixture]])('search and share tags on 
       if (f === 'index.html') expect(title).toBe(HOME);
       else expect(title, f).toMatch(/ \| OpenSourceWrench$/);
       if (f.startsWith('builds/')) expect(title, f).not.toMatch(/\w: /);
-      if (/step\/\w+\.html$/.test(f)) expect(title.startsWith(`${d.querySelector('h1')!.text.trim()} (step `), f).toBe(true);
+      if (/step\/\w+\.html$/.test(f)) expect(title.startsWith(`${d.querySelector('h1')!.text.trim()} `), f).toBe(true);
+      if (f.endsWith('/basics.html') && /timing/i.test(description)) expect(d.querySelector('main')!.text, f).toMatch(/timing/i);
     }
   });
   it('has structured data that parses, says nothing empty, and matches the page', () => {
@@ -152,6 +153,16 @@ describe.each([['real', real], ['fixture', fixture]])('search and share tags on 
 
 it('names the 1776 overview for search', () => {
   expect(doc(real, ENGINE).querySelector('title')!.text).toBe('VW Air Cooled 1776 rebuild guide | OpenSourceWrench');
+});
+
+it('adds a step id to the title only when the step would share a title with another page', () => {
+  expect(doc(real, `${ENGINE}/step/B1`).querySelector('title')!.text).not.toContain('(step');
+  expect(doc(real, `${ENGINE}/step/H1`).querySelector('title')!.text).toBe('Exhaust (step H1) | VW Air Cooled 1776 | OpenSourceWrench');
+});
+
+it('describes the setup page by what this build actually lists', () => {
+  const d = doc(real, `${ENGINE}/basics`).querySelector('meta[name=description]')!.getAttribute('content')!;
+  expect(d).toMatch(/ignition timing/);
 });
 
 it('points the torque page at its own address', () => {
