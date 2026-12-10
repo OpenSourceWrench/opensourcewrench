@@ -86,6 +86,17 @@ describe.each([['real', real], ['fixture', fixture]])('search and share tags on 
       canonicals.add(href);
     }
   });
+  it('lists every searchable page in the sitemap, and nothing else', () => {
+    const want = new Set<string>();
+    for (const f of files(site)) {
+      const href = doc(site, f.replace('.html', '')).querySelector('link[rel=canonical]')?.getAttribute('href');
+      if (href) want.add(href);
+    }
+    const locs = [...readFileSync(join(site, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    expect(new Set(locs)).toEqual(want);
+    expect(locs.length).toBe(want.size);
+    for (const loc of locs) expect(loc).not.toMatch(/\/print|\.zip|404/);
+  });
   it('has share tags that match the page', () => {
     for (const f of files(site)) {
       const d = doc(site, f.replace('.html', ''));

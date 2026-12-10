@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalUrl } from '../src/seo';
+import { readFileSync } from 'node:fs';
+import { canonicalUrl, sitemapXml } from '../src/seo';
+
+describe('sitemapXml', () => {
+  it('lists each address once, sorted, with nothing but the address', () => {
+    const xml = sitemapXml(['https://opensourcewrench.com/b', 'https://opensourcewrench.com/', 'https://opensourcewrench.com/b']);
+    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+    expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])).toEqual(['https://opensourcewrench.com/', 'https://opensourcewrench.com/b']);
+    expect(xml).not.toMatch(/lastmod|changefreq|priority/);
+  });
+});
+
+it('points crawlers at the sitemap', () => {
+  expect(readFileSync('public/robots.txt', 'utf8').split('\n')).toContain('Sitemap: https://opensourcewrench.com/sitemap.xml');
+});
 
 describe('canonicalUrl', () => {
   it('gives every page one address: no www, no .html, no trailing slash', () => {

@@ -4,6 +4,13 @@ export const SITE = 'https://opensourcewrench.com';
 /** A picture shown when a page is shared. `src` is a path on the site, like `/logo.png`. */
 export interface ShareImage { src: string; alt: string }
 
+/** A sitemap of the given addresses: each once, sorted. Only addresses, since search engines
+ *  ignore the optional fields when they can't trust them. */
+export function sitemapXml(urls: string[]): string {
+  const locs = [...new Set(urls)].sort().map((u) => `  <url><loc>${u}</loc></url>`);
+  return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...locs, '</urlset>', ''].join('\n');
+}
+
 /** The address a page should be known by. The site answers at /about, /about.html, and with a
  *  trailing slash; this picks one so search engines don't count them as different pages. */
 export function canonicalUrl(pathname: string): string {
