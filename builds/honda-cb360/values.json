@@ -1,0 +1,1622 @@
+{
+  "torque": [
+    {
+      "id": "T1",
+      "fastener": "Crankcase bolts, 6 mm",
+      "thread": "6 mm",
+      "final": {
+        "range": [
+          "6.5",
+          "8.7"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.111",
+          "says": "Crankcase mounting bolt, 6 mm: 0.9 to 1.2 kg-m (6.5 to 8.7 lbs-ft)"
+        }
+      ],
+      "notes": "The manual gives 0.9 to 1.2 kg-m. It calls these \"crankcase mounting bolts\"; the bolts that hold the engine in the frame are listed separately as engine hanger bolts, so this guide reads them as the bolts that join the case halves."
+    },
+    {
+      "id": "T2",
+      "fastener": "Crankcase bolts, 8 mm",
+      "thread": "8 mm",
+      "final": {
+        "range": [
+          "14.5",
+          "16.6"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.111",
+          "says": "Crankcase mounting bolt, 8 mm: 2.0 to 2.3 kg-m (14.5 to 16.6 lbs-ft)"
+        }
+      ],
+      "notes": "The manual gives 2.0 to 2.3 kg-m. See {T1} for how this guide reads \"crankcase mounting bolt\"."
+    },
+    {
+      "id": "T3",
+      "fastener": "Oil filter rotor lock nut, 16 mm",
+      "thread": "16 mm",
+      "final": {
+        "range": [
+          "32.6",
+          "39.7"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.52",
+          "says": "4.5 to 5.5 kg-m (32.6 to 39.7 lbs-ft), with the lock nut wrench"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.111",
+          "says": "Oil filter lock nut, 16 mm: 4.5 to 5.5 kg-m"
+        }
+      ],
+      "notes": "The manual gives 4.5 to 5.5 kg-m. The nut sits inside the rotor, so it needs the special 16 mm lock nut wrench."
+    },
+    {
+      "id": "T4",
+      "fastener": "Right and left crankcase cover bolts, 6 mm",
+      "thread": "6 mm",
+      "final": {
+        "range": [
+          "5.1",
+          "8.0"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.111",
+          "says": "R.L. crankcase cover bolt, 6 mm: 0.7 to 1.1 kg-m (5.1 to 8.0 lbs-ft)"
+        }
+      ],
+      "notes": "The manual gives 0.7 to 1.1 kg-m. The teardown text calls them 6 mm screws."
+    },
+    {
+      "id": "T5",
+      "fastener": "AC generator rotor bolt, 8 mm",
+      "thread": "8 mm",
+      "final": {
+        "range": [
+          "21.7",
+          "25.3"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.47",
+          "says": "With the rotor held, 3.0 to 3.5 kg-m (21.7 to 25.3 lbs-ft)"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.111",
+          "says": "A.C. generator mounting bolt, 8 mm: 3.0 to 3.5 kg-m"
+        }
+      ],
+      "notes": "The manual gives 3.0 to 3.5 kg-m, with the rotor held so the crank doesn't turn."
+    },
+    {
+      "id": "T6",
+      "fastener": "Cylinder head nuts (the eight main hold-downs)",
+      "final": {
+        "range": [
+          "21.7",
+          "24.6"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.43",
+          "says": "10 mm bolt: 3.0 to 3.4 kg-m (21.7 to 24.6 lbs-ft); oil the threads; tighten in the numbered order"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.111",
+          "says": "Cylinder head hold-down bolt, size 10: 3.0 to 3.4 kg-m"
+        }
+      ],
+      "notes": "The manual gives 3.0 to 3.4 kg-m, with oiled threads, in the order of its Fig. 4-32. The thread size is printed two ways: pages 43 and 111 call these 10 mm, while the teardown on page 39 says \"eight 8 mm nuts and two 6 mm bolts\". The value is the same in both places. Check the size on your own nuts before you pick a socket. {confirm:the thread size of the head nuts}"
+    },
+    {
+      "id": "T7",
+      "fastener": "Cylinder head bolts, 6 mm (two)",
+      "thread": "6 mm",
+      "final": {
+        "range": [
+          "5.1",
+          "8.0"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.43",
+          "says": "6 mm bolt: 0.7 to 1.1 kg-m (5.1 to 8.0 lbs-ft)"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.135",
+          "says": "Cylinder head tightening torque is 0.7 to 1.1 kg-m for 6 mm (late-model supplement)"
+        }
+      ],
+      "notes": "The manual gives 0.7 to 1.1 kg-m. These are the last two in the head order. The late-model supplement shows a new style of this bolt; the value didn't change."
+    },
+    {
+      "id": "T8",
+      "fastener": "Cam sprocket bolts, 7 mm (two)",
+      "thread": "7 mm",
+      "final": {
+        "range": [
+          "13.1",
+          "15.2"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.111",
+          "says": "Camshaft sprocket fixing bolt, 7 mm: 1.8 to 2.2 kg-m (13.1 to 15.2 lbs-ft)"
+        }
+      ],
+      "notes": "The manual gives 1.8 to 2.2 kg-m. The two bolts go in one at a time, turning the crank between them."
+    },
+    {
+      "id": "T9",
+      "fastener": "Rocker arm shafts, late type with sealing washers",
+      "final": {
+        "range": [
+          "29",
+          "33"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.134",
+          "says": "New rocker arm shaft, standard torque 4.0 to 4.5 kg-m (29 to 33 lbs-ft)"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.135",
+          "says": "Fit new shafts with sealing washers; washers can't be reused once tightened; retighten to 4.0 to 4.5 kg-m with a torque wrench"
+        }
+      ],
+      "notes": "The manual gives 4.0 to 4.5 kg-m. This is for the late shafts, standard on the CB360T from engine 2031164. Early shafts don't take this value."
+    },
+    {
+      "id": "T10",
+      "fastener": "Cylinder head cover bolts, 6 mm (six)",
+      "thread": "6 mm",
+      "final": {
+        "text": "Not given in the factory manual"
+      },
+      "status": "confirm",
+      "confirm": "The shop manual gives the order and the bolt lengths for the head cover, but no torque. The 0.7 to 1.1 kg-m figure on page 135 is for the 6 mm cylinder head bolts, not the cover. Find a CB360 value from Honda before you torque these. Until then, bring them down evenly in order and stop at snug: the cover is aluminum and the threads are in the head.",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.44",
+          "says": "Order in Fig. 4-38 and bolt lengths; no torque"
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "fastener": "Cylinder head cover bolts, 8 mm (eight)",
+      "thread": "8 mm",
+      "final": {
+        "text": "Not given in the factory manual"
+      },
+      "status": "confirm",
+      "confirm": "As for {T10}: the shop manual gives order and lengths but no torque for the 8 mm cover bolts. Find a CB360 value from Honda before you torque these.",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.44",
+          "says": "Order in Fig. 4-38 and bolt lengths; no torque"
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "fastener": "Cam chain tensioner set bolt",
+      "final": {
+        "text": "69 to 104 in-lb (80 to 120 kg-cm)"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-tensioner-supplement",
+          "at": "p.7",
+          "says": "Retighten the set bolt to 80 to 120 kg-cm (69 to 104 lbs. in.). Overtightening can damage the set bolt threads in the crankcase."
+        }
+      ],
+      "notes": "This is inch-pounds, not foot-pounds: use a small torque wrench. Too tight strips the threads in the crankcase."
+    },
+    {
+      "id": "T13",
+      "fastener": "Cam chain tensioner lock nut",
+      "final": {
+        "text": "\"Securely\": no value given"
+      },
+      "status": "confirm",
+      "confirm": "The tensioner supplement says to tighten the lock nut securely and gives no value. Find a value, or decide one, before you rely on it.",
+      "sources": [
+        {
+          "id": "honda-tensioner-supplement",
+          "at": "p.7",
+          "says": "Tighten the lock nut securely"
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "fastener": "Carburetor insulator bolts, 6 mm",
+      "thread": "6 mm",
+      "final": {
+        "range": [
+          "5.1",
+          "8.0"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.111",
+          "says": "Cylinder head insulator bolt, 6 mm: 0.7 to 1.1 kg-m (5.1 to 8.0 lbs-ft)"
+        }
+      ],
+      "notes": "The manual gives 0.7 to 1.1 kg-m. The insulators are the intake pieces between the head and the carburetors."
+    },
+    {
+      "id": "T15",
+      "fastener": "Spark plugs",
+      "final": {
+        "text": "Not given in the factory manual"
+      },
+      "status": "confirm",
+      "confirm": "Neither the shop manual nor Common Motor gives a plug torque. Use the plug maker's instructions for a 14 mm gasket-seat plug in an aluminum head, from the box or the maker's own site."
+    },
+    {
+      "id": "T16",
+      "fastener": "Oil drain bolt, 17 mm",
+      "final": {
+        "text": "Snug: no value given"
+      },
+      "status": "confirm",
+      "confirm": "The shop manual gives no torque for the drain bolt, only that its O-ring must be in good condition. Common Motor says to snug it and not overtighten it. Find a value before you rely on one.",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.24",
+          "says": "17 mm wrench; check the drain plug O-ring"
+        },
+        {
+          "id": "common-motor-help",
+          "at": "How to change the oil on the Honda CB360 / CL360 / CJ360",
+          "says": "Just snug it down and do not overtighten it"
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "fastener": "Kick starter arm bolt, 8 mm",
+      "thread": "8 mm",
+      "final": {
+        "range": [
+          "18.1",
+          "21.7"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.111",
+          "says": "Kick arm, 8 mm: 2.5 to 3.0 kg-m (18.1 to 21.7 lbs-ft), in the frame table"
+        }
+      ],
+      "notes": "The manual gives 2.5 to 3.0 kg-m."
+    },
+    {
+      "id": "T18",
+      "fastener": "Gear change pedal bolt, 6 mm",
+      "thread": "6 mm",
+      "final": {
+        "range": [
+          "5.8",
+          "8.7"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.111",
+          "says": "Change pedal, 6 mm: 0.8 to 1.2 kg-m (5.8 to 8.7 lbs-ft), in the frame table"
+        }
+      ],
+      "notes": "The manual gives 0.8 to 1.2 kg-m."
+    },
+    {
+      "id": "T19",
+      "fastener": "Small fasteners the manual gives no torque for",
+      "final": {
+        "text": "Not given in the factory manual"
+      },
+      "status": "confirm",
+      "confirm": "The shop manual gives no torque for the clutch spring bolts, the oil pump and oil filter screen bolts, the starter motor bolts, the starting sprocket setting plate, the stator bolts, the shift drum guide screw and stopper, or the point and base plate screws. Find values from a Honda standard torque table for these sizes before you torque them. Until then, tighten them evenly to snug, and use the lock washer tabs where the manual shows them."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "M1",
+      "check": "Crankshaft runout, crank turning on V-blocks",
+      "target": {
+        "text": "0.1 mm at the inner measuring points and 0.05 mm at the two outer ends, per the manual's figure"
+      },
+      "limit": {
+        "text": "Below 0.1 mm"
+      },
+      "action": "Measure at several points with the crank turning in V-blocks at its outer bearing journals. Over the limit: have the crank trued or replaced by a shop that works on built-up cranks.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.62",
+          "says": "Runout C, D, G and H 0.1 mm; A and J 0.05 mm; V-blocks at E and F"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.113",
+          "says": "Crankshaft runout: service limit below 0.1 mm"
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "check": "Connecting rod big end side clearance",
+      "target": {
+        "range": [
+          "0.07",
+          "0.33"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.60",
+        "unit": "mm"
+      },
+      "action": "Feeler gauge between the rod and the crank web. Over the limit: the crank needs rebuilding. The manual services the crank and rods as one assembly, not the rods on their own.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.113"
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "check": "Connecting rod big end radial clearance",
+      "target": {
+        "range": [
+          "0.004",
+          "0.012"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.05",
+        "unit": "mm"
+      },
+      "action": "Dial indicator on the rod, pushing it up and down square to the crank. Over the limit: crank rebuild, as for {M2}.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.113"
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "check": "Connecting rod small end inside diameter",
+      "target": {
+        "range": [
+          "15.016",
+          "15.034"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "15.07",
+        "unit": "mm"
+      },
+      "status": "confirm",
+      "confirm": "The manual prints only one row for this, with no 360 marking. Those figures suit the CB250's 15 mm piston pin, but the CB360 pin is 16 mm ({M20}). Find the CB360 small end figures, or measure the pin to rod fit against the pin's own figures, before you judge a rod.",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.113",
+          "says": "I.D. of connecting rod small end 15.016 to 15.034, limit 15.07, no [ ] 360 marking"
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "check": "Shift fork finger thickness, forks A and B",
+      "target": {
+        "range": [
+          "5.93",
+          "6.00"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "5.5",
+        "unit": "mm"
+      },
+      "action": "Under the limit: replace the fork.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "check": "Shift fork guide shaft outside diameter",
+      "target": {
+        "range": [
+          "12.957",
+          "12.984"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "12.9",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "check": "Shift fork A inside diameter",
+      "target": {
+        "range": [
+          "13.000",
+          "13.018"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "text": "Printed as 12.95 mm, which is smaller than new"
+      },
+      "status": "confirm",
+      "confirm": "The manual prints the service limit as 12.95 mm, smaller than the new size. A bore grows as it wears, so the limit is almost certainly a misprint. Find the right limit before you reject or keep a fork on this check.",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.113",
+          "says": "13.000 to 13.018, service limit 12.95"
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "check": "Shift drum outside diameter",
+      "target": {
+        "range": [
+          "39.950",
+          "39.975"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "39.9",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.113"
+        }
+      ]
+    },
+    {
+      "id": "M9",
+      "check": "Shift fork B inside diameter",
+      "target": {
+        "range": [
+          "40.000",
+          "40.025"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "40.075",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.113"
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "check": "Shift fork to drum groove clearance, forks A and B",
+      "target": {
+        "range": [
+          "0.05",
+          "0.22"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.3",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.113"
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "check": "Kick starter pinion to spindle clearance",
+      "target": {
+        "range": [
+          "0.04",
+          "0.082"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.1",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.113"
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "check": "Oil pump outer rotor to pump body clearance",
+      "target": {
+        "range": [
+          "0.15",
+          "0.21"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.35",
+        "unit": "mm"
+      },
+      "action": "Over the limit: replace the pump.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "check": "Oil pump outer rotor radial clearance",
+      "target": {
+        "range": [
+          "0.02",
+          "0.08"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.1",
+        "unit": "mm"
+      },
+      "action": "Over the limit: replace the pump.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "check": "Clutch friction disc thickness",
+      "target": {
+        "range": [
+          "2.62",
+          "2.78"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "2.3",
+        "unit": "mm"
+      },
+      "action": "Under the limit: replace the discs as a set.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "2.62 to 2.78, limit 2.3 (the inch figure beside the limit is misprinted)"
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "check": "Clutch plate warp",
+      "target": {
+        "text": "0.1 mm"
+      },
+      "limit": {
+        "text": "0.2 mm"
+      },
+      "action": "Lay each plate on a flat surface and check under it with a feeler gauge.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "check": "Clutch spring free length",
+      "target": {
+        "value": "31.25",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "29.7",
+        "unit": "mm"
+      },
+      "action": "Under the limit: replace the springs as a set. The manual also gives a load of 21.8 to 23.2 kg at 25 mm.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M17",
+      "check": "Cylinder bore",
+      "target": {
+        "range": [
+          "67.01",
+          "67.02"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "67.1",
+        "unit": "mm"
+      },
+      "action": "Measure across and along the piston pin line, at the top, middle and bottom of the bore. Over the limit: rebore to the next oversize. The manual lists four: 67.26 to 67.27, 67.51 to 67.52, 67.76 to 67.77, and 68.01 to 68.02 mm.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "360: 67.01 to 67.02, limit 67.1"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.41",
+          "says": "Bore in X and Y at the top, middle and bottom; four oversizes"
+        }
+      ]
+    },
+    {
+      "id": "M18",
+      "check": "Piston outside diameter at the skirt",
+      "target": {
+        "range": [
+          "66.97",
+          "66.99"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "66.85",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "360 figures, in [ ]"
+        }
+      ]
+    },
+    {
+      "id": "M19",
+      "check": "Piston pin hole inside diameter",
+      "target": {
+        "range": [
+          "16.002",
+          "16.008"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "16.05",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "360 figures, in [ ]"
+        }
+      ]
+    },
+    {
+      "id": "M20",
+      "check": "Piston pin outside diameter",
+      "target": {
+        "range": [
+          "15.994",
+          "16.00"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "15.9",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "360 figures, in [ ]"
+        }
+      ]
+    },
+    {
+      "id": "M21",
+      "check": "Top ring to groove clearance",
+      "target": {
+        "range": [
+          "0.02",
+          "0.06"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.15",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M22",
+      "check": "Second ring to groove clearance",
+      "target": {
+        "range": [
+          "0.02",
+          "0.04"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.15",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "360 figures, in [ ]"
+        }
+      ]
+    },
+    {
+      "id": "M23",
+      "check": "Oil ring to groove clearance",
+      "target": {
+        "range": [
+          "0.010",
+          "0.045"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.15",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M24",
+      "check": "Top ring end gap",
+      "target": {
+        "range": [
+          "0.2",
+          "0.4"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.8",
+        "unit": "mm"
+      },
+      "action": "Push the ring square into the bore with the piston and measure the gap with a feeler gauge.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "360 figures, in [ ]"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.41",
+          "says": "Install the ring squarely in the cylinder to check the gap"
+        }
+      ]
+    },
+    {
+      "id": "M25",
+      "check": "Second ring end gap",
+      "target": {
+        "range": [
+          "0.15",
+          "0.35"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.75",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M26",
+      "check": "Oil ring end gap",
+      "target": {
+        "range": [
+          "0.2",
+          "0.4"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.8",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M27",
+      "check": "Intake valve stem outside diameter",
+      "target": {
+        "range": [
+          "6.975",
+          "6.990"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "6.93",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M28",
+      "check": "Exhaust valve stem outside diameter",
+      "target": {
+        "range": [
+          "6.955",
+          "6.970"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "6.93",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M29",
+      "check": "Intake valve stem to guide clearance",
+      "target": {
+        "range": [
+          "0.01",
+          "0.035"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "text": "Misprinted in the manual"
+      },
+      "status": "confirm",
+      "confirm": "The manual's limit for this row repeats the stem diameter limit (6.93 mm), so it's a misprint. Find the real intake guide clearance limit. Until then, treat anything past the new range as worn.",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "IN 0.01 to 0.035, service limit printed as 6.93"
+        }
+      ]
+    },
+    {
+      "id": "M30",
+      "check": "Exhaust valve stem to guide clearance",
+      "target": {
+        "range": [
+          "0.03",
+          "0.05"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.09",
+        "unit": "mm"
+      },
+      "action": "Over the limit: new guides, fitted and reamed by a machine shop with the Honda driver and reamer, or theirs.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M31",
+      "check": "Valve seat contact width",
+      "target": {
+        "range": [
+          "1.0",
+          "1.3"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "2.0",
+        "unit": "mm"
+      },
+      "action": "Check with marking compound on the seat. Uneven or too wide: lap, or have the seat cut.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.41",
+          "says": "Check contact width with red lead; lap; recondition with a seat grinder if needed"
+        }
+      ]
+    },
+    {
+      "id": "M32",
+      "check": "Inner valve spring free length",
+      "target": {
+        "value": "39.8",
+        "unit": "mm"
+      },
+      "limit": {
+        "text": "Printed as 39.3 mm (1.5709 in), but those two don't agree"
+      },
+      "status": "confirm",
+      "confirm": "The limit is printed as 39.3 mm with 1.5709 in beside it, which is 39.9 mm, longer than a new spring. One of the two is wrong. Find the right limit; until then, replace any inner spring shorter than new by more than a small amount, and replace springs in sets.",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "Inner 39.8 (1.5669), limit 39.3 (1.5709)"
+        }
+      ]
+    },
+    {
+      "id": "M33",
+      "check": "Outer valve spring free length",
+      "target": {
+        "value": "49.0",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "47.8",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M34",
+      "check": "Inner valve spring load at 31 mm",
+      "target": {
+        "text": "30.5 to 35.1 kg"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "30.5 to 35.1 kg at 31 mm (67.24 to 77.38 lbs at 1.2205 in)"
+        }
+      ]
+    },
+    {
+      "id": "M35",
+      "check": "Outer valve spring load at 31 mm",
+      "target": {
+        "text": "62.6 to 72.0 kg"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "62.6 to 72.0 kg at 31 mm (138.01 to 158.73 lbs at 1.2205 in)"
+        }
+      ]
+    },
+    {
+      "id": "M36",
+      "check": "Cylinder head warp at the gasket face",
+      "target": {
+        "text": "No new figure printed"
+      },
+      "limit": {
+        "value": "0.3",
+        "unit": "mm"
+      },
+      "action": "Straightedge and feeler gauge across the gasket face in several directions.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M37",
+      "check": "Rocker arm to rocker arm shaft clearance",
+      "target": {
+        "range": [
+          "0.016",
+          "0.061"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.1",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112"
+        }
+      ]
+    },
+    {
+      "id": "M38",
+      "check": "Intake cam lobe height",
+      "target": {
+        "value": "40.314",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "40.1",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "Cam lift IN 40.314, limit 40.1"
+        }
+      ]
+    },
+    {
+      "id": "M39",
+      "check": "Exhaust cam lobe height",
+      "target": {
+        "value": "40.339",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "40.1",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "Cam lift EX 40.339, limit 40.1"
+        }
+      ]
+    },
+    {
+      "id": "M40",
+      "check": "Camshaft side clearance in the head",
+      "target": {
+        "range": [
+          "0.07",
+          "0.3"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "text": "Adjust whenever it's outside the range"
+      },
+      "action": "Set the cam in the head and measure. Adjust with a thrust washer at the right end only: A is 1.0 mm (90483-369-000), B is 1.1 mm (90484-369-000).",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.43",
+          "says": "Adjust with thrust washers in the right side clearance only, not the left"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.112",
+          "says": "0.07 to 0.3; service limit: above and below standards"
+        }
+      ]
+    },
+    {
+      "id": "M41",
+      "check": "Cam chain tensioner slipper thickness, at the center",
+      "target": {
+        "value": "4.0",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "3.0",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.113"
+        }
+      ]
+    },
+    {
+      "id": "M42",
+      "check": "Cam chain guide thickness, at the center",
+      "target": {
+        "range": [
+          "6.1",
+          "6.3"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "5.0",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.113"
+        }
+      ]
+    },
+    {
+      "id": "M43",
+      "check": "Tensioner slipper length and curve",
+      "target": {
+        "text": "Inside the outline in the supplement's Fig. 6, which is marked 243.0 mm and 248.0 mm long"
+      },
+      "action": "Lay the slipper on the supplement's full-size drawing. If it's out, bend it carefully, keeping a smooth, even curve with no sharp bends.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-tensioner-supplement",
+          "at": "p.4"
+        }
+      ]
+    },
+    {
+      "id": "M44",
+      "check": "Tensioner slipper top against the top face of the cylinder head, upper holder off",
+      "target": {
+        "text": "With the push bar released: 8 to 15 mm above the head. With the push bar held back: below the head's top face."
+      },
+      "action": "With the push bar released, more than 18 mm above the head means the slipper is caught behind the lower damper, and below the head face means it has dropped in front of the lower damper. Either way, take it out and fit it again.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-tensioner-supplement",
+          "at": "p.6",
+          "says": "Distance between the head and the top of the installed slipper is 8 to 15 mm when seated in the lower damper; greater than 18 mm: caught behind the lower damper; slipper below the surface of the head: fell in front of the lower damper"
+        },
+        {
+          "id": "honda-tensioner-supplement",
+          "at": "p.7",
+          "says": "With the push bar fully retracted, the upper edge of the slipper should be below the upper surface of the head"
+        }
+      ]
+    },
+    {
+      "id": "M45",
+      "check": "Tensioner push bar, bottom of the bar to the mouth of its access hole",
+      "target": {
+        "range": [
+          "13.0",
+          "13.6"
+        ],
+        "unit": "mm"
+      },
+      "action": "Measure after the chain is adjusted. Out of range: the chain is worn, the lower damper is missing, or the slipper is in wrong. Fix it before you go on.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-tensioner-supplement",
+          "at": "p.8",
+          "says": "13.0 to 13.6 mm for all engines after CB360T 2002566"
+        }
+      ]
+    },
+    {
+      "id": "M46",
+      "check": "Intake valve clearance, engine cold",
+      "target": {
+        "value": "0.05",
+        "unit": "mm"
+      },
+      "action": "The manual also prints it as .002 in.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.17"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.119"
+        },
+        {
+          "id": "common-motor-help",
+          "at": "What is the valve adjustment / tappet clearance specs for the Honda CB360 / CL360 / CJ360?"
+        }
+      ]
+    },
+    {
+      "id": "M47",
+      "check": "Exhaust valve clearance, engine cold",
+      "target": {
+        "value": "0.08",
+        "unit": "mm"
+      },
+      "action": "The manual also prints it as .003 in.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.17"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.119"
+        },
+        {
+          "id": "common-motor-help",
+          "at": "What is the valve adjustment / tappet clearance specs for the Honda CB360 / CL360 / CJ360?"
+        }
+      ]
+    },
+    {
+      "id": "M48",
+      "check": "Contact breaker point gap, both sets",
+      "target": {
+        "range": [
+          "0.3",
+          "0.4"
+        ],
+        "unit": "mm"
+      },
+      "action": "Both gaps must still be in this range after timing is set. If timing the right side pushes its gap out, change both gaps by the same amount and retime the left with the base plate.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "pp.18-19"
+        }
+      ]
+    },
+    {
+      "id": "M49",
+      "check": "Spark plug gap",
+      "target": {
+        "range": [
+          "0.7",
+          "0.8"
+        ],
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.102"
+        },
+        {
+          "id": "common-motor-help",
+          "at": "What is the spark plug gap for the CB360 / CL360 / CJ360?"
+        }
+      ]
+    },
+    {
+      "id": "M50",
+      "check": "Carburetor float height",
+      "target": {
+        "value": "18.5",
+        "unit": "mm"
+      },
+      "action": "Carburetor held with its main bore vertical, so the float arm tang just closes the float valve without pushing in its spring-loaded plunger. Measure from the carburetor body to the far edge of the float. Adjust by bending the tang.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.67"
+        },
+        {
+          "id": "common-motor-help",
+          "at": "What is the carburetor float height for my Honda CB360 / CL360 / CJ360?",
+          "says": "18.5 mm factory; 16.5 to 18.5 mm recommended"
+        }
+      ]
+    },
+    {
+      "id": "M51",
+      "check": "Carburetor vacuum at idle, each side",
+      "target": {
+        "text": "16 to 24 cmHg, with no more than 2.0 cmHg between the two"
+      },
+      "action": "Below 15 cmHg: check ignition timing, valve clearance, plug gap and compression before you go on.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "pp.20-21"
+        }
+      ]
+    },
+    {
+      "id": "M52",
+      "check": "Idle speed",
+      "target": {
+        "text": "1,200 rpm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.20"
+        },
+        {
+          "id": "honda-shop-manual",
+          "at": "p.119"
+        }
+      ]
+    },
+    {
+      "id": "M53",
+      "check": "Compression, each cylinder",
+      "target": {
+        "text": "12 kg/cm² (171 psi)"
+      },
+      "limit": {
+        "text": "Below 10.5 kg/cm² (149 psi) is low"
+      },
+      "action": "Engine warm, plug out, throttle and choke fully open, kick it over quickly several times. Low: check valve clearance first, then the valves, rings and gaskets. Well above the standard on a used engine means carbon.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.30"
+        }
+      ]
+    },
+    {
+      "id": "M54",
+      "check": "Engine oil, filling after the case was split",
+      "target": {
+        "text": "About 2.0 liters (1.5 liters at a normal oil change)"
+      },
+      "action": "Check on the dipstick with the engine upright and level, and with the dipstick resting in the hole, not screwed in. Keep it between the marks.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "pp.23-24"
+        },
+        {
+          "id": "common-motor-help",
+          "at": "How much engine oil do I need for my CB360 / CL360 / CJ360?"
+        }
+      ]
+    },
+    {
+      "id": "M55",
+      "check": "Spark advance",
+      "target": {
+        "text": "Starts at 1,800 rpm and is full at 3,400 rpm, crankshaft speed"
+      },
+      "action": "With a strobe light, the index mark should line up with the full advance marks by 3,400 rpm.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.18",
+          "says": "Start of advance 1,800 rpm, full advance 3,400 rpm (at crankshaft)"
+        }
+      ]
+    },
+    {
+      "id": "M56",
+      "check": "Clutch lever free play",
+      "target": {
+        "range": [
+          "10",
+          "20"
+        ],
+        "unit": "mm"
+      },
+      "action": "At the lever tip. Set the adjuster at the clutch cover first, then the cable.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "honda-shop-manual",
+          "at": "p.22"
+        }
+      ]
+    },
+    {
+      "id": "M57",
+      "check": "Bearing shell oil clearances",
+      "status": "not-checked",
+      "reason": "The manual lists no bearing shells for the crank or rods. The crank turns on two ball and two needle bearings, and the crank and rods are serviced as one assembly. {M2} and {M3} are the checks. {src:honda-shop-manual|p.7}"
+    }
+  ],
+  "sealant": [
+    {
+      "id": "S1",
+      "location": "Crankcase joint, on the lower case half",
+      "product": "Honda Bond 4, or Three Bond or Permatex MotoSeal",
+      "how": "Take every trace of the old sealer off both halves first. Then a thin, even coat on the lower case face only, and close the case promptly. Keep it out of the bearing bores and off the crank, mainshaft and countershaft bearings, and don't let any drip inside. {src:honda-shop-manual|p.56} {src:common-motor-honda-bond}"
+    },
+    {
+      "id": "S2",
+      "location": "Cylinder head cover to head (there is no gasket)",
+      "product": "Honda Bond 4, or Three Bond or Permatex MotoSeal. Not RTV silicone.",
+      "how": "Take all the old sealer off first. Thin, even coat on the cover face, fit the cover promptly, and don't let any drip onto the cam or rockers. {src:honda-shop-manual|p.44} {src:common-motor-honda-bond} {src:common-motor-tensioner}"
+    },
+    {
+      "id": "S3",
+      "location": "Around the oil passages at the cylinder base gasket (the two rear outer stud holes)",
+      "product": "Honda Bond 4",
+      "how": "Thin coat around the two oil passage holes only, on top of the gasket, with the stud O-rings in place. Common Motor lists this use; the factory manual doesn't mention it. {confirm:whether to seal around the base gasket oil passages} {src:common-motor-honda-bond}"
+    },
+    {
+      "id": "S4",
+      "location": "Outer edge of oil seals going into the case",
+      "product": "Honda Bond 4",
+      "how": "A thin film on the outer edge only, never on the lip. Common Motor lists this use; the factory manual doesn't. {confirm:whether to seal the oil seal outer edges} {src:common-motor-honda-bond}"
+    }
+  ]
+}

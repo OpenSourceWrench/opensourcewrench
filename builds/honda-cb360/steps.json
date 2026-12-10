@@ -1,0 +1,1305 @@
+{
+  "steps": [
+    {
+      "id": "A1",
+      "title": "Identify the engine",
+      "goal": "You know exactly which CB360 engine you have, because the engine number decides which parts and values fit.",
+      "parts": [
+        "{P1}"
+      ],
+      "tools": [
+        "Flashlight",
+        "Notebook"
+      ],
+      "procedure": [
+        "Read the engine number stamped on the crankcase and write it down. Parts suppliers ask for it.",
+        "This guide is for a CB360T engine numbered CB360E-2222613 or later. CB360T engine numbers start at 2000001. {src:honda-tensioner-supplement|p.8}",
+        "Check your number against the three changes this guide depends on. The late rocker arm shafts, with sealing washers, came in at CB360E-2031164. {src:honda-shop-manual|p.134} The push bar setting in {M45} is for every engine after CB360E-2002566. {src:honda-tensioner-supplement|p.8} The new oil sump filter, {P12}, came in at CB360E-2222613. {src:honda-bulletin-360-5}",
+        "If your number is lower, read Look out for: Other CB360 engines before you go on, and use the factory manual's values for the parts that differ.",
+        "Don't trust recall stamps to tell you which cam chain tensioner parts are inside. Common Motor says the only sure way is to look under the head cover. {src:common-motor-tensioner}"
+      ],
+      "checks": [
+        "You have the engine number, and it's CB360E-2222613 or later, or you know which notes apply instead."
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Strip, clean, and look over every part",
+      "goal": "Every part is apart, clean, and looked at before anything is measured.",
+      "parts": [
+        "{P1}"
+      ],
+      "tools": [
+        "Rotor puller, Honda 07933-2160000 (to take the AC generator rotor off)",
+        "16 mm lock nut wrench, Honda 07916-2830000 (to take the oil filter rotor nut off)",
+        "Valve spring compressor, Honda 07957-3290000",
+        "Snap ring pliers",
+        "Plastic scraper",
+        "Parts cleaner and compressed air",
+        "Labeled bags and trays"
+      ],
+      "procedure": [
+        "If the engine is still together, take it apart by the factory manual's engine section. {src:honda-shop-manual|pp.37-62}",
+        "Lay the parts out in order as they come off, in labeled bags or trays. This matters most for the gearbox shafts: you'll build each one back up in the same order.",
+        "Keep the pistons, valves, springs, rocker arms, and shafts marked left or right, and intake or exhaust, so each goes back where it came from.",
+        "Get every trace of old sealer off both crankcase halves and the head cover. Use a plastic scraper and solvent, and don't scratch the faces. {src:honda-shop-manual|p.38} {src:honda-shop-manual|p.54}",
+        "Clean every part and blow out every oil passage. Clean the sludge out of the oil filter rotor and the sump filter screen. {src:honda-shop-manual|p.52}",
+        "Look at the case faces for scores and scratches. Look at every gear, dog, and bearing for chips, pitting, and roughness. {src:honda-shop-manual|p.55}",
+        "Look at the camshaft journals and the center cam bearing in the head. Common Motor calls the center cam bearing one of the few weak points of this engine. {src:common-motor-help|Honda CB360 / CL360 Center Cam Bearing Journal Failure Explained}",
+        "Look at the upper tensioner holder for wear from the chain rubbing its upper edge. If it's worn, the tensioner supplement says to replace the holder, cam chain, push bar, and push bar springs as well as the slipper. {src:honda-tensioner-supplement|p.4}",
+        "If the old slipper is badly worn, the oil has carried bits of it round the engine. Clean the sump filter and the oil filter rotor with extra care. {src:honda-tensioner-supplement|p.3}"
+      ],
+      "checks": [
+        "Every part is clean, the case and head cover faces are free of old sealer, and nothing is cracked or chipped."
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Measure the crank, gearbox, oil pump, and clutch",
+      "goal": "You know which bottom end parts are in limits before you order anything.",
+      "requires": [
+        "A2"
+      ],
+      "parts": [],
+      "tools": [
+        "V-blocks",
+        "Dial indicator",
+        "Micrometers",
+        "Small-hole gauges",
+        "Feeler gauges",
+        "Vernier caliper",
+        "Surface plate or a flat sheet of glass"
+      ],
+      "procedure": [
+        "Set the crank in V-blocks at its outer journals and check runout {M1}. The manual's Fig. 4-101 shows where to measure. {src:honda-shop-manual|p.62}",
+        "Check the rod big end side clearance {M2} and radial clearance {M3}. Turn each crank bearing and feel for roughness and looseness. {src:honda-shop-manual|p.62}",
+        "For the rod small ends, read {M4} first: the manual's figure doesn't suit this engine's pin.",
+        "The crank is built up from pieces, and the manual services it and the rods as one assembly. If it fails any check, send it to a shop that rebuilds built-up cranks. On late engines the center crank and its center bearings are matched by a marking, A to E, for a radial clearance of 12 to 20 microns; tell the shop. {src:honda-shop-manual|p.133}",
+        "Measure the shift forks: finger thickness {M5}, fork A bore {M7}, and fork B bore {M9}. Measure the fork guide shaft {M6}, the shift drum {M8}, and each fork's clearance in its drum groove {M10}. {src:honda-shop-manual|p.58}",
+        "Check the kick starter pinion's clearance on its spindle {M11}. {src:honda-shop-manual|p.55}",
+        "Measure the oil pump: outer rotor to body {M12}, and outer rotor radial clearance {M13}. The manual says not to take the pump apart unless you need to. {src:honda-shop-manual|p.51}",
+        "Measure the clutch friction discs {M14}, the plates for warp {M15}, and the springs {M16}. {src:honda-shop-manual|p.49}"
+      ],
+      "measurements": {
+        "ids": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8",
+          "M9",
+          "M10",
+          "M11",
+          "M12",
+          "M13",
+          "M14",
+          "M15",
+          "M16",
+          "M57"
+        ]
+      },
+      "checks": [
+        "Every bottom end part is within its limit, or on your list to replace."
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Measure the top end",
+      "goal": "You know whether the bores, pistons, valves, and cam are usable, and what size pistons to buy.",
+      "requires": [
+        "A2"
+      ],
+      "parts": [
+        "{P5}",
+        "{P8}"
+      ],
+      "tools": [
+        "Bore gauge",
+        "Micrometers",
+        "Feeler gauges",
+        "Straightedge",
+        "Marking compound",
+        "Spring tester, or a machine shop with one"
+      ],
+      "procedure": [
+        "Measure each bore across and along the pin line, at the top, middle, and bottom {M17}. {src:honda-shop-manual|p.41}",
+        "If a bore is past its limit, have both rebored to the next oversize and buy pistons and rings {P8} to suit. Use rings of the same brand as a set. {src:honda-shop-manual|p.41} {src:honda-shop-manual|p.42}",
+        "Measure the pistons at the skirt {M18}, the pin bores {M19}, and the pins {M20}.",
+        "With the new rings: push each one square into its bore with a piston and measure the end gap ({M24}, {M25}, {M26}). Then fit each ring into its groove and check the side clearance ({M21}, {M22}, {M23}). {src:honda-shop-manual|p.41}",
+        "Measure the valve stems ({M27}, {M28}) and their clearance in the guides ({M29}, {M30}). New guides are a machine shop job: Honda's tools are the guide driver 07942-6110000 and the reamer 07984-5900000. {src:honda-shop-manual|p.41}",
+        "Check each valve seat's contact width with marking compound {M31}. If it's uneven, lap the valve. If that doesn't fix it, have the seat cut. {src:honda-shop-manual|p.41}",
+        "Measure the valve springs: free length ({M32}, {M33}) and load ({M34}, {M35}).",
+        "Check the head's gasket face for warp {M36}.",
+        "Check each rocker arm on its shaft {M37}, and the cam lobes ({M38}, {M39}). {src:honda-shop-manual|p.40}",
+        "Measure the old slipper {M41} and chain guide {M42} if you're keeping them. Lay the new slipper {P5} on the supplement's full-size drawing and check its length and curve {M43}. {src:honda-tensioner-supplement|p.4}"
+      ],
+      "measurements": {
+        "ids": [
+          "M17",
+          "M18",
+          "M19",
+          "M20",
+          "M21",
+          "M22",
+          "M23",
+          "M24",
+          "M25",
+          "M26",
+          "M27",
+          "M28",
+          "M29",
+          "M30",
+          "M31",
+          "M32",
+          "M33",
+          "M34",
+          "M35",
+          "M36",
+          "M37",
+          "M38",
+          "M39",
+          "M41",
+          "M42",
+          "M43"
+        ]
+      },
+      "checks": [
+        "Every top end part is within its limit, or on your list to replace or machine.",
+        "Pistons and rings match the bore size."
+      ]
+    },
+    {
+      "id": "B1",
+      "title": "Crank and cam chain into the upper case",
+      "requires": [
+        "A3"
+      ],
+      "parts": [
+        "{P4}",
+        "The crank, and the cam chain tensioner arm with its lower damper"
+      ],
+      "tools": [
+        "Wooden blocks to set the case on",
+        "Engine oil"
+      ],
+      "procedure": [
+        "Set the upper case upside down on wooden blocks, so the cylinder studs don't carry the weight.",
+        "Loop the cam chain {P4} over the cam chain sprocket in the middle of the crank. It must go on now: it can't once the crank is in. {src:honda-shop-manual|p.62}",
+        "Oil every bearing and turning surface on the crank. {src:honda-shop-manual|p.62}",
+        "Lower the crank in, with the cam chain fed up through its opening in the case. Handle the crank carefully. {src:honda-shop-manual|p.62}",
+        "Each crank bearing has a dowel that must sit in its hole in the case. Turn each bearing until its dowel drops in. {src:honda-shop-manual|p.62}",
+        "Fit the cam chain tensioner arm. It came out just before the crank, so it goes back now. {src:honda-shop-manual|p.61}",
+        "Check the lower damper is on the end of the tensioner arm. The slipper sits in it later. {src:honda-tensioner-supplement|p.1}"
+      ],
+      "checks": [
+        "Every crank bearing dowel is in its hole.",
+        "The crank turns freely by hand.",
+        "The cam chain is on its sprocket and comes up through the case."
+      ],
+      "gotchas": [
+        "The cam chain should be endless. Honda says no master links on this engine. {src:honda-tensioner-supplement|p.4}"
+      ],
+      "assets": [
+        "crank-bearings"
+      ]
+    },
+    {
+      "id": "B2",
+      "title": "Shift drum and forks",
+      "requires": [
+        "A3"
+      ],
+      "parts": [
+        "Shift drum, shift fork B, two shift forks A, and the fork guide shaft",
+        "#10 steel ball, neutral stopper spring, shift drum guide screw, and 12 mm lock washer",
+        "Guide pin and guide pin clip"
+      ],
+      "tools": [
+        "Screwdriver",
+        "Pliers to bend the lock washer tab"
+      ],
+      "procedure": [
+        "Fit the shift drum into the upper case and through shift fork B, set as the manual's Fig. 4-89 shows. {src:honda-shop-manual|p.58}",
+        "Turn the drum to neutral. Fit the #10 steel ball and the neutral stopper spring, then the shift drum guide screw with its 12 mm lock washer. Tighten the screw ({T19}) and bend a tab of the lock washer against it. {src:honda-shop-manual|p.58}",
+        "With the drum still in neutral, push the guide pin in and fit its clip the way round shown in the manual's Fig. 4-91. You can tell the drum is in neutral from the neutral switch contact. {src:honda-shop-manual|p.59}",
+        "Fit the two shift forks A. They're the same part. Slide the fork guide shaft through them. {src:honda-shop-manual|p.59}",
+        "The shift drum stopper goes on once the case is closed, in {B5}."
+      ],
+      "torque": {
+        "ids": [
+          "T19"
+        ]
+      },
+      "checks": [
+        "The drum turns through its positions with the forks following.",
+        "The lock washer tab is bent against the guide screw."
+      ]
+    },
+    {
+      "id": "B3",
+      "title": "Gearbox shafts",
+      "requires": [
+        "B1",
+        "B2"
+      ],
+      "parts": [
+        "Mainshaft and countershaft with their gears, thrust washers, snap rings, bearings, set rings, dowel pins, and oil seals"
+      ],
+      "tools": [
+        "Snap ring pliers",
+        "Engine oil"
+      ],
+      "procedure": [
+        "Build up the mainshaft and the countershaft, gear by gear, in the order they came off and as the manual's Fig. 4-93 shows. Replace any snap ring that's bent or stretched. {src:honda-shop-manual|p.59}",
+        "Oil every turning and sliding surface as it goes together. {src:honda-shop-manual|p.59}",
+        "Lay in the mainshaft. Check its bearing set ring and dowel pin are there, and turn the 20 mm needle bearing until the dowel pin drops into its hole in the case. {src:honda-shop-manual|p.60}",
+        "Lay in the countershaft the same way: set ring and dowel pin in place. Fit the lug on its oil seal into its hole in the upper case. {src:honda-shop-manual|p.60}",
+        "With the gearbox in neutral, check the gear backlash and that the gear dogs meet properly. {src:honda-shop-manual|p.60}",
+        "Oil the gearbox and the crank."
+      ],
+      "checks": [
+        "Both shafts sit flat with their set rings and dowel pins in place.",
+        "Both shafts turn freely in neutral."
+      ]
+    },
+    {
+      "id": "B4",
+      "title": "Lower case: tensioner push bar, oil separators, and kick starter",
+      "parts": [
+        "Lower case",
+        "Cam chain tensioner push bar, inner and outer springs, set bolt, and lock nut",
+        "Oil separators and setting bar",
+        "Kick starter spindle with its pinion, ratchet, springs, thrust washers, ratchet guide plate, and 12 mm snap ring"
+      ],
+      "tools": [
+        "Snap ring pliers",
+        "Wrenches"
+      ],
+      "procedure": [
+        "Fit the tensioner push bar and its inner and outer springs into the lower case. Push the bar in against the springs and hold it there. See {diagram:cam-chain-parts}.",
+        "With the bar pushed in, turn it so its mark faces the way the manual's Fig. 4-78 shows, and tighten the set bolt against it. The set bolt must bear on the flat of the push bar. Fit the lock nut. {src:honda-shop-manual|p.55} {src:honda-tensioner-supplement|p.2}",
+        "This holds the tensioner back so the slipper can go in later. You'll let it go in {D6}. {src:honda-shop-manual|p.55}",
+        "Fit the oil separators and their setting bar. {src:honda-shop-manual|p.55}",
+        "Build the kick starter onto its spindle in the numbered order of the manual's Fig. 4-79, and fit it into the lower case. Fit the ratchet so the spindle sits as Fig. 4-80 shows. {src:honda-shop-manual|p.55} {src:honda-shop-manual|p.56}",
+        "Check that the kick starter works. {src:honda-shop-manual|p.56}"
+      ],
+      "checks": [
+        "The push bar is held in by its set bolt.",
+        "The kick starter ratchet works."
+      ]
+    },
+    {
+      "id": "B5",
+      "title": "Close the crankcase",
+      "requires": [
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "parts": [
+        "{P3}",
+        "Gearshift spindle with its return spring",
+        "Shift drum stopper and spring",
+        "Two starter motor cable dampers"
+      ],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Check that every crank bearing dowel, shaft dowel pin, set ring, and oil seal lug is still in place.",
+        "Fit the gearshift spindle and its return spring, as they came out. {src:honda-shop-manual|p.54}",
+        "Coat the lower case face with sealer {S1}: thin and even. Don't let any drip onto the crank, mainshaft, or countershaft bearings, or inside the case. {src:honda-shop-manual|p.56}",
+        "Lower the case half on so that the gearshift arm lands at the shift drum stopper position. Moving the shift spindle's change arm helps the case go on without binding. {src:honda-shop-manual|p.54} {src:honda-shop-manual|p.56}",
+        "Fit the case bolts by length, as in the manual's Fig. 4-83: 8 x 150, 8 x 115, 8 x 97, 6 x 55, 6 x 100, 8 x 50, 6 x 35, and 6 x 145 mm. The two starter motor cable dampers go under two of them, as the figure shows. {src:honda-shop-manual|p.56}",
+        "Fit the upper crankcase bolt, the one that goes in from the cylinder side. {src:honda-shop-manual|p.53}",
+        "Tighten the 8 mm bolts to {T2} and the 6 mm bolts to {T1}. The manual gives no tightening order. This guide's choice is to bring them all down evenly, from the middle outward, in two passes. {confirm:a factory tightening order for the case bolts}",
+        "Fit the shift drum stopper and its spring, and check that the stopper moves freely. {src:honda-shop-manual|p.60}"
+      ],
+      "torque": {
+        "ids": [
+          "T1",
+          "T2",
+          "T19"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S1"
+        ]
+      },
+      "checks": [
+        "The crank turns freely.",
+        "Turning the mainshaft while you shift, the gearbox goes through every gear and back to neutral.",
+        "No sealer has squeezed into the case."
+      ],
+      "ifItFails": "If the crank or shafts bind, take the lower case off straight away, before the sealer sets, and find out why. A dowel out of its hole is the usual cause."
+    },
+    {
+      "id": "B6",
+      "title": "Oil pump and sump filter",
+      "requires": [
+        "B5"
+      ],
+      "parts": [
+        "{P12}",
+        "{P13}",
+        "Oil pump",
+        "Oil pump idle gear and shaft"
+      ],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Fit the oil pump with its two O-rings {P13}. {src:honda-shop-manual|p.52}",
+        "Fit the new oil sump filter {P12} with its O-ring. The manual calls it the oil filter screen. Don't leave the O-ring out: it's where air would get into the pump. {src:honda-shop-manual|p.53} {src:honda-bulletin-360-5}",
+        "Fit the oil pump idle gear on its shaft. {src:honda-shop-manual|p.50}",
+        "Tighten the pump and filter bolts ({T19})."
+      ],
+      "torque": {
+        "ids": [
+          "T19"
+        ]
+      },
+      "checks": [
+        "Both pump O-rings and the sump filter O-ring are in place.",
+        "The idle gear meshes and turns."
+      ]
+    },
+    {
+      "id": "B7",
+      "title": "Starter motor, starting clutch, and AC generator rotor",
+      "requires": [
+        "B5"
+      ],
+      "parts": [
+        "{P13}",
+        "Starter motor",
+        "Starting sprocket, starting chain, starting motor sprocket, and starting sprocket setting plate",
+        "AC generator rotor with the starting clutch",
+        "Woodruff key"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Rotor holder or strap wrench"
+      ],
+      "procedure": [
+        "Oil the starter motor's O-ring {P13} lightly and fit the motor into the crankcase. Connect its cable. {src:honda-shop-manual|p.47}",
+        "Fit the starting sprocket, the starting chain, and the starting motor sprocket together, then the starting sprocket setting plate ({T19}). {src:honda-shop-manual|p.46}",
+        "Check the starting clutch: the rollers and their springs must move freely, and the rollers, roller caps, and clutch outer must have no damage or abnormal wear. {src:honda-shop-manual|p.46} {src:honda-shop-manual|p.47}",
+        "Check the woodruff key is in the crank. Line up the rotor's keyway with it and push the rotor on, turning it as it goes. {src:honda-shop-manual|p.47}",
+        "Hold the rotor so the crank can't turn, and tighten the rotor bolt to {T5}. The manual doesn't name a holding tool. {src:honda-shop-manual|p.47}"
+      ],
+      "torque": {
+        "ids": [
+          "T5",
+          "T19"
+        ]
+      },
+      "checks": [
+        "The rotor is fully home on its key.",
+        "The starter motor cable is connected."
+      ]
+    },
+    {
+      "id": "B8",
+      "title": "Left crankcase cover and stator",
+      "requires": [
+        "B7"
+      ],
+      "parts": [
+        "{P2}",
+        "Left crankcase cover",
+        "Stator"
+      ],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Fit the stator into the left crankcase cover with its three bolts ({T19}). {src:honda-shop-manual|p.45}",
+        "Fit a new left crankcase cover gasket {P2} and the cover, with the stator leads routed as they came out. Tighten the cover's 6 mm bolts to {T4}. The manual gives no order, so work evenly around the cover.",
+        "Leave the small generator cover off. You need to see the rotor and the index mark on the stator to time the cam in {D3}. {src:honda-shop-manual|p.43}",
+        "The clutch lever, with its #10 steel ball, and the left crankcase rear cover go on with the bike, in {L1}. {src:honda-shop-manual|p.36}"
+      ],
+      "torque": {
+        "ids": [
+          "T4",
+          "T19"
+        ]
+      },
+      "checks": [
+        "The crank still turns freely, and the rotor doesn't touch the stator."
+      ]
+    },
+    {
+      "id": "B9",
+      "title": "Clutch",
+      "requires": [
+        "B5"
+      ],
+      "parts": [
+        "{P14}",
+        "Clutch outer, clutch center, clutch plate A and its stop ring, clutch lifter rod, clutch lifter joint piece, pressure plate, and 25 mm snap ring"
+      ],
+      "tools": [
+        "Snap ring pliers",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Fit clutch plate A onto the clutch center with its chamfered side facing out, and hold it with the stop ring. {src:honda-shop-manual|p.49}",
+        "Set the clutch center into the clutch outer. Fit the eight friction discs and seven plates B {P14} one after the other. With eight discs and seven plates, that starts and ends with a friction disc. {src:honda-shop-manual|p.49}",
+        "Fit the clutch lifter rod into the mainshaft, as it came out. It's in the manual's clutch drawing, Fig. 4-49. {src:honda-shop-manual|p.47}",
+        "Slide the clutch onto the mainshaft as one assembly and hold it with the 25 mm snap ring. {src:honda-shop-manual|p.49}",
+        "Check the clutch lifter joint piece is in place. Then fit the pressure plate and the springs, and tighten the 6 mm bolts evenly ({T19}). {src:honda-shop-manual|p.49}"
+      ],
+      "torque": {
+        "ids": [
+          "T19"
+        ]
+      },
+      "checks": [
+        "The snap ring is fully in its groove.",
+        "The lifter joint piece is in place under the pressure plate."
+      ],
+      "assets": [
+        "clutch-stack"
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "Primary drive gear and oil filter rotor",
+      "requires": [
+        "B7",
+        "B9"
+      ],
+      "parts": [
+        "{P13}",
+        "{P18}",
+        "Primary drive gear",
+        "Oil filter rotor, 16 mm lock nut, oil filter cap, and 45 mm snap ring"
+      ],
+      "tools": [
+        "16 mm lock nut wrench, Honda 07916-2830000",
+        "Torque wrench",
+        "Rotor holder or strap wrench",
+        "Snap ring pliers"
+      ],
+      "procedure": [
+        "Slide the primary drive gear onto the right end of the crank, with its larger chamfer toward the crank. {src:honda-shop-manual|p.52}",
+        "Fit the oil filter rotor. Then fit the 16 mm lock washer {P18} with the side marked OUTSIDE facing out, and the lock nut with its larger chamfer toward the filter. {src:honda-shop-manual|p.52}",
+        "Hold the AC generator rotor from {B7} so the crank can't turn, and tighten the lock nut to {T3} with the lock nut wrench. Bend the lock washer tabs over the nut. {src:honda-shop-manual|p.52}",
+        "Fit the oil filter cap with a new 41 x 2 mm O-ring {P13}, with one of the cap's ribs lined up with an index mark on the rotor. Hold it with the 45 mm snap ring. {src:honda-shop-manual|p.25} {src:honda-shop-manual|p.52}"
+      ],
+      "torque": {
+        "ids": [
+          "T3"
+        ]
+      },
+      "checks": [
+        "The lock washer tabs are bent over the nut.",
+        "The snap ring is fully in its groove and the cap's rib is on an index mark."
+      ],
+      "assets": [
+        "oil-filter-rotor"
+      ]
+    },
+    {
+      "id": "B11",
+      "title": "Kick starter spring and right crankcase cover",
+      "requires": [
+        "B4",
+        "B10"
+      ],
+      "parts": [
+        "{P2}",
+        "Kick starter spring, 18 mm washer, and 18 mm snap ring",
+        "Right crankcase cover and oil level gauge"
+      ],
+      "tools": [
+        "Snap ring pliers",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Fit the kick starter spring onto the end of the kick starter spindle, hooked the way it came off. Hold it with the 18 mm washer and the 18 mm snap ring. {src:honda-shop-manual|p.54}",
+        "Fit a new right crankcase cover gasket {P2} and the cover. Tighten its 6 mm screws to {T4}. The manual gives no order, so work evenly around the cover. {src:honda-shop-manual|p.48}",
+        "Fit the oil level gauge, the dipstick in the filler cap."
+      ],
+      "torque": {
+        "ids": [
+          "T4"
+        ]
+      },
+      "checks": [
+        "The kick starter spindle springs back.",
+        "The crank still turns freely."
+      ]
+    },
+    {
+      "id": "C1",
+      "title": "Valves into the head",
+      "requires": [
+        "A4"
+      ],
+      "parts": [
+        "{P10}",
+        "Valves, spring seats, inner and outer springs, retainers, and cotters"
+      ],
+      "tools": [
+        "Valve spring compressor, Honda 07957-3290000",
+        "Engine oil"
+      ],
+      "procedure": [
+        "Fit each spring seat, then a new stem seal {P10} on each guide. {src:honda-shop-manual|p.2}",
+        "Oil each valve stem and slide the valve into its guide, in the port it came from.",
+        "Fit the inner and outer springs with their closer coils toward the head, then the retainer. {src:honda-shop-manual|p.42}",
+        "Compress the springs with the compressor and fit the cotters. Compress only as far as you need to: going further can damage the stem seal. {src:honda-shop-manual|p.2} {src:honda-shop-manual|p.42}"
+      ],
+      "checks": [
+        "Both cotters are seated in every retainer.",
+        "Every spring has its closer coils toward the head."
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Pistons onto the rods",
+      "requires": [
+        "A4",
+        "B5"
+      ],
+      "parts": [
+        "{P8}",
+        "{P9}"
+      ],
+      "tools": [
+        "Clean rags",
+        "Engine oil"
+      ],
+      "procedure": [
+        "Stuff clean rags into the case opening around both rods, so nothing can drop into the crankcase. {src:honda-shop-manual|p.40}",
+        "Fit the rings to each piston {P8} with their marks facing up. Never swap the top and second rings. {src:honda-shop-manual|p.42}",
+        "Turn the rings so the gaps are 120 degrees apart, and so no gap is at right angles to the piston pin. {src:honda-shop-manual|p.42}",
+        "If the piston has an arrow on its crown, it faces the front, the exhaust side. The pin hole is set 1 mm toward the intake side, so the piston must go on the right way round. {src:honda-shop-manual|p.3} {src:honda-shop-manual|p.42}",
+        "Oil the pin and slide it through the piston and the rod. Fit a new clip {P9} at each end. The pin floats in both the piston and the rod, so the clips are all that hold it. {src:honda-shop-manual|p.3}",
+        "Oil the rings. {src:honda-shop-manual|p.42}"
+      ],
+      "checks": [
+        "Every clip is fully in its groove.",
+        "Both arrows face the front.",
+        "Ring gaps are 120 degrees apart, none at right angles to the pin."
+      ],
+      "assets": [
+        "piston-rings"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Cylinder block",
+      "requires": [
+        "C2"
+      ],
+      "parts": [
+        "{P2}",
+        "{P13}",
+        "Cylinder block"
+      ],
+      "tools": [
+        "Piston ring compressor, Honda 07954-3690000",
+        "Wire or a long screwdriver to hold the cam chain"
+      ],
+      "procedure": [
+        "Fit a new base gasket {P2} over the studs.",
+        "Fit an O-ring {P13} in each of the two rear outer stud holes. Those two holes carry oil up to the head. {src:honda-shop-manual|p.2}",
+        "If you use sealer around those two oil passages, see {S3} first.",
+        "Set both pistons level with each other. {src:honda-shop-manual|p.39}",
+        "Hold the rings with the ring compressor and lower the cylinder carefully over the pistons. {src:honda-shop-manual|p.42}",
+        "Once both pistons are in their bores, take out the rags. Lead the cam chain up through the cylinder and hold it there, so it can't drop into the case. Then push the cylinder fully down. {src:honda-shop-manual|p.39} {src:honda-shop-manual|p.42}"
+      ],
+      "sealant": {
+        "ids": [
+          "S3"
+        ]
+      },
+      "checks": [
+        "The rags are out.",
+        "The cylinder sits flat on its gasket.",
+        "The cam chain is held up at the top."
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "Cylinder head",
+      "requires": [
+        "C1",
+        "C3"
+      ],
+      "parts": [
+        "{P2}",
+        "Cylinder head",
+        "Eight head nuts with washers, and two 6 mm bolts"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Engine oil"
+      ],
+      "procedure": [
+        "Fit a new head gasket {P2}.",
+        "Lower the head over the studs with the cam chain fed up through it. Don't let the studs score the head's gasket face. {src:honda-shop-manual|p.43}",
+        "Oil the threads of the nuts and bolts. {src:honda-shop-manual|p.43}",
+        "Tighten in the order of the manual's Fig. 4-32 and {diagram:head-nut-order}: the four inner nuts first, crossing from side to side (1 to 4), then the four outer nuts (5 to 8), then the two 6 mm bolts (9 and 10). {src:honda-shop-manual|p.43}",
+        "The eight nuts go to {T6} and the two 6 mm bolts to {T7}. The manual gives one value. This guide's choice is to run all eight nuts down snug in order first, then to the final value in the same order.",
+        "The manual's photo doesn't make clear which edge of the head is the front. Check the pattern against the photo before you torque. {confirm:which edge of Fig. 4-32 is the front of the engine}",
+        "Check the size of your head nuts before you pick a socket: see {T6}."
+      ],
+      "torque": {
+        "ids": [
+          "T6",
+          "T7"
+        ]
+      },
+      "checks": [
+        "Every nut and bolt is at its value, in order."
+      ],
+      "assets": [
+        "head-nut-order"
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "Rocker arms and shafts into the head cover",
+      "requires": [
+        "A4"
+      ],
+      "parts": [
+        "{P7}",
+        "Head cover, four rocker arms, four rocker arm shafts, rubber plugs, and the tachometer gear with its snap ring"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Snap ring pliers",
+        "Engine oil"
+      ],
+      "procedure": [
+        "Fit the tachometer gear into the head cover and hold it with its snap ring. {src:honda-shop-manual|p.38}",
+        "Oil the rocker arms, their shafts, and the tachometer gear. {src:honda-shop-manual|p.44}",
+        "Hold each rocker arm in place in the cover and push its shaft through.",
+        "The right shafts are the late type that thread in. Fit each one with a new sealing washer {P7} and tighten it to {T9}. A sealing washer can't be reused once it's been tightened. {src:honda-shop-manual|p.134} {src:honda-shop-manual|p.135}",
+        "Push the left shafts in and fit their rubber plugs. {src:honda-shop-manual|p.38} {src:honda-shop-manual|p.134}",
+        "Back every tappet adjusting screw well off, so no rocker can land on top of a valve stem when the cover goes on. {src:honda-shop-manual|p.38} {src:dotheton-reassembly}"
+      ],
+      "torque": {
+        "ids": [
+          "T9"
+        ]
+      },
+      "checks": [
+        "Every rocker arm moves freely on its shaft.",
+        "Every adjusting screw is backed off."
+      ]
+    },
+    {
+      "id": "D1",
+      "title": "Cam chain guide and tensioner slipper",
+      "requires": [
+        "B4",
+        "C4"
+      ],
+      "parts": [
+        "{P5}"
+      ],
+      "tools": [
+        "Ruler or depth gauge",
+        "Flashlight"
+      ],
+      "procedure": [
+        "Fit the cam chain guide on the front run of the chain, and the tensioner slipper on the back run ({diagram:cam-chain-parts}). {src:honda-tensioner-supplement|p.1} {src:honda-shop-manual|p.43}",
+        "Common Motor's reproduction guide goes in with its end with two pegs at the top. If yours is another make, follow its own instructions. {src:common-motor-tensioner}",
+        "Feed the slipper {P5} down from the top, keeping its back against the cylinder head casting the whole way. That keeps its lower end against the chain, so it slides straight into the lower damper on the tensioner arm. {src:honda-tensioner-supplement|p.5}",
+        "Don't force the slipper or bend it sharply: a bent slipper won't tension the chain correctly. If it catches, rock it a little to free it and carry on. {src:honda-tensioner-supplement|p.5}",
+        "The push bar is still held back from {B4}, so the top of a seated slipper should now be below the top face of the head {M44}. {src:honda-tensioner-supplement|p.7}",
+        "If the lower damper isn't on the tensioner arm, it has fallen into the crankcase. STOP and get it out before you go on: a loose part in the case will damage the engine. {src:honda-tensioner-supplement|p.6}"
+      ],
+      "measurements": {
+        "ids": [
+          "M44"
+        ]
+      },
+      "checks": [
+        "The guide is on the front run and the slipper on the back run.",
+        "The slipper is seated in the lower damper."
+      ],
+      "assets": [
+        "slipper-height"
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Camshaft side clearance",
+      "requires": [
+        "C4"
+      ],
+      "parts": [
+        "{P11}",
+        "Camshaft"
+      ],
+      "tools": [
+        "Feeler gauges"
+      ],
+      "procedure": [
+        "Set the camshaft in the head, without the chain, and measure its side clearance {M40}. {src:honda-shop-manual|p.43}",
+        "If it's out, change the thrust washer at the right end of the camshaft: A or B {P11}. Never put a washer at the left end. {src:honda-shop-manual|p.43}",
+        "Leave the thrust washer at the right end for the next step. {src:dotheton-reassembly}"
+      ],
+      "measurements": {
+        "ids": [
+          "M40"
+        ]
+      },
+      "checks": [
+        "The side clearance is in range, with the thrust washer at the right end."
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "Cam timing",
+      "requires": [
+        "B8",
+        "D1",
+        "D2"
+      ],
+      "parts": [
+        "Camshaft with its thrust washer, cam sprocket, and two sprocket bolts"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Wrench to turn the AC generator rotor"
+      ],
+      "procedure": [
+        "Turn the AC generator rotor counterclockwise until the LT mark lines up with the index mark on the stator. That's the left cylinder at top dead center. {src:honda-shop-manual|p.43}",
+        "Put the cam sprocket in the cam chain and slide the camshaft into the head through it, with the thrust washer at the right end. {src:honda-shop-manual|p.43}",
+        "Don't turn the crank now. Walk the chain round the sprocket until the matching lines on the sprocket are level with the top face of the head and the front run of the chain is tight, with the slack at the back where the tensioner is. Then set the sprocket on the camshaft. {src:honda-shop-manual|p.44} {src:dotheton-reassembly}",
+        "Turn the camshaft until the bolt holes in the sprocket and camshaft line up, and fit one sprocket bolt. Turn the crank to bring the other hole round, and fit the other bolt. Tighten both to {T8}. {src:honda-shop-manual|p.44}",
+        "Turn the crank back round to LT and check again: LT at the index mark, and the sprocket lines level with the head.",
+        "For reference, the manual's valve timing is: intake opens 5 degrees before top dead center and closes 40 degrees after bottom dead center; exhaust opens 40 degrees before bottom dead center and closes 5 degrees after top dead center. The marks set it; you don't need to measure it. {src:honda-shop-manual|p.119}"
+      ],
+      "torque": {
+        "ids": [
+          "T8"
+        ]
+      },
+      "checks": [
+        "With LT at the index mark, the sprocket lines are level with the top face of the head.",
+        "Both sprocket bolts are tight."
+      ],
+      "ifItFails": "If the lines aren't level with LT at the mark, take the sprocket off the camshaft and walk the chain one tooth at a time until they are.",
+      "assets": [
+        "timing-marks",
+        "cam-sprocket-marks"
+      ]
+    },
+    {
+      "id": "D4",
+      "title": "Upper tensioner holder",
+      "requires": [
+        "D1",
+        "D3"
+      ],
+      "parts": [
+        "{P6}"
+      ],
+      "tools": [
+        "Wrench"
+      ],
+      "procedure": [
+        "Check the slipper is still seated in the lower damper.",
+        "Fit the upper tensioner holder {P6} with its damper's narrow side toward the cam sprocket. {src:honda-shop-manual|p.44} {src:honda-tensioner-supplement|p.7}",
+        "It must be the post-recall offset type. Never run a new slipper under the straight-bar pre-recall holder. {src:common-motor-tensioner}",
+        "Tighten the holder bolts ({T19})."
+      ],
+      "torque": {
+        "ids": [
+          "T19"
+        ]
+      },
+      "checks": [
+        "The holder is on, damper narrow side toward the sprocket, with the slipper in it."
+      ]
+    },
+    {
+      "id": "D5",
+      "title": "Head cover",
+      "requires": [
+        "C5",
+        "D3",
+        "D4"
+      ],
+      "parts": [
+        "{P3}",
+        "Head cover with the rockers from {C5}",
+        "Fourteen head cover bolts, two washers, and two cable clamps"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Engine oil"
+      ],
+      "procedure": [
+        "Fill the oil baths in the head with oil, and oil the camshaft journals. {src:honda-shop-manual|p.44}",
+        "Check that every tappet adjusting screw is still backed off ({C5}).",
+        "Slowly turn the camshaft until all the cam lobes point down, away from where the rockers will be. {src:honda-shop-manual|p.44}",
+        "Coat the cover's face with sealer {S2}. {src:honda-shop-manual|p.44}",
+        "Turn the camshaft a little as you lower the cover on, so the rockers settle onto it. {src:honda-shop-manual|p.44}",
+        "Fit the bolts by length. Positions 1 to 6 are 6 x 45 mm, with a washer under 3 and 5. Positions 7, 8, 10, 11, and 12 are 8 x 45 mm, with a cable clamp under 12. Positions 13 and 14 are 8 x 60 mm, with a cable clamp under 13. Two of the 6 mm bolts are inside the breather cover. {src:honda-shop-manual|p.38} {src:honda-shop-manual|p.44}",
+        "The manual's list leaves out position 9. {confirm:the length of head cover bolt 9}",
+        "Tighten them slowly, in the order of the manual's Fig. 4-38: the 6 mm bolts to {T10} and the 8 mm bolts to {T11}. {src:honda-shop-manual|p.44}",
+        "Wipe off any sealer that squeezed out, and don't let any drip inside. {src:honda-shop-manual|p.44}"
+      ],
+      "torque": {
+        "ids": [
+          "T10",
+          "T11"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S2"
+        ]
+      },
+      "checks": [
+        "The crank turns two full turns by hand with no catching."
+      ],
+      "ifItFails": "If the crank stops part way round, don't force it: a rocker may be on top of a valve stem. Take the cover off, back the adjusters off, and check the cam timing again.",
+      "gotchas": [
+        "The head cover has no gasket. Don't use RTV silicone. {src:common-motor-honda-bond}"
+      ]
+    },
+    {
+      "id": "D6",
+      "title": "Adjust the cam chain",
+      "requires": [
+        "D5"
+      ],
+      "parts": [
+        "Push bar cap"
+      ],
+      "tools": [
+        "Small torque wrench that reads inch-pounds",
+        "Depth gauge or caliper"
+      ],
+      "procedure": [
+        "Turn the rotor counterclockwise to 90 degrees past the LT mark, on the left cylinder's compression stroke. All four valves are closed here. If any valve is still being pushed open, turn one more full turn and line up again. {src:honda-shop-manual|p.23}",
+        "Loosen the lock nut and the tensioner set bolt. The push bar springs now push the tensioner arm and slipper up against the chain on their own. See {diagram:cam-chain-parts}. {src:honda-shop-manual|p.23} {src:honda-tensioner-supplement|p.7}",
+        "Tighten the set bolt to {T12}. That's inch-pounds, not foot-pounds: too tight strips the threads in the case. Tighten the lock nut ({T13}). {src:honda-tensioner-supplement|p.7}",
+        "Measure from the bottom of the push bar to the mouth of its access hole {M45}. {src:honda-tensioner-supplement|p.8}",
+        "If it's out of range, STOP: the chain is worn, the lower damper is missing, or the slipper is in wrong. Fix it before you go on. {src:honda-tensioner-supplement|p.8}",
+        "Fit the push bar cap. {src:honda-tensioner-supplement|p.8}"
+      ],
+      "torque": {
+        "ids": [
+          "T12",
+          "T13"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M45"
+        ]
+      },
+      "checks": [
+        "The push bar measurement is in range.",
+        "The set bolt and lock nut are tight."
+      ]
+    },
+    {
+      "id": "D7",
+      "title": "Valve clearance",
+      "requires": [
+        "D6"
+      ],
+      "parts": [],
+      "tools": [
+        "Feeler gauges",
+        "Wrench for the adjuster lock nuts",
+        "Screwdriver or adjuster tool for the adjusting screws"
+      ],
+      "procedure": [
+        "Do this with the engine cold. {src:honda-shop-manual|p.17}",
+        "Turn the rotor counterclockwise while you watch the left intake rocker. When its valve has gone fully down and starts back up, carry on to the LT mark at the index mark. The left piston is now at top dead center on its compression stroke, with both valves closed. See {diagram:timing-marks}. {src:honda-shop-manual|p.17}",
+        "Set both left valves: intake {M46} and exhaust {M47}. The feeler gauge goes between the adjusting screw and the valve stem, and should drag slightly. Hold the screw while you tighten its lock nut, then check again. {src:honda-shop-manual|p.17}",
+        "Turn the rotor 180 degrees counterclockwise, to the T mark: the right cylinder at top dead center. Set its two valves the same way. {src:honda-shop-manual|p.17}",
+        "Fit the tappet hole caps."
+      ],
+      "measurements": {
+        "ids": [
+          "M46",
+          "M47"
+        ]
+      },
+      "checks": [
+        "All four valves are set with the engine cold, and every lock nut is tight."
+      ],
+      "assets": [
+        "valve-clearance"
+      ]
+    },
+    {
+      "id": "E1",
+      "title": "Fill with oil",
+      "requires": [
+        "B6",
+        "B11",
+        "D5"
+      ],
+      "parts": [
+        "{P13}",
+        "{P17}"
+      ],
+      "tools": [
+        "Funnel",
+        "17 mm wrench"
+      ],
+      "procedure": [
+        "Check the drain bolt's O-ring {P13} is in good condition and fit the bolt ({T16}). {src:honda-shop-manual|p.24}",
+        "Fill through the filler hole in the right crankcase cover {M54}. After the case has been split it takes about 2.0 liters. {src:honda-shop-manual|p.24}",
+        "The manual lists SAE 10W-30 or 10W-40 high-detergent oil for all temperatures. Common Motor recommends a mineral 10W-40 with a zinc (ZDDP) additive, and says synthetic oil can make the clutch slip. Choose your oil {P17} with that in mind. {src:honda-shop-manual|p.23} {src:common-motor-help|What engine oil should I use for my CB360 / CL360 / CJ360?}",
+        "Check the level on the dipstick with the engine upright and level, and the dipstick resting in its hole, not screwed in. {src:honda-shop-manual|p.24}",
+        "Too much oil can cause noise and stop the clutch working properly. {src:honda-shop-manual|p.23}"
+      ],
+      "torque": {
+        "ids": [
+          "T16"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M54"
+        ]
+      },
+      "checks": [
+        "The oil is between the dipstick marks, checked upright."
+      ]
+    },
+    {
+      "id": "G1",
+      "title": "Carburetors: clean, check jets, set float height",
+      "parts": [
+        "Two Keihin carburetors and their rebuild parts"
+      ],
+      "tools": [
+        "Float level gauge or a small ruler",
+        "Carburetor cleaner and compressed air"
+      ],
+      "procedure": [
+        "Take each carburetor apart, clean it, and blow out every jet. Check the float valve, the vacuum piston's sliding surface for scores, and the jet needle for wear. {src:honda-shop-manual|p.66}",
+        "The manual's CB360 carburetors carry the setting mark 745B. {src:honda-shop-manual|p.66}",
+        "Jets: the manual's table for the CB360 gives #68 for both the primary and secondary main jets, #150 for the primary air jet, #50 for the secondary air jet, #35 for the slow jet, and #85 for the slow air jet. Common Motor gives #110 for the factory primary main jet (#100 for a rebuild), #68 for the secondary, and #35 for the idle jet. They don't agree on the primary main jet. {confirm:the primary main jet size for a CB360T carburetor} {src:honda-shop-manual|p.66} {src:common-motor-help|What are the carburetor stock size jets for my Honda CB360 / CL360 / CJ360?}",
+        "Fit the float valve with its special ring in place, and don't fit the valve seat plate upside down. {src:honda-shop-manual|p.67}",
+        "Set the float height {M50}. {src:honda-shop-manual|p.67}",
+        "The left carburetor's float chamber takes one longer screw. {src:honda-shop-manual|p.67}",
+        "Seat the vacuum piston at its matching point before the top goes on. {src:honda-shop-manual|p.67}"
+      ],
+      "measurements": {
+        "ids": [
+          "M50"
+        ]
+      },
+      "checks": [
+        "Both floats are at the same height and in range.",
+        "The jets in each carburetor match each other."
+      ]
+    },
+    {
+      "id": "G2",
+      "title": "Carburetor insulators",
+      "requires": [
+        "C4"
+      ],
+      "parts": [
+        "Two carburetor insulators and their seals"
+      ],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Fit the insulators to the head with new seals, and tighten their 6 mm bolts to {T14}. {src:honda-shop-manual|p.111}",
+        "The carburetors themselves go on once the engine is in the frame, in {L1}: the manual takes them off before the engine comes out. {src:honda-shop-manual|p.38}"
+      ],
+      "torque": {
+        "ids": [
+          "T14"
+        ]
+      },
+      "checks": [
+        "Both insulators are on and tight."
+      ]
+    },
+    {
+      "id": "J1",
+      "title": "Spark advancer and contact breaker",
+      "requires": [
+        "D7"
+      ],
+      "parts": [
+        "{P16}",
+        "Spark advancer",
+        "Contact breaker base plate with the left and right points"
+      ],
+      "tools": [
+        "Screwdriver",
+        "A little grease"
+      ],
+      "procedure": [
+        "Fit the spark advancer onto the left end of the camshaft, with its hole over the camshaft's dowel pin. {src:honda-shop-manual|p.44}",
+        "Fit the contact breaker base plate, with new points {P16} if the old ones are worn or badly pitted, the same way. {src:honda-shop-manual|p.18} {src:honda-shop-manual|p.44}",
+        "Put a thin film of grease on the point cam. {src:honda-shop-manual|p.18}"
+      ],
+      "checks": [
+        "The advancer sits on the dowel pin and the base plate is on."
+      ],
+      "assets": [
+        "points-plate"
+      ]
+    },
+    {
+      "id": "J2",
+      "title": "Point gap",
+      "requires": [
+        "J1"
+      ],
+      "parts": [],
+      "tools": [
+        "Feeler gauges",
+        "Point file"
+      ],
+      "procedure": [
+        "Clean the points. Light pitting can be dressed with a point file. {src:honda-shop-manual|p.18}",
+        "Turn the rotor counterclockwise until one set of points is fully open. Check the gap {M48}. To change it, loosen that point's breaker plate locking screws and move the plate. Tighten them and check again. See {diagram:points-plate}. {src:honda-shop-manual|p.18}",
+        "Turn on to the other set and do the same. {src:honda-shop-manual|p.18}",
+        "Common Motor skips the gap and sets the timing with a test light only. This guide follows the manual, which sets the gap first and keeps it in range. {src:common-motor-help|How do I set the ignition timing on my CB360 / CL360 / CJ360?}"
+      ],
+      "measurements": {
+        "ids": [
+          "M48"
+        ]
+      },
+      "checks": [
+        "Both gaps are in range."
+      ]
+    },
+    {
+      "id": "J3",
+      "title": "Static ignition timing",
+      "requires": [
+        "J2"
+      ],
+      "parts": [],
+      "tools": [
+        "12 V, 3 W test light, or a continuity tester",
+        "Screwdriver"
+      ],
+      "procedure": [
+        "You need to see the moment each set of points opens. The manual uses a 12 V, 3 W test light connected as its Fig. 3-7 shows, with the main switch on: the light comes on as the points open. That needs the bike's wiring. On the bench, this guide's choice is a continuity tester across each set of points with its lead off: it goes out as the points open. {src:honda-shop-manual|p.18}",
+        "Left cylinder: turn the rotor counterclockwise until the LF mark lines up with the index mark. The left points should just begin to open. See {diagram:timing-marks} and {diagram:points-plate}. {src:honda-shop-manual|p.18}",
+        "If they don't, loosen the base plate locking screws and turn the base plate: clockwise advances the timing, counterclockwise retards it. Tighten the screws and check the left gap again. {src:honda-shop-manual|p.19}",
+        "Right cylinder: turn on to the F mark. The right points should just begin to open. {src:honda-shop-manual|p.19}",
+        "If they don't, loosen only the right breaker plate's locking screws and change its gap: a wider gap advances the timing, a narrower one retards it. Don't loosen the base plate now. {src:honda-shop-manual|p.19}",
+        "Both gaps must still be within {M48}. If the right one isn't, change both gaps by the same amount and start again at the left with the base plate. If you can't get both in range, replace the points. {src:honda-shop-manual|p.19}",
+        "Turn the engine round twice more and check both again. {src:common-motor-help|How do I set the ignition timing on my CB360 / CL360 / CJ360?}"
+      ],
+      "measurements": {
+        "ids": [
+          "M48"
+        ]
+      },
+      "checks": [
+        "Left points open at LF and right points at F, with both gaps in range."
+      ]
+    },
+    {
+      "id": "J4",
+      "title": "Spark plugs and covers",
+      "requires": [
+        "J3"
+      ],
+      "parts": [
+        "{P15}",
+        "{P2}",
+        "Point cover, generator cover, and breather cover"
+      ],
+      "tools": [
+        "Plug socket",
+        "Torque wrench",
+        "Plug gap gauge"
+      ],
+      "procedure": [
+        "Gap the plugs {P15} to {M49}. {src:honda-shop-manual|p.102}",
+        "The manual lists NGK B8ES or ND W24ES. Common Motor says NGK discontinued the B8ES in January 2020 and replaced it with the BR8ES, a resistor plug. {src:honda-shop-manual|p.119} {src:common-motor-help|What spark plug do I need for my CB360 / CL360 / CJ360?}",
+        "Fit the plugs ({T15}).",
+        "Fit the point cover with a new gasket {P2}, the generator cover with a new gasket, and the breather cover."
+      ],
+      "torque": {
+        "ids": [
+          "T15"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M49"
+        ]
+      },
+      "checks": [
+        "Both plugs are gapped and fitted, and every cover is on."
+      ]
+    },
+    {
+      "id": "L1",
+      "title": "Into the frame and connected",
+      "requires": [
+        "G2",
+        "J4"
+      ],
+      "parts": [
+        "The carburetors from {G1}",
+        "Clutch lever with its #10 steel ball",
+        "Left crankcase rear cover",
+        "Kick starter arm and gear change pedal"
+      ],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Fit the engine into the frame as the factory manual's engine section describes. That's work on the bike, not covered here. {src:honda-shop-manual|pp.31-36}",
+        "Fit the engine hanger bolts from left to right, with the nuts on the right, so the bolt ends can't chafe the wiring. {src:honda-tensioner-supplement|p.8}",
+        "Fit the carburetors onto the insulators from {G2}. Connect the right carburetor's fuel tube to the rear of the fuel valve and the left one's to the front. {src:honda-shop-manual|p.36}",
+        "Connect the AC generator, neutral switch, points, and starter motor leads, routed so they can't bind. {src:honda-shop-manual|p.36}",
+        "Fit the clutch lever with the #10 steel ball inside it, then the left crankcase rear cover. STOP if the ball isn't there: the clutch won't release properly without it. {src:honda-shop-manual|p.36}",
+        "Adjust the clutch: the adjuster at the cover first, then the cable, to {M56} at the lever. {src:honda-shop-manual|p.22}",
+        "Fit the kick starter arm ({T17}) and the gear change pedal ({T18}).",
+        "Fit the exhaust with new port gaskets, by the factory manual."
+      ],
+      "torque": {
+        "ids": [
+          "T17",
+          "T18"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M56"
+        ]
+      },
+      "checks": [
+        "The #10 ball is in the clutch lever.",
+        "Clutch free play is in range.",
+        "Every lead is connected."
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "First start and oil check",
+      "requires": [
+        "E1",
+        "L1"
+      ],
+      "parts": [],
+      "tools": [
+        "Rag"
+      ],
+      "procedure": [
+        "Check the oil level ({E1}), the plugs and leads, and the fuel.",
+        "Start the engine with the bike upright, not leaning on its side stand. {src:honda-bulletin-360-5}",
+        "Take off the tappet hole caps and check that oil comes up to the tappets within about 10 seconds. {src:honda-shop-manual|p.36}",
+        "If no oil comes up, STOP the engine and find out why before you run it again.",
+        "Refit the caps, and look for oil leaks at the case joint, the covers, and the base and head gaskets."
+      ],
+      "checks": [
+        "Oil reaches the tappets within about 10 seconds.",
+        "No oil leaks."
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Carburetor sync and idle",
+      "requires": [
+        "L2"
+      ],
+      "parts": [],
+      "tools": [
+        "Two vacuum gauges, such as Honda 07504-3000100",
+        "Longer fuel tubes to feed both carburetors with the tank off"
+      ],
+      "procedure": [
+        "Warm the engine fully. Adjust the carburetors only at operating temperature. {src:honda-shop-manual|p.20}",
+        "Set the idle {M52} with the throttle stop screw. Clockwise raises it. {src:honda-shop-manual|p.20}",
+        "On each carburetor, turn the pilot screw to find the point of highest rpm. In is leaner, out is richer. Reset the idle. {src:honda-shop-manual|p.20}",
+        "To sync: take the fuel tank off and feed both carburetors from it with the longer tubes, with the tank held higher than the carburetors. Take the plug out of each carburetor and fit the vacuum gauges. {src:honda-shop-manual|p.20}",
+        "Start the engine. Both gauges should read {M51}. If not, loosen the lock nut and turn the adjusting screw at the linkage until they do. {src:honda-shop-manual|p.20}",
+        "Snap the throttle two or three times and check again. {src:honda-shop-manual|p.21}",
+        "Reset the idle with the throttle stop screw, set each pilot screw again, and set the idle to {M52}. {src:honda-shop-manual|p.21}",
+        "Refit the plugs in the carburetors and the fuel tank."
+      ],
+      "measurements": {
+        "ids": [
+          "M51",
+          "M52"
+        ]
+      },
+      "checks": [
+        "Both gauges read within range and within 2.0 cmHg of each other.",
+        "The idle is steady."
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Timing check with a strobe light",
+      "requires": [
+        "L2"
+      ],
+      "parts": [],
+      "tools": [
+        "Strobe timing light"
+      ],
+      "procedure": [
+        "Take off the generator cover so you can see the marks. {src:honda-shop-manual|p.18}",
+        "With a strobe light, check that the LF mark lines up with the index mark at idle for the left cylinder, and the F mark for the right. See {diagram:timing-marks}. {src:honda-shop-manual|p.18}",
+        "Raise the speed and check that the index lines up with the full advance marks. The advance starts at 1,800 rpm and is full at 3,400 rpm {M55}. {src:honda-shop-manual|p.18}",
+        "If either side is off, go back to the static timing, {J3}.",
+        "Refit the generator cover."
+      ],
+      "measurements": {
+        "ids": [
+          "M55"
+        ]
+      },
+      "checks": [
+        "Both cylinders are on their marks at idle and at full advance."
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Compression and first service",
+      "requires": [
+        "L3",
+        "L4"
+      ],
+      "parts": [],
+      "tools": [
+        "Compression gauge"
+      ],
+      "procedure": [
+        "With the engine warm, check the compression of each cylinder {M53}. Plug out, throttle and choke fully open, and kick the engine over quickly several times. {src:honda-shop-manual|p.30}",
+        "After the first rides, with the engine cold, recheck the cam chain ({D6}), then the valve clearance ({D7}), then the ignition timing ({J3}), in that order. Common Motor does this tune-up every 1,500 miles. {src:common-motor-help|How to adjust cam chain on the Honda CB360 / CL360 / CJ360} {confirm:Honda's first service mileage for a rebuilt engine}",
+        "At the first oil change, clean the oil filter rotor and the sump filter as well. Common Motor cleans the rotor at every other oil change after that. {src:common-motor-help|How to clean the oil filter on the Honda CB360 / CL360 / CJ360}"
+      ],
+      "measurements": {
+        "ids": [
+          "M53"
+        ]
+      },
+      "checks": [
+        "Both cylinders are at or near the standard, and close to each other."
+      ]
+    }
+  ]
+}

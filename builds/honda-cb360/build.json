@@ -1,0 +1,390 @@
+{
+  "formatVersion": 3,
+  "revisions": [
+    {
+      "number": 1,
+      "changes": [
+        "The first guide for the Honda CB360: a stock late CB360T engine, from engine number CB360E-2222613, built from the factory shop manual, Honda's tensioner supplement and sump filter bulletin, and Common Motor."
+      ]
+    }
+  ],
+  "summary": "This is a stock Honda CB360T engine from the 1976 run, engine number CB360E-2222613 or later, so it has the late rocker arm shafts with sealing washers, the late cam chain tensioner setting, and the new oil sump filter. It's an air-cooled 356 cc parallel twin, 67.0 x 50.6 mm, 9.3:1, with one chain-driven overhead cam and the rocker arms in the head cover. The crank is built up and runs on two ball and two needle bearings. The case splits into upper and lower halves, and the six-speed gearbox and wet clutch are inside it. Oil goes through a sump filter and a trochoid pump to a centrifugal filter rotor on the crank. Two Keihin CV carburetors, two sets of points on the camshaft, and an electric starter and kick starter. The engine only: frame, exhaust, and wiring are left to the factory manual.",
+  "engine": {
+    "manufacturer": "Honda",
+    "name": "CB360",
+    "family": "honda-cb360",
+    "displacementCc": 356,
+    "cylinders": 2,
+    "code": "CB360E"
+  },
+  "cover": "engine",
+  "conventions": {
+    "torqueUnit": "ft-lb",
+    "lengthUnit": "mm",
+    "cylinderNumbering": "The cylinders have no numbers. The manual calls them left (L) and right (R), as seen sitting on the bike, and the timing marks are named the same way: LT and LF for the left, T and F for the right. {src:honda-shop-manual|p.17}",
+    "firingOrder": "Left, then right",
+    "orientation": "\"Left\" and \"right\" are as seen sitting on the bike. The front is the exhaust side and the carburetors are at the back. The AC generator is on the left end of the crank. The clutch, the oil filter rotor, and the kick starter are on the right. The points are on the left end of the camshaft. Seen from the left, the crank turns counterclockwise.",
+    "threads": "The manual says to oil the cylinder head nut threads. It says nothing about the other threads. Honda gives each torque as a range in kg-m with ft-lb beside it. This guide shows Honda's own ft-lb range and puts the kg-m figure in the notes.",
+    "rules": [
+      "Do the steps in order. STOP marks a point where you must not go on until the problem is fixed or the named step is done.",
+      "Never use a value from the CB350, CL350, CB450, CB250, or CJ360 for this engine. Some look alike, but their values differ, and so do some parts.",
+      "Clean every part before it goes in, and oil every turning and sliding surface as it goes together."
+    ],
+    "setup": [
+      {
+        "label": "Valve clearance",
+        "text": "Intake {M46}, exhaust {M47}, engine cold. Left cylinder at LT, right at T. See {D7}."
+      },
+      {
+        "label": "Cam chain",
+        "text": "Adjust at 90 degrees past LT on the left cylinder's compression stroke, before the valves and the timing. See {D6}."
+      },
+      {
+        "label": "Ignition timing",
+        "text": "Points open at LF for the left cylinder and F for the right. Point gap {M48}. See {J3}."
+      },
+      {
+        "label": "Spark plugs",
+        "text": "NGK B8ES or ND W24ES in the manual; NGK BR8ES now. Gap {M49}. See {J4}."
+      },
+      {
+        "label": "Carburetor float height",
+        "text": "{M50}. See {G1}."
+      },
+      {
+        "label": "Carburetor sync and idle",
+        "text": "Idle {M52}. Vacuum {M51}. See {L3}."
+      },
+      {
+        "label": "Oil",
+        "text": "{M54}. SAE 10W-30 or 10W-40 in the manual. See {E1}."
+      }
+    ]
+  },
+  "sheet": [
+    {
+      "id": "P1",
+      "item": "Engine",
+      "spec": "Honda CB360E, from a CB360T, engine number CB360E-2222613 or later",
+      "why": "This number decides which parts and values fit. See {A1}, and Look out for: Other CB360 engines."
+    },
+    {
+      "id": "P2",
+      "item": "Gasket set",
+      "spec": "Engine gasket set for the CB360T: base, head, right and left crankcase covers, generator cover, and point cover. {confirm:what your set includes, against the parts list for your engine number}",
+      "why": "There is no head cover gasket. That joint is sealer only ({S2}). Common Motor's service gasket kit is listed for the CB360T 1975 to 1976. {src:common-motor-gasket-kit}"
+    },
+    {
+      "id": "P3",
+      "item": "Sealer",
+      "spec": "Honda Bond 4. Three Bond or Permatex MotoSeal are the alternatives Common Motor names.",
+      "why": "A non-silicone sealer for the case joint and the head cover. Not RTV silicone. {src:common-motor-honda-bond}"
+    },
+    {
+      "id": "P4",
+      "item": "Cam chain",
+      "spec": "Endless, with no master link. {confirm:part number from the parts list for your engine number}",
+      "why": "Honda's tensioner supplement says master links aren't permitted on this engine. With the case split, an endless chain can go on. {src:honda-tensioner-supplement|p.4}"
+    },
+    {
+      "id": "P5",
+      "item": "Cam chain tensioner slipper and cam chain guide",
+      "spec": "Post-recall pattern. Common Motor's reproduction kit lists the old Honda numbers 14520-369-010, 14520-369-000, and 14611-369-000. {confirm:which number is the slipper and which the guide, against the parts list}",
+      "why": "Common Motor calls the original tensioner the weak point of this engine, and Honda's own parts are no longer made. {src:common-motor-tensioner}"
+    },
+    {
+      "id": "P6",
+      "item": "Upper tensioner holder (top cap) with its damper",
+      "spec": "Post-recall offset type, shaped like a wing nut. Not the straight-bar pre-recall type.",
+      "why": "Common Motor says the new slipper needs the post-recall cap, and never to run it with the straight-bar cap. {src:common-motor-tensioner}"
+    },
+    {
+      "id": "P7",
+      "item": "Rocker arm shaft sealing washers",
+      "spec": "New, one for each late right rocker shaft. {confirm:part number and count from the parts list}",
+      "why": "The manual says they can't be reused once tightened. {src:honda-shop-manual|p.135}"
+    },
+    {
+      "id": "P8",
+      "item": "Pistons and rings",
+      "spec": "Standard, or the oversize the bores are cut to. Rings of one brand, as a set.",
+      "why": "Four oversizes are listed in the manual. See {M17}. {src:honda-shop-manual|p.41}"
+    },
+    {
+      "id": "P9",
+      "item": "Piston pin clips",
+      "spec": "New, four",
+      "why": "The pins float in both the piston and the rod, held only by these clips. {src:honda-shop-manual|p.3}"
+    },
+    {
+      "id": "P10",
+      "item": "Valve stem seals",
+      "spec": "New, four",
+      "why": "They keep oil out of the combustion chambers. {src:honda-shop-manual|p.2}"
+    },
+    {
+      "id": "P11",
+      "item": "Camshaft thrust washer, if needed",
+      "spec": "Thrust washer A, 90483-369-000, 1.0 mm; or thrust washer B, 90484-369-000, 1.1 mm",
+      "why": "Sets the camshaft side clearance, {M40}. Right end only. {src:honda-shop-manual|p.43}"
+    },
+    {
+      "id": "P12",
+      "item": "Oil sump filter assembly",
+      "spec": "15421-388-000",
+      "why": "Standard on the CB360T from engine 2222613. It lets the bike lean further before air gets into the oil system. Replaces 15421-369-000 and 15421-369-010. {src:honda-bulletin-360-5}"
+    },
+    {
+      "id": "P13",
+      "item": "O-rings",
+      "spec": "Oil filter cap, 41 x 2 mm. Two at the oil pump. One on the sump filter. Two in the rear outer cylinder stud holes. One on the starter motor. One on the drain bolt. {confirm:sizes and part numbers from the parts list}",
+      "why": "Each one seals oil or keeps air out of the pump's pickup. {src:honda-shop-manual|p.52}"
+    },
+    {
+      "id": "P14",
+      "item": "Clutch discs, plates, and springs",
+      "spec": "Eight friction discs and seven plates B. Replace what fails {M14}, {M15}, or {M16}.",
+      "why": "{src:honda-shop-manual|p.49}"
+    },
+    {
+      "id": "P15",
+      "item": "Spark plugs",
+      "spec": "NGK B8ES or ND W24ES in the manual. NGK's replacement for the B8ES is the BR8ES.",
+      "why": "Common Motor says NGK discontinued the B8ES in January 2020. {src:honda-shop-manual|p.119} {src:common-motor-help|What spark plug do I need for my CB360 / CL360 / CJ360?}"
+    },
+    {
+      "id": "P16",
+      "item": "Contact breaker points",
+      "spec": "Two sets, left and right",
+      "why": "Replace if worn or badly pitted. {src:honda-shop-manual|p.18}"
+    },
+    {
+      "id": "P17",
+      "item": "Engine oil",
+      "spec": "About 2.0 liters. SAE 10W-30 or 10W-40, high detergent, in the manual. Common Motor recommends a mineral 10W-40 with a zinc (ZDDP) additive, and no synthetic.",
+      "why": "Common Motor says synthetic oil can make the clutch slip. {src:honda-shop-manual|p.23} {src:common-motor-help|What engine oil should I use for my CB360 / CL360 / CJ360?}"
+    },
+    {
+      "id": "P18",
+      "item": "Oil filter rotor lock washer, 16 mm",
+      "spec": "Marked OUTSIDE. New if the old one's tabs have been bent before. {confirm:part number from the parts list}",
+      "why": "Its tabs bend over the lock nut to hold it. {src:honda-shop-manual|p.52}"
+    }
+  ],
+  "categories": {
+    "A": {
+      "steps": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "intro": "Know the engine number before anything else: it decides which parts and values fit."
+    },
+    "B": {
+      "steps": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11"
+      ],
+      "intro": "The case splits into upper and lower halves. The crank, gearbox, and shift drum all go into the upper half, upside down on the bench, and the lower half closes over them. The crank runs on four bearings: a ball bearing at each end, and a needle bearing either side of the cam chain sprocket in the middle. Each bearing has a dowel that locates it in the case. {src:honda-shop-manual|p.7} {src:honda-shop-manual|p.62} The clutch and the gearbox are inside the engine, so they're here too."
+    },
+    "C": {
+      "steps": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ]
+    },
+    "D": {
+      "steps": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7"
+      ],
+      "intro": "One chain from the middle of the crank drives the camshaft. A slipper on the back run of the chain, pushed by a spring-loaded arm and push bar, keeps it tight, and a guide steadies the front run. {diagram:cam-chain-parts} shows them seen from the right side, with the front on the left. {src:honda-tensioner-supplement|p.1} The cam chain must be adjusted before the valves, and the valves before the timing.",
+      "assets": [
+        "cam-chain-parts"
+      ]
+    },
+    "E": {
+      "steps": [
+        "E1"
+      ],
+      "doneIn": [
+        "B6",
+        "B10",
+        "D5",
+        "L2"
+      ],
+      "intro": "Oil is drawn through the sump filter by a trochoid pump and goes through the centrifugal filter rotor on the right end of the crank. Two of the cylinder studs carry it up to the head. The pump, filters, and the head's oil baths go in as the engine is built."
+    },
+    "F": {
+      "skip": "The engine is air-cooled. There's no water pump, radiator, thermostat, or fan, and no cooling tins to fit. Keep the fins clean and clear."
+    },
+    "G": {
+      "steps": [
+        "G1",
+        "G2"
+      ],
+      "doneIn": [
+        "L1",
+        "L3"
+      ]
+    },
+    "H": {
+      "skip": "The exhaust pipes and mufflers are part of the bike, not the engine, so they're left to the factory manual. Use new exhaust port gaskets when the pipes go on."
+    },
+    "I": {
+      "skip": "There are no belts on this engine. The camshaft is driven by a chain (category D), the starter motor turns the crank through a chain (step {B7}), and the rear wheel's drive chain belongs to the bike."
+    },
+    "J": {
+      "steps": [
+        "J1",
+        "J2",
+        "J3",
+        "J4"
+      ],
+      "doneIn": [
+        "L4"
+      ],
+      "intro": "Two sets of points on the left end of the camshaft, one for each cylinder, with a centrifugal spark advancer under them. The left points are timed by turning the whole base plate, and the right points by their gap."
+    },
+    "K": {
+      "doneIn": [
+        "B7",
+        "B8",
+        "L1"
+      ],
+      "intro": "The starter motor, the starting clutch, and the AC generator rotor go in behind the left crankcase cover, and the stator is mounted in that cover. The wiring belongs to the bike and is connected once the engine is in the frame."
+    },
+    "L": {
+      "steps": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    }
+  },
+  "notes": [
+    {
+      "id": "other-engines",
+      "kind": "look-out-for",
+      "heading": "Other CB360 engines",
+      "intro": "This guide is for a CB360T engine numbered CB360E-2222613 or later. Here's where the others differ. Use the factory manual's values for them, not this guide's.",
+      "groups": [
+        {
+          "heading": "Earlier CB360T engines",
+          "items": [
+            "Before CB360E-2222613: the old oil sump filter. Honda recommends fitting the new one, {P12}, whenever an earlier engine is apart. {src:honda-bulletin-360-5}",
+            "Before CB360E-2031164: the old rocker arm shafts, without sealing washers. {T9} doesn't apply to them. {src:honda-shop-manual|p.134}",
+            "CB360E-2000001 to 2002566: a wider push bar range than {M45}. {src:honda-tensioner-supplement|p.8}"
+          ]
+        },
+        {
+          "heading": "1974 engines: CB360, CB360G, and CL360",
+          "items": [
+            "These came first, and the early ones had the cam chain tensioner that Honda recalled. Not every engine got the recall, and recall stamps aren't a sure sign. Look under the head cover: the pre-recall top cap is a straight bar, and the post-recall cap is offset like a wing nut. {src:common-motor-tensioner}",
+            "Their rocker shaft change, push bar range, and sump filter change come at different engine numbers. Check the manual's late-model supplement and the bulletin against your number."
+          ]
+        },
+        {
+          "heading": "Related engines",
+          "items": [
+            "CJ360T: a five-speed version with its own torque table in the manual's CJ supplement. Don't use this guide's torque values on it.",
+            "CL360: the scrambler. Its carburetors carry a different setting mark (747B), and its throttle cables are routed differently. {src:honda-shop-manual|p.66} {src:honda-tensioner-supplement|p.8}",
+            "CB250G: Common Motor says it's built on the CB360 platform. The earlier CB250 is a different engine. {src:common-motor-tensioner}",
+            "There was no 1973 CB360, according to Common Motor. {src:common-motor-gasket-kit}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "kind": "look-out-for",
+      "heading": "Common build mistakes",
+      "groups": [
+        {
+          "heading": "Cam chain and tensioner",
+          "items": [
+            "The lower damper on the tensioner arm can fall into the crankcase. If it's missing, find it before you close anything up. {src:honda-tensioner-supplement|p.6}",
+            "The push bar has to be held back while the slipper and holder go in, and let go only once the head cover is on. Don't forget the upper tensioner holder either: a DO THE TON reassembly thread names both. {src:dotheton-reassembly}",
+            "The tensioner set bolt is torqued in inch-pounds, {T12}. A foot-pound wrench will strip the threads in the case.",
+            "Honda says no master links on the cam chain. Common Motor sells its chain with a press-fit master link so the chain can be changed without splitting the case. This guide uses an endless chain, since the case is open. {src:honda-tensioner-supplement|p.4} {src:common-motor-cam-chain}"
+          ]
+        },
+        {
+          "heading": "Small parts",
+          "items": [
+            "There are two #10 steel balls: one under the shift drum guide screw ({B2}), and one inside the clutch lever ({L1}). Without the clutch one, the clutch won't release properly. {src:honda-shop-manual|p.36}",
+            "The camshaft thrust washer goes at the right end only. {src:honda-shop-manual|p.43}",
+            "The left carburetor's float chamber takes one longer screw. {src:honda-shop-manual|p.67}"
+          ]
+        },
+        {
+          "heading": "Sealing",
+          "items": [
+            "The head cover has no gasket. Use a non-silicone sealer such as Honda Bond 4, not RTV silicone. {src:common-motor-honda-bond}",
+            "Get every trace of old sealer off the case halves and head cover before new sealer goes on. {src:honda-shop-manual|p.54}"
+          ]
+        },
+        {
+          "heading": "After it's built",
+          "items": [
+            "Don't start or run the engine leaning far over on the side stand. The oil can drop below the sump filter and the top end runs dry. {src:honda-bulletin-360-5}",
+            "Do the tune-up in this order: cam chain, then valves, then timing. {src:common-motor-help|How to adjust cam chain on the Honda CB360 / CL360 / CJ360}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "kind": "research",
+      "heading": "What still needs checking",
+      "intro": "These are the gaps in this guide's sources. Each is also marked where it's used.",
+      "groups": [
+        {
+          "heading": "Values the sources don't give",
+          "items": [
+            "Head cover bolt torque, 6 mm and 8 mm: {T10} and {T11}.",
+            "Tensioner lock nut, drain bolt, spark plugs, and the small 6 mm fasteners: {T13}, {T16}, {T15}, and {T19}.",
+            "A tightening order for the crankcase bolts: {B5}.",
+            "Rod small end size for the 16 mm pin: {M4}."
+          ]
+        },
+        {
+          "heading": "Misprints and conflicts in the sources",
+          "items": [
+            "Head nut thread size, 8 mm or 10 mm: see {T6}.",
+            "Service limits that can't be right: shift fork A bore {M7}, intake guide clearance {M29}, and inner valve spring length {M32}.",
+            "Primary main jet: the manual's table and Common Motor disagree. See {G1}.",
+            "Which edge of the head is the front in the manual's head nut photo: see {C4}."
+          ]
+        },
+        {
+          "heading": "Sources not used",
+          "items": [
+            "Honda parts lists (fiche) couldn't be opened for this guide, so most part numbers are marked to check.",
+            "Common Motor's videos on the tensioner recall, the center cam bearing, and the tune-up were not watched, and nothing in this guide comes from them."
+          ]
+        }
+      ]
+    }
+  ]
+}
