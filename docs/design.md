@@ -416,7 +416,7 @@ How it works:
 1. Someone changes a guide and adds a line to the draft's `changes`. If there's no draft, they start one.
 2. `npm run check:revisions` compares the guide with its published revisions. It fails if the guide changed without a draft, if a published revision was edited, if a date was typed in by hand, or if a number was dropped without a mention or used again. It runs on every pull request.
 3. `npm run release` publishes the drafts: it adds today's date, commits that, and adds a git tag for each, such as `vw-air-cooled-1776-r2`. It doesn't push.
-4. The site is only published when `npm run check:revisions -- --published` passes, so it never shows a draft.
+4. The site is only published when `npm run check:revisions -- --published` passes, so it never shows unreleased changes to a released guide. A guide that has never been released can go on the site as a draft: every page of it says DRAFT at the top, it's tagged Draft on the home page, and it stays out of search and the sitemap until its first release.
 
 The revision is under the guide's name on every page, at the top of the printable version, and in the zip's README and file name. Any old revision can be downloaded from GitHub by its tag.
 

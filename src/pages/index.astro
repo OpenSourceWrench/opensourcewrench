@@ -28,6 +28,7 @@ const jsonLd = [
               <img src={b.assetUrl(b.asset(b.build.cover)!)} alt={b.asset(b.build.cover)!.alt} />
               <div class="card-body">
                 <h3>{b.name}</h3>
+                {b.draft && <p class="card-draft">Draft</p>}
               </div>
             </a>
           </li>

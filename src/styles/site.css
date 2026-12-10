@@ -586,3 +586,28 @@ a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
   .table thead { display: table-header-group; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* A guide that has never been released. Loud on purpose: its numbers haven't been checked. */
+.draft-banner {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--red);
+  border-radius: 4px;
+  background: var(--red-tint);
+  color: var(--ink);
+}
+.draft-banner strong { color: var(--red); letter-spacing: 0.05em; }
+.card-draft {
+  display: inline-block;
+  margin: 0.25rem 0 0;
+  padding: 0.1rem 0.5rem;
+  border-radius: 3px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--display);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+@media print { .draft-banner { border-color: #000; background: none; } }

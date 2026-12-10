@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 700 360" role="img" aria-label="Contact breaker base plate with the left and right points (not to scale)" preserveAspectRatio="xMidYMid meet"><title>Contact breaker base plate with the left and right points</title><style>.dg { display: block; width: 100%; height: auto; font-family: Jost, sans-serif; }
+.dg-part { fill: #d3d6d0; stroke: #23292d; stroke-width: 1.5; }
+.dg-hl { fill: #d8e4f2; stroke: #1d5fa6; }
+.dg-blue { fill: #1d5fa6; stroke: #154677; }
+.dg-case { fill: #eceee9; }
+.dg-shaft { fill: #c4c9c2; }
+.dg-alu { fill: #dde2e6; }
+.dg-cap { fill: #c8cdc6; }
+.dg-journal { fill: #f6f7f4; }
+.dg-card { fill: #f6f7f4; }
+.dg-gauge { fill: #fff; }
+.dg-gasket { fill: #fbefc8; stroke: #8c6b12; }
+.dg-bronze { fill: #d9c49a; }
+.dg-ghost { fill: none; stroke: #565e64; stroke-dasharray: 4 3; }
+.dg-ring { fill: #23292d; stroke: none; }
+.dg-stamp { fill: #23292d; stroke: none; }
+.dg-idtag { fill: #23292d; stroke: none; }
+.dg-callout { fill: #fbe7e3; stroke: #c3311f; }
+.dg-hole { fill: #fff; stroke: #23292d; stroke-width: 1.2; }
+.dg-axis { stroke: #565e64; stroke-width: 1; stroke-dasharray: 10 4 2 4; fill: none; }
+.dg-split { stroke: #565e64; stroke-dasharray: 6 4; }
+.dg-splitline { stroke: #23292d; stroke-width: 2.5; }
+.dg-slot { fill: #23292d; stroke: #23292d; }
+.dg-hatch { stroke: #565e64; stroke-width: 0.8; }
+.dg-shell { fill: none; stroke: #1d5fa6; stroke-width: 6; }
+.dg-spring { fill: none; stroke: #23292d; stroke-width: 2; stroke-linejoin: round; }
+.dg-dowel { fill: #23292d; }
+.dg-thrust { stroke: #1d5fa6; stroke-width: 5; }
+.dg-wall { fill: none; stroke: #8f978f; stroke-width: 16; stroke-linecap: round; }
+.dg-path { fill: none; stroke: #1d5fa6; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.dg-rod { fill: none; stroke: #565e64; stroke-width: 14; stroke-linecap: round; }
+.dg-teeth { fill: none; stroke: #565e64; stroke-width: 7; stroke-dasharray: 3 3; }
+.dg-punch { stroke: #c3311f; stroke-width: 3; stroke-linecap: round; }
+.dg-mark { fill: #c3311f; }
+.dg-mark-blue { fill: #1d5fa6; }
+.dg-perimeter { fill: #565e64; }
+.dg-plunger { stroke: #23292d; stroke-width: 2; }
+.dg-needle { stroke: #c3311f; stroke-width: 2; stroke-linecap: round; }
+.dg-wire { fill: none; stroke: #23292d; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.dg-wire-green { stroke: #1f8a4c; }
+.dg-wire-red { stroke: #c8321f; stroke-width: 4; }
+.dg-wire-blue { stroke: #1f5fae; }
+.dg-wire-cable { stroke-width: 7; }
+.dg-wire-stripe { stroke-dasharray: 7 11; stroke-linecap: butt; stroke-width: 4; }
+.dg-removed { fill: none; stroke: #565e64; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.dg-redcap { fill: #c8452a; stroke: #7d2615; }
+.dg-arm { fill: none; stroke: #23292d; stroke-width: 4; stroke-linejoin: round; }
+.dg-ringview { fill: none; stroke: #23292d; stroke-width: 2; }
+.dg-ringview-inner { stroke-width: 1; stroke: #565e64; }
+.dg-dim { fill: none; stroke: #565e64; stroke-dasharray: 4 3; }
+.dg-fin { stroke: #23292d; stroke-width: 3; }
+.dg-finring { fill: none; stroke: #565e64; stroke-width: 1.2; }
+.dg-tin { fill: none; stroke: #1d5fa6; stroke-width: 7; stroke-linecap: round; }
+.dg-air { stroke-width: 2; stroke-dasharray: 8 5; }
+.dg-witness { fill: #23292d; opacity: 0.85; }
+.dg-sealant { fill: #a8642c; stroke: none; }
+.dg-sealant-fill { fill: #a8642c; stroke: #23292d; }
+.dg-sealant-ring { fill: none; stroke: #a8642c; stroke-width: 5; }
+.dg-stud { fill: #23292d; }
+.dg-none-line { stroke: #23292d; stroke-width: 2; stroke-dasharray: 2 3; }
+.dg-bracket { fill: none; stroke: #565e64; }
+.dg-flow { fill: none; stroke: #23292d; stroke-width: 1.6; }
+.dg-flow-blue { stroke: #1d5fa6; }
+.dg-arrowhead { fill: #23292d; }
+.dg-arrowhead-blue { fill: #1d5fa6; }
+.dg-leader line { stroke: #565e64; stroke-width: 1; }
+.dg-leader circle { fill: #565e64; }
+.dg-label { fill: #23292d; }
+.dg-sm { font-size: 12px; }
+.dg-md { font-size: 14px; }
+.dg-lg { font-size: 24px; }
+.dg-bold { font-weight: 600; }
+.dg-tone-muted { fill: #565e64; }
+.dg-tone-blue { fill: #1d5fa6; }
+.dg-tone-inverse { fill: #f6f7f4; }
+.dg-num circle { fill: #23292d; }
+.dg-num text { fill: #f6f7f4; font-size: 13px; font-weight: 700; }
+.dg-num-blue circle { fill: #1d5fa6; }
+.dg-num-outline circle { fill: #fff; stroke: #23292d; stroke-width: 2; }
+.dg-num-outline text { fill: #23292d; }
+.dg-tag text { font-size: 11px; font-weight: 700; }
+.dg-tag-confirm rect { fill: #e9b020; }
+.dg-tag-confirm text { fill: #4d3800; }
+.dg-tag-stop rect { fill: #c3311f; }
+.dg-tag-stop text { fill: #fff; }
+.dg-nts-text { font-size: 11px; font-style: italic; fill: #565e64; }</style><defs><marker id="a_points-plate-R_0_" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"></path></marker><marker id="b_points-plate-R_0_" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead-blue"></path></marker></defs><circle class="dg-part dg-alu" cx="230" cy="180" r="134"></circle><circle class="dg-ghost" cx="230" cy="180" r="30"></circle><circle class="dg-part dg-shaft" cx="230" cy="180" r="16"></circle><g><rect class="dg-part" x="126" y="116" width="68" height="28" rx="6"></rect><circle class="dg-hole" cx="138" cy="130" r="5"></circle><circle class="dg-part dg-mark" cx="186" cy="130" r="4"></circle></g><g><rect class="dg-part" x="266" y="116" width="68" height="28" rx="6"></rect><circle class="dg-hole" cx="278" cy="130" r="5"></circle><circle class="dg-part dg-mark" cx="326" cy="130" r="4"></circle></g><circle class="dg-hole" cx="130" cy="254" r="7"></circle><circle class="dg-hole" cx="330" cy="254" r="7"></circle><g class="dg-leader"><line x1="160" y1="116" x2="160" y2="26"></line><circle cx="160" cy="116" r="2.5"></circle></g><text x="160" y="20" text-anchor="middle" class="dg-label dg-sm dg-bold"><tspan x="160" dy="0">left points</tspan></text><g class="dg-leader"><line x1="300" y1="116" x2="300" y2="26"></line><circle cx="300" cy="116" r="2.5"></circle></g><text x="300" y="20" text-anchor="middle" class="dg-label dg-sm dg-bold"><tspan x="300" dy="0">right points</tspan></text><g class="dg-leader"><line x1="138" y1="130" x2="50" y2="92"></line><circle cx="138" cy="130" r="2.5"></circle></g><text x="20" y="70" text-anchor="start" class="dg-label dg-sm"><tspan x="20" dy="0">breaker plate</tspan><tspan x="20" dy="14">locking screws</tspan></text><g class="dg-leader"><line x1="246" y1="180" x2="270" y2="194"></line><circle cx="246" cy="180" r="2.5"></circle></g><text x="274" y="198" text-anchor="start" class="dg-label dg-sm"><tspan x="274" dy="0">point cam</tspan></text><g class="dg-leader"><line x1="206" y1="198" x2="200" y2="330"></line><circle cx="206" cy="198" r="2.5"></circle></g><text x="196" y="342" text-anchor="end" class="dg-label dg-sm"><tspan x="196" dy="0">spark advancer</tspan></text><g class="dg-leader"><line x1="330" y1="254" x2="400" y2="320"></line><circle cx="330" cy="254" r="2.5"></circle></g><text x="404" y="324" text-anchor="start" class="dg-label dg-sm dg-bold"><tspan x="404" dy="0">base plate locking screws</tspan></text><path d="M379,140 A154,154 0 0,1 356,268" class="dg-flow" marker-end="url(#a_points-plate-R_0_)"></path><text x="404" y="90" text-anchor="start" class="dg-label dg-sm"><tspan x="404" dy="0">left points are timed by turning</tspan><tspan x="404" dy="14">the whole base plate</tspan></text><text x="404" y="146" text-anchor="start" class="dg-label dg-sm"><tspan x="404" dy="0">clockwise advances the timing</tspan></text><text x="404" y="166" text-anchor="start" class="dg-label dg-sm"><tspan x="404" dy="0">counterclockwise retards it</tspan></text><text x="404" y="220" text-anchor="start" class="dg-label dg-sm"><tspan x="404" dy="0">right points by their gap</tspan><tspan x="404" dy="14">a wider gap advances the timing</tspan></text><g class="dg-nts" transform="translate(690 350)"><text text-anchor="end" class="dg-nts-text">not to scale</text></g></svg>

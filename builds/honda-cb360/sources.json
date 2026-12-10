@@ -1,0 +1,76 @@
+{
+  "sources": [
+    {
+      "id": "honda-shop-manual",
+      "title": "Honda Shop Manual: CB250, CB360, CL360, CJ250T and CJ360T, with the CB360T late-model supplement",
+      "type": "manual",
+      "appliesTo": ["honda-cb360"],
+      "edition": "The copy used has a page footer reading \"Revised August 5, 1975\". Page numbers here are the manual's own printed page numbers. Section IX is the CB360T late-model supplement."
+    },
+    {
+      "id": "honda-tensioner-supplement",
+      "title": "American Honda, CB/CL-360 Temporary Shop Manual Supplement: Cam Chain Tensioner Slipper Replacement",
+      "type": "manual",
+      "appliesTo": ["honda-cb360"],
+      "url": "https://support.common-motor.com/hc/en-us/articles/900007002083-Honda-CB360-CL360-CJ360-Factory-Service-Manuals",
+      "edition": "Dated 6/2/75, eight pages. Linked from Common Motor's factory manuals page as the cam chain tensioner guide supplement."
+    },
+    {
+      "id": "honda-bulletin-360-5",
+      "title": "American Honda Service Bulletin 360 #5: Parking angle affects engine lubrication",
+      "type": "manual",
+      "appliesTo": ["honda-cb360"],
+      "url": "https://support.common-motor.com/hc/en-us/articles/900007002083-Honda-CB360-CL360-CJ360-Factory-Service-Manuals",
+      "edition": "Dated 8/25/76, one page. Linked from Common Motor's factory manuals page as the oil sump service bulletin."
+    },
+    {
+      "id": "common-motor-help",
+      "title": "Common Motor Collective help center: Honda CB360, CL360 and CJ360 articles",
+      "type": "vendor",
+      "appliesTo": ["honda-cb360"],
+      "url": "https://support.common-motor.com/hc/en-us/categories/360001141691"
+    },
+    {
+      "id": "common-motor-tensioner",
+      "title": "Common Motor Collective: Cam Chain Tensioner and Cam Chain Guide for Honda CB360, CL360, CJ360 and CB250G",
+      "type": "part-maker",
+      "appliesTo": ["honda-cb360"],
+      "url": "https://www.common-motor.com/honda-360-cam-chain-tensioner"
+    },
+    {
+      "id": "common-motor-cam-chain",
+      "title": "Common Motor Collective: Honda CL360, CJ360 and CB360 Cam Chain",
+      "type": "vendor",
+      "appliesTo": ["honda-cb360"],
+      "url": "https://www.common-motor.com/honda-360-cam-chain"
+    },
+    {
+      "id": "common-motor-gasket-kit",
+      "title": "Common Motor Collective: Gasket Kit (Service) for Honda CL360, CJ360 and CB360",
+      "type": "vendor",
+      "appliesTo": ["honda-cb360"],
+      "url": "https://www.common-motor.com/honda-360-gasket-kit"
+    },
+    {
+      "id": "common-motor-honda-bond",
+      "title": "Common Motor Collective: Honda-Bond 4 Gasket Sealer for Vintage Honda Motorcycles",
+      "type": "vendor",
+      "appliesTo": ["honda-cb360"],
+      "url": "https://www.common-motor.com/honda-bond4"
+    },
+    {
+      "id": "common-motor-valve-kit",
+      "title": "Common Motor Collective: Valve Adjustment Kit for Honda CB360, CL360, CJ360, CB500K and CB550",
+      "type": "vendor",
+      "appliesTo": ["honda-cb360"],
+      "url": "https://www.common-motor.com/honda-cb-valve-adjustment"
+    },
+    {
+      "id": "dotheton-reassembly",
+      "title": "DO THE TON forum thread: Cb360 Reassembly Help",
+      "type": "forum",
+      "appliesTo": ["honda-cb360"],
+      "url": "https://www.dotheton.com/threads/cb360-reassembly-help.75501/"
+    }
+  ]
+}

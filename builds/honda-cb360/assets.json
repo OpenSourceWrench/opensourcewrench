@@ -1,0 +1,98 @@
+{
+  "assets": [
+    {
+      "id": "engine",
+      "type": "drawing",
+      "file": "engine.png",
+      "alt": "Drawing of an air-cooled motorcycle twin: finned cylinders, two carburetors at the back, two exhaust pipes at the front, and the clutch cover on the side."
+    },
+    {
+      "id": "crank-bearings",
+      "type": "diagram",
+      "file": "diagrams/crank-bearings.svg",
+      "alt": "The crank laid out left to right: a ball bearing at each end, a needle bearing either side of the cam chain sprocket in the middle, the two rods, and a dowel on each bearing. The AC generator rotor goes on the left end and the primary drive gear on the right.",
+      "caption": "The crank's four bearings. Each dowel sits in a hole in the case.",
+      "number": 1
+    },
+    {
+      "id": "cam-chain-parts",
+      "type": "diagram",
+      "file": "diagrams/cam-chain-parts.svg",
+      "alt": "Seen from the right side, front on the left: the cam chain runs from the crank up to the cam sprocket. The chain guide is on the front run, the tensioner slipper on the back run, held at the top by the upper tensioner holder and at the bottom by the lower damper on the tensioner arm. The arm runs under the crank to the push bar and set bolt at the front.",
+      "caption": "The cam chain, chain guide, and tensioner parts, as named in Honda's tensioner supplement.",
+      "number": 2
+    },
+    {
+      "id": "clutch-stack",
+      "type": "diagram",
+      "file": "diagrams/clutch-stack.svg",
+      "alt": "Clutch parts laid out along the mainshaft from inside to outside: clutch outer, clutch plate A with its stop ring, clutch center, eight friction discs and seven plates B alternating, the 25 mm snap ring, the lifter joint piece, the pressure plate, and the springs.",
+      "caption": "Clutch parts in the order they go on. Plate A's chamfered side faces out.",
+      "number": 3
+    },
+    {
+      "id": "oil-filter-rotor",
+      "type": "diagram",
+      "file": "diagrams/oil-filter-rotor.svg",
+      "alt": "Parts on the right end of the crank, from the crank outward: primary drive gear with its larger chamfer toward the crank, oil filter rotor, 16 mm lock washer with OUTSIDE facing out, lock nut with its larger chamfer toward the filter, oil filter cap with its O-ring, and the 45 mm snap ring. A face view shows a rib of the cap lined up with an index mark on the rotor.",
+      "caption": "The primary drive gear and oil filter rotor, in the order they go on.",
+      "number": 4
+    },
+    {
+      "id": "piston-rings",
+      "type": "diagram",
+      "file": "diagrams/piston-rings.svg",
+      "alt": "A piston crown seen from above with its arrow pointing to the front and the pin set toward the intake side, and a ring seen from above with the top, second, and oil ring gaps 120 degrees apart, none at right angles to the pin.",
+      "caption": "Piston arrow to the front, and ring gaps 120 degrees apart.",
+      "number": 5
+    },
+    {
+      "id": "head-nut-order",
+      "type": "diagram",
+      "file": "diagrams/head-nut-order.svg",
+      "alt": "The head seen from above with its ten fasteners numbered. The four inner nuts, 1 to 4, cross from side to side. The four outer nuts, 5 to 8, are at the corners and also cross. The two 6 mm bolts, 9 and 10, are last.",
+      "caption": "The head order, drawn from the manual's Fig. 4-32. Which edge is the front still needs checking against the manual.",
+      "number": 6
+    },
+    {
+      "id": "slipper-height",
+      "type": "diagram",
+      "file": "diagrams/slipper-height.svg",
+      "alt": "Three views of the slipper's top against the top face of the head. Correct, with the push bar released: 8 to 15 mm above the head. More than 18 mm above: caught behind the lower damper. Below the head face: dropped in front of the lower damper.",
+      "caption": "Where the top of the slipper should sit, from Honda's tensioner supplement.",
+      "number": 7
+    },
+    {
+      "id": "timing-marks",
+      "type": "diagram",
+      "file": "diagrams/timing-marks.svg",
+      "alt": "The AC generator rotor seen from the left, turning counterclockwise, with the fixed index mark on the stator at the top. LT is at the index, LF just counterclockwise of it, and the full advance marks further on. T and F are 180 degrees round.",
+      "caption": "The timing marks. The rotor turns counterclockwise, so LF comes to the index just before LT.",
+      "number": 8
+    },
+    {
+      "id": "cam-sprocket-marks",
+      "type": "diagram",
+      "file": "diagrams/cam-sprocket-marks.svg",
+      "alt": "The cam sprocket with its two matching lines level with the top face of the head, with LT at the index mark.",
+      "caption": "Cam timing: with LT at the index mark, the sprocket's matching lines are level with the top face of the head.",
+      "number": 9
+    },
+    {
+      "id": "valve-clearance",
+      "type": "diagram",
+      "file": "diagrams/valve-clearance.svg",
+      "alt": "A rocker arm on its shaft with the adjusting screw and lock nut at its end, and a feeler gauge in the gap between the adjusting screw and the valve stem.",
+      "caption": "The feeler gauge goes between the adjusting screw and the valve stem.",
+      "number": 10
+    },
+    {
+      "id": "points-plate",
+      "type": "diagram",
+      "file": "diagrams/points-plate.svg",
+      "alt": "The contact breaker base plate with the left points on the left and the right points on the right, the point cam in the middle, the spark advancer behind it, the breaker plate locking screws, and the base plate locking screws. Notes say the left points are timed by turning the whole base plate and the right points by their gap.",
+      "caption": "The two sets of points. Simplified: compare with your own plate.",
+      "number": 11
+    }
+  ]
+}
