@@ -69,8 +69,9 @@ it('links to About and Contact from the bottom of every page', () => {
   expect(doc(real, 'about').querySelector('h1')!.text).toBe('About');
   expect(words(doc(real, 'about').querySelector('main')!.text)).toContain('This is a prototype and a work in progress.');
   expect(words(doc(real, 'about').querySelector('main')!.text)).toContain('LLMs were used to create and curate the build files');
-  expect(doc(real, 'about').querySelectorAll('main h2').map((h) => h.text)).toContain('Who makes it');
-  expect(words(doc(real, 'about').querySelector('main')!.text)).toContain("I'm Charlie: tinkerer, traveler, sailor.");
+  expect(words(doc(real, 'about').querySelector('main > p')!.text)).toMatch(/^I'm Charlie: tinkerer, traveler, sailor\./);
+  const aboutText = words(doc(real, 'about').querySelectorAll('main > p, main > h2, main > ul').map((x) => x.text).join(' '));
+  expect(aboutText).not.toMatch(/\b(we|we're|we've|our|us)\b/i);
   const links = doc(real, 'about').querySelectorAll('main a').map((x) => x.getAttribute('href'));
   for (const file of ['docs/design.md', 'CONTRIBUTING.md']) {
     expect(links).toContain(`${REPO}/blob/main/${file}`);
