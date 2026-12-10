@@ -5,11 +5,17 @@ import { loadStubs } from '../builds/load';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Site from '../layouts/Site.astro';
+import { ORGANIZATION, SITE } from '../seo';
+import { REPO } from '../site';
 const builds = allBuilds();
 const planned = loadStubs();
-const description = 'Mechanical reference guides anyone can read, download, and use.';
+const description = 'Free, step-by-step engine rebuild guides with sourced torque specs, clearances, parts lists, and diagrams. Read online, print, or download.';
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'OpenSourceWrench', url: `${SITE}/` },
+  { '@context': 'https://schema.org', ...ORGANIZATION, sameAs: [REPO] },
+];
 ---
-<Site title="OpenSourceWrench" description={description}>
+<Site title="OpenSourceWrench: free engine rebuild guides with sourced specs" description={description} jsonLd={jsonLd}>
   <Header home />
   <main id="main" class="home">
     <p class="home-lead">Mechanical reference guides anyone can read, download, and use.</p>

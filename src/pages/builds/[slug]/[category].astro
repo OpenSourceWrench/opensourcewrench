@@ -1,4 +1,6 @@
 ---
+import { searchName } from '../../../builds/labels';
+import { listUpTo } from '../../../seo';
 import { allBuilds, type BuildLookup, type CategoryView } from '../../../builds/lookup';
 import Figure from '../../../components/Figure.astro';
 import RichText from '../../../components/RichText.astro';
@@ -12,9 +14,10 @@ const { lookup, c } = Astro.props;
 const all = lookup.categories();
 const i = all.findIndex((x) => x.id === c.id);
 const [prev, next] = [all[i - 1], all[i + 1]];
-const what = c.skip ? 'skipped for this engine' : c.steps.length ? c.steps.map((s) => s.title).join(', ') : 'done in other categories';
+const lead = `${c.name} on the ${searchName(lookup.build)} rebuild: `;
+const what = c.skip ? 'skipped for this engine, and the reason why' : c.steps.length === 1 ? `the ${listUpTo([c.steps[0].title], 160)} step, with parts, tools, and checks` : c.steps.length ? listUpTo(c.steps.map((s) => s.title), 159 - lead.length) : 'its work is done in other parts of the build, linked from here';
 ---
-<Build lookup={lookup} title={c.name} description={`${c.name} on the ${lookup.name}: ${what}.`}>
+<Build lookup={lookup} title={c.name} description={`${lead}${what}.`}>
   <header class="page-head cat-head">
     <p class="cat-letter" aria-hidden="true">{c.id}</p>
     <div>

@@ -62,6 +62,114 @@ describe.each([['real', real], ['fixture', fixture]])('every page of the %s site
   });
 });
 
+const meta = (d: ReturnType<typeof parse>, key: string) =>
+  d.querySelector(`meta[property="${key}"], meta[name="${key}"]`)?.getAttribute('content');
+const noindex = (d: ReturnType<typeof parse>) => d.querySelector('meta[name=robots]')?.getAttribute('content') === 'noindex';
+
+describe.each([['real', real], ['fixture', fixture]])('search and share tags on the %s site', (_name, site) => {
+  it('gives every indexable page one canonical address, and keeps 404 and print pages out of search', () => {
+    const canonicals = new Set<string>();
+    for (const f of files(site)) {
+      const d = doc(site, f.replace('.html', ''));
+      const links = d.querySelectorAll('link[rel=canonical]');
+      if (/(^|\/)(404|print)\.html$/.test(f)) {
+        expect(noindex(d), f).toBe(true);
+        expect(links, f).toHaveLength(0);
+        continue;
+      }
+      expect(noindex(d), f).toBe(false);
+      expect(links, f).toHaveLength(1);
+      const href = links[0].getAttribute('href')!;
+      expect(href, f).toMatch(/^https:\/\/opensourcewrench\.com\//);
+      expect(href, f).not.toMatch(/\.html|www\./);
+      expect(canonicals.has(href), `${f}: ${href}`).toBe(false);
+      canonicals.add(href);
+    }
+  });
+  it('has titles that read as labels and descriptions search engines show whole', () => {
+    const HOME = 'OpenSourceWrench: free engine rebuild guides with sourced specs';
+    for (const f of files(site)) {
+      const d = doc(site, f.replace('.html', ''));
+      const title = d.querySelector('title')!.text;
+      const description = meta(d, 'description')!;
+      if (!noindex(d)) {
+        expect(description.length, `${f}: ${description}`).toBeGreaterThanOrEqual(70);
+        expect(description.length, `${f}: ${description}`).toBeLessThanOrEqual(160);
+      }
+      if (f === 'index.html') expect(title).toBe(HOME);
+      else expect(title, f).toMatch(/ \| OpenSourceWrench$/);
+      if (f.startsWith('builds/')) expect(title, f).not.toMatch(/\w: /);
+      if (/step\/\w+\.html$/.test(f)) expect(title.startsWith(`${d.querySelector('h1')!.text.trim()} `), f).toBe(true);
+      if (f.endsWith('/basics.html') && /timing/i.test(description)) expect(d.querySelector('main')!.text, f).toMatch(/timing/i);
+    }
+  });
+  it('has structured data that parses, says nothing empty, and matches the page', () => {
+    for (const f of files(site)) {
+      const d = doc(site, f.replace('.html', ''));
+      for (const el of d.querySelectorAll('meta, link')) expect(el.getAttribute('content') ?? '', f).not.toMatch(/undefined|null|\[object/);
+      const data = d.querySelectorAll('script[type="application/ld+json"]').map((s) => {
+        expect(s.text, f).not.toMatch(/undefined|null|\[object/);
+        return JSON.parse(s.text);
+      });
+      const types = data.map((x) => x['@type']);
+      const canonical = d.querySelector('link[rel=canonical]')?.getAttribute('href');
+      if (f === 'index.html') expect(types.sort(), f).toEqual(['Organization', 'WebSite']);
+      else if (/^builds\/[^/]+\.html$/.test(f)) expect(types, f).toEqual(['TechArticle']);
+      else if (f.startsWith('builds/') && canonical) {
+        expect(types, f).toEqual(['BreadcrumbList']);
+        const items = data[0].itemListElement;
+        expect(items, f).toHaveLength(3);
+        expect(items[2].item, f).toBe(canonical);
+      }
+    }
+  });
+  it('lists every searchable page in the sitemap, and nothing else', () => {
+    const want = new Set<string>();
+    for (const f of files(site)) {
+      const href = doc(site, f.replace('.html', '')).querySelector('link[rel=canonical]')?.getAttribute('href');
+      if (href) want.add(href);
+    }
+    const locs = [...readFileSync(join(site, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    expect(new Set(locs)).toEqual(want);
+    expect(locs.length).toBe(want.size);
+    for (const loc of locs) expect(loc).not.toMatch(/\/print|\.zip|404/);
+  });
+  it('has share tags that match the page', () => {
+    for (const f of files(site)) {
+      const d = doc(site, f.replace('.html', ''));
+      expect(meta(d, 'og:title'), f).toBe(d.querySelector('title')!.text);
+      expect(meta(d, 'og:description'), f).toBe(meta(d, 'description'));
+      expect(meta(d, 'og:site_name'), f).toBe('OpenSourceWrench');
+      expect(meta(d, 'twitter:card'), f).toMatch(/^summary(_large_image)?$/);
+      const image = meta(d, 'og:image')!;
+      expect(image, f).toMatch(/^https:\/\/opensourcewrench\.com\//);
+      expect(image, `${f}: share sites don't show SVG`).toMatch(/\.(png|jpe?g|webp)$/i);
+      expect(existsSync(join(site, decodeURI(new URL(image).pathname))), `${f}: ${image}`).toBe(true);
+      const canonical = d.querySelector('link[rel=canonical]')?.getAttribute('href');
+      expect(meta(d, 'og:url'), f).toBe(canonical);
+    }
+  });
+});
+
+it('names the 1776 overview for search', () => {
+  expect(doc(real, ENGINE).querySelector('title')!.text).toBe('VW Air Cooled 1776 rebuild guide | OpenSourceWrench');
+});
+
+it('adds a step id to the title only when the step would share a title with another page', () => {
+  expect(doc(real, `${ENGINE}/step/B1`).querySelector('title')!.text).not.toContain('(step');
+  expect(doc(real, `${ENGINE}/step/H1`).querySelector('title')!.text).toBe('Exhaust (step H1) | VW Air Cooled 1776 | OpenSourceWrench');
+});
+
+it('describes the setup page by what this build actually lists', () => {
+  const d = doc(real, `${ENGINE}/basics`).querySelector('meta[name=description]')!.getAttribute('content')!;
+  expect(d).toMatch(/ignition timing/);
+});
+
+it('points the torque page at its own address', () => {
+  expect(doc(real, `${ENGINE}/torque`).querySelector('link[rel=canonical]')!.getAttribute('href'))
+    .toBe(`https://opensourcewrench.com/${ENGINE}/torque`);
+});
+
 it('links to About and Contact from the bottom of every page', () => {
   for (const f of files(real).filter((x) => !/404/.test(x))) {
     expect(doc(real, f.replace('.html', '')).querySelectorAll('.foot-links a').map((a) => a.getAttribute('href')), f).toEqual(['/', '/about', '/contact']);

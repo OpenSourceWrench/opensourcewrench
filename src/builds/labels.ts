@@ -8,6 +8,9 @@ export const SOURCE_TYPE: Record<Source['type'], string> = {
 /** Every build is named by who made the engine and which engine it is. */
 export const engineName = (b: { engine: Pick<Build['engine'], 'manufacturer' | 'name'> }) => `${b.engine.manufacturer}: ${b.engine.name}`;
 
+/** The same name the way people search for it: "Maker Engine", without the colon. */
+export const searchName = (b: { engine: Pick<Build['engine'], 'manufacturer' | 'name'> }) => `${b.engine.manufacturer} ${b.engine.name}`;
+
 /** "2026-12-07" to "December 7, 2026". */
 export const longDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });

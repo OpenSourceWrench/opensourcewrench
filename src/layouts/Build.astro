@@ -1,16 +1,36 @@
 ---
 import Footer from '../components/Footer.astro';
-import { revisionLabel } from '../builds/labels';
+import { revisionLabel, searchName } from '../builds/labels';
 import type { BuildLookup } from '../builds/lookup';
+import { ORGANIZATION, SITE, breadcrumbs, canonicalUrl } from '../seo';
 import Site from './Site.astro';
 
+/** `title` names the page in the browser tab and in search results; leave it out on the overview. */
 interface Props { lookup: BuildLookup; title?: string; description: string; wide?: boolean }
 const { lookup, title, description, wide } = Astro.props;
+const name = searchName(lookup.build);
+const cover = lookup.asset(lookup.build.cover);
+// Share sites don't show SVG, so a drawn cover falls back to the logo.
+const image = cover && /\.(png|jpe?g|webp)$/i.test(cover.file) ? { src: lookup.assetUrl(cover), alt: cover.alt } : undefined;
+const overview = canonicalUrl(lookup.url());
+const published = lookup.build.revisions.find((r) => r.date)?.date;
+const jsonLd = title
+  ? [breadcrumbs([{ name: 'OpenSourceWrench', url: `${SITE}/` }, { name, url: overview }, { name: title, url: canonicalUrl(Astro.url.pathname) }])]
+  : [{
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: `${name} rebuild guide`,
+      description,
+      url: overview,
+      ...(image && { image: `${SITE}${image.src}` }),
+      ...(published && { dateModified: published }),
+      publisher: ORGANIZATION,
+    }];
 const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
 const current = (href: string) => (href === here ? 'page' : undefined);
 const reference = lookup.pages().map((p) => ({ ...p, href: lookup.url(p.path) }));
 ---
-<Site title={title ? `${title} | ${lookup.name} | OpenSourceWrench` : `${lookup.name} | OpenSourceWrench`} description={description}>
+<Site title={title ? `${title} | ${name} | OpenSourceWrench` : `${name} rebuild guide | OpenSourceWrench`} description={description} image={image} jsonLd={jsonLd}>
   <div class="shell">
     <header class="sidebar">
       <div class="brand">

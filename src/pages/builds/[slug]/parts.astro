@@ -1,4 +1,5 @@
 ---
+import { searchName } from '../../../builds/labels';
 import { allBuilds, type BuildLookup } from '../../../builds/lookup';
 import PartsTable from '../../../components/PartsTable.astro';
 import GuideName from '../../../components/GuideName.astro';
@@ -11,7 +12,7 @@ const { lookup } = Astro.props;
 const bought = lookup.full.purchased;
 const prices = bought?.rows.some((r) => r.price);
 ---
-<Build lookup={lookup} title="Parts" description={`The parts used in ${lookup.name}.`} wide>
+<Build lookup={lookup} title="Parts list" description={`Parts list for the ${searchName(lookup.build)} rebuild, with part numbers and the steps that use each part.`} wide>
   <header class="page-head">
     <GuideName lookup={lookup} />
     <h1>Parts</h1>
