@@ -1,4 +1,5 @@
 ---
+import { searchName } from '../../../../builds/labels';
 import { allBuilds, type BuildLookup } from '../../../../builds/lookup';
 import type { Step } from '../../../../builds/schema';
 import StepCard from '../../../../components/StepCard.astro';
@@ -13,7 +14,7 @@ const all = lookup.orderedSteps();
 const i = all.indexOf(step);
 const [prev, next] = [all[i - 1], all[i + 1]];
 ---
-<Build lookup={lookup} title={`${step.title} (${step.id})`} description={`${step.title} on the ${lookup.name}: parts, tools, procedure, and checks.`}>
+<Build lookup={lookup} title={`${step.title} (step ${step.id})`} description={`${step.title} on the ${searchName(lookup.build)} rebuild: parts, tools, procedure, and checks.`}>
   <header class="page-head">
     <GuideName lookup={lookup}>, <a href={category.href}>{category.id}. {category.name}</a></GuideName>
     <h1 id={`${step.id}-h`}>{step.title}</h1>

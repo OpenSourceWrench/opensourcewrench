@@ -1,5 +1,5 @@
 ---
-import { revisionLabel } from '../../../builds/labels';
+import { revisionLabel, searchName } from '../../../builds/labels';
 import { allBuilds, type BuildLookup } from '../../../builds/lookup';
 import Basics from '../../../components/Basics.astro';
 import ClearanceTable from '../../../components/ClearanceTable.astro';
@@ -20,7 +20,7 @@ const { lookup } = Astro.props;
 const { build, values } = lookup;
 const c = build.conventions;
 ---
-<Site title={`Printable version | ${lookup.name} | OpenSourceWrench`} description={`The whole of ${lookup.name} on one page, for printing.`} noindex>
+<Site title={`Printable ${searchName(lookup.build)} rebuild guide | OpenSourceWrench`} description={`The whole of ${lookup.name} on one page, for printing.`} noindex>
   <main id="main" class="print-page">
     <p class="no-print"><a href={lookup.url()}>Back to {lookup.name}</a></p>
     <header class="hero">

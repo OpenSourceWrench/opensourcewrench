@@ -1,4 +1,5 @@
 ---
+import { searchName } from '../../../builds/labels';
 import { allBuilds, type BuildLookup } from '../../../builds/lookup';
 import TorqueTable from '../../../components/TorqueTable.astro';
 import GuideName from '../../../components/GuideName.astro';
@@ -9,7 +10,7 @@ export const getStaticPaths = () =>
 interface Props { lookup: BuildLookup }
 const { lookup } = Astro.props;
 ---
-<Build lookup={lookup} title="Torque" description={`Every torque value, its stages, and its source, for ${lookup.name}.`} wide>
+<Build lookup={lookup} title="Torque specs" description={`Every torque spec for the ${searchName(lookup.build)} rebuild, with tightening stages and where each value comes from.`} wide>
   <header class="page-head">
     <GuideName lookup={lookup} />
     <h1>Torque</h1>

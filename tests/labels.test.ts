@@ -1,5 +1,9 @@
 import { expect, it } from 'vitest';
-import { engineName, longDate } from '../src/builds/labels';
+import { engineName, longDate, searchName } from '../src/builds/labels';
+
+it('names an engine for search without the colon', () => {
+  expect(searchName({ engine: { manufacturer: 'VW', name: 'Air Cooled 1776' } })).toBe('VW Air Cooled 1776');
+});
 import { loadBuilds } from '../src/builds/load';
 import { BuildSchema } from '../src/builds/schema';
 

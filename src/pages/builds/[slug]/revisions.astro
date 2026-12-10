@@ -1,5 +1,5 @@
 ---
-import { longDate } from '../../../builds/labels';
+import { longDate, searchName } from '../../../builds/labels';
 import { allBuilds, type BuildLookup } from '../../../builds/lookup';
 import Build from '../../../layouts/Build.astro';
 
@@ -7,7 +7,7 @@ export const getStaticPaths = () => allBuilds().map((lookup) => ({ params: { slu
 interface Props { lookup: BuildLookup }
 const { lookup } = Astro.props;
 ---
-<Build lookup={lookup} title="Revisions" description={`What changed in each revision of the ${lookup.name} guide.`}>
+<Build lookup={lookup} title="Revisions" description={`What changed in each revision of the ${searchName(lookup.build)} rebuild guide, and when it was published.`}>
   <header class="page-head">
     <p class="kicker">{lookup.name}</p>
     <h1>Revisions</h1>

@@ -1,4 +1,5 @@
 ---
+import { searchName } from '../../../builds/labels';
 import { allBuilds, type BuildLookup } from '../../../builds/lookup';
 import Basics from '../../../components/Basics.astro';
 import GuideName from '../../../components/GuideName.astro';
@@ -8,7 +9,7 @@ export const getStaticPaths = () => allBuilds().map((lookup) => ({ params: { slu
 interface Props { lookup: BuildLookup }
 const { lookup } = Astro.props;
 ---
-<Build lookup={lookup} title="Firing order and setup" description={`Firing order, cylinder numbers, and settings for the ${lookup.name}.`}>
+<Build lookup={lookup} title="Firing order and setup" description={`Firing order, cylinder numbering, timing, and setup settings for the ${searchName(lookup.build)} rebuild.`}>
   <header class="page-head">
     <GuideName lookup={lookup} />
     <h1>Firing order and setup</h1>

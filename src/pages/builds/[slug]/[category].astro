@@ -1,4 +1,5 @@
 ---
+import { searchName } from '../../../builds/labels';
 import { allBuilds, type BuildLookup, type CategoryView } from '../../../builds/lookup';
 import Figure from '../../../components/Figure.astro';
 import RichText from '../../../components/RichText.astro';
@@ -12,9 +13,19 @@ const { lookup, c } = Astro.props;
 const all = lookup.categories();
 const i = all.findIndex((x) => x.id === c.id);
 const [prev, next] = [all[i - 1], all[i + 1]];
-const what = c.skip ? 'skipped for this engine' : c.steps.length ? c.steps.map((s) => s.title).join(', ') : 'done in other categories';
+const lead = `${c.name} on the ${searchName(lookup.build)} rebuild: `;
+// Search engines cut descriptions off at about 160 characters, so list as many steps as fit.
+const list = (titles: string[]) => {
+  for (let n = titles.length; n > 1; n--) {
+    const shown = titles.slice(0, n);
+    const text = n < titles.length ? `${shown.join(', ')}, and more` : `${shown.slice(0, -1).join(', ')}, and ${shown.at(-1)}`;
+    if (lead.length + text.length + 1 <= 160) return text;
+  }
+  return titles.length === 1 ? `the ${titles[0]} step, with parts, tools, and checks` : `${titles[0]}, and more`;
+};
+const what = c.skip ? 'skipped for this engine, and the reason why' : c.steps.length ? list(c.steps.map((s) => s.title)) : 'its work is done in other parts of the build, linked from here';
 ---
-<Build lookup={lookup} title={c.name} description={`${c.name} on the ${lookup.name}: ${what}.`}>
+<Build lookup={lookup} title={c.name} description={`${lead}${what}.`}>
   <header class="page-head cat-head">
     <p class="cat-letter" aria-hidden="true">{c.id}</p>
     <div>

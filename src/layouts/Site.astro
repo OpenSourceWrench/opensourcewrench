@@ -7,7 +7,7 @@ import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-700.css';
 import '../styles/site.css';
 
-import { SITE, canonicalUrl, type ShareImage } from '../seo';
+import { SITE, canonicalUrl, jsonLdScript, type ShareImage } from '../seo';
 
 interface Props {
   title: string;
@@ -42,7 +42,7 @@ const share = image ?? { src: '/logo.png', alt: 'OpenSourceWrench logo' };
     <meta property="og:image" content={`${SITE}${share.src}`} />
     <meta property="og:image:alt" content={share.alt} />
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
-    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={jsonLdScript(data)} />)}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>

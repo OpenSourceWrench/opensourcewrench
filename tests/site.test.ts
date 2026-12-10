@@ -86,6 +86,42 @@ describe.each([['real', real], ['fixture', fixture]])('search and share tags on 
       canonicals.add(href);
     }
   });
+  it('has titles that read as labels and descriptions search engines show whole', () => {
+    const HOME = 'OpenSourceWrench: free engine rebuild guides with sourced specs';
+    for (const f of files(site)) {
+      const d = doc(site, f.replace('.html', ''));
+      const title = d.querySelector('title')!.text;
+      const description = meta(d, 'description')!;
+      if (!noindex(d)) {
+        expect(description.length, `${f}: ${description}`).toBeGreaterThanOrEqual(70);
+        expect(description.length, `${f}: ${description}`).toBeLessThanOrEqual(160);
+      }
+      if (f === 'index.html') expect(title).toBe(HOME);
+      else expect(title, f).toMatch(/ \| OpenSourceWrench$/);
+      if (f.startsWith('builds/')) expect(title, f).not.toMatch(/\w: /);
+      if (/step\/\w+\.html$/.test(f)) expect(title.startsWith(`${d.querySelector('h1')!.text.trim()} (step `), f).toBe(true);
+    }
+  });
+  it('has structured data that parses, says nothing empty, and matches the page', () => {
+    for (const f of files(site)) {
+      const d = doc(site, f.replace('.html', ''));
+      for (const el of d.querySelectorAll('meta, link')) expect(el.getAttribute('content') ?? '', f).not.toMatch(/undefined|null|\[object/);
+      const data = d.querySelectorAll('script[type="application/ld+json"]').map((s) => {
+        expect(s.text, f).not.toMatch(/undefined|null|\[object/);
+        return JSON.parse(s.text);
+      });
+      const types = data.map((x) => x['@type']);
+      const canonical = d.querySelector('link[rel=canonical]')?.getAttribute('href');
+      if (f === 'index.html') expect(types.sort(), f).toEqual(['Organization', 'WebSite']);
+      else if (/^builds\/[^/]+\.html$/.test(f)) expect(types, f).toEqual(['TechArticle']);
+      else if (f.startsWith('builds/') && canonical) {
+        expect(types, f).toEqual(['BreadcrumbList']);
+        const items = data[0].itemListElement;
+        expect(items, f).toHaveLength(3);
+        expect(items[2].item, f).toBe(canonical);
+      }
+    }
+  });
   it('lists every searchable page in the sitemap, and nothing else', () => {
     const want = new Set<string>();
     for (const f of files(site)) {
@@ -106,11 +142,16 @@ describe.each([['real', real], ['fixture', fixture]])('search and share tags on 
       expect(meta(d, 'twitter:card'), f).toMatch(/^summary(_large_image)?$/);
       const image = meta(d, 'og:image')!;
       expect(image, f).toMatch(/^https:\/\/opensourcewrench\.com\//);
+      expect(image, `${f}: share sites don't show SVG`).toMatch(/\.(png|jpe?g|webp)$/i);
       expect(existsSync(join(site, decodeURI(new URL(image).pathname))), `${f}: ${image}`).toBe(true);
       const canonical = d.querySelector('link[rel=canonical]')?.getAttribute('href');
       expect(meta(d, 'og:url'), f).toBe(canonical);
     }
   });
+});
+
+it('names the 1776 overview for search', () => {
+  expect(doc(real, ENGINE).querySelector('title')!.text).toBe('VW Air Cooled 1776 rebuild guide | OpenSourceWrench');
 });
 
 it('points the torque page at its own address', () => {

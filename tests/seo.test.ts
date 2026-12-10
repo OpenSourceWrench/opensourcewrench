@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { canonicalUrl, sitemapXml } from '../src/seo';
+import { canonicalUrl, jsonLdScript, sitemapXml } from '../src/seo';
+
+describe('jsonLdScript', () => {
+  it('cannot close its own script tag, and still reads back as the same data', () => {
+    const data = { a: '</script><b>&"' };
+    const out = jsonLdScript(data);
+    expect(out).not.toContain('</script');
+    expect(JSON.parse(out)).toEqual(data);
+  });
+});
 
 describe('sitemapXml', () => {
   it('lists each address once, sorted, with nothing but the address', () => {
