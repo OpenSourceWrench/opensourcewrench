@@ -90,7 +90,7 @@ guide, even a typo, goes in its next revision.
 4. Start each line with the step, value or diagram it's about. Never give an old number to
    something new.
 5. Run `npm run check:revisions`. If your fork has no tags, get them first:
-   `git fetch --tags https://github.com/charlieCollins/opensourcewrench.git`
+   `git fetch --tags https://github.com/OpenSourceWrench/opensourcewrench.git`
 
 A new engine starts with revision 1 as a draft. We add the date when we publish it.
 
