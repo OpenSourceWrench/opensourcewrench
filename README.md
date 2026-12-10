@@ -6,7 +6,7 @@ Mechanical reference guides anyone can read, download, and use.
 
 **Read the guides at [opensourcewrench.com](https://opensourcewrench.com).**
 
-This repository has the engine builds, their diagrams and the code for the site. Each
+This repository has the engine builds, their diagrams, and the code for the site. Each
 build is a folder of JSON files and pictures. Every build uses the same format, so once
 you know your way around one engine, you know your way around all of them.
 
@@ -24,7 +24,7 @@ Every engine has the same 12 categories, and A to L is the order you build it in
 | **I** Belts and pulleys | **J** Ignition | **K** Electrical | **L** Wrap up |
 
 - An engine can skip a category, but it has to say so and why. A diesel skips Ignition.
-- Every step lists its parts, tools, procedure and checks.
+- Every step lists its parts, tools, procedure, and checks.
 - Every torque value and clearance says where it came from, or says that it still needs
   to be confirmed.
 - Values belong to one engine. Nothing is shared between builds, so a number from one
@@ -65,9 +65,9 @@ npm run build   # checks the builds, then writes the site to dist/
 
 Every engine build on this site is a contribution, and any of them can contain mistakes. We make our best effort to keep the information accurate, but we aren't perfect.
 
-The specs apply only to the exact engine and parts listed. Before you rely on any torque, clearance, part number or procedure, confirm it against the factory manual for your engine and the instructions that came with your parts. If they disagree with this site, don't go by this site.
+The specs apply only to the exact engine and parts listed. Before you rely on any torque, clearance, part number, or procedure, confirm it against the factory manual for your engine and the instructions that came with your parts. If they disagree with this site, don't go by this site.
 
-Everything here is provided as is, with no warranty of any kind. Engine work can cause injury and expensive damage, and you do it at your own risk. OpenSourceWrench and its contributors aren't responsible for errors or omissions, or for any injury, damage or loss that comes from using this information.
+Everything here is provided as is, with no warranty of any kind. Engine work can cause injury and expensive damage, and you do it at your own risk. OpenSourceWrench and its contributors aren't responsible for errors or omissions, or for any injury, damage, or loss that comes from using this information.
 
 ## Licenses
 
