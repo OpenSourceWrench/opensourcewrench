@@ -1,5 +1,5 @@
 // Reads the HTML of two real builds of the site: the real builds, and the fixtures.
-import { REPO } from '../src/site';
+import { KOFI, REPO } from '../src/site';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -81,9 +81,20 @@ it('links to About and Contact from the bottom of every page', () => {
   expect(doc(real, 'contact').querySelector('main a[href^=mailto]')!.getAttribute('href')).toBe('mailto:contact@opensourcewrench.com');
 });
 
-it('names the maintainer only as Charlie', () => {
+it('names the maintainer only as Charlie, apart from the Ko-fi address', () => {
   expect(REPO).toBe('https://github.com/OpenSourceWrench/opensourcewrench');
-  for (const f of files(real)) expect(readFileSync(join(real, f), 'utf8'), f).not.toMatch(/c[o0]llins/i);
+  for (const f of files(real)) expect(readFileSync(join(real, f), 'utf8').replaceAll(KOFI, ''), f).not.toMatch(/c[o0]llins/i);
+});
+
+it('asks for support on Ko-fi at the bottom of every page, with a plain link and no script', () => {
+  expect(KOFI).toBe('https://ko-fi.com/charliec0llins');
+  for (const f of files(real).filter((x) => !/404/.test(x))) {
+    const d = doc(real, f.replace('.html', ''));
+    const support = d.querySelector('.foot .support');
+    expect(words(support!.text), f).toContain('Hey, if this is helpful to you, your support in any way helps me keep it going. Thanks!');
+    expect(support!.querySelector('a')!.getAttribute('href'), f).toBe(KOFI);
+    expect(d.querySelectorAll('script[src*="ko-fi"], iframe').length, f).toBe(0);
+  }
 });
 
 describe('the 1776', () => {
