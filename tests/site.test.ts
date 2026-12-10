@@ -98,7 +98,8 @@ describe.each([['real', real], ['fixture', fixture]])('search and share tags on 
       }
       if (f === 'index.html') expect(title).toBe(HOME);
       else expect(title, f).toMatch(/ \| OpenSourceWrench$/);
-      if (f.startsWith('builds/')) expect(title, f).not.toMatch(/\w: /);
+      const slug = f.match(/^builds\/([^/.]+)/)?.[1];
+      if (slug) expect(title, f).not.toContain(doc(site, `builds/${slug}`).querySelector('h1')!.text.trim());
       if (/step\/\w+\.html$/.test(f)) expect(title.startsWith(`${d.querySelector('h1')!.text.trim()} `), f).toBe(true);
       if (f.endsWith('/basics.html') && /timing/i.test(description)) expect(d.querySelector('main')!.text, f).toMatch(/timing/i);
     }
