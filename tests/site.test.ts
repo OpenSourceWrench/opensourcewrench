@@ -220,7 +220,7 @@ describe('the Sources page', () => {
   const page = (slug: string) => doc(real, `builds/${slug}/sources`);
   it('says in a badge that every source is one we trust', () => {
     for (const slug of ['vw-air-cooled-1776', 'honda-cb360']) {
-      expect(words(page(slug).querySelector('.trust-badge')!.text)).toBe("We only use sources we trust: ones we've found and relied on over the years, and ones we've done business with.");
+      expect(words(page(slug).querySelector('.trust-badge')!.text)).toBe("We only use sources we trust: ones we've found and relied on over the years, or ones we've done business with.");
     }
   });
   it('thanks the providers first, with links to them, most cited first', () => {
