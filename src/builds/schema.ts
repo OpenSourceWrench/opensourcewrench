@@ -185,6 +185,8 @@ const ProviderSchema = obj({
   recommendFor: z.array(kebab).optional(),
   /** A public business phone number, as the provider lists it on their own site. */
   phone: z.string().regex(/^\d{3}-\d{3}-\d{4}$/, 'must look like 937-275-9501').optional(),
+  /** Their video channel, as their own site links to it. A plain link: never embedded. */
+  videos: z.url().optional(),
 });
 export const ProvidersFileSchema = obj({ providers: z.array(ProviderSchema) });
 export type Provider = z.infer<typeof ProviderSchema>;
