@@ -25,6 +25,9 @@ People use these numbers to build real engines. A wrong torque value can wreck o
 - Always use the Oxford comma: "boats, engines, motorcycles, and cars", not "motorcycles and cars".
 - The maintainer is named only as Charlie, on the About page. Never add a surname anywhere: a test
   fails if one is on the built site. The one exception is the Ko-fi address, `KOFI` in `src/site.ts`. Commit as `OpenSourceWrench <noreply@opensourcewrench.com>`.
+- Never put Twitter/X or any other social network on the site: no links, share buttons, icons,
+  `twitter:` tags, or scripts. A test fails if one is there. Open Graph tags are enough for previews.
+- Cite other sites by linking to them. Don't recreate their pages, layouts, or text.
 - Don't loosen a test or the checker to make a build pass. Fix the build, or propose a
   change to the format.
 - Tell the person you're working for which numbers and steps they need to check themselves.

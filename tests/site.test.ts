@@ -142,7 +142,6 @@ describe.each([['real', real], ['fixture', fixture]])('search and share tags on 
       expect(meta(d, 'og:title'), f).toBe(d.querySelector('title')!.text);
       expect(meta(d, 'og:description'), f).toBe(meta(d, 'description'));
       expect(meta(d, 'og:site_name'), f).toBe('OpenSourceWrench');
-      expect(meta(d, 'twitter:card'), f).toMatch(/^summary(_large_image)?$/);
       const image = meta(d, 'og:image')!;
       expect(image, f).toMatch(/^https:\/\/opensourcewrench\.com\//);
       expect(image, `${f}: share sites don't show SVG`).toMatch(/\.(png|jpe?g|webp)$/i);
@@ -180,6 +179,13 @@ describe('a guide that has never been released', () => {
     }
     expect(doc(fixture, 'index').querySelectorAll('.card-draft')).toHaveLength(1);
   });
+});
+
+it('has nothing from Twitter or X, or any other social network: no links, no tags, no scripts', () => {
+  for (const site of [real, fixture]) for (const f of files(site)) {
+    const html = readFileSync(join(site, f), 'utf8');
+    expect(html, f).not.toMatch(/twitter|\/\/(www\.)?x\.com|facebook\.com|linkedin\.com|instagram\.com|tiktok\.com/i);
+  }
 });
 
 it('names the 1776 overview for search', () => {

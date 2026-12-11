@@ -41,7 +41,6 @@ const share = image ?? { src: '/logo.png', alt: 'OpenSourceWrench logo' };
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={`${SITE}${share.src}`} />
     <meta property="og:image:alt" content={share.alt} />
-    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     {jsonLd.map((data) => <script type="application/ld+json" set:html={jsonLdScript(data)} />)}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
