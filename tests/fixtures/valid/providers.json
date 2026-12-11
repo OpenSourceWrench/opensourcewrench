@@ -1,0 +1,5 @@
+{
+  "providers": [
+    {"id": "example-forum", "name": "Example Forum", "url": "https://example.com", "hosts": ["example.com"]}
+  ]
+}
