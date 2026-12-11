@@ -156,16 +156,15 @@ export function PistonRings() {
   );
 }
 
-/** C3: Cross section showing deck depth, base shim, cylinder, piston and 56cc chamber. */
+/** C3: Cross section showing deck depth, base shim, cylinder, piston and chamber. */
 export function DeckDepth() {
   return (
-    <Diagram title="Cross section showing deck depth, base shim, cylinder, piston and 56cc chamber" width={700} height={420}>
+    <Diagram title="Cross section showing deck depth, base shim, cylinder, piston and chamber" width={700} height={420}>
       {({ arrow }) => (
         <>
           {/* head, lifted to show the chamber */}
           <P d="M180,30 H460 V80 H400 Q320,10 240,80 H180 z" className="dg-part dg-alu" />
           <Label x={320} y={22} anchor="middle" size="sm" tone="muted">head</Label>
-          <Label x={320} y={74} anchor="middle" size="sm" weight="bold">56cc</Label>
           <Leader x1={372} y1={64} x2={500} y2={52} />
           <Label x={506} y={56} size="sm">chamber</Label>
           {/* straightedge */}
@@ -199,7 +198,6 @@ export function DeckDepth() {
 
           <Label x={30} y={390} size="sm" weight="bold">Gap = depth plus base shim thickness</Label>
           <Label x={30} y={410} size="sm">.045" minimum</Label>
-          <Label x={150} y={410} size="sm" tone="muted">.045" is about 8.0:1, .050" about 7.9:1, .060" about 7.7:1</Label>
         </>
       )}
     </Diagram>
@@ -377,7 +375,7 @@ export function ValveOrder() {
           <Label x={30} y={332} size="sm" weight="bold">Firing order 1-4-3-2</Label>
           <Label x={220} y={332} size="sm">Rotate the crank pulley 180 degrees between cylinders</Label>
           <Label x={30} y={354} size="sm" tone="muted">(right and left as seen from the driver's seat)</Label>
-          <Label x={30} y={376} size="sm" weight="bold">.004" intake and exhaust</Label>
+          <Label x={30} y={376} size="sm" weight="bold">intake and exhaust</Label>
           <Label x={215} y={376} size="sm" tone="muted">with a feeler gauge</Label>
           <Label x={520} y={354} size="sm" tone="muted">both valves closed</Label>
         </>
@@ -517,7 +515,6 @@ export function IgnitionWiring() {
           <R x={526} y={274} width={74} height={44} rx={4} />
           <R x={552} y={318} width={22} height={34} rx={2} className="dg-part dg-shaft" />
           <R x={514} y={293} width={14} height={14} rx={2} className="dg-part dg-slot" />
-          <Label x={612} y={262} size="sm">red cap</Label>
           <Label x={612} y={300} weight="bold">distributor</Label>
         </>
       )}

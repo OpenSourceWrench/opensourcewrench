@@ -2,6 +2,20 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 5,
+      "changes": [
+        "A recipe for any 1776: the maintainer's parts, choices, and skipped checks move to the maintainer's build.",
+        "P1 to P20: each part is now what any 1776 needs. The products are on the build.",
+        "T1: the thread locker and peening move to the build. T2: now the sourced range, 18 to 25, with no stages. The build records 25, in stages. T7: now JBugs' 235, to confirm against a workshop manual. The build records 220.",
+        "T8: confirm against your stud maker's sheet. T10: the note no longer names one bolt.",
+        "M2: the compression figures for 56cc chambers move to the build. M3, M4, M5, and M7: now from your parts. The build records them as not checked. M9: now from the cam maker's card. The build records .004.",
+        "B2 to B9, C1 to C8, F1, F4, J3, J4, J5, K1, and L5: products and the builder's picks move to the build. The steps give the method and say whose figure to use.",
+        "Overview: says what this guide is for. \"This build\" is now the maintainer's build.",
+        "Diagrams: the case nut, deck height (no longer 56cc), valve lash, ignition wiring, and overview diagrams no longer show this build's numbers or parts. C2 shows the ring layout as one set of pistons came, and says to go by the maker's sheet.",
+        "Look out for and research notes: the W100, the GTV-2 heads, and the break-in oil move to the build."
+      ]
+    },
+    {
       "number": 4,
       "date": "2026-12-11",
       "changes": [
@@ -30,8 +44,7 @@
       ]
     }
   ],
-  "summary": "A 1776 is a Volkswagen Type 1 air-cooled flat four, bored out: 90.5mm cylinders on the stock 69mm crank make 1776 cc. The case splits into two halves, gears drive the cam, and pushrods work the valves.",
-  "thisBuild": "A dual-port 1776 with a single 34 PICT-3 carburetor and a vacuum advance distributor. Dual-relief AS41 case (90.5mm bore, step cut, tapped for full-flow, 8mm case savers). Original German 69mm crank and rods, with new bearings. EMPI 98-1952-B flat-top pistons and cylinders. EMPI GTV-2 98-1334-B dual-port, dual-spring heads. Engle W100 cam, Scat lifters and pushrods, stock German 1.1:1 rockers on solid shafts. Schadek 26mm flat-cam pump, with the stock oil strainer and no oil filter. Doghouse cooling.",
+  "summary": "A 1776 is a Volkswagen Type 1 air-cooled flat four, bored out: 90.5mm cylinders on the stock 69mm crank make 1776 cc. The case splits into two halves, gears drive the cam, and pushrods work the valves. This guide is for a dual-port 1776 in a dual-relief case, with a flat tappet cam, doghouse cooling, a single 34 PICT-3 carburetor, a vacuum advance distributor, and a 12-volt alternator. Where a number depends on the parts you pick, the guide says whose figure to use.",
   "engine": {
     "manufacturer": "VW",
     "name": "Air Cooled 1776",
@@ -67,7 +80,7 @@
       },
       {
         "label": "Spark plugs",
-        "text": "NGK D8EA, 12mm, gap .030\" (.028\" to .030\" is fine). Torque {T16}. See {J3}."
+        "text": "Gap from the plug maker. Torque {T16} for 12mm flat-seat plugs. See {J3}."
       },
       {
         "label": "Carburetor",
@@ -82,121 +95,121 @@
     {
       "id": "P1",
       "item": "Case",
-      "spec": "AS41 dual relief, 8mm case savers, step cut, tapped for full-flow",
-      "why": "Two relief pistons and springs. This build uses the stock strainer and no oil filter, so the full-flow return port is plugged and the oil pump outlet port in the pump bore stays open (see {B3})."
+      "spec": "Type 1 dual-relief case, bored for 90.5mm cylinders, with 8mm case savers for the head studs",
+      "why": "Two relief pistons and springs ({B3})."
     },
     {
       "id": "P2",
       "item": "Crank and rods",
-      "spec": "Stock German, 69mm stroke. Mahle Clevite STD rod bearings 113-105-701M",
-      "why": "Stock rod nut torque. Rods and crank are reused as they are; clearances are not checked."
+      "spec": "69mm stroke crank and rods, with new rod bearings sized for the crank",
+      "why": "Check the rods clear the case ({B5})."
     },
     {
       "id": "P3",
       "item": "Main bearings",
-      "spec": "Moresa align-bore set 111-198-471M (case .020, thrust STD, crank STD)",
+      "spec": "Main bearing set to match the case line bore and the crank",
       "why": "Bearings are oversize on the outside for the case line bore. Match to the case marking."
     },
     {
       "id": "P4",
       "item": "Cam and followers",
-      "spec": "Engle W100 (276/236 @ .050\", .383\" lobe). Kolbenschmidt STD cam bearings 111-198-541KS. Scat SC 20018 lightweight clearanced lifters",
+      "spec": "Flat tappet cam, cam bearings, and new lifters that suit the cam",
       "why": "Flat tappet. Use zinc oil and follow the break-in. Lifters must stay up when the case is closed."
     },
     {
       "id": "P5",
       "item": "Cam gear",
-      "spec": "EMPI 21-2500 aluminum bolt-on, bolts 21-4310 and CAMBOLT",
+      "spec": "Bolt-on aluminum cam gear and its bolts",
       "why": "Check bolt head clearance to the oil pump body."
     },
     {
       "id": "P6",
       "item": "Oil pump",
-      "spec": "Schadek BA10-042, 26mm gears, flat cam, 8mm studs",
+      "spec": "Flat-cam oil pump to fit the case",
       "why": "Flat cam pump only."
     },
     {
       "id": "P7",
       "item": "Pistons and cylinders",
-      "spec": "EMPI 98-1952-B, 90.5 x 69mm, flat top",
+      "spec": "90.5mm pistons and cylinders for a 69mm crank",
       "why": "Arrow on piston crown toward the flywheel. Deck measurement and base shims set compression."
     },
     {
       "id": "P8",
       "item": "Base shims",
-      "spec": "EMPI 4559-20 (.020\") and 4559-40 (.040\"), sets of 4 each",
-      "why": "Between case and cylinder base. Stack for .060\"."
+      "spec": "Cylinder base shims, in thicknesses to make the gap in {C3}",
+      "why": "Between case and cylinder base."
     },
     {
       "id": "P9",
       "item": "Heads",
-      "spec": "EMPI GTV-2 98-1334-B x2, 56cc, 40/35.5 stainless valves, 12mm 3/4\" reach plugs",
-      "why": "Dual port. Dual springs. Lash caps required (EMPI 4006-0)."
+      "spec": "A pair of dual-port heads",
+      "why": "The head maker gives the chamber size ({C3}), the spark plug size ({J3}), and whether the valves need lash caps ({C8})."
     },
     {
       "id": "P10",
       "item": "Studs",
-      "spec": "EMPI chromoly E00-4020-0, 8mm, stock length",
-      "why": "8mm head nut torque applies. Studs may need trimming."
+      "spec": "8mm head studs",
+      "why": "Studs may need trimming. 8mm head nut torque applies ({T8})."
     },
     {
       "id": "P11",
       "item": "Pushrod tubes",
-      "spec": "EMPI 9096 blue aluminum, spring loaded, seals included",
+      "spec": "Pushrod tubes, with new seals",
       "why": "Install after the cylinder tins."
     },
     {
       "id": "P12",
       "item": "Pushrods",
-      "spec": "Scat SC 20020 hi-perf steel, 11.050\" x .312\". Stock rods are the alternative",
+      "spec": "Pushrods, of the length the geometry check calls for",
       "why": "Length checked with a Sharpie mark on the valve tip."
     },
     {
       "id": "P13",
       "item": "Rockers",
-      "spec": "Stock German 1.1:1 on solid shafts 109460B (shims included)",
+      "spec": "Rockers on their shafts, with the shaft shims",
       "why": "Shims adjust geometry."
     },
     {
       "id": "P14",
       "item": "Tin",
-      "spec": "JBugs tin kit 111-ENGINE-TIN (8672 doghouse shroud, 8990 dual-port cylinder shrouds, 8937 rear tin) plus EMPI cylinder cool tins EM-008877B, used instead of the standard lower deflector tins",
+      "spec": "Doghouse fan shroud, dual-port cylinder shrouds, rear tin, deflector tins, and cylinder cool tins in place of the standard lower deflector tins",
       "why": "Cylinder cool tins go on before pushrod tubes and heads."
     },
     {
       "id": "P15",
       "item": "Oil cooler and fan",
-      "spec": "Doghouse oil cooler 113117021, late fan 98-2004 (36mm wide)",
-      "why": "Doghouse cooling. The fan in the alternator kit is the upright style and does not fit."
+      "spec": "Doghouse oil cooler 113117021, and a late fan, 36mm wide",
+      "why": "Doghouse cooling."
     },
     {
       "id": "P16",
       "item": "Valve covers",
-      "spec": "EMPI 00-9152-0 bolt-on aluminum, gaskets and hardware included",
+      "spec": "Valve covers that clear the rockers, with gaskets",
       "why": "Fit last ({J4}). Check clearance to the rockers."
     },
     {
       "id": "P17",
       "item": "Gasket sets",
-      "spec": "Two German sets: 111-198-007FGR (silicone main seal) and 111198007AF",
+      "spec": "A full engine gasket set, with the flywheel O-ring and rear main seal",
       "why": "The flywheel O-ring and rear main seal come in the gasket set."
     },
     {
       "id": "P18",
       "item": "Case plugs and dowels",
-      "spec": "Main bearing dowel pins 111-101-123 (set of 5), cam plug 113-101-157C, steel galley plug set 111-101-100, EMPI galley plug set EM-1695150",
+      "spec": "Main bearing dowel pins 111-101-123 (set of 5), cam plug 113-101-157C, steel galley plug set 111-101-100",
       "why": "Installed in {B3} before the case is closed."
     },
     {
       "id": "P19",
       "item": "Case and crank hardware",
-      "spec": "EMPI deluxe engine hardware kit EM-0040190, gland nut washer AF-111105297, thrust washer AF-113105291A",
-      "why": "The hardware kit is 10mm: do not use its head nuts or washers ({B7})."
+      "spec": "Case nuts and washers to fit the studs, gland nut washer, and thrust washer",
+      "why": "Head nuts and washers must fit the 8mm head studs ({C7})."
     },
     {
       "id": "P20",
       "item": "Alternator",
-      "spec": "JBugs alternator conversion kit with the AL82NEC alternator, 12V, 55 amp, built-in regulator",
+      "spec": "A 12-volt alternator with a built-in regulator, and its stand",
       "why": "The built-in regulator replaces the separate one, so the wiring changes ({K1})."
     }
   ],
@@ -343,9 +356,9 @@
         {
           "heading": "Valvetrain and cam",
           "items": [
-            "Dual springs and flat tappet break-in. Cam makers advise removing the inner springs for break-in on high-load setups. The W100 is a mild cam and stock 1.1:1 rockers keep the spring load low, so this guide leaves them in. Details are under Inner valve springs during flat tappet break-in. EMPI does not publish spring pressure for the GTV-2 dual springs, and the Engle card does not list it.",
-            "Lifters must spin and must be new. Put cam lube on every lobe and the face of every lifter. Always use new lifters on a new flat tappet cam. If lifters do not rotate, the lobe and lifter fail. Scat lifters with an Engle cam: forum builders report abnormal wear when a soft lifter meets a hard cam, so confirm the pairing. {confirm:this lifter with this cam}",
-            "Coil bind and retainer clearance. Coil bind is a valve spring compressed until its coils touch and it cannot compress further; the pushrod, rocker, valve or cam lobe then takes the load. Keep at least .060\" of spring travel beyond full valve lift. How to check: (1) With the valve closed, measure the installed height from the spring seat to the underside of the retainer. (2) Compress the dual spring assembly as installed, with retainer and keepers, until it goes solid and measure that bind height, or use the bind height if EMPI or the spring maker gives it. (3) Installed height minus bind height is the available travel. It must be at least .060\" more than the valve lift, about .480\" with the W100 on 1.1:1 rockers (.420\" lift). (4) Measure the inner and outer springs as a pair, because the inner spring can bind first. (5) Turn the engine by hand through full lift on every valve and check for binding and for retainer to valve guide clearance. A forum build bent a pushrod from too little retainer to guide clearance.",
+            "Dual springs and flat tappet break-in. Cam makers advise removing the inner springs for break-in on high-load setups. Whether yours come out depends on your cam, rockers, and springs, so ask your cam maker. Details are under Inner valve springs during flat tappet break-in.",
+            "Lifters must spin and must be new. Put cam lube on every lobe and the face of every lifter. Always use new lifters on a new flat tappet cam. If lifters do not rotate, the lobe and lifter fail. Forum builders report abnormal wear when a soft lifter meets a hard cam, so check with your cam maker that your lifters suit the cam.",
+            "Coil bind and retainer clearance. Coil bind is a valve spring compressed until its coils touch and it cannot compress further; the pushrod, rocker, valve or cam lobe then takes the load. Keep at least .060\" of spring travel beyond full valve lift. How to check: (1) With the valve closed, measure the installed height from the spring seat to the underside of the retainer. (2) Compress the dual spring assembly as installed, with retainer and keepers, until it goes solid and measure that bind height, or use the bind height if EMPI or the spring maker gives it. (3) Installed height minus bind height is the available travel. It must be at least .060\" more than the valve lift, which is the cam's lobe lift times the rocker ratio. (4) Measure the inner and outer springs as a pair, because the inner spring can bind first. (5) Turn the engine by hand through full lift on every valve and check for binding and for retainer to valve guide clearance. A forum build bent a pushrod from too little retainer to guide clearance.",
             "Pushrod length. Wrong length is a known cause of wiped cams and lifters. Use the Sharpie check before any start: {M8}.",
             "Do not judge oil pressure with the rockers and pushrods out. The valvetrain provides the flow restriction that builds pressure, so removing it dumps oil straight to the sump."
           ]
@@ -353,8 +366,8 @@
         {
           "heading": "Cooling",
           "items": [
-            "Thermostat and cooling flaps: this guide doesn't use them. Without them the cylinders get full cooling air from startup, so let the engine warm up gently and avoid hard running while cold. If you leave them out, leave out the thermostat rod, flap frame and linkage too. Watch oil temperature, and make sure all the other tin is in place, since the engine relies on it.",
-            "All the tin, every piece. EMPI cylinder cool tins (in place of the standard lower deflector tins), sled tins under the pushrod tubes, the two small deflector tins behind the cylinders, rear tin, upper cylinder shrouds and heater channels. Missing cool tins or the lower rear pair means uneven cooling of cylinders 2 and 4. Never run the engine without them.",
+            "Thermostat and cooling flaps: this guide doesn't cover fitting them. Without them the cylinders get full cooling air from startup, so let the engine warm up gently and avoid hard running while cold. If you leave them out, leave out the thermostat rod, flap frame and linkage too. Watch oil temperature, and make sure all the other tin is in place, since the engine relies on it.",
+            "All the tin, every piece. Cylinder cool tins (in place of the standard lower deflector tins), sled tins under the pushrod tubes, the two small deflector tins behind the cylinders, rear tin, upper cylinder shrouds and heater channels. Missing cool tins or the lower rear pair means uneven cooling of cylinders 2 and 4. Never run the engine without them.",
             "Leave tin screws loose until the fan housing is bolted up, then tighten everything. Check that tin clears the exhaust ports before tightening."
           ]
         },
@@ -374,8 +387,7 @@
             "Prime oil first. With the plugs out and the coil wire off, crank until the oil pressure gauge reads pressure. Do not start without pressure. The manual gauge is for this.",
             "Fuel pump hoses. One builder ran 30 seconds before finding the pump hoses reversed. Check inlet and outlet.",
             "Break-in. Hold 1,500 to 2,500 rpm (EMPI says 2,200 to 2,500 for the first minute) for 20 to 30 minutes with no idling. Change the break-in oil and recheck valve lash after the first 50 miles (EMPI). After break-in, do not lug the engine.",
-            "Initial timing. Builders commonly set static timing around 7.5 to 10 degrees BTDC. For the SVDA, start at 7.5 degrees BTDC with the vacuum hose off and plugged, as in {J1}.",
-            "Break-in oil. Valvoline VR1 20W-50 with Rislone 4405 zinc additive, dosed for about 2.5 to 3 quarts, for the break-in fill only."
+            "Initial timing. Builders commonly set static timing around 7.5 to 10 degrees BTDC. For the SVDA, start at 7.5 degrees BTDC with the vacuum hose off and plugged, as in {J1}."
           ]
         }
       ]
@@ -384,14 +396,14 @@
       "id": "thermostat",
       "kind": "research",
       "heading": "Thermostat and cooling flaps",
-      "intro": "This guide leaves out the thermostat, flaps, flap frame, pushrod and linkage, which suits warm-weather driving. If you drive in cool weather, weigh the tradeoff below before you do the same.",
+      "intro": "This guide doesn't cover the thermostat, flaps, flap frame, pushrod and linkage. Leaving them out suits warm-weather driving. If you drive in cool weather, weigh the tradeoff below before you do the same.",
       "groups": [
         {
           "items": [
             "What it is: the thermostat is a bellows that opens and closes a pair of flaps in the fan shroud. It controls cooling air, not the heater. Cold engine: flaps stay mostly closed so the engine warms faster. Warm engine: flaps open for full airflow.",
             "Why builders omit it: many custom and show-style builds skip it, it is a pain to remove and fit, and the common compromise is to leave the flaps fixed or wired open.",
             "Tradeoff: with no flaps the engine always gets full airflow, so it warms more slowly in cool weather. The answer is gentle driving until warm (see {L5}) and watching oil temperature.",
-            "What the tin kit includes: the JBugs 111-ENGINE-TIN listing names the fan shroud with backing plate, cylinder shrouds, deflector tins, rear and front engine tin, breast plate, doghouse exit tin and shroud screws. The 8672 doghouse shroud listing also does not mention flaps. No flaps, frame or thermostat are listed in either.",
+            "What one tin kit includes: the JBugs 111-ENGINE-TIN listing names the fan shroud with backing plate, cylinder shrouds, deflector tins, rear and front engine tin, breast plate, doghouse exit tin and shroud screws. The 8672 doghouse shroud listing also does not mention flaps. No flaps, frame or thermostat are listed in either.",
             "Where flaps come from: sold separately. Concept 1 shrouds are drilled for the original flaps but do not include them, and aftermarket sellers offer new flap kits and thermostats.",
             "Before fitting it: look inside the shroud for a flap frame or flap mounting holes. If there is none, nothing needs doing."
           ]
@@ -402,16 +414,14 @@
       "id": "inner-springs",
       "kind": "research",
       "heading": "Inner valve springs during flat tappet break-in",
-      "intro": "With a mild cam such as the W100 and stock 1.1:1 rockers, spring load on the lobes is low, so this guide leaves the inner springs in. With a bigger cam, higher-ratio rockers or stiffer springs, follow your cam maker's advice.",
+      "intro": "Whether to pull the inner springs for break-in depends on your cam, rockers, and springs. With a mild cam, stock 1.1:1 rockers, and stock-rate springs, the load on the lobes is low. With a bigger cam, higher-ratio rockers, or stiffer springs, follow your cam maker's advice.",
       "groups": [
         {
           "items": [
             "Cam makers: Comp Cams says to always remove the inner spring during break-in when using dual springs, or use a lighter spring if a single spring is high load. Crane and Kelford say the same for high-load spring applications, and the inner springs go back in after break-in.",
             "Why: the first 20 minutes are the most critical for a flat tappet cam, while the tappet bottoms mate in with the lobes. Less spring load means less wear risk in that window.",
             "It is conditional: the advice targets high spring pressure. JEGS tells a customer that with the proper spring pressure it is not necessary to remove the inner spring.",
-            "VW side: ACN is reported to recommend single heavy duty springs for break-in because dual springs risk damaging the lobes before the metal is heat tempered. Another builder on the same Samba thread says they never pull inner springs to break in a cam, on a VW or a big-block Ford. The Engle cam card lists lift, duration, timing and lash, not spring pressure.",
-            "These heads: EMPI GTV-2 98-1334-B has 40mm intake and 35.5mm stainless exhaust valves, dual hi-rev springs, chromoly retainers, hardened keepers, 56cc chambers and 12mm long-reach plug holes. The EMPI listings and sheet found do not give spring seat or open pressure or installed height. EMPI does say lash caps (4006) are required with its stainless valves, which this guide uses. Measure installed height and coil bind during the build.",
-            "Why this guide leaves them in: the W100 is a mild cam, the rockers are stock 1.1:1, and removing the springs and refitting them adds work and one more chance to damage something. The protection comes from zinc break-in oil, lifters that spin freely, correct spring installed height and no coil bind, and the 1,500 to 2,500 rpm break-in for 20 to 30 minutes.",
+            "VW side: ACN is reported to recommend single heavy duty springs for break-in because dual springs risk damaging the lobes before the metal is heat tempered. Another builder on the same Samba thread says they never pull inner springs to break in a cam, on a VW or a big-block Ford.",
             "If you do remove them: the easy time to pull the inner springs is while the heads are off the engine. After assembly it needs a spring compressor made for Type 1 heads on the engine."
           ]
         }

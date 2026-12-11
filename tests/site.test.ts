@@ -290,7 +290,15 @@ it('opens each guide with the stock engine, then what this build is', () => {
   expect(doc(real, 'builds/honda-cb360/print').text).not.toMatch(/Mikuni/);
   const vw = doc(real, 'builds/vw-air-cooled-1776');
   expect(words(vw.querySelector('.hero-summary')!.text)).toMatch(/^A 1776 is a Volkswagen Type 1 air-cooled flat four.*stock 69mm crank/);
-  expect(words(vw.querySelector('.hero-build')!.text)).toMatch(/^A dual-port 1776.*Original German 69mm crank and rods/);
+  expect(words(vw.querySelector('.hero-summary')!.text)).toMatch(/This guide is for a dual-port 1776/);
+  expect(vw.querySelector('.hero-build')).toBeNull();
+  expect(vw.querySelector('#builds .built-card a')!.getAttribute('href')).toBe('/builds/vw-air-cooled-1776/built/maintainer');
+  expect(readFileSync(join(real, 'sitemap.xml'), 'utf8')).toContain('<loc>https://opensourcewrench.com/builds/vw-air-cooled-1776/built/maintainer</loc>');
+  // Kustom1's own words still name the Engle cam instructions, as a quote.
+  expect(doc(real, 'builds/vw-air-cooled-1776/print').text).not.toMatch(/Engle W100|Schadek|98-1952-B|98-1334-B/);
+  const vwBuild = doc(real, 'builds/vw-air-cooled-1776/built/maintainer');
+  expect(words(vwBuild.querySelector('.built-parts')!.text)).toMatch(/Engle W100/);
+  expect(doc(real, 'builds/vw-air-cooled-1776/step/C3').querySelector('.from-builds')!.text).toMatch(/56cc chambers/);
 });
 
 it('opens the home page with what the site is: open source, no ads, and downloadable', () => {
@@ -384,11 +392,12 @@ describe('the 1776', () => {
     expect(doc(real, ENGINE).querySelectorAll('.outline ul a')).toHaveLength(41);
   });
   it('fills in torque from the table', () => {
-    expect(words(doc(real, `${ENGINE}/bottom-end`).querySelector('#B7 .field-torque')!.text)).toContain('T2 15, 20, 25 ft-lb');
+    expect(words(doc(real, `${ENGINE}/bottom-end`).querySelector('#B7 .field-torque')!.text)).toContain('T2 18 to 25 ft-lb');
     const t = doc(real, `${ENGINE}/torque`);
     expect(t.querySelectorAll('tbody tr')).toHaveLength(20);
     expect(words(t.querySelector('#T16')!.text)).toMatch(/about 12 ft-lb.*10\.8 to 14\.5 ft-lb/);
-    expect(words(t.querySelector('#T7')!.text)).toContain("Builder's choice");
+    expect(words(t.querySelector('#T7')!.text)).toContain('CONFIRM');
+    expect(t.text).not.toContain("Builder's choice");
     expect(t.querySelector('#T1 .cited')!.text).toBe('B2');
   });
   it('lists every diagram', () => {
@@ -406,7 +415,7 @@ describe('the 1776', () => {
     const d = doc(real, `${ENGINE}/basics`);
     expect(d.querySelector('.nav')!.text).toContain('Firing order and setup');
     expect(d.querySelector('main .figure')!.text).toContain('Diagram 24');
-    for (const s of ['1-4-3-2', '7.5 degrees BTDC', 'NGK D8EA', '.004']) expect(d.querySelector('main')!.text, s).toContain(s);
+    for (const s of ['1-4-3-2', '7.5 degrees BTDC', '12mm flat-seat plugs', 'from your parts']) expect(d.querySelector('main')!.text, s).toContain(s);
   });
   it('is named for the engine and says nothing about one car or its progress', () => {
     const d = doc(real, ENGINE);
@@ -417,6 +426,8 @@ describe('the 1776', () => {
     // The builder's own wiring diagram links to nothing and credits no one, so it's left off.
     const { sources } = JSON.parse(readFileSync(join(ENGINE, 'sources.json'), 'utf8')) as { sources: { id: string; title: string; url?: string }[] };
     sources.splice(sources.findIndex((s) => s.id === 'builder-wiring-diagram'), 1);
+    // The maintainer's build cites its own sources, and they're credited here too.
+    sources.push(...JSON.parse(readFileSync(join(ENGINE, 'built/maintainer/build.json'), 'utf8')).sources);
     const d = doc(real, `${ENGINE}/sources`);
     const items = d.querySelectorAll('.sources li');
     expect(items).toHaveLength(sources.length);

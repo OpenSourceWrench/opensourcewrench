@@ -95,15 +95,6 @@
       "url": "https://www.kustom1warehouse.net/Aluminum_camshaft_gear_bolts_for_VW_Volkswagen_p/21-4310.htm"
     },
     {
-      "id": "ss-aircooled-w100",
-      "title": "S&S Aircooled 6100, Engle W100 cam",
-      "type": "vendor",
-      "appliesTo": [
-        "vw-type1"
-      ],
-      "url": "https://www.ssaircooled.com/engle-cams-vw-camshaft-w100-383-cam-lift-276-duration-108-lobe-center-6100"
-    },
-    {
       "id": "jbugs-crank-rods-video",
       "title": "JBugs crank and rods assembly video",
       "type": "video",

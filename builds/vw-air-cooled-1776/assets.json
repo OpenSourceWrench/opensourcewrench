@@ -106,8 +106,8 @@
       "id": "deck-depth",
       "type": "diagram",
       "file": "diagrams/deck-depth.svg",
-      "alt": "Cross section showing deck depth, base shim, cylinder, piston and 56cc chamber",
-      "caption": "Cross section showing deck depth, base shim, cylinder, piston and 56cc chamber.",
+      "alt": "Cross section showing deck depth, base shim, cylinder, piston and chamber",
+      "caption": "Cross section showing deck depth, base shim, cylinder, piston and chamber.",
       "number": 13
     },
     {

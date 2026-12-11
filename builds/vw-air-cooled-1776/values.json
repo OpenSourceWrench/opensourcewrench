@@ -30,29 +30,20 @@
           "says": "22 to 25"
         }
       ],
-      "notes": "Final 24 is inside both. Builder's decision: blue thread locker, and peen as well if the rod nut has a peen notch."
+      "notes": "Final 24 is inside both."
     },
     {
       "id": "T2",
       "fastener": "Main case nuts, 12mm studs (six, 19mm socket)",
       "thread": "M12",
-      "stages": [
-        {
-          "value": "15"
-        },
-        {
-          "value": "20"
-        },
-        {
-          "value": "25"
-        }
-      ],
       "final": {
-        "value": "25",
+        "range": [
+          "18",
+          "25"
+        ],
         "unit": "ft-lb"
       },
-      "status": "decision",
-      "reason": "Final 25 is the builder's decision. The JBugs short block video uses staged mains.",
+      "status": "sourced",
       "sources": [
         {
           "id": "dune-buggy-warehouse-torque",
@@ -62,7 +53,8 @@
           "id": "jbugs-torque-table",
           "says": "18"
         }
-      ]
+      ],
+      "notes": "Tighten in stages, turning the crank after each one. The JBugs short block video tightens the mains in stages."
     },
     {
       "id": "T3",
@@ -138,11 +130,11 @@
       "id": "T7",
       "fastener": "Flywheel gland nut",
       "final": {
-        "value": "220",
+        "value": "235",
         "unit": "ft-lb"
       },
-      "status": "decision",
-      "reason": "Factory is 217 and JBugs quotes 235.",
+      "status": "confirm",
+      "confirm": "Only JBugs is recorded here. Check the factory figure in a workshop manual.",
       "sources": [
         {
           "id": "jbugs-torque-table",
@@ -170,7 +162,7 @@
         "unit": "ft-lb"
       },
       "status": "confirm",
-      "confirm": "The chromoly stud kit's own sheet hasn't been checked.",
+      "confirm": "Check the sheet that comes with your head studs.",
       "sources": [
         {
           "id": "jbugs-torque-table",
@@ -224,7 +216,7 @@
           "says": "18 with thread locker"
         }
       ],
-      "notes": "For the 21-4310 bolts (5/16\"-24, grade 8). The forum range of 14 to 18 agrees. The 24 to 26 one builder gives is for a steel gear and does not apply to the aluminum gear. Use blue thread locker."
+      "notes": "For 5/16\"-24 grade 8 bolts in an aluminum bolt-on gear. The forum range of 14 to 18 agrees. The 24 to 26 one builder gives is for a steel gear and does not apply to the aluminum gear. Use blue thread locker."
     },
     {
       "id": "T11",
@@ -433,27 +425,27 @@
       "limit": {
         "text": ".045\" minimum"
       },
-      "action": "Never below .045\". About 8.0:1 with 56cc chambers and flat tops. See step {C3}.",
+      "action": "Never below .045\". The gap and your heads' chamber size set the compression. See step {C3}.",
       "status": "confirm",
       "confirm": "Source not recorded."
     },
     {
       "id": "M3",
       "check": "Rod bearing oil clearance",
-      "status": "not-checked",
-      "reason": "New bearings on the original crank."
+      "status": "from-your-parts",
+      "fromYourParts": "The workshop manual's figure for the crank, or the bearing maker's."
     },
     {
       "id": "M4",
       "check": "Rod side clearance",
-      "status": "not-checked",
-      "reason": "Original rods and crank."
+      "status": "from-your-parts",
+      "fromYourParts": "The workshop manual's figure for stock rods, or the rod maker's for others."
     },
     {
       "id": "M5",
       "check": "Ring end gap",
-      "status": "not-checked",
-      "reason": "The rings come installed on the pistons."
+      "status": "from-your-parts",
+      "fromYourParts": "The piston or ring maker's figure, for your bore."
     },
     {
       "id": "M6",
@@ -481,8 +473,8 @@
     {
       "id": "M7",
       "check": "Oil pump gear end clearance",
-      "status": "not-checked",
-      "reason": "New pump, set as supplied."
+      "status": "from-your-parts",
+      "fromYourParts": "The oil pump maker's figure."
     },
     {
       "id": "M8",
@@ -497,19 +489,9 @@
     {
       "id": "M9",
       "check": "Valve lash (cold), intake and exhaust",
-      "target": {
-        "value": ".004",
-        "unit": "in"
-      },
       "action": "Feeler gauge between valve tip (lash cap) and adjuster screw. Check it often.",
-      "status": "decision",
-      "reason": "Builder's decision for the W100, and it matches the Engle cam card. Zero lash is too tight and .006\" is noisier.",
-      "sources": [
-        {
-          "id": "ss-aircooled-w100",
-          "says": ".006\" with aluminum pushrods, .000\" with lash caps"
-        }
-      ]
+      "status": "from-your-parts",
+      "fromYourParts": "The cam maker's card, for your rockers and lash caps. Set it with the engine fully cold."
     }
   ],
   "sealant": [

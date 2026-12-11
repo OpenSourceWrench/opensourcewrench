@@ -45,10 +45,6 @@
           "type": "string",
           "minLength": 1
         },
-        "thisBuild": {
-          "type": "string",
-          "minLength": 1
-        },
         "engine": {
           "type": "object",
           "properties": {

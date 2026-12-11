@@ -59,7 +59,6 @@ export const BuildSchema = obj({
   /** The engine, as it came from the factory: what anyone with one would recognize. */
   summary: Text,
   /** This build: the exact engine the guide is for, and the choices made for it that aren't stock. */
-  thisBuild: Text.optional(),
   // A build's name on the site is the manufacturer and the name.
   engine: obj({
     manufacturer: Str,
