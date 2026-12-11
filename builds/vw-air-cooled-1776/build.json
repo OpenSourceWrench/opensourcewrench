@@ -3,6 +3,7 @@
   "revisions": [
     {
       "number": 5,
+      "date": "2026-12-11",
       "changes": [
         "A recipe for any 1776: the maintainer's parts, choices, and skipped checks move to the maintainer's build.",
         "P1 to P20: each part is now what any 1776 needs. The products are on the build.",

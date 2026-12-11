@@ -3,6 +3,7 @@
   "revisions": [
     {
       "number": 3,
+      "date": "2026-12-11",
       "changes": [
         "Overview: what this guide's engine is now follows the stock engine. The details of the maintainer's own engine, and its Dime City Cycles carburetors, move to the maintainer's build.",
         "Sources: the Dime City Cycles carburetors move to the maintainer's build."
