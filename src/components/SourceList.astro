@@ -3,8 +3,9 @@
 import { SOURCE_TYPE } from '../builds/labels';
 import type { BuildLookup } from '../builds/lookup';
 
-interface Props { lookup: BuildLookup }
-const groups = Astro.props.lookup.providers();
+/** The printed guide is the recipe alone, so it leaves out the builds' sources. */
+interface Props { lookup: BuildLookup; withBuilds?: boolean }
+const groups = Astro.props.lookup.providers(Astro.props.withBuilds ?? true);
 const times = (n: number) => (n === 1 ? 'Cited once' : `Cited ${n} times`);
 const listed = (xs: string[]) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')}, and ${xs.at(-1)}`);
 ---

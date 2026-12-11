@@ -70,3 +70,20 @@ it('shows each diagram in one place, because the printable version holds every s
   const shown = [...b.categories().flatMap((c) => c.assets), ...b.orderedSteps().flatMap((s) => s.assets ?? [])];
   expect(shown.filter((x, i) => shown.indexOf(x) !== i)).toEqual([]);
 });
+
+it("has the maintainer's build, with its Mikuni carburetors, and keeps them out of the recipe", () => {
+  const m = b.builds().find((x) => x.id === 'maintainer')!;
+  expect(m.built.label).toBe("The maintainer's build");
+  expect(m.built.guideRevision).toBe(3);
+  expect(b.newerRevision(m)).toBeUndefined();
+  expect(m.built.summary).toMatch(/1976.*CB360T.*CB360E-2222613 or later/);
+  const g1 = m.built.tweaks.find((t) => t.step === 'G1')!;
+  expect(g1.text).toMatch(/Dime City Cycles Mikuni VM30/);
+  expect(g1.text).toContain('{src:dcc-mikuni-vm30}');
+  expect(m.built.parts.find((p) => p.id === 'X1')!.spec).toMatch(/Mikuni VM30/);
+  expect(m.built.sources.map((s) => s.id)).toEqual(['dcc-mikuni-vm30']);
+  expect(b.full.sources.map((s) => s.id)).not.toContain('dcc-mikuni-vm30');
+  expect(b.build.summary).toMatch(/CB360E-2222613 or later/);
+  expect(b.build.summary).not.toMatch(/Mikuni/);
+  expect('thisBuild' in b.build).toBe(false);
+});

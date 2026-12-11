@@ -274,20 +274,23 @@ describe('the Sources page', () => {
 
 it('opens each guide with the stock engine, then what this build is', () => {
   const cb = doc(real, 'builds/honda-cb360');
-  expect(words(cb.querySelector('.hero-summary')!.text)).toMatch(/^The Honda CB360 engine is an air-cooled 356 cc parallel twin/);
-  expect(cb.querySelector('.hero-summary')!.text).not.toMatch(/CB360E-2222613|Mikuni/);
-  expect(cb.querySelector('#this-build')!.text).toBe('This build');
-  expect(words(cb.querySelector('.hero-build')!.text)).toMatch(/CB360E-2222613 or later.*Dime City Cycles Mikuni VM30 carburetors, sold pre-jetted for the CB\/CL360, in place of the Keihins/);
-  expect(cb.querySelector('.hero-build .badge-src')!.text).toMatch(/Dime City Cycles: Mikuni VM30/);
+  const summary = words(cb.querySelector('.hero-summary')!.text);
+  expect(summary).toMatch(/^The Honda CB360 engine is an air-cooled 356 cc parallel twin/);
+  expect(summary).toMatch(/CB360E-2222613 or later/);
+  expect(summary).not.toMatch(/Mikuni/);
+  expect(cb.querySelector('#this-build')).toBeNull();
+  expect(cb.querySelector('#builds .built-card a')!.getAttribute('href')).toBe('/builds/honda-cb360/built/maintainer');
+  const g1 = doc(real, 'builds/honda-cb360/step/G1').querySelector('.from-builds')!;
+  expect(words(g1.text)).toMatch(/The maintainer's build.*Dime City Cycles Mikuni VM30 carburetors/);
+  expect(g1.querySelector('.badge-src')!.text).toMatch(/Dime City Cycles: Mikuni VM30/);
   const dcc = doc(real, 'builds/honda-cb360/sources').querySelector('#provider-dime-city-cycles')!;
   expect(dcc.querySelector('h3 a')!.getAttribute('href')).toBe('https://www.dimecitycycles.com');
   expect(dcc.querySelector('.sources a')!.getAttribute('href')).toBe('https://www.dimecitycycles.com/mikuni-30mm-carburetor-complete-kit-cb-cl360.html');
+  expect(readFileSync(join(real, 'sitemap.xml'), 'utf8')).toContain('<loc>https://opensourcewrench.com/builds/honda-cb360/built/maintainer</loc>');
+  expect(doc(real, 'builds/honda-cb360/print').text).not.toMatch(/Mikuni/);
   const vw = doc(real, 'builds/vw-air-cooled-1776');
   expect(words(vw.querySelector('.hero-summary')!.text)).toMatch(/^A 1776 is a Volkswagen Type 1 air-cooled flat four.*stock 69mm crank/);
   expect(words(vw.querySelector('.hero-build')!.text)).toMatch(/^A dual-port 1776.*Original German 69mm crank and rods/);
-  const print = doc(real, 'builds/honda-cb360/print');
-  expect(print.text).toMatch(/This build/);
-  expect(print.text).toMatch(/Mikuni VM30/);
 });
 
 it('opens the home page with what the site is: open source, no ads, and downloadable', () => {

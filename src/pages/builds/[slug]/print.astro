@@ -57,7 +57,7 @@ const c = build.conventions;
       </section>
     ))}
     <Notes lookup={lookup} />
-    {lookup.full.sources.length > 0 && <section><h2>Sources</h2><SourceList lookup={lookup} /></section>}
+    {lookup.full.sources.length > 0 && <section><h2>Sources</h2><SourceList lookup={lookup} withBuilds={false} /></section>}
     <Footer />
   </main>
 </Site>

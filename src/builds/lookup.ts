@@ -122,9 +122,9 @@ export class BuildLookup {
   }
 
   /** How many times the guide and its builds point to a source, in their values, steps, parts, and tweaks. */
-  sourceUses(id: string): number {
+  sourceUses(id: string, withBuilds = true): number {
     const { sources: _, built, ...rest } = this.full;
-    const text = JSON.stringify([rest, ...built.map((b) => [{ ...b.built, sources: [] }, b.photos])]);
+    const text = JSON.stringify([rest, ...(withBuilds ? built : []).map((b) => [{ ...b.built, sources: [] }, b.photos])]);
     return text.split(`"id":"${id}"`).length - 1 + text.split(`{src:${id}`).length - 1;
   }
 
@@ -133,11 +133,11 @@ export class BuildLookup {
    * provider and no link, such as the builder's own notes, credits no one, so it isn't listed. A source
    * on the web with no provider is an error: add the site to builds/providers.json.
    */
-  providers(): ProviderGroup[] {
+  providers(withBuilds = true): ProviderGroup[] {
     const all = providers();
     const host = (url?: string) => (url ? new URL(url).hostname.replace(/^www\./, '') : undefined);
     const groups = new Map<string, ProviderGroup>();
-    for (const s of this.allSources()) {
+    for (const s of withBuilds ? this.allSources() : this.full.sources) {
       const h = host(s.url);
       const p = all.find((x) => h && x.hosts?.includes(h)) ?? all.find((x) => x.titles?.some((t) => s.title.startsWith(t)));
       if (!p) {
@@ -147,7 +147,7 @@ export class BuildLookup {
       if (!groups.has(p.id)) groups.set(p.id, { id: p.id, name: p.name, url: p.url, thanks: p.thanks, phone: p.phone, videos: p.videos, sources: [], uses: 0, types: [] });
       const g = groups.get(p.id)!;
       g.sources.push(s);
-      g.uses += this.sourceUses(s.id);
+      g.uses += this.sourceUses(s.id, withBuilds);
       if (!g.types.includes(s.type)) g.types.push(s.type);
     }
     for (const p of all.filter((x) => x.recommendFor?.includes(this.slug))) {
