@@ -1,8 +1,8 @@
 // Finds and links things inside one build. Nothing here looks at another build.
 import { formatFinal, formatQuantity, formatStage, formatStages } from './format';
 import { engineName } from './labels';
-import { loadBuilds, loadProviders, type FullBuild } from './load';
-import { CATEGORIES, type Asset, type CategoryId, type Provider, type Source, type Step } from './schema';
+import { loadBuilds, loadProviders, type FullBuild, type FullBuilt } from './load';
+import { CATEGORIES, type Asset, type Built, type CategoryId, type Photo, type Provider, type Source, type Step } from './schema';
 import { parseText, type Token } from './text';
 
 type Ref = Extract<Token, { type: 'ref' }>;
@@ -32,7 +32,27 @@ export class BuildLookup {
   measurement(id: string) { return this.values.measurements.find((m) => m.id === id); }
   sealant(id: string) { return this.values.sealant.find((s) => s.id === id); }
   step(id: string) { return this.full.steps.find((s) => s.id === id); }
-  source(id: string): Source | undefined { return this.full.sources.find((s) => s.id === id); }
+  /** A source of the guide's, or of one of its builds. */
+  source(id: string): Source | undefined { return this.allSources().find((s) => s.id === id); }
+  allSources(): Source[] { return [...this.full.sources, ...this.builds().flatMap((b) => b.built.sources)]; }
+
+  /** The builds made from this guide: the maintainer's first. */
+  builds(): FullBuilt[] { return this.full.built; }
+  builtUrl(id: string, path = '') { return this.url(`built/${id}${path && `/${path}`}`); }
+  photoUrl(b: FullBuilt, p: Photo) { return this.builtUrl(b.id, `photos/${p.file}`); }
+  /** A build's cover photo: the one it names, or its first. */
+  builtCover(b: FullBuilt): Photo | undefined { return b.photos.find((p) => p.id === b.built.cover) ?? b.photos[0]; }
+  /** The guide's newest revision, when it's newer than the one a build followed. */
+  newerRevision(b: FullBuilt): number | undefined {
+    const newest = this.build.revisions[0].number;
+    return newest > b.built.guideRevision ? newest : undefined;
+  }
+  /** What each build did at a step, and its photos of it: only builds with something there. */
+  fromBuilds(stepId: string): { build: FullBuilt; tweaks: Built['tweaks']; photos: Photo[] }[] {
+    return this.builds()
+      .map((build) => ({ build, tweaks: build.built.tweaks.filter((t) => t.step === stepId), photos: build.photos.filter((p) => p.step === stepId) }))
+      .filter((x) => x.tweaks.length || x.photos.length);
+  }
   asset(id: string): Asset | undefined { return this.full.assets.find((a) => a.id === id); }
   assetUrl(a: Asset) { return this.url(`assets/${a.file}`); }
   diagrams() { return this.full.assets.filter((a) => a.type === 'diagram').sort((a, b) => a.number! - b.number!); }
@@ -101,10 +121,10 @@ export class BuildLookup {
       [...strings(s)].some((text) => parseText(text).some((t) => t.type === 'ref' && t.id === id)));
   }
 
-  /** How many times the guide points to a source, in its values, steps, and parts. */
+  /** How many times the guide and its builds point to a source, in their values, steps, parts, and tweaks. */
   sourceUses(id: string): number {
-    const { sources: _, ...rest } = this.full;
-    const text = JSON.stringify(rest);
+    const { sources: _, built, ...rest } = this.full;
+    const text = JSON.stringify([rest, ...built.map((b) => [{ ...b.built, sources: [] }, b.photos])]);
     return text.split(`"id":"${id}"`).length - 1 + text.split(`{src:${id}`).length - 1;
   }
 
@@ -117,7 +137,7 @@ export class BuildLookup {
     const all = providers();
     const host = (url?: string) => (url ? new URL(url).hostname.replace(/^www\./, '') : undefined);
     const groups = new Map<string, ProviderGroup>();
-    for (const s of this.full.sources) {
+    for (const s of this.allSources()) {
       const h = host(s.url);
       const p = all.find((x) => h && x.hosts?.includes(h)) ?? all.find((x) => x.titles?.some((t) => s.title.startsWith(t)));
       if (!p) {

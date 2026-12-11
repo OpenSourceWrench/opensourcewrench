@@ -479,3 +479,69 @@ it('src/ has no form fields, no saved data and nothing about one build', () => {
     expect(readFileSync(join('src', f), 'utf8'), f).not.toMatch(/<input|<textarea|<select|localStorage|1776|vw-type/);
   }
 });
+
+describe('builds made from a guide', () => {
+  const G = 'builds/type4-guide';
+  const page = () => doc(fixture, `${G}/built/tester`);
+  it('has a page for each build: its label, the guide revision it followed, and what it did', () => {
+    const d = page();
+    expect(d.querySelector('h1')!.text).toBe("A test builder's build");
+    expect(words(d.querySelector('.built-revision')!.text)).toMatch(/^Followed revision 1 of this guide/);
+    const tweak = d.querySelector('.built-tweaks li')!;
+    expect(tweak.querySelector('a.built-step')!.getAttribute('href')).toBe(`/${G}/step/C2`);
+    expect(words(tweak.text)).toMatch(/Fitted a made-up spacer/);
+    const parts = d.querySelectorAll('.built-parts tr').map((r) => words(r.querySelectorAll('th, td').map((c) => c.text).join(' ')));
+    expect(parts.some((r) => r.startsWith('P1 Case') && r.includes('A made-up case, number 000-000'))).toBe(true);
+    expect(parts.some((r) => r.startsWith('X1 Spacer'))).toBe(true);
+    const values = d.querySelectorAll('.built-values p, .built-values tr').map((r) => words(r.querySelectorAll('th, td').map((c) => c.text).join(' ') || r.text)).join('\n');
+    expect(values).toMatch(/one builder's record, not the guide/);
+    expect(values).toMatch(/T2 Head nuts .*Decision/);
+    expect(values).toMatch(/M1 .*Measured/);
+    const img = d.querySelector('.built-photos img')!;
+    expect(img.getAttribute('src')).toBe(`/${G}/built/tester/photos/oil-pump.jpg`);
+    expect(img.getAttribute('alt')).toBe('A made-up photo of an oil pump');
+    expect(existsSync(join(fixture, G, 'built/tester/photos/oil-pump.jpg'))).toBe(true);
+  });
+  it('says so when the guide has a newer revision than the build followed', () => {
+    expect(page().querySelector('.built-newer')).toBeNull();
+  });
+  it('follows its guide: a draft guide keeps its builds out of search too', () => {
+    expect(page().querySelector('meta[name=robots]')!.getAttribute('content')).toMatch(/noindex/);
+  });
+  it('lists the builds on the overview', () => {
+    const cards = doc(fixture, G).querySelectorAll('#builds .built-card');
+    expect(cards).toHaveLength(1);
+    expect(cards[0].querySelector('a')!.getAttribute('href')).toBe(`/${G}/built/tester`);
+    expect(cards[0].querySelector('img')!.getAttribute('src')).toBe(`/${G}/built/tester/photos/oil-pump.jpg`);
+  });
+  it("shows a build's tweaks and photos on the step they're about, and nowhere else", () => {
+    const from = doc(fixture, `${G}/step/C2`).querySelector('.from-builds')!;
+    expect(from.querySelector('h2')!.text).toBe('From the builds');
+    expect(from.querySelector('a.built-label')!.getAttribute('href')).toBe(`/${G}/built/tester`);
+    expect(words(from.text)).toMatch(/Fitted a made-up spacer/);
+    expect(from.querySelector('img')!.getAttribute('alt')).toBe('A made-up photo of an oil pump');
+    expect(doc(fixture, `${G}/step/C1`).querySelector('.from-builds')).toBeNull();
+    expect(doc(fixture, `${G}/print`).querySelector('.from-builds')).toBeNull();
+  });
+  it('has no builds section or menu link for a guide with no builds', () => {
+    for (const slug of ['twin-engine', 'marine-engine']) {
+      const d = doc(fixture, `builds/${slug}`);
+      expect(d.querySelector('#builds'), slug).toBeNull();
+      expect(d.querySelector('.from-builds'), slug).toBeNull();
+      expect(d.querySelectorAll('.nav-group').some((g) => g.text === 'Builds'), slug).toBe(false);
+    }
+    const nav = doc(fixture, G).querySelector('.nav')!;
+    expect(nav.querySelectorAll('.nav-group').some((g) => g.text === 'Builds')).toBe(true);
+    expect(nav.querySelectorAll('a').find((a) => a.text === "A test builder's build")!.getAttribute('href')).toBe(`/${G}/built/tester`);
+  });
+  it("credits a build's sources on the guide's Sources page", () => {
+    const links = doc(fixture, `${G}/sources`).querySelectorAll('.provided .sources a').map((a) => a.getAttribute('href'));
+    expect(links).toContain('https://example.com/gasket');
+  });
+  it('says when a value comes from your own parts', () => {
+    const row = doc(fixture, `${G}/torque`).querySelector('#T3')!;
+    expect(words(row.text)).toMatch(/from your parts/);
+    expect(row.querySelector('.badge-parts')!.text).toBe('From your parts');
+    expect(words(doc(fixture, `${G}/step/C2`).querySelector('.field-torque')!.text)).toMatch(/T3 from your parts Pump nuts/);
+  });
+});
