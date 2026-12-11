@@ -231,11 +231,23 @@ describe('the Sources page', () => {
     expect(cm.querySelector('a.provider-name')!.getAttribute('href')).toBe('https://www.common-motor.com');
     expect(cm.querySelector('.provider-thanks')!.text).toMatch(/^Thanks to Common Motor Collective for hosting the factory service manuals/);
     for (const slug of ['vw-air-cooled-1776', 'honda-cb360']) {
-      const uses = cards(slug).filter((c) => !c.classList.contains('provider-other')).map((c) => { const u = c.querySelector('.provider-uses')?.text ?? ''; return /once/.test(u) ? 1 : Number(u.match(/\d+/)?.[0] ?? 0); });
+      const uses = cards(slug).filter((c) => !c.classList.contains('provider-other') && !c.classList.contains('provider-recommended')).map((c) => { const u = c.querySelector('.provider-uses')?.text ?? ''; return /once/.test(u) ? 1 : Number(u.match(/\d+/)?.[0] ?? 0); });
       expect(uses, slug).toEqual([...uses].sort((a, b) => b - a));
       const first = page(slug).querySelector('main')!.innerHTML;
       expect(first.indexOf('class="providers"'), slug).toBeLessThan(first.indexOf('class="provided"'));
     }
+  });
+  it("puts Larry's Off Road first on the VW, recommended, though no value cites them", () => {
+    const first = page('vw-air-cooled-1776').querySelector('.providers .provider')!;
+    expect(first.classList.contains('provider-recommended')).toBe(true);
+    expect(first.querySelector('a.provider-name')!.text).toBe("Larry's Off Road");
+    expect(first.querySelector('a.provider-name')!.getAttribute('href')).toBe('https://www.larrysoffroad.com');
+    expect(first.querySelector('.provider-tag')!.text).toBe('Recommended');
+    expect(words(first.querySelector('.provider-thanks')!.text)).toMatch(/Larry and Ron/);
+    expect(words(first.querySelector('.provider-thanks')!.text)).toMatch(/For parts, advice, and machine work, call Larry!$/);
+    expect(first.querySelector('a.provider-phone')!.getAttribute('href')).toBe('tel:+19372759501');
+    expect(first.querySelector('.provider-uses')).toBeNull();
+    expect(page('honda-cb360').text).not.toMatch(/Larry/);
   });
   it('then lists every source once, under who provided it', () => {
     for (const slug of ['vw-air-cooled-1776', 'honda-cb360']) {

@@ -117,13 +117,18 @@ export class BuildLookup {
       const h = host(s.url);
       const p = all.find((x) => h && x.hosts?.includes(h)) ?? all.find((x) => x.titles?.some((t) => s.title.startsWith(t)));
       const key = p?.id ?? '';
-      if (!groups.has(key)) groups.set(key, { id: p?.id ?? 'other', name: p?.name ?? 'Other sources', url: p?.url, thanks: p?.thanks, sources: [], uses: 0, types: [] });
+      if (!groups.has(key)) groups.set(key, { id: p?.id ?? 'other', name: p?.name ?? 'Other sources', url: p?.url, thanks: p?.thanks, phone: p?.phone, sources: [], uses: 0, types: [] });
       const g = groups.get(key)!;
       g.sources.push(s);
       g.uses += this.sourceUses(s.id);
       if (!g.types.includes(s.type)) g.types.push(s.type);
     }
-    return [...groups.values()].sort((a, b) => Number(a.id === 'other') - Number(b.id === 'other') || b.uses - a.uses || a.name.localeCompare(b.name));
+    for (const p of all.filter((x) => x.recommendFor?.includes(this.slug))) {
+      if (!groups.has(p.id)) groups.set(p.id, { id: p.id, name: p.name, url: p.url, thanks: p.thanks, phone: p.phone, sources: [], uses: 0, types: [] });
+      groups.get(p.id)!.recommended = true;
+    }
+    return [...groups.values()].sort((a, b) =>
+      Number(!!b.recommended) - Number(!!a.recommended) || Number(a.id === 'other') - Number(b.id === 'other') || b.uses - a.uses || a.name.localeCompare(b.name));
   }
 
   /** The reference pages this build has something to put on. */
@@ -149,7 +154,7 @@ function byRelease(a: BuildLookup, b: BuildLookup) {
   return first(a).localeCompare(first(b)) || a.name.localeCompare(b.name);
 }
 
-export interface ProviderGroup { id: string; name: string; url?: string; thanks?: string; sources: Source[]; uses: number; types: Source['type'][] }
+export interface ProviderGroup { id: string; name: string; url?: string; thanks?: string; phone?: string; recommended?: boolean; sources: Source[]; uses: number; types: Source['type'][] }
 
 let providerCache: Provider[] | undefined;
 const providers = () => (providerCache && process.env.NODE_ENV !== 'development' ? providerCache : (providerCache = loadProviders()));

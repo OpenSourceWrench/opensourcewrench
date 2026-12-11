@@ -656,3 +656,10 @@ a.provider-name { color: var(--blue-dark); }
 .source-title { flex: 1 1 30rem; }
 .support { margin-top: 0.75rem; }
 .support-lead { display: block; margin-bottom: 0.15rem; font-family: var(--display); font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+.provider-recommended { border-left-color: var(--green); border-width: 2px 2px 2px 6px; border-color: var(--green); }
+.provider-tag { align-self: flex-start; margin-bottom: 0.2rem; padding: 0.1rem 0.5rem; border-radius: 4px; background: var(--green); color: #fff; font-family: var(--display); font-size: var(--t-sm); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.provider-phone { align-self: flex-start; margin: 0.35rem 0 0.15rem; padding: 0.35rem 0.8rem; border-radius: 6px; background: var(--green); color: #fff; font-family: var(--display); font-weight: 600; text-decoration: none; }
+.provider-phone:hover, .provider-phone:focus-visible { color: #fff; filter: brightness(1.1); }
+.provider-recommended { grid-column: 1 / -1; }
+.provider-recommended .provider-name { font-size: 1.45rem; }
+.provider-recommended .provider-thanks { font-size: 1.05rem; max-width: 46rem; }
