@@ -272,6 +272,12 @@ describe('the Sources page', () => {
   });
 });
 
+it('opens the home page with what the site is: open source, no ads, and downloadable', () => {
+  const lead = doc(fixture, 'index').querySelector('.home-lead')!;
+  expect(words(lead.text)).toBe('Open-source mechanical reference guides, with the code, sources, and resources behind them. No ads, and every guide is yours to download.');
+  expect(lead.querySelector('a')!.getAttribute('href')).toBe(REPO);
+});
+
 it('calls engines that may become guides "Future guides", not "Coming soon"', () => {
   const d = doc(fixture, 'index');
   expect(d.querySelector('#planned-h')!.text).toBe('Future guides');

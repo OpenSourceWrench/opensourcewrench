@@ -2,7 +2,7 @@
 
 # OpenSourceWrench
 
-Mechanical reference guides anyone can read, download, and use.
+Open-source mechanical reference guides, with the code, sources, and resources behind them. No ads, and every guide is yours to download.
 
 **Read the guides at [opensourcewrench.com](https://opensourcewrench.com).**
 
