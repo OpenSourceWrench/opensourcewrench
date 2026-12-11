@@ -2,6 +2,12 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 2,
+      "changes": [
+        "Overview: what the CB360 engine is, stock, then what this build is, including its Dime City Cycles Mikuni VM30 carburetors."
+      ]
+    },
+    {
       "number": 1,
       "date": "2026-12-10",
       "changes": [
@@ -9,7 +15,8 @@
       ]
     }
   ],
-  "summary": "This is a stock Honda CB360T engine from the 1976 run, engine number CB360E-2222613 or later, so it has the late rocker arm shafts with sealing washers, the late cam chain tensioner setting, and the new oil sump filter. It's an air-cooled 356 cc parallel twin, 67.0 x 50.6 mm, 9.3:1, with one chain-driven overhead cam and the rocker arms in the head cover. The crank is built up and runs on two ball and two needle bearings. The case splits into upper and lower halves, and the six-speed gearbox and wet clutch are inside it. Oil goes through a sump filter and a trochoid pump to a centrifugal filter rotor on the crank. Two Keihin CV carburetors, two sets of points on the camshaft, and an electric starter and kick starter. The engine only: frame, exhaust, and wiring are left to the factory manual.",
+  "summary": "The Honda CB360 engine is an air-cooled 356 cc parallel twin, 67.0 x 50.6 mm, used in the CB360, CB360G, CL360, and CB360T. It has one chain-driven overhead cam, with the rocker arms in the head cover. The crank is built up and runs on two ball and two needle bearings. The case splits into upper and lower halves, and the six-speed gearbox and wet clutch are inside it. Oil goes through a sump filter and a trochoid pump to a centrifugal filter rotor on the crank. Stock, it has two Keihin CV carburetors, two sets of points on the camshaft, and an electric starter and kick starter.",
+  "thisBuild": "A CB360T engine from the 1976 run, engine number CB360E-2222613 or later, so it has the late rocker arm shafts with sealing washers, the late cam chain tensioner setting, and the new oil sump filter. Its compression is 9.3:1. The values in this guide are Honda's for that engine. It's stock except for the carburetors: this build uses a pair of Dime City Cycles Mikuni VM30 carburetors, sold pre-jetted for the CB/CL360, in place of the Keihins. {src:dcc-mikuni-vm30} {G1} still covers the stock Keihins. If you fit the Mikunis, follow Dime City Cycles' instructions for them. The guide covers the engine only: the frame, exhaust, and wiring are left to the factory manual.",
   "engine": {
     "manufacturer": "Honda",
     "name": "CB360",

@@ -71,6 +71,13 @@
       "type": "forum",
       "appliesTo": ["honda-cb360"],
       "url": "https://www.dotheton.com/threads/cb360-reassembly-help.75501/"
+    },
+    {
+      "id": "dcc-mikuni-vm30",
+      "title": "Dime City Cycles: Mikuni VM30 carburetors for the CB350 and CB360 (SKU 001-249)",
+      "type": "vendor",
+      "appliesTo": ["honda-cb360"],
+      "url": "https://www.dimecitycycles.com/mikuni-30mm-carburetor-complete-kit-cb-cl360.html"
     }
   ]
 }

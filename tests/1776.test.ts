@@ -80,7 +80,7 @@ it('leaves the valve covers off until the valves and distributor are set', () =>
 });
 
 it('has the stock strainer and no oil filter, and keeps the pump outlet open', () => {
-  expect(b.build.summary).toContain('no oil filter');
+  expect(b.build.thisBuild).toContain('no oil filter');
   expect(b.step('B3')!.procedure.join(' ')).toContain('the oil pump outlet port in the pump bore must be open');
   expect(JSON.stringify(b.step('L4'))).not.toMatch(/filter/i);
 });

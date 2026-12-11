@@ -2,6 +2,12 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 4,
+      "changes": [
+        "Overview: what a 1776 is, then what this build is."
+      ]
+    },
+    {
       "number": 3,
       "date": "2026-12-08",
       "changes": [
@@ -23,7 +29,8 @@
       ]
     }
   ],
-  "summary": "This is a dual-port 1776 with a single 34 PICT-3 carburetor and a vacuum advance distributor. Dual-relief AS41 case (90.5mm bore, step cut, tapped for full-flow, 8mm case savers). Original German crank and rods, new bearings. EMPI 98-1952-B flat-top pistons and cylinders. EMPI GTV-2 98-1334-B dual-port, dual-spring heads. Engle W100 cam, Scat lifters and pushrods, stock German 1.1:1 rockers on solid shafts. Schadek 26mm flat-cam pump, with the stock oil strainer and no oil filter. Doghouse cooling.",
+  "summary": "A 1776 is a Volkswagen Type 1 air-cooled flat four, bored out: 90.5mm cylinders on the stock 69mm crank make 1776 cc. The case splits into two halves, gears drive the cam, and pushrods work the valves.",
+  "thisBuild": "A dual-port 1776 with a single 34 PICT-3 carburetor and a vacuum advance distributor. Dual-relief AS41 case (90.5mm bore, step cut, tapped for full-flow, 8mm case savers). Original German 69mm crank and rods, with new bearings. EMPI 98-1952-B flat-top pistons and cylinders. EMPI GTV-2 98-1334-B dual-port, dual-spring heads. Engle W100 cam, Scat lifters and pushrods, stock German 1.1:1 rockers on solid shafts. Schadek 26mm flat-cam pump, with the stock oil strainer and no oil filter. Doghouse cooling.",
   "engine": {
     "manufacturer": "VW",
     "name": "Air Cooled 1776",

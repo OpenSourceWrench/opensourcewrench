@@ -17,6 +17,8 @@ const c = build.conventions;
   <header class="hero">
     <h1 class="hero-title">{lookup.name}</h1>
     <p class="hero-summary"><RichText text={build.summary} lookup={lookup} /></p>
+    {build.thisBuild && <h2 class="hero-sub" id="this-build">This build</h2>}
+    {build.thisBuild && <p class="hero-build"><RichText text={build.thisBuild} lookup={lookup} /></p>}
     <p><strong>Check every spec before you use it.</strong> Builds are contributions and can contain mistakes. <a href="#disclaimer">Read the disclaimer</a></p>
     <p class="muted"><a href={lookup.url('revisions')}>{revisionLabel(build.revisions[0])}</a></p>
   </header>
