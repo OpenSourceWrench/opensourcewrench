@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative, sep } from 'node:path';
 import { checkBuild, formatProblem, type Problem } from './check';
-import { FILES, StubSchema, type Asset, type Build, type FileName, type Purchased, type Source, type Step, type Stub, type Values } from './schema';
+import { FILES, ProvidersFileSchema, StubSchema, type Asset, type Provider, type Build, type FileName, type Purchased, type Source, type Step, type Stub, type Values } from './schema';
 
 export interface RawBuild {
   slug: string;
@@ -84,6 +84,15 @@ export function readBuild(dir: string): RawBuild {
       .sort();
   }
   return raw;
+}
+
+/** The providers in builds/providers.json, or none if there's no such file. */
+export function loadProviders(dir = buildsDir()): Provider[] {
+  const file = join(dir, 'providers.json');
+  if (!existsSync(file)) return [];
+  const parsed = ProvidersFileSchema.safeParse(JSON.parse(readFileSync(file, 'utf8')));
+  if (!parsed.success) throw new Error(`Problems in ${file}:\n${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('\n')}`);
+  return parsed.data.providers;
 }
 
 /** Checks every build, and throws one error listing every problem. */

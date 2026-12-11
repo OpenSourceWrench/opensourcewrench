@@ -40,6 +40,9 @@ People use these numbers to build real engines. A wrong torque value can wreck o
 - The repository is <https://github.com/OpenSourceWrench/opensourcewrench>.
 - `builds/<slug>/`: one engine. `steps.json`, `values.json`, `build.json`, `sources.json`,
   `assets.json`, and `assets/`.
+- `builds/providers.json`: who provided the sources, credited first on every Sources page. When a guide
+  cites a site that isn't there yet, add it, with its homepage. It's not part of any guide, so it needs
+  no revision. A test fails if a source on the web has no provider.
 - `src/builds/schema.ts`: the format. `src/builds/check.ts`: the rules a schema can't express.
 - `src/builds/lookup.ts`: how pages get at a build. Nothing in `src/` may be about one engine.
 - `src/pages/`, `src/components/`, `src/layouts/`: the Astro site. It's static, and the only

@@ -1,8 +1,8 @@
 // Finds and links things inside one build. Nothing here looks at another build.
 import { formatQuantity, formatStage, formatStages } from './format';
 import { engineName } from './labels';
-import { loadBuilds, type FullBuild } from './load';
-import { CATEGORIES, type Asset, type CategoryId, type Source, type Step } from './schema';
+import { loadBuilds, loadProviders, type FullBuild } from './load';
+import { CATEGORIES, type Asset, type CategoryId, type Provider, type Source, type Step } from './schema';
 import { parseText, type Token } from './text';
 
 type Ref = Extract<Token, { type: 'ref' }>;
@@ -101,6 +101,31 @@ export class BuildLookup {
       [...strings(s)].some((text) => parseText(text).some((t) => t.type === 'ref' && t.id === id)));
   }
 
+  /** How many times the guide points to a source, in its values, steps, and parts. */
+  sourceUses(id: string): number {
+    const { sources: _, ...rest } = this.full;
+    const text = JSON.stringify(rest);
+    return text.split(`"id":"${id}"`).length - 1 + text.split(`{src:${id}`).length - 1;
+  }
+
+  /** The sources, credited to who provided them: most cited first. Sources that match no provider come last. */
+  providers(): ProviderGroup[] {
+    const all = providers();
+    const host = (url?: string) => (url ? new URL(url).hostname.replace(/^www\./, '') : undefined);
+    const groups = new Map<string, ProviderGroup>();
+    for (const s of this.full.sources) {
+      const h = host(s.url);
+      const p = all.find((x) => h && x.hosts?.includes(h)) ?? all.find((x) => x.titles?.some((t) => s.title.startsWith(t)));
+      const key = p?.id ?? '';
+      if (!groups.has(key)) groups.set(key, { id: p?.id ?? 'other', name: p?.name ?? 'Other sources', url: p?.url, thanks: p?.thanks, sources: [], uses: 0, types: [] });
+      const g = groups.get(key)!;
+      g.sources.push(s);
+      g.uses += this.sourceUses(s.id);
+      if (!g.types.includes(s.type)) g.types.push(s.type);
+    }
+    return [...groups.values()].sort((a, b) => Number(a.id === 'other') - Number(b.id === 'other') || b.uses - a.uses || a.name.localeCompare(b.name));
+  }
+
   /** The reference pages this build has something to put on. */
   pages(): { path: string; title: string }[] {
     const { torque, measurements, sealant } = this.values;
@@ -123,6 +148,11 @@ function byRelease(a: BuildLookup, b: BuildLookup) {
   const first = (x: BuildLookup) => x.build.revisions.findLast((r) => r.date)?.date ?? '9999';
   return first(a).localeCompare(first(b)) || a.name.localeCompare(b.name);
 }
+
+export interface ProviderGroup { id: string; name: string; url?: string; thanks?: string; sources: Source[]; uses: number; types: Source['type'][] }
+
+let providerCache: Provider[] | undefined;
+const providers = () => (providerCache && process.env.NODE_ENV !== 'development' ? providerCache : (providerCache = loadProviders()));
 
 let cache: BuildLookup[] | undefined;
 /** Every build. Read once in a production build, and every time while developing. */

@@ -216,6 +216,50 @@ it('titles the disclaimer "Disclaimer", in two paragraphs, everywhere it appears
   expect(readFileSync('README.md', 'utf8')).not.toMatch(/apply only to the exact engine/);
 });
 
+describe('the Sources page', () => {
+  const page = (slug: string) => doc(real, `builds/${slug}/sources`);
+  it('says in a badge that every source is one we trust', () => {
+    for (const slug of ['vw-air-cooled-1776', 'honda-cb360']) {
+      expect(words(page(slug).querySelector('.trust-badge')!.text)).toBe("We only use sources we trust: ones we've found and relied on over the years, and ones we've done business with.");
+    }
+  });
+  it('thanks the providers first, with links to them, most cited first', () => {
+    const cards = (slug: string) => page(slug).querySelectorAll('.providers .provider');
+    const vw = cards('vw-air-cooled-1776').map((c) => c.querySelector('.provider-name')!.text);
+    expect(vw).toEqual(expect.arrayContaining(['JBugs', 'TheSamba']));
+    const cm = cards('honda-cb360').find((c) => c.querySelector('.provider-name')!.text === 'Common Motor Collective')!;
+    expect(cm.querySelector('a.provider-name')!.getAttribute('href')).toBe('https://www.common-motor.com');
+    expect(cm.querySelector('.provider-thanks')!.text).toMatch(/^Thanks to Common Motor Collective for hosting the factory service manuals/);
+    for (const slug of ['vw-air-cooled-1776', 'honda-cb360']) {
+      const uses = cards(slug).filter((c) => !c.classList.contains('provider-other')).map((c) => { const u = c.querySelector('.provider-uses')?.text ?? ''; return /once/.test(u) ? 1 : Number(u.match(/\d+/)?.[0] ?? 0); });
+      expect(uses, slug).toEqual([...uses].sort((a, b) => b - a));
+      const first = page(slug).querySelector('main')!.innerHTML;
+      expect(first.indexOf('class="providers"'), slug).toBeLessThan(first.indexOf('class="provided"'));
+    }
+  });
+  it('then lists every source once, under who provided it', () => {
+    for (const slug of ['vw-air-cooled-1776', 'honda-cb360']) {
+      const titles = page(slug).querySelectorAll('.provided .sources li').length;
+      const count = JSON.parse(readFileSync(`builds/${slug}/sources.json`, 'utf8')).sources.length;
+      expect(titles, slug).toBe(count);
+    }
+    expect(words(page('honda-cb360').querySelector('#provider-dotheton')!.text)).toMatch(/DO THE TON/);
+  });
+  it('credits every source on the web to a named provider', () => {
+    for (const slug of ['vw-air-cooled-1776', 'honda-cb360']) {
+      const other = page(slug).querySelector('#provider-other');
+      for (const a of other?.querySelectorAll('.sources a') ?? []) expect.fail(`${slug}: ${a.text} has no provider in builds/providers.json`);
+    }
+  });
+});
+
+it('calls engines that may become guides "Future guides", not "Coming soon"', () => {
+  const d = doc(fixture, 'index');
+  expect(d.querySelector('#planned-h')!.text).toBe('Future guides');
+  expect(words(d.querySelector('.planned .lead')!.text)).toBe("Engines I've rebuilt, with photos and notes. They may become guides here someday.");
+  expect(d.text).not.toMatch(/Coming soon/);
+});
+
 it('names the 1776 overview for search', () => {
   expect(doc(real, ENGINE).querySelector('title')!.text).toBe('VW Air Cooled 1776 rebuild guide | OpenSourceWrench');
 });
@@ -267,6 +311,8 @@ it('asks for support on Ko-fi at the bottom of every page, with a plain link and
     expect(words(support!.text), f).toContain('Hey, if this is helpful to you, your support in any way helps me keep it going. Thanks!');
     expect(support!.querySelector('a')!.getAttribute('href'), f).toBe(KOFI);
     expect(support!.querySelector('a')!.classList.contains('badge'), `${f}: Ko-fi link is a badge`).toBe(true);
+    expect(support!.querySelector('strong.support-lead')!.text, f).toBe('Hey, if this is helpful to you, your support in any way helps me keep it going. Thanks!');
+    expect(words(support!.text), f).toContain('No ads here: I hate them too. If you find this useful, please chip in.');
     expect(d.querySelectorAll('script[src*="ko-fi"], iframe').length, f).toBe(0);
   }
 });

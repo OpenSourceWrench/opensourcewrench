@@ -1,0 +1,21 @@
+{
+  "providers": [
+    {"id": "jbugs", "name": "JBugs", "url": "https://www.jbugs.com", "hosts": ["jbugs.com"], "titles": ["JBugs"]},
+    {"id": "thesamba", "name": "TheSamba", "url": "https://www.thesamba.com", "hosts": ["thesamba.com"], "titles": ["TheSamba"]},
+    {"id": "common-motor", "name": "Common Motor Collective", "url": "https://www.common-motor.com", "hosts": ["common-motor.com", "support.common-motor.com"], "titles": ["Common Motor"], "thanks": "Thanks to Common Motor Collective for hosting the factory service manuals and Honda's bulletins for these engines, and for their tech articles."},
+    {"id": "dotheton", "name": "DO THE TON", "url": "https://www.dotheton.com", "hosts": ["dotheton.com"]},
+    {"id": "heritage-parts-centre", "name": "Heritage Parts Centre", "url": "https://www.heritagepartscentre.com", "hosts": ["heritagepartscentre.com"]},
+    {"id": "paruzzi", "name": "Paruzzi", "url": "https://www.paruzzi.com", "hosts": ["paruzzi.com"], "titles": ["Paruzzi"]},
+    {"id": "dune-buggy-warehouse", "name": "Dune Buggy Warehouse", "url": "https://dunebuggywarehouse.com", "hosts": ["dunebuggywarehouse.com"]},
+    {"id": "kustom1-warehouse", "name": "Kustom1 Warehouse", "url": "https://www.kustom1warehouse.net", "hosts": ["kustom1warehouse.net"]},
+    {"id": "ss-aircooled", "name": "S&S Aircooled", "url": "https://www.ssaircooled.com", "hosts": ["ssaircooled.com"]},
+    {"id": "zuczek1302", "name": "zuczek1302", "url": "https://zuczek1302.com", "hosts": ["zuczek1302.com"]},
+    {"id": "bob-hoover", "name": "Bob Hoover", "url": "https://bobhooversblog.blogspot.com", "hosts": ["bobhooversblog.blogspot.com"]},
+    {"id": "j-thorn", "name": "j-thorn.se", "url": "https://j-thorn.se", "hosts": ["j-thorn.se"]},
+    {"id": "honda", "name": "Honda", "titles": ["Honda Shop Manual"]},
+    {"id": "volkswagen", "name": "Volkswagen", "titles": ["VW Type 1 parts catalogue"]},
+    {"id": "intereurope", "name": "Intereurope", "titles": ["Intereurope"]},
+    {"id": "ngk", "name": "NGK", "url": "https://ngksparkplugs.com", "titles": ["NGK"]},
+    {"id": "vw-resource", "name": "vw-resource.com", "titles": ["vw-resource.com"]}
+  ]
+}
