@@ -188,6 +188,17 @@ it('has nothing from Twitter or X, or any other social network: no links, no tag
   }
 });
 
+it('credits other sites with plain links, and never embeds or loads anything from them', () => {
+  for (const site of [real, fixture]) for (const f of files(site)) {
+    const d = doc(site, f.replace('.html', ''));
+    expect(d.querySelectorAll('iframe, embed, object, video, audio'), f).toHaveLength(0);
+    for (const el of d.querySelectorAll('script[src], img[src], link[href]:not([rel=canonical]), source[src]')) {
+      const url = el.getAttribute('src') ?? el.getAttribute('href')!;
+      expect(url, `${f}: loads ${url}`).not.toMatch(/^(https?:)?\/\//);
+    }
+  }
+});
+
 it('names the 1776 overview for search', () => {
   expect(doc(real, ENGINE).querySelector('title')!.text).toBe('VW Air Cooled 1776 rebuild guide | OpenSourceWrench');
 });
