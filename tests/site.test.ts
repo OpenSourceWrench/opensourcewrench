@@ -277,13 +277,17 @@ it('opens each guide with the stock engine, then what this build is', () => {
   expect(words(cb.querySelector('.hero-summary')!.text)).toMatch(/^The Honda CB360 engine is an air-cooled 356 cc parallel twin/);
   expect(cb.querySelector('.hero-summary')!.text).not.toMatch(/CB360E-2222613|Mikuni/);
   expect(cb.querySelector('#this-build')!.text).toBe('This build');
-  expect(words(cb.querySelector('.hero-build')!.text)).toMatch(/CB360E-2222613 or later.*Dime City Cycles twin Mikuni kit in place of the Keihins/);
+  expect(words(cb.querySelector('.hero-build')!.text)).toMatch(/CB360E-2222613 or later.*Dime City Cycles Mikuni VM30 carburetors, sold pre-jetted for the CB\/CL360, in place of the Keihins/);
+  expect(cb.querySelector('.hero-build .badge-src')!.text).toMatch(/Dime City Cycles: Mikuni VM30/);
+  const dcc = doc(real, 'builds/honda-cb360/sources').querySelector('#provider-dime-city-cycles')!;
+  expect(dcc.querySelector('h3 a')!.getAttribute('href')).toBe('https://www.dimecitycycles.com');
+  expect(dcc.querySelector('.sources a')!.getAttribute('href')).toBe('https://www.dimecitycycles.com/mikuni-30mm-carburetor-complete-kit-cb-cl360.html');
   const vw = doc(real, 'builds/vw-air-cooled-1776');
   expect(words(vw.querySelector('.hero-summary')!.text)).toMatch(/^A 1776 is a Volkswagen Type 1 air-cooled flat four.*stock 69mm crank/);
   expect(words(vw.querySelector('.hero-build')!.text)).toMatch(/^A dual-port 1776.*Original German 69mm crank and rods/);
   const print = doc(real, 'builds/honda-cb360/print');
   expect(print.text).toMatch(/This build/);
-  expect(print.text).toMatch(/twin Mikuni kit/);
+  expect(print.text).toMatch(/Mikuni VM30/);
 });
 
 it('opens the home page with what the site is: open source, no ads, and downloadable', () => {
