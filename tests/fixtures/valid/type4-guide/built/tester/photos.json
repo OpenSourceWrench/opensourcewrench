@@ -1,0 +1,5 @@
+{
+  "photos": [
+    { "id": "oil-pump", "file": "oil-pump.jpg", "alt": "A made-up photo of an oil pump", "caption": "Made up for testing.", "step": "C2" }
+  ]
+}

@@ -1,0 +1,25 @@
+---
+// Under a step: what each build made from this guide did there, and its photos. One builder's record, not the guide.
+import type { BuildLookup } from '../builds/lookup';
+import RichText from './RichText.astro';
+interface Props { lookup: BuildLookup; stepId: string }
+const { lookup, stepId } = Astro.props;
+const found = lookup.fromBuilds(stepId);
+---
+{found.length > 0 && (
+  <section class="from-builds" aria-labelledby={`from-builds-${stepId}`}>
+    <h2 id={`from-builds-${stepId}`}>From the builds</h2>
+    {found.map(({ build, tweaks, photos }) => (
+      <div class="from-build">
+        <a class="built-label" href={lookup.builtUrl(build.id)}>{build.built.label}</a>
+        {tweaks.map((t) => <p><RichText text={t.text} lookup={lookup} /></p>)}
+        {photos.map((p) => (
+          <figure class="figure">
+            <img src={lookup.photoUrl(build, p)} alt={p.alt} loading="lazy" />
+            {p.caption && <figcaption><RichText text={p.caption} lookup={lookup} /></figcaption>}
+          </figure>
+        ))}
+      </div>
+    ))}
+  </section>
+)}

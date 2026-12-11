@@ -37,3 +37,21 @@ it('gives every build the same categories, in build order', () => {
   expect(c[9].skip).toContain('Diesel');
   expect(get('type4-guide').orderedSteps().map((s) => s.id)).toEqual(['A1', 'B1', 'C1', 'C2']);
 });
+
+it('finds the builds made from a guide, and what they did at a step', () => {
+  const b = get('type4-guide');
+  expect(b.builds().map((x) => x.id)).toEqual(['tester']);
+  expect(b.builtUrl('tester')).toBe('/builds/type4-guide/built/tester');
+  expect(b.photoUrl(b.builds()[0], b.builds()[0].photos[0])).toBe('/builds/type4-guide/built/tester/photos/oil-pump.jpg');
+  expect(b.fromBuilds('C2').map((x) => [x.build.id, x.tweaks.length, x.photos.length])).toEqual([['tester', 1, 1]]);
+  expect(b.fromBuilds('C1')).toEqual([]);
+  expect(b.source('fake-gasket')?.title).toBe('Example Forum: a made-up gasket kit');
+  expect(get('twin-engine').builds()).toEqual([]);
+});
+it('says when a build followed an older revision of its guide', () => {
+  const full = structuredClone(get('type4-guide').full);
+  const b = new BuildLookup(full);
+  expect(b.newerRevision(b.builds()[0])).toBeUndefined();
+  full.build.revisions.unshift({ number: 2, changes: ['x'] });
+  expect(b.newerRevision(b.builds()[0])).toBe(2);
+});

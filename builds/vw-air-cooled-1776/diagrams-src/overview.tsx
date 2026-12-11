@@ -3,7 +3,7 @@ import { Arrow, C, Diagram, Label, Num, R, Tag } from './kit';
 /** Illustration list: Tin installation order (C5, then category F). */
 export function TinOrder() {
   const steps = [
-    { id: 'C5', lines: ['EMPI cylinder cool tins'] },
+    { id: 'C5', lines: ['Cylinder cool tins'] },
     { id: 'F1', lines: ['small head deflector tin'] },
     { id: 'F2', lines: ['dual-port cylinder shrouds (8990)', 'heater channel tins'] },
     { id: 'F3', lines: ['Breast plate', 'Lower air deflector tin'] },

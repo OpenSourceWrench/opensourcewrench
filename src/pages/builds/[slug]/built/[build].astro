@@ -1,0 +1,99 @@
+---
+import { formatQuantity } from '../../../../builds/format';
+import { searchName } from '../../../../builds/labels';
+import { allBuilds, type BuildLookup } from '../../../../builds/lookup';
+import type { FullBuilt } from '../../../../builds/load';
+import GuideName from '../../../../components/GuideName.astro';
+import RichText from '../../../../components/RichText.astro';
+import Build from '../../../../layouts/Build.astro';
+
+export const getStaticPaths = () =>
+  allBuilds().flatMap((lookup) => lookup.builds().map((b) => ({ params: { slug: lookup.slug, build: b.id }, props: { lookup, b } })));
+interface Props { lookup: BuildLookup; b: FullBuilt }
+const { lookup, b } = Astro.props;
+const { built, photos } = b;
+const newer = lookup.newerRevision(b);
+const item = (id: string) => lookup.build.sheet.find((p) => p.id === id)?.item;
+const step = (id: string) => lookup.step(id)!;
+const value = (id: string) => {
+  const t = lookup.torque(id);
+  if (t) return t.fastener;
+  const m = lookup.measurement(id);
+  if (m) return m.check;
+  return lookup.sealant(id)!.location;
+};
+const STATUS = { decision: 'Decision', measured: 'Measured', 'not-checked': 'Not checked' } as const;
+const steps = lookup.orderedSteps().map((s) => s.id);
+const ordered = [...photos].sort((x, y) => (x.step ? steps.indexOf(x.step) : 999) - (y.step ? steps.indexOf(y.step) : 999));
+---
+<Build lookup={lookup} title={built.label} description={`${built.label}: one ${searchName(lookup.build)} built from this guide, with its parts, what it did differently, and photos.`}>
+  <header class="page-head">
+    <GuideName lookup={lookup} />
+    <h1>{built.label}</h1>
+    <p class="built-revision">Followed revision {built.guideRevision} of this guide.{newer && <span class="built-newer"> The guide is now at revision {newer}: <a href={lookup.url('revisions')}>see what changed</a>.</span>}</p>
+  </header>
+  <p class="lead"><RichText text={built.summary} lookup={lookup} /></p>
+  <p class="built-note">This is one builder's engine. Follow the guide for how to do each step, and your own parts' instructions for their specs.</p>
+
+  {built.parts.length > 0 && (
+    <section class="section" aria-labelledby="built-parts-h">
+      <h2 id="built-parts-h">Parts</h2>
+      <table class="table built-parts">
+        <thead><tr><th scope="col">ID</th><th scope="col">Item</th><th scope="col">What this build used</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          {built.parts.map((p) => (
+            <tr>
+              <th scope="row" class="row-id" data-label="ID">{p.id[0] === 'P' ? <a href={lookup.url(`parts#${p.id}`)}>{p.id}</a> : p.id}</th>
+              <td data-label="Item">{'item' in p ? p.item : item(p.id)}</td>
+              <td data-label="What this build used"><RichText text={p.spec} lookup={lookup} /></td>
+              <td data-label="Why">{p.why && <RichText text={p.why} lookup={lookup} />}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )}
+
+  {built.tweaks.length > 0 && (
+    <section class="section" aria-labelledby="built-tweaks-h">
+      <h2 id="built-tweaks-h">What this build did differently</h2>
+      <ul class="built-tweaks">
+        {built.tweaks.map((t) => <li><a class="built-step" href={lookup.url(`step/${t.step}`)}>{t.step}. {step(t.step).title}</a> <RichText text={t.text} lookup={lookup} /></li>)}
+      </ul>
+    </section>
+  )}
+
+  {built.values.length > 0 && (
+    <section class="section built-values" aria-labelledby="built-values-h">
+      <h2 id="built-values-h">Its own numbers</h2>
+      <p class="muted">These are one builder's record, not the guide. The guide's values, and your own parts' specs, are what to use.</p>
+      <table class="table">
+        <thead><tr><th scope="col">ID</th><th scope="col">What</th><th scope="col">This build</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          {built.values.map((v) => (
+            <tr>
+              <th scope="row" class="row-id" data-label="ID"><a href={lookup.find(v.id)!.href}>{v.id}</a></th>
+              <td data-label="What">{value(v.id)}</td>
+              <td data-label="This build">{v.status === 'decision' ? formatQuantity(v.value) : v.status === 'measured' ? formatQuantity(v.result) : ''} <span class="badge badge-unchecked"><b>{STATUS[v.status]}</b></span></td>
+              <td data-label="Why">{'reason' in v ? <RichText text={v.reason} lookup={lookup} /> : v.note && <RichText text={v.note} lookup={lookup} />}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )}
+
+  {ordered.length > 0 && (
+    <section class="section" aria-labelledby="built-photos-h">
+      <h2 id="built-photos-h">Photos</h2>
+      <div class="built-photos">
+        {ordered.map((p) => (
+          <figure class="figure" id={`photo-${p.id}`}>
+            <img src={lookup.photoUrl(b, p)} alt={p.alt} loading="lazy" />
+            <figcaption>{p.step && <a href={lookup.url(`step/${p.step}`)}>{p.step}. {step(p.step).title}</a>}{p.step && p.caption && ': '}{p.caption && <RichText text={p.caption} lookup={lookup} />}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+</Build>

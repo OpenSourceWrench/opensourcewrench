@@ -61,6 +61,10 @@ const reference = lookup.pages().map((p) => ({ ...p, href: lookup.url(p.path) })
             <p class="nav-group">Reference</p>
             {reference.map((p) => <a href={p.href} class="nav-link" aria-current={current(p.href)}>{p.title}</a>)}
           </>)}
+          {lookup.builds().length > 0 && (<>
+            <p class="nav-group">Builds</p>
+            {lookup.builds().map((b) => <a href={lookup.builtUrl(b.id)} class="nav-link" aria-current={current(lookup.builtUrl(b.id))}>{b.built.label}</a>)}
+          </>)}
           <p class="nav-group">More</p>
           <a href="/" class="nav-link">All builds</a>
         </nav>

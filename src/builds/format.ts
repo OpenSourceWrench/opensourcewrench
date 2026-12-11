@@ -15,7 +15,10 @@ export function formatQuantity(q: Quantity): string {
   return formatRange(q.range, q.unit);
 }
 
-const unitOf = (t: Torque, unit: TorqueUnit) => ('unit' in t.final ? t.final.unit : unit);
+const unitOf = (t: Torque, unit: TorqueUnit) => (t.final && 'unit' in t.final ? t.final.unit : unit);
+
+/** A torque's final value, or where it comes from when it depends on the reader's parts. */
+export const formatFinal = (t: Torque): string => (t.final ? formatQuantity(t.final) : 'from your parts');
 
 export function formatStages(t: Torque, unit: TorqueUnit): string {
   const stages = t.stages ?? [];

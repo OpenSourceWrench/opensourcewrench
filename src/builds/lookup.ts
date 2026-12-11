@@ -1,8 +1,8 @@
 // Finds and links things inside one build. Nothing here looks at another build.
-import { formatQuantity, formatStage, formatStages } from './format';
+import { formatFinal, formatQuantity, formatStage, formatStages } from './format';
 import { engineName } from './labels';
-import { loadBuilds, loadProviders, type FullBuild } from './load';
-import { CATEGORIES, type Asset, type CategoryId, type Provider, type Source, type Step } from './schema';
+import { loadBuilds, loadProviders, type FullBuild, type FullBuilt } from './load';
+import { CATEGORIES, type Asset, type Built, type CategoryId, type Photo, type Provider, type Source, type Step } from './schema';
 import { parseText, type Token } from './text';
 
 type Ref = Extract<Token, { type: 'ref' }>;
@@ -32,7 +32,27 @@ export class BuildLookup {
   measurement(id: string) { return this.values.measurements.find((m) => m.id === id); }
   sealant(id: string) { return this.values.sealant.find((s) => s.id === id); }
   step(id: string) { return this.full.steps.find((s) => s.id === id); }
-  source(id: string): Source | undefined { return this.full.sources.find((s) => s.id === id); }
+  /** A source of the guide's, or of one of its builds. */
+  source(id: string): Source | undefined { return this.allSources().find((s) => s.id === id); }
+  allSources(): Source[] { return [...this.full.sources, ...this.builds().flatMap((b) => b.built.sources)]; }
+
+  /** The builds made from this guide: the maintainer's first. */
+  builds(): FullBuilt[] { return this.full.built; }
+  builtUrl(id: string, path = '') { return this.url(`built/${id}${path && `/${path}`}`); }
+  photoUrl(b: FullBuilt, p: Photo) { return this.builtUrl(b.id, `photos/${p.file}`); }
+  /** A build's cover photo: the one it names, or its first. */
+  builtCover(b: FullBuilt): Photo | undefined { return b.photos.find((p) => p.id === b.built.cover) ?? b.photos[0]; }
+  /** The guide's newest revision, when it's newer than the one a build followed. */
+  newerRevision(b: FullBuilt): number | undefined {
+    const newest = this.build.revisions[0].number;
+    return newest > b.built.guideRevision ? newest : undefined;
+  }
+  /** What each build did at a step, and its photos of it: only builds with something there. */
+  fromBuilds(stepId: string): { build: FullBuilt; tweaks: Built['tweaks']; photos: Photo[] }[] {
+    return this.builds()
+      .map((build) => ({ build, tweaks: build.built.tweaks.filter((t) => t.step === stepId), photos: build.photos.filter((p) => p.step === stepId) }))
+      .filter((x) => x.tweaks.length || x.photos.length);
+  }
   asset(id: string): Asset | undefined { return this.full.assets.find((a) => a.id === id); }
   assetUrl(a: Asset) { return this.url(`assets/${a.file}`); }
   diagrams() { return this.full.assets.filter((a) => a.type === 'diagram').sort((a, b) => a.number! - b.number!); }
@@ -67,11 +87,11 @@ export class BuildLookup {
     const unit = this.build.conventions.torqueUnit;
     const t = this.torque(id);
     if (t) {
-      const text = part === 'stages' ? formatStages(t, unit) : part ? formatStage(t, part.stage, unit)! : formatQuantity(t.final);
+      const text = part === 'stages' ? formatStages(t, unit) : part ? formatStage(t, part.stage, unit)! : formatFinal(t);
       return `${text} (${id})`;
     }
     const m = this.measurement(id);
-    if (m) return m.target ? `${formatQuantity(m.target)} (${id})` : `${id}, not checked`;
+    if (m) return m.target ? `${formatQuantity(m.target)} (${id})` : m.status === 'from-your-parts' ? `${id}, from your parts` : `${id}, not checked`;
     const found = this.find(id);
     if (!found) throw new Error(`${this.slug}: {${id}} does not exist`);
     return found.kind === 'step' ? id : found.label;
@@ -101,10 +121,10 @@ export class BuildLookup {
       [...strings(s)].some((text) => parseText(text).some((t) => t.type === 'ref' && t.id === id)));
   }
 
-  /** How many times the guide points to a source, in its values, steps, and parts. */
-  sourceUses(id: string): number {
-    const { sources: _, ...rest } = this.full;
-    const text = JSON.stringify(rest);
+  /** How many times the guide and its builds point to a source, in their values, steps, parts, and tweaks. */
+  sourceUses(id: string, withBuilds = true): number {
+    const { sources: _, built, ...rest } = this.full;
+    const text = JSON.stringify([rest, ...(withBuilds ? built : []).map((b) => [{ ...b.built, sources: [] }, b.photos])]);
     return text.split(`"id":"${id}"`).length - 1 + text.split(`{src:${id}`).length - 1;
   }
 
@@ -113,11 +133,11 @@ export class BuildLookup {
    * provider and no link, such as the builder's own notes, credits no one, so it isn't listed. A source
    * on the web with no provider is an error: add the site to builds/providers.json.
    */
-  providers(): ProviderGroup[] {
+  providers(withBuilds = true): ProviderGroup[] {
     const all = providers();
     const host = (url?: string) => (url ? new URL(url).hostname.replace(/^www\./, '') : undefined);
     const groups = new Map<string, ProviderGroup>();
-    for (const s of this.full.sources) {
+    for (const s of withBuilds ? this.allSources() : this.full.sources) {
       const h = host(s.url);
       const p = all.find((x) => h && x.hosts?.includes(h)) ?? all.find((x) => x.titles?.some((t) => s.title.startsWith(t)));
       if (!p) {
@@ -127,7 +147,7 @@ export class BuildLookup {
       if (!groups.has(p.id)) groups.set(p.id, { id: p.id, name: p.name, url: p.url, thanks: p.thanks, phone: p.phone, videos: p.videos, sources: [], uses: 0, types: [] });
       const g = groups.get(p.id)!;
       g.sources.push(s);
-      g.uses += this.sourceUses(s.id);
+      g.uses += this.sourceUses(s.id, withBuilds);
       if (!g.types.includes(s.type)) g.types.push(s.type);
     }
     for (const p of all.filter((x) => x.recommendFor?.includes(this.slug))) {

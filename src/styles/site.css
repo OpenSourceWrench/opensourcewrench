@@ -379,8 +379,6 @@ a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
   margin-bottom: 1.25rem;
 }
 .hero-summary { font-size: var(--t-md); line-height: 1.5; max-width: var(--measure); }
-.hero-sub { margin: 1.5rem 0 0.4rem; font-size: var(--t-md); }
-.hero-build { line-height: 1.55; max-width: var(--measure); }
 
 
 .overview-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 3rem; margin-bottom: 3rem; }
@@ -500,6 +498,7 @@ a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
 .standing ul { list-style: none; margin: 0.25rem 0 0; padding: 0; display: grid; gap: 0.2rem; }
 .badge-decision { background: var(--blue-tint); color: var(--blue-dark); }
 .badge-unchecked { background: var(--alloy-2); color: var(--ink); }
+.badge-parts { background: var(--alloy-2); color: var(--ink); border: 1px solid var(--rule); }
 .value-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
 .value-list + p { margin: 0.35rem 0 0; }
 .soft { font-weight: 400; color: var(--ink-2); }
@@ -665,3 +664,20 @@ a.provider-name { color: var(--blue-dark); }
 .provider-recommended .provider-name { font-size: 1.45rem; }
 .provider-recommended .provider-thanks { font-size: 1.05rem; max-width: 46rem; }
 .provider-videos { align-self: flex-start; font-weight: 600; }
+
+/* ---------- Builds made from a guide ---------- */
+
+.built-cards .card img { aspect-ratio: 4 / 3; object-fit: cover; padding: 0; }
+.card-title { font-family: var(--display); font-weight: 600; font-size: var(--t-md); }
+.built-revision { color: var(--ink-2); margin: 0.25rem 0 0; }
+.built-note { max-width: var(--measure); color: var(--ink-2); }
+.built-tweaks { padding-left: 1.2rem; max-width: var(--measure); }
+.built-tweaks li { margin-bottom: 0.6rem; }
+.built-step { font-weight: 600; margin-right: 0.35rem; }
+.built-photos { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.built-photos img, .from-build img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.from-builds { margin: 2rem 0; padding: 1.25rem 1.5rem; border: 1px dashed var(--rule); border-radius: 6px; background: var(--paper); max-width: 52rem; }
+.from-builds h2 { margin-top: 0; font-size: var(--t-md); }
+.from-build + .from-build { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.built-label { font-family: var(--display); font-weight: 600; }
+.from-build .figure { max-width: 32rem; margin: 0.75rem 0 0; }

@@ -274,20 +274,31 @@ describe('the Sources page', () => {
 
 it('opens each guide with the stock engine, then what this build is', () => {
   const cb = doc(real, 'builds/honda-cb360');
-  expect(words(cb.querySelector('.hero-summary')!.text)).toMatch(/^The Honda CB360 engine is an air-cooled 356 cc parallel twin/);
-  expect(cb.querySelector('.hero-summary')!.text).not.toMatch(/CB360E-2222613|Mikuni/);
-  expect(cb.querySelector('#this-build')!.text).toBe('This build');
-  expect(words(cb.querySelector('.hero-build')!.text)).toMatch(/CB360E-2222613 or later.*Dime City Cycles Mikuni VM30 carburetors, sold pre-jetted for the CB\/CL360, in place of the Keihins/);
-  expect(cb.querySelector('.hero-build .badge-src')!.text).toMatch(/Dime City Cycles: Mikuni VM30/);
+  const summary = words(cb.querySelector('.hero-summary')!.text);
+  expect(summary).toMatch(/^The Honda CB360 engine is an air-cooled 356 cc parallel twin/);
+  expect(summary).toMatch(/CB360E-2222613 or later/);
+  expect(summary).not.toMatch(/Mikuni/);
+  expect(cb.querySelector('#this-build')).toBeNull();
+  expect(cb.querySelector('#builds .built-card a')!.getAttribute('href')).toBe('/builds/honda-cb360/built/maintainer');
+  const g1 = doc(real, 'builds/honda-cb360/step/G1').querySelector('.from-builds')!;
+  expect(words(g1.text)).toMatch(/The maintainer's build.*Dime City Cycles Mikuni VM30 carburetors/);
+  expect(g1.querySelector('.badge-src')!.text).toMatch(/Dime City Cycles: Mikuni VM30/);
   const dcc = doc(real, 'builds/honda-cb360/sources').querySelector('#provider-dime-city-cycles')!;
   expect(dcc.querySelector('h3 a')!.getAttribute('href')).toBe('https://www.dimecitycycles.com');
   expect(dcc.querySelector('.sources a')!.getAttribute('href')).toBe('https://www.dimecitycycles.com/mikuni-30mm-carburetor-complete-kit-cb-cl360.html');
+  expect(readFileSync(join(real, 'sitemap.xml'), 'utf8')).toContain('<loc>https://opensourcewrench.com/builds/honda-cb360/built/maintainer</loc>');
+  expect(doc(real, 'builds/honda-cb360/print').text).not.toMatch(/Mikuni/);
   const vw = doc(real, 'builds/vw-air-cooled-1776');
   expect(words(vw.querySelector('.hero-summary')!.text)).toMatch(/^A 1776 is a Volkswagen Type 1 air-cooled flat four.*stock 69mm crank/);
-  expect(words(vw.querySelector('.hero-build')!.text)).toMatch(/^A dual-port 1776.*Original German 69mm crank and rods/);
-  const print = doc(real, 'builds/honda-cb360/print');
-  expect(print.text).toMatch(/This build/);
-  expect(print.text).toMatch(/Mikuni VM30/);
+  expect(words(vw.querySelector('.hero-summary')!.text)).toMatch(/This guide is for a dual-port 1776/);
+  expect(vw.querySelector('.hero-build')).toBeNull();
+  expect(vw.querySelector('#builds .built-card a')!.getAttribute('href')).toBe('/builds/vw-air-cooled-1776/built/maintainer');
+  expect(readFileSync(join(real, 'sitemap.xml'), 'utf8')).toContain('<loc>https://opensourcewrench.com/builds/vw-air-cooled-1776/built/maintainer</loc>');
+  // Kustom1's own words still name the Engle cam instructions, as a quote.
+  expect(doc(real, 'builds/vw-air-cooled-1776/print').text).not.toMatch(/Engle W100|Schadek|98-1952-B|98-1334-B/);
+  const vwBuild = doc(real, 'builds/vw-air-cooled-1776/built/maintainer');
+  expect(words(vwBuild.querySelector('.built-parts')!.text)).toMatch(/Engle W100/);
+  expect(doc(real, 'builds/vw-air-cooled-1776/step/C3').querySelector('.from-builds')!.text).toMatch(/56cc chambers/);
 });
 
 it('opens the home page with what the site is: open source, no ads, and downloadable', () => {
@@ -381,11 +392,12 @@ describe('the 1776', () => {
     expect(doc(real, ENGINE).querySelectorAll('.outline ul a')).toHaveLength(41);
   });
   it('fills in torque from the table', () => {
-    expect(words(doc(real, `${ENGINE}/bottom-end`).querySelector('#B7 .field-torque')!.text)).toContain('T2 15, 20, 25 ft-lb');
+    expect(words(doc(real, `${ENGINE}/bottom-end`).querySelector('#B7 .field-torque')!.text)).toContain('T2 18 to 25 ft-lb');
     const t = doc(real, `${ENGINE}/torque`);
     expect(t.querySelectorAll('tbody tr')).toHaveLength(20);
     expect(words(t.querySelector('#T16')!.text)).toMatch(/about 12 ft-lb.*10\.8 to 14\.5 ft-lb/);
-    expect(words(t.querySelector('#T7')!.text)).toContain("Builder's choice");
+    expect(words(t.querySelector('#T7')!.text)).toContain('CONFIRM');
+    expect(t.text).not.toContain("Builder's choice");
     expect(t.querySelector('#T1 .cited')!.text).toBe('B2');
   });
   it('lists every diagram', () => {
@@ -403,7 +415,7 @@ describe('the 1776', () => {
     const d = doc(real, `${ENGINE}/basics`);
     expect(d.querySelector('.nav')!.text).toContain('Firing order and setup');
     expect(d.querySelector('main .figure')!.text).toContain('Diagram 24');
-    for (const s of ['1-4-3-2', '7.5 degrees BTDC', 'NGK D8EA', '.004']) expect(d.querySelector('main')!.text, s).toContain(s);
+    for (const s of ['1-4-3-2', '7.5 degrees BTDC', '12mm flat-seat plugs', 'from your parts']) expect(d.querySelector('main')!.text, s).toContain(s);
   });
   it('is named for the engine and says nothing about one car or its progress', () => {
     const d = doc(real, ENGINE);
@@ -414,6 +426,8 @@ describe('the 1776', () => {
     // The builder's own wiring diagram links to nothing and credits no one, so it's left off.
     const { sources } = JSON.parse(readFileSync(join(ENGINE, 'sources.json'), 'utf8')) as { sources: { id: string; title: string; url?: string }[] };
     sources.splice(sources.findIndex((s) => s.id === 'builder-wiring-diagram'), 1);
+    // The maintainer's build cites its own sources, and they're credited here too.
+    sources.push(...JSON.parse(readFileSync(join(ENGINE, 'built/maintainer/build.json'), 'utf8')).sources);
     const d = doc(real, `${ENGINE}/sources`);
     const items = d.querySelectorAll('.sources li');
     expect(items).toHaveLength(sources.length);
@@ -478,4 +492,70 @@ it('src/ has no form fields, no saved data and nothing about one build', () => {
   for (const f of readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((x) => /\.(ts|astro|css)$/.test(x))) {
     expect(readFileSync(join('src', f), 'utf8'), f).not.toMatch(/<input|<textarea|<select|localStorage|1776|vw-type/);
   }
+});
+
+describe('builds made from a guide', () => {
+  const G = 'builds/type4-guide';
+  const page = () => doc(fixture, `${G}/built/tester`);
+  it('has a page for each build: its label, the guide revision it followed, and what it did', () => {
+    const d = page();
+    expect(d.querySelector('h1')!.text).toBe("A test builder's build");
+    expect(words(d.querySelector('.built-revision')!.text)).toMatch(/^Followed revision 1 of this guide/);
+    const tweak = d.querySelector('.built-tweaks li')!;
+    expect(tweak.querySelector('a.built-step')!.getAttribute('href')).toBe(`/${G}/step/C2`);
+    expect(words(tweak.text)).toMatch(/Fitted a made-up spacer/);
+    const parts = d.querySelectorAll('.built-parts tr').map((r) => words(r.querySelectorAll('th, td').map((c) => c.text).join(' ')));
+    expect(parts.some((r) => r.startsWith('P1 Case') && r.includes('A made-up case, number 000-000'))).toBe(true);
+    expect(parts.some((r) => r.startsWith('X1 Spacer'))).toBe(true);
+    const values = d.querySelectorAll('.built-values p, .built-values tr').map((r) => words(r.querySelectorAll('th, td').map((c) => c.text).join(' ') || r.text)).join('\n');
+    expect(values).toMatch(/one builder's record, not the guide/);
+    expect(values).toMatch(/T2 Head nuts .*Decision/);
+    expect(values).toMatch(/M1 .*Measured/);
+    const img = d.querySelector('.built-photos img')!;
+    expect(img.getAttribute('src')).toBe(`/${G}/built/tester/photos/oil-pump.jpg`);
+    expect(img.getAttribute('alt')).toBe('A made-up photo of an oil pump');
+    expect(existsSync(join(fixture, G, 'built/tester/photos/oil-pump.jpg'))).toBe(true);
+  });
+  it('says so when the guide has a newer revision than the build followed', () => {
+    expect(page().querySelector('.built-newer')).toBeNull();
+  });
+  it('follows its guide: a draft guide keeps its builds out of search too', () => {
+    expect(page().querySelector('meta[name=robots]')!.getAttribute('content')).toMatch(/noindex/);
+  });
+  it('lists the builds on the overview', () => {
+    const cards = doc(fixture, G).querySelectorAll('#builds .built-card');
+    expect(cards).toHaveLength(1);
+    expect(cards[0].querySelector('a')!.getAttribute('href')).toBe(`/${G}/built/tester`);
+    expect(cards[0].querySelector('img')!.getAttribute('src')).toBe(`/${G}/built/tester/photos/oil-pump.jpg`);
+  });
+  it("shows a build's tweaks and photos on the step they're about, and nowhere else", () => {
+    const from = doc(fixture, `${G}/step/C2`).querySelector('.from-builds')!;
+    expect(from.querySelector('h2')!.text).toBe('From the builds');
+    expect(from.querySelector('a.built-label')!.getAttribute('href')).toBe(`/${G}/built/tester`);
+    expect(words(from.text)).toMatch(/Fitted a made-up spacer/);
+    expect(from.querySelector('img')!.getAttribute('alt')).toBe('A made-up photo of an oil pump');
+    expect(doc(fixture, `${G}/step/C1`).querySelector('.from-builds')).toBeNull();
+    expect(doc(fixture, `${G}/print`).querySelector('.from-builds')).toBeNull();
+  });
+  it('has no builds section or menu link for a guide with no builds', () => {
+    for (const slug of ['twin-engine', 'marine-engine']) {
+      const d = doc(fixture, `builds/${slug}`);
+      expect(d.querySelector('#builds'), slug).toBeNull();
+      expect(d.querySelector('.from-builds'), slug).toBeNull();
+      expect(d.querySelectorAll('.nav-group').some((g) => g.text === 'Builds'), slug).toBe(false);
+    }
+    const nav = doc(fixture, G).querySelector('.nav')!;
+    expect(nav.querySelectorAll('.nav-group').some((g) => g.text === 'Builds')).toBe(true);
+    expect(nav.querySelectorAll('a').find((a) => a.text === "A test builder's build")!.getAttribute('href')).toBe(`/${G}/built/tester`);
+  });
+  it("credits a build's sources on the guide's Sources page", () => {
+    const links = doc(fixture, `${G}/sources`).querySelectorAll('.provided .sources a').map((a) => a.getAttribute('href'));
+    expect(links).toContain('https://example.com/gasket');
+  });
+  it('says when a value comes from your own parts', () => {
+    const row = doc(fixture, `${G}/torque`).querySelector('#T3')!;
+    expect(words(row.text)).toMatch(/from your parts/);
+    expect(row.querySelector('.badge-parts')!.text).toBe('From your parts');
+    expect(words(doc(fixture, `${G}/step/C2`).querySelector('.field-torque')!.text)).toMatch(/T3 from your parts Pump nuts/);
+  });
 });

@@ -1,5 +1,5 @@
 ---
-import { formatQuantity, formatRange, formatStages } from '../builds/format';
+import { formatFinal, formatRange, formatStages } from '../builds/format';
 import type { BuildLookup } from '../builds/lookup';
 import RichText from './RichText.astro';
 import Standing from './Standing.astro';
@@ -17,7 +17,7 @@ const unit = lookup.build.conventions.torqueUnit;
         <th scope="row" class="row-id" data-label="ID">{t.id}</th>
         <td data-label="Fastener">{t.fastener}{t.thread && <span class="soft"> {t.thread}</span>}</td>
         <td data-label="Stages">{t.stages ? <>{formatStages(t, unit)}{t.stages.some((s) => s.note) && <span class="soft"> ({t.stages.map((s) => s.note).filter(Boolean).join(', then ')})</span>}</> : 'One pass'}</td>
-        <td data-label="Final" class="num-cell">{formatQuantity(t.final)}{'value' in t.final && t.final.range && <div class="soft">{formatRange(t.final.range, t.final.unit)}</div>}</td>
+        <td data-label="Final" class="num-cell">{formatFinal(t)}{t.final && 'value' in t.final && t.final.range && <div class="soft">{formatRange(t.final.range, t.final.unit)}</div>}</td>
         <td data-label="Notes and sources" class="notes-cell">{t.notes && <p class="cell-text"><RichText text={t.notes} lookup={lookup} /></p>}<Standing value={t} lookup={lookup} /></td>
         <td data-label="Used in"><UsedIn id={t.id} lookup={lookup} /></td>
       </tr>

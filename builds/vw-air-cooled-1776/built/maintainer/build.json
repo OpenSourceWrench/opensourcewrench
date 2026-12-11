@@ -1,0 +1,269 @@
+{
+  "label": "The maintainer's build",
+  "guideRevision": 5,
+  "summary": "A dual-port 1776 with a single 34 PICT-3 carburetor and a vacuum advance distributor. Dual-relief AS41 case (90.5mm bore, step cut, tapped for full-flow, 8mm case savers). Original German 69mm crank and rods, with new bearings. EMPI 98-1952-B flat-top pistons and cylinders. EMPI GTV-2 98-1334-B dual-port, dual-spring heads. Engle W100 cam, Scat lifters and pushrods, stock German 1.1:1 rockers on solid shafts. Schadek 26mm flat-cam pump, with the stock oil strainer and no oil filter. Doghouse cooling.",
+  "parts": [
+    {
+      "id": "P1",
+      "spec": "AS41 dual relief, 8mm case savers, step cut, tapped for full-flow",
+      "why": "Run with the stock strainer and no oil filter, so the full-flow return port is plugged and the oil pump outlet port in the pump bore stays open ({B3})."
+    },
+    {
+      "id": "P2",
+      "spec": "Stock German, 69mm stroke, reused. Mahle Clevite STD rod bearings 113-105-701M",
+      "why": "Rods and crank are reused as they are. The bearing and side clearances were not checked."
+    },
+    {
+      "id": "P3",
+      "spec": "Moresa align-bore set 111-198-471M (case .020, thrust STD, crank STD)"
+    },
+    {
+      "id": "P4",
+      "spec": "Engle W100 (276/236 @ .050\", .383\" lobe). Kolbenschmidt STD cam bearings 111-198-541KS. Scat SC 20018 lightweight clearanced lifters"
+    },
+    {
+      "id": "P5",
+      "spec": "EMPI 21-2500 aluminum bolt-on, bolts 21-4310 and CAMBOLT"
+    },
+    {
+      "id": "P6",
+      "spec": "Schadek BA10-042, 26mm gears, flat cam, 8mm studs"
+    },
+    {
+      "id": "P7",
+      "spec": "EMPI 98-1952-B, 90.5 x 69mm, flat top"
+    },
+    {
+      "id": "P8",
+      "spec": "EMPI 4559-20 (.020\") and 4559-40 (.040\"), sets of 4 each",
+      "why": "Stacked for .060\"."
+    },
+    {
+      "id": "P9",
+      "spec": "EMPI GTV-2 98-1334-B x2, 56cc, 40/35.5 stainless valves, 12mm 3/4\" reach plugs",
+      "why": "Dual port, dual springs. EMPI says lash caps (4006-0) are required with its stainless valves."
+    },
+    {
+      "id": "P10",
+      "spec": "EMPI chromoly E00-4020-0, 8mm, stock length"
+    },
+    {
+      "id": "P11",
+      "spec": "EMPI 9096 blue aluminum, spring loaded, seals included"
+    },
+    {
+      "id": "P12",
+      "spec": "Scat SC 20020 hi-perf steel, 11.050\" x .312\". Stock rods are the alternative"
+    },
+    {
+      "id": "P13",
+      "spec": "Stock German 1.1:1 on solid shafts 109460B (shims included)"
+    },
+    {
+      "id": "P14",
+      "spec": "JBugs tin kit 111-ENGINE-TIN (8672 doghouse shroud, 8990 dual-port cylinder shrouds, 8937 rear tin) plus EMPI cylinder cool tins EM-008877B, used instead of the standard lower deflector tins"
+    },
+    {
+      "id": "P15",
+      "spec": "Doghouse oil cooler 113117021, late fan 98-2004 (36mm wide)",
+      "why": "The fan in the alternator kit is the upright style and does not fit."
+    },
+    {
+      "id": "P16",
+      "spec": "EMPI 00-9152-0 bolt-on aluminum, gaskets and hardware included"
+    },
+    {
+      "id": "P17",
+      "spec": "Two German sets: 111-198-007FGR (silicone main seal) and 111198007AF"
+    },
+    {
+      "id": "P18",
+      "spec": "Main bearing dowel pins 111-101-123 (set of 5), cam plug 113-101-157C, steel galley plug set 111-101-100, EMPI galley plug set EM-1695150"
+    },
+    {
+      "id": "P19",
+      "spec": "EMPI deluxe engine hardware kit EM-0040190, gland nut washer AF-111105297, thrust washer AF-113105291A",
+      "why": "The hardware kit is 10mm: its head nuts and washers were not used ({B7})."
+    },
+    {
+      "id": "P20",
+      "spec": "JBugs alternator conversion kit with the AL82NEC alternator, 12V, 55 amp, built-in regulator"
+    },
+    {
+      "id": "X1",
+      "item": "Lash caps",
+      "spec": "EMPI 4006-0",
+      "why": "The GTV-2 heads need them ({C8})."
+    },
+    {
+      "id": "X2",
+      "item": "Spark plugs",
+      "spec": "NGK D8EA, 12mm"
+    },
+    {
+      "id": "X3",
+      "item": "Coil",
+      "spec": "Blue Bosch 00012"
+    },
+    {
+      "id": "X4",
+      "item": "Break-in oil",
+      "spec": "Valvoline VR1 20W-50 with Rislone 4405 zinc additive, dosed for about 2.5 to 3 quarts",
+      "why": "For the break-in fill only ({L1})."
+    }
+  ],
+  "tweaks": [
+    {
+      "step": "B2",
+      "text": "The stock rods were tight and healthy, and were opened anyway for Mahle Clevite STD bearings. Blue thread locker on the rod nuts, and peened as well where the nut has a peen notch."
+    },
+    {
+      "step": "B3",
+      "text": "The case is tapped for full flow, but this build runs the stock strainer and no oil filter, so the full-flow return port is plugged and the pump outlet port is open."
+    },
+    {
+      "step": "B4",
+      "text": "Moresa main set for a .020 case line bore, and Kolbenschmidt STD cam bearings."
+    },
+    {
+      "step": "B5",
+      "text": "The stock crank and rods cleared the case."
+    },
+    {
+      "step": "B6",
+      "text": "Engle W100 cam, EMPI 21-2500 gear, and Scat SC 20018 lifters. Forum builders report abnormal wear when a soft lifter meets a hard cam, and this pairing of lifter and cam has not been confirmed."
+    },
+    {
+      "step": "B7",
+      "text": "Case nuts and washers from the EMPI hardware kit. The kit is 10mm, so its head nuts and washers weren't used: the head studs are 8mm."
+    },
+    {
+      "step": "B8",
+      "text": "Schadek BA10-042 pump with 26mm gears and 8mm studs."
+    },
+    {
+      "step": "B9",
+      "text": "This build has no oil filter, so the stock strainer is the only screen."
+    },
+    {
+      "step": "C1",
+      "text": "EMPI chromoly E00-4020-0 studs, 8mm, stock length."
+    },
+    {
+      "step": "C2",
+      "text": "EMPI 98-1952-B flat-top pistons, with the clips. The rings came installed on the pistons, so there was no gapping or filing."
+    },
+    {
+      "step": "C3",
+      "text": "Base shims .020\" and .040\", stacked to .060\". No head shims, so only the base shims count toward the gap. With the 56cc chambers and flat tops: .045\" is about 8.0:1, .050\" about 7.9:1, .060\" about 7.7:1."
+    },
+    {
+      "step": "C5",
+      "text": "EMPI cylinder cool tins EM-008877B."
+    },
+    {
+      "step": "C6",
+      "text": "EMPI 9096 blue aluminum tubes, spring loaded."
+    },
+    {
+      "step": "C7",
+      "text": "EMPI GTV-2 98-1334-B heads: 40mm intake and 35.5mm stainless exhaust valves, dual hi-rev springs, chromoly retainers, hardened keepers, 56cc chambers, and 12mm long-reach plug holes. The EMPI listings and sheet found don't give spring seat or open pressure, or installed height, so measure installed height and coil bind during the build."
+    },
+    {
+      "step": "C8",
+      "text": "EMPI 4006-0 lash caps, stock German 1.1:1 rockers on solid shafts, and Scat 11.050\" pushrods. Tried both the Scat rods and the old stock rods. With the base shims, the Scat rods may be short by .02\" to .04\". With the W100 on 1.1:1 rockers, valve lift is about .420\", so the springs need about .480\" of travel before coil bind."
+    },
+    {
+      "step": "F1",
+      "text": "No thermostat rod or flaps are used."
+    },
+    {
+      "step": "F4",
+      "text": "Late fan 98-2004. The fan in the alternator kit is the upright style and does not fit."
+    },
+    {
+      "step": "J3",
+      "text": "NGK D8EA, 12mm, gapped to .030\" (.028\" to .030\" is fine)."
+    },
+    {
+      "step": "J4",
+      "text": "EMPI 00-9152-0 bolt-on aluminum covers."
+    },
+    {
+      "step": "J5",
+      "text": "The coil is the blue Bosch 00012, and the distributor is the SVDA with the red cap."
+    },
+    {
+      "step": "K1",
+      "text": "JBugs alternator conversion kit with the AL82NEC, 12V, 55 amp."
+    },
+    {
+      "step": "L1",
+      "text": "Valvoline VR1 20W-50 with Rislone 4405 zinc additive, dosed for about 2.5 to 3 quarts, for the break-in fill only."
+    },
+    {
+      "step": "L3",
+      "text": "The inner valve springs stayed in for break-in. The W100 is a mild cam, the rockers are stock 1.1:1, and pulling the springs and refitting them adds work and one more chance to damage something. The Engle cam card lists lift, duration, timing, and lash, not spring pressure."
+    }
+  ],
+  "values": [
+    {
+      "id": "T2",
+      "status": "decision",
+      "value": {
+        "value": "25",
+        "unit": "ft-lb"
+      },
+      "reason": "Final 25, in stages of 15, 20, and 25. The JBugs short block video uses staged mains."
+    },
+    {
+      "id": "T7",
+      "status": "decision",
+      "value": {
+        "value": "220",
+        "unit": "ft-lb"
+      },
+      "reason": "Factory is 217 and JBugs quotes 235."
+    },
+    {
+      "id": "M3",
+      "status": "not-checked",
+      "reason": "New bearings on the original crank."
+    },
+    {
+      "id": "M4",
+      "status": "not-checked",
+      "reason": "Original rods and crank."
+    },
+    {
+      "id": "M5",
+      "status": "not-checked",
+      "reason": "The rings come installed on the pistons."
+    },
+    {
+      "id": "M7",
+      "status": "not-checked",
+      "reason": "New pump, set as supplied."
+    },
+    {
+      "id": "M9",
+      "status": "decision",
+      "value": {
+        "value": ".004",
+        "unit": "in"
+      },
+      "reason": "The builder's decision for the W100, and it matches the Engle cam card. Zero lash is too tight and .006\" is noisier. S&S Aircooled says .006\" with aluminum pushrods and .000\" with lash caps. {src:ss-aircooled-w100}"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ss-aircooled-w100",
+      "title": "S&S Aircooled 6100, Engle W100 cam",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.ssaircooled.com/engle-cams-vw-camshaft-w100-383-cam-lift-276-duration-108-lobe-center-6100"
+    }
+  ]
+}

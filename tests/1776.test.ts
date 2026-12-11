@@ -58,7 +58,7 @@ it('sets the valves in the top end without parts that go on later, and checks th
   const covers = b.step('J4')!.procedure;
   const at = (s: string) => covers.findIndex((x) => x.includes(s));
   expect(at('{M9}')).toBeGreaterThan(-1);
-  expect(at('Install the EMPI bolt-on valve covers')).toBeGreaterThan(at('{M9}'));
+  expect(at('Install the valve covers with')).toBeGreaterThan(at('{M9}'));
   expect(b.step('L2')!.procedure.join(' ')).not.toMatch(/covers off/);
 });
 
@@ -79,8 +79,42 @@ it('leaves the valve covers off until the valves and distributor are set', () =>
   expect(b.step('J4')!.procedure[0]).toContain('left off since {C8}');
 });
 
-it('has the stock strainer and no oil filter, and keeps the pump outlet open', () => {
-  expect(b.build.thisBuild).toContain('no oil filter');
+const maintainer = () => b.builds().find((x) => x.id === 'maintainer')!;
+const PRODUCTS = /Engle|W100|Schadek|98-1952-B|98-1334-B/;
+
+it("has the stock strainer and no oil filter on the maintainer's build, and keeps the pump outlet open", () => {
+  expect(maintainer().built.tweaks.find((t) => t.step === 'B3')!.text).toContain('no oil filter');
   expect(b.step('B3')!.procedure.join(' ')).toContain('the oil pump outlet port in the pump bore must be open');
   expect(JSON.stringify(b.step('L4'))).not.toMatch(/filter/i);
+});
+
+it('reads as a recipe for any 1776: no step, value, part, or note names the products one build used', () => {
+  const values = [...b.values.torque, ...b.values.measurements].map((v) => ({ ...v, sources: undefined }));
+  const text = JSON.stringify([b.full.steps, values, b.build.sheet, b.build.notes, b.build.summary, b.build.conventions]);
+  expect(text).not.toMatch(PRODUCTS);
+  expect('thisBuild' in b.build).toBe(false);
+});
+
+it("has no builder's decisions or skipped checks left in the recipe", () => {
+  const statuses = [...b.values.torque, ...b.values.measurements].map((v) => `${v.id} ${v.status}`);
+  expect(statuses.filter((s) => / (decision|not-checked)$/.test(s))).toEqual([]);
+  expect(b.values.measurements.find((m) => m.id === 'M9')!.status).toBe('from-your-parts');
+  for (const id of ['M3', 'M4', 'M5', 'M7']) expect(b.values.measurements.find((m) => m.id === id)!.status).toBe('from-your-parts');
+});
+
+it("has the maintainer's build, with the products, every part, and the moved values", () => {
+  const m = maintainer();
+  expect(m.built.label).toBe("The maintainer's build");
+  expect(b.newerRevision(m)).toBeUndefined();
+  expect(JSON.stringify(m.built)).toMatch(/Engle W100/);
+  for (const name of ['Engle', 'W100', 'Schadek', '98-1952-B', '98-1334-B']) expect(JSON.stringify(m.built)).toContain(name);
+  expect(m.built.parts.map((p) => p.id).filter((id) => id.startsWith('P'))).toEqual(ids('P', 20));
+  expect(m.built.values.map((v) => v.id).sort()).toEqual(['M3', 'M4', 'M5', 'M7', 'M9', 'T2', 'T7'].sort());
+  const v = (id: string) => m.built.values.find((x) => x.id === id)!;
+  expect(v('T2')).toMatchObject({ status: 'decision', value: { value: '25', unit: 'ft-lb' } });
+  expect(v('T7')).toMatchObject({ status: 'decision', value: { value: '220', unit: 'ft-lb' } });
+  expect(v('M9')).toMatchObject({ status: 'decision', value: { value: '.004', unit: 'in' } });
+  for (const id of ['M3', 'M4', 'M5', 'M7']) expect(v(id).status).toBe('not-checked');
+  expect(m.built.sources.map((s) => s.id)).toContain('ss-aircooled-w100');
+  expect(b.full.sources.map((s) => s.id)).not.toContain('ss-aircooled-w100');
 });

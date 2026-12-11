@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { expect, it } from 'vitest';
-import { CATEGORIES, ValuesSchema } from '../src/builds/schema';
+import { describe, expect, it } from 'vitest';
+import { BuiltSchema, CATEGORIES, PhotosFileSchema, ValuesSchema } from '../src/builds/schema';
 import { jsonSchema } from '../scripts/gen-schema';
 
 const t = { id: 'T1', fastener: 'Rod nuts', final: { value: '24', unit: 'ft-lb' }, status: 'confirm', confirm: 'x' };
@@ -38,3 +38,31 @@ it('not-checked is for measurements only', () => {
 
 it('build.schema.json is up to date', () =>
   expect(JSON.parse(readFileSync('builds/build.schema.json', 'utf8'))).toEqual(jsonSchema()));
+
+describe("a build's build.json", () => {
+  const fixture = () => JSON.parse(readFileSync('tests/fixtures/valid/type4-guide/built/tester/build.json', 'utf8'));
+  it('parses the made-up build', () => expect(BuiltSchema.safeParse(fixture()).success).toBe(true));
+  it('needs a reason for a decision', () => {
+    const b = fixture();
+    delete b.values[0].reason;
+    expect(BuiltSchema.safeParse(b).success).toBe(false);
+  });
+  it('takes only P ids from the guide, or X ids of its own', () => {
+    const b = fixture();
+    b.parts[0].id = 'Q1';
+    expect(BuiltSchema.safeParse(b).success).toBe(false);
+  });
+  it('lists photos with a file, alt text, and maybe a step', () => {
+    const p = JSON.parse(readFileSync('tests/fixtures/valid/type4-guide/built/tester/photos.json', 'utf8'));
+    expect(PhotosFileSchema.safeParse(p).success).toBe(true);
+    p.photos[0].file = 'oil-pump.png';
+    expect(PhotosFileSchema.safeParse(p).success).toBe(false);
+  });
+});
+
+it('lets a value come from the reader\'s own parts', () => {
+  const { confirm: _c, final: _f, ...rest } = t;
+  expect(ok([{ ...rest, status: 'from-your-parts', fromYourParts: 'the cam maker\'s card' }])).toBe(true);
+  expect(ok([], [{ ...m, status: 'from-your-parts', fromYourParts: 'the piston maker' }])).toBe(true);
+  expect(ok([{ ...rest, status: 'from-your-parts' }])).toBe(false);
+});

@@ -2,6 +2,7 @@
 import { searchName } from '../../../../builds/labels';
 import { allBuilds, type BuildLookup } from '../../../../builds/lookup';
 import type { Step } from '../../../../builds/schema';
+import FromBuilds from '../../../../components/FromBuilds.astro';
 import StepCard from '../../../../components/StepCard.astro';
 import GuideName from '../../../../components/GuideName.astro';
 import Build from '../../../../layouts/Build.astro';
@@ -23,6 +24,7 @@ const headTitle = taken.includes(step.title) ? `${step.title} (step ${step.id})`
     <h1 id={`${step.id}-h`}>{step.title}</h1>
   </header>
   <div class="steps"><StepCard step={step} lookup={lookup} alone /></div>
+  <FromBuilds lookup={lookup} stepId={step.id} />
   <nav class="pager" aria-label="Steps">
     {prev ? <a href={lookup.url(`step/${prev.id}`)}><span>Previous</span> {prev.id}. {prev.title}</a> : <span></span>}
     {next ? <a href={lookup.url(`step/${next.id}`)} class="pager-next"><span>Next</span> {next.id}. {next.title}</a> : <a href={lookup.url()} class="pager-next"><span>Back to</span> Overview</a>}

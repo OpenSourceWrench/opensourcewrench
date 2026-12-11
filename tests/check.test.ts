@@ -116,3 +116,38 @@ it('checks stubs: a name and a picture, and nothing else', () => {
   writeFileSync(join(dir, 'build.json'), '{}');
   expect(found(ok)).toMatch(/build\.json is here too/);
 });
+
+describe('builds made from a guide', () => {
+  const builtProblems = (change: (b: any, photos: any, raw: RawBuild) => void) => {
+    const raw = read(G);
+    const built = raw.built[0];
+    change(built.files['build.json'], built.files['photos.json'], raw);
+    return problems(raw).join('\n');
+  };
+  const B = 'type4-guide built/tester/build.json';
+  const P = 'type4-guide built/tester/photos.json';
+  it('reads the made-up build', () => {
+    const raw = read(G);
+    expect(raw.built.map((b) => b.id)).toEqual(['tester']);
+    expect(raw.built[0].photoFiles).toEqual(['oil-pump.jpg']);
+  });
+  it.each<[string, (b: any, photos: any, raw: RawBuild) => void, string]>([
+    ['a tweak on a step the guide does not have', (b) => (b.tweaks[0].step = 'K9'), `${B}: tweak on K9, which is not a step in the guide`],
+    ['a part the guide does not have', (b) => (b.parts[0].id = 'P99'), `${B} P99: is not a part in the guide`],
+    ['a value the guide does not have', (b) => (b.values[0].id = 'T99'), `${B} T99: is not a value in the guide`],
+    ['a value listed twice', (b) => b.values.push(b.values[0]), `${B} T2: is listed more than once`],
+    ['a guide revision that does not exist yet', (b) => (b.guideRevision = 9), `${B}: guideRevision 9 is newer than the guide's newest revision, 1`],
+    ['a cover that is not one of its photos', (b) => (b.cover = 'nope'), `${B}: cover nope is not in photos.json`],
+    ['a source id the guide already uses', (b) => (b.sources[0].id = 'fake-manual'), `${B} fake-manual: the guide has a source with this id`],
+    ['an unknown source in a tweak', (b) => (b.tweaks[0].text += ' {src:nope}'), `${B}: {src:nope} is not in sources.json`],
+    ['a typed torque in a tweak', (b) => (b.tweaks[0].text = 'Tightened to 24 ft-lb.'), `${B}: has a typed torque. Use a reference such as {T1}: "Tightened to 24 ft-lb."`],
+    ['a photo file that is not there', (_b, p) => (p.photos[0].file = 'gone.jpg'), `${P} oil-pump: photos/gone.jpg is missing`],
+    ['a photo file that is not listed', (_b, _p, raw) => raw.built[0].photoFiles.push('extra.jpg'), `${P}: photos/extra.jpg is not listed`],
+    ['a photo on a step the guide does not have', (_b, p) => (p.photos[0].step = 'K9'), `${P} oil-pump: step K9 is not a step in the guide`],
+    ['two photos with one id', (_b, p) => p.photos.push({ ...p.photos[0], file: 'oil-pump.jpg' }), `${P} oil-pump: ID is used more than once`],
+    ['a build folder name that is not lowercase words', (_b, _p, raw) => (raw.built[0].id = 'My Build'), 'type4-guide built/My Build/build.json: folder name must be lowercase words joined with hyphens'],
+  ])('rejects %s', (_name, change, expected) => expect(builtProblems(change)).toContain(expected));
+  it('reports a build with no build.json', () => {
+    expect(builtProblems((_b, _p, raw) => delete raw.built[0].files['build.json'])).toContain(`${B}: is missing`);
+  });
+});

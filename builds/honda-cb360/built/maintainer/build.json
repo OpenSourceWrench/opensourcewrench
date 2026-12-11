@@ -1,0 +1,31 @@
+{
+  "label": "The maintainer's build",
+  "guideRevision": 3,
+  "summary": "A 1976 CB360T engine, engine number CB360E-2222613 or later, rebuilt to this guide. It's stock except for the carburetors.",
+  "parts": [
+    {
+      "id": "X1",
+      "item": "Carburetors",
+      "spec": "Dime City Cycles Mikuni VM30 pair, SKU 001-249, sold pre-jetted for the CB/CL360. {src:dcc-mikuni-vm30}",
+      "why": "In place of the stock Keihin CV carburetors."
+    }
+  ],
+  "tweaks": [
+    {
+      "step": "G1",
+      "text": "Fitted a pair of Dime City Cycles Mikuni VM30 carburetors, sold pre-jetted for the CB/CL360, in place of the Keihins. {src:dcc-mikuni-vm30} This step covers the stock Keihins. For the Mikunis, follow Dime City Cycles' instructions."
+    }
+  ],
+  "values": [],
+  "sources": [
+    {
+      "id": "dcc-mikuni-vm30",
+      "title": "Dime City Cycles: Mikuni VM30 carburetors for the CB350 and CB360 (SKU 001-249)",
+      "type": "vendor",
+      "appliesTo": [
+        "honda-cb360"
+      ],
+      "url": "https://www.dimecitycycles.com/mikuni-30mm-carburetor-complete-kit-cb-cl360.html"
+    }
+  ]
+}

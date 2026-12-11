@@ -239,7 +239,7 @@ export function CaseNutSequence() {
           <Label x={56} y={339} size="sm">to 14</Label>
           <Num x={250} y={300} n="" r={8} />
           <Label x={266} y={305} size="sm" weight="bold">main nuts</Label>
-          <Label x={266} y={322} size="sm">stages 15, 20, 25</Label>
+          <Label x={266} y={322} size="sm">in stages</Label>
           <circle cx={440} cy={300} r={4} className="dg-perimeter" />
           <Label x={456} y={305} size="sm" weight="bold">perimeter nuts and bolts</Label>
           <Label x={456} y={322} size="sm">to 14</Label>

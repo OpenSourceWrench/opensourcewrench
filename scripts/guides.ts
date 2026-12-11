@@ -10,8 +10,8 @@ import type { Asset, Build, Step, Values } from '../src/builds/schema';
 export const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 28 });
 const bytes = (...args: string[]) => execFileSync('git', args, { maxBuffer: 1 << 28 });
 
-/** The code that draws the diagrams isn't part of the guide. The diagrams are. */
-const inGuide = (path: string) => !path.startsWith('diagrams-src/');
+/** The code that draws the diagrams isn't part of the guide. The diagrams are. Builds made from it aren't part of it either. */
+export const inGuide = (path: string) => !path.startsWith('diagrams-src/') && !path.startsWith('built/');
 
 function snapshot(paths: string[], read: (path: string) => Buffer): Snapshot {
   const json = <T>(file: string) => JSON.parse(read(file).toString('utf8')) as T;

@@ -17,8 +17,6 @@ const c = build.conventions;
   <header class="hero">
     <h1 class="hero-title">{lookup.name}</h1>
     <p class="hero-summary"><RichText text={build.summary} lookup={lookup} /></p>
-    {build.thisBuild && <h2 class="hero-sub" id="this-build">This build</h2>}
-    {build.thisBuild && <p class="hero-build"><RichText text={build.thisBuild} lookup={lookup} /></p>}
     <p><strong>Check every spec before you use it.</strong> Builds are contributions and can contain mistakes. <a href="#disclaimer">Read the disclaimer</a></p>
     <p class="muted"><a href={lookup.url('revisions')}>{revisionLabel(build.revisions[0])}</a></p>
   </header>
@@ -44,6 +42,26 @@ const c = build.conventions;
       ))}
     </ol>
   </section>
+
+  {lookup.builds().length > 0 && (
+    <section class="section" id="builds" aria-labelledby="builds-h">
+      <h2 id="builds-h">Builds</h2>
+      <p class="muted">Real engines made from this guide, with their parts, what they did differently, and photos.</p>
+      <ul class="cards built-cards">
+        {lookup.builds().map((b) => {
+          const cover = lookup.builtCover(b);
+          return (
+            <li class="built-card">
+              <a href={lookup.builtUrl(b.id)} class="card">
+                {cover && <img src={lookup.photoUrl(b, cover)} alt={cover.alt} class="card-img" loading="lazy" />}
+                <span class="card-body"><span class="card-title">{b.built.label}</span></span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
 
   {(build.gallery ?? []).map((g) => <section class="section"><h2>{g.heading}</h2>{g.assets.map((id) => <Figure id={id} lookup={lookup} />)}</section>)}
 

@@ -38,6 +38,12 @@
           "id": "fake-forum"
         }
       ]
+    },
+    {
+      "id": "T3",
+      "fastener": "Pump nuts",
+      "status": "from-your-parts",
+      "fromYourParts": "The made-up pump maker's instructions."
     }
   ],
   "measurements": [

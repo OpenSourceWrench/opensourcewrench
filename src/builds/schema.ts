@@ -59,7 +59,6 @@ export const BuildSchema = obj({
   /** The engine, as it came from the factory: what anyone with one would recognize. */
   summary: Text,
   /** This build: the exact engine the guide is for, and the choices made for it that aren't stock. */
-  thisBuild: Text.optional(),
   // A build's name on the site is the manufacturer and the name.
   engine: obj({
     manufacturer: Str,
@@ -125,6 +124,8 @@ const sourced = { status: z.literal('sourced'), sources: someSources };
 const decision = { status: z.literal('decision'), reason: Text, sources: someSources.optional() };
 const confirm = { status: z.literal('confirm'), confirm: Text, sources: someSources.optional() };
 const notChecked = { status: z.literal('not-checked'), reason: Text };
+/** The number depends on the reader's own parts: say whose spec it comes from. */
+const fromYourParts = { status: z.literal('from-your-parts'), fromYourParts: Text, sources: someSources.optional() };
 
 const torque = {
   id: numbered('T'),
@@ -138,6 +139,7 @@ const TorqueSchema = z.discriminatedUnion('status', [
   obj({ ...torque, ...sourced }),
   obj({ ...torque, ...decision }),
   obj({ ...torque, ...confirm }),
+  obj({ ...torque, final: QuantitySchema.optional(), ...fromYourParts }),
 ]);
 
 const measurement = {
@@ -152,6 +154,7 @@ const MeasurementSchema = z.discriminatedUnion('status', [
   obj({ ...measurement, ...decision }),
   obj({ ...measurement, ...confirm }),
   obj({ ...measurement, target: QuantitySchema.optional(), ...notChecked }),
+  obj({ ...measurement, target: QuantitySchema.optional(), ...fromYourParts }),
 ]);
 
 const SealantSchema = obj({ id: numbered('S'), location: Str, product: Str, how: Text });
@@ -204,6 +207,44 @@ const AssetSchema = obj({
 });
 export const AssetsFileSchema = obj({ assets: z.array(AssetSchema) });
 
+/**
+ * builds/<slug>/built/<id>/build.json: one real engine made from the guide. A record of what its builder
+ * did, never instructions: the guide never takes a number from a build.
+ */
+const ValueId = z.string().regex(/^[TMS][1-9]\d?$/, 'must be a torque, measurement, or sealant id from the guide, such as T1');
+const BuiltValueSchema = z.discriminatedUnion('status', [
+  obj({ id: ValueId, status: z.literal('decision'), value: QuantitySchema, reason: Text }),
+  obj({ id: ValueId, status: z.literal('measured'), result: QuantitySchema, note: Text.optional() }),
+  obj({ id: ValueId, status: z.literal('not-checked'), reason: Text }),
+]);
+export const BuiltSchema = obj({
+  /** A handle the builder picks. Never a legal name. */
+  label: Str,
+  /** The guide revision this build followed. */
+  guideRevision: z.number().int().positive(),
+  summary: Text,
+  /** A photo id. */
+  cover: kebab.optional(),
+  /** A guide part (P1) and what this build used for it, or a part of its own (X1) that the guide doesn't list. */
+  parts: z.array(z.union([
+    obj({ id: z.string().regex(/^P[1-9]\d?$/, 'must be a part id from the guide, such as P1'), spec: Str, why: Text.optional() }),
+    obj({ id: z.string().regex(/^X[1-9]\d?$/, 'must be X and a number, such as X1'), item: Str, spec: Str, why: Text.optional() }),
+  ])),
+  /** What this build did differently at a step. */
+  tweaks: z.array(obj({ step: StepId, text: Text })),
+  values: z.array(BuiltValueSchema),
+  sources: z.array(SourceSchema),
+});
+export const PhotosFileSchema = obj({
+  photos: z.array(obj({
+    id: kebab,
+    file: z.string().regex(/^[\w-]+\.(jpg|webp)$/, 'must be a .jpg or .webp file in photos/'),
+    alt: Str,
+    caption: Text.optional(),
+    step: StepId.optional(),
+  })),
+});
+
 export const PurchasedSchema = obj({
   sheet: obj({ title: Str, syncedOn: z.iso.date(), total: Str.optional() }),
   rows: z.array(obj({
@@ -247,3 +288,6 @@ export type Source = z.infer<typeof SourceSchema>;
 export type SourceRef = z.infer<typeof SourceRefSchema>;
 export type Asset = z.infer<typeof AssetSchema>;
 export type Purchased = z.infer<typeof PurchasedSchema>;
+export type Built = z.infer<typeof BuiltSchema>;
+export type BuiltValue = z.infer<typeof BuiltValueSchema>;
+export type Photo = z.infer<typeof PhotosFileSchema>['photos'][number];

@@ -66,7 +66,7 @@
       "title": "Connecting rods on the crank",
       "goal": "All four rods installed with correct orientation and torque, turning freely.",
       "parts": [
-        "Four rods, Mahle Clevite STD rod bearings, rod nuts (and bolts, reused).",
+        "Four rods, new rod bearings, rod nuts (and bolts, reused).",
         "From the parts list: {P2}."
       ],
       "tools": [
@@ -92,15 +92,15 @@
         "ids": [
           "S10"
         ],
-        "note": "Assembly lube on bearings. Blue thread locker on the rod nuts, and peen as well if there is a peen notch (builder's decision)."
+        "note": "Assembly lube on bearings."
       },
       "checks": [
         "Rod numbers match the caps.",
         "Each rod swings freely. All rod numbers on one side."
       ],
       "gotchas": [
-        "The stock rods in this build are tight and healthy. Open them anyway to fit the new bearings.",
-        "Aftermarket rods can need bolt head clearancing (JBugs ground the bolt heads). Stock rods with stock crank, as used here, do not. {src:jbugs-crank-rods-video}"
+        "Open the rods to fit the new bearings, even if they're tight and healthy.",
+        "Aftermarket rods can need bolt head clearancing (JBugs ground the bolt heads). Stock rods with a stock crank do not. {src:jbugs-crank-rods-video}"
       ],
       "assets": [
         "rod-orientation"
@@ -121,7 +121,7 @@
         "Clean both case halves and run brushes through every oil gallery.",
         "Blow out and inspect for debris.",
         "Install the galley plugs with thread sealant. Galley plug locations, ten on a late case: pulley end, the small plug on the #4 main bearing gallery, two 14mm plugs on the main oil gallery and the 12mm plug on the oil cooler gallery; top, the 12mm plug beside the oil pressure switch boss; left side, the small plug between the #3 and #4 cylinder spigot bores; flywheel end, two small plugs for the lifter galleries, the 14mm plug at the end of the main oil gallery and the small plug below it to the oil pressure control valve. {src:hoover-pulling-the-plug}",
-        "The case is tapped for full flow, but this build uses the stock strainer and no oil filter. Plug the port tapped for the full-flow filter return. With the standard pump, the oil pump outlet port in the pump bore must be open, so don't plug that one. Look into the pump bore before fitting the pump: the standard pump has no other outlet. {src:samba-full-flow} {src:samba-full-flow-plugs}",
+        "If the case is tapped for full flow but you run the stock strainer and no oil filter, plug the port tapped for the full-flow filter return. With the standard pump, the oil pump outlet port in the pump bore must be open, so don't plug that one. Look into the pump bore before fitting the pump: the standard pump has no other outlet. {src:samba-full-flow} {src:samba-full-flow-plugs} If you fit a full-flow filter, follow its maker's instructions for which ports to plug.",
         "Install the main bearing dowel pins.",
         "Dual relief: check that the relief pistons are flat on top and the seats in the case are flat. Both pistons are the same part (113115411, 16 x 19). The shorter spring (111115425A, 15 x 32.3) goes in the port next to the flywheel. The longer spring (111115421A, 15.3 x 82) goes in the port next to the oil pump. Each port takes the piston first, then the spring, then the plug. The stock piston is solid and not grooved, and the parts list draws both ends the same, so either end can go in first. Use 18 x 1.5 mm plugs with new C 18 x 22 sealing washers, {T19}. There is no factory torque. {src:vw-parts-list|p.67 and p.74 to 76} {src:jbugs-9200} {src:heritage-relief-piston}",
         "Seal the cam plug in the case with sealant and seat it fully."
@@ -139,7 +139,7 @@
       },
       "checks": [
         "No debris in galleries. Dowels fully seated and standing proud by the correct amount.",
-        "The full-flow return port is plugged, and the oil pump outlet port in the pump bore is open."
+        "With no filter: the full-flow return port is plugged, and the oil pump outlet port in the pump bore is open."
       ],
       "gotchas": [
         "Do not skip the relief pistons. Missing or wrong springs mean wrong oil pressure. {src:jbugs-9200}"
@@ -153,7 +153,7 @@
       "title": "Test fit main and cam bearings (left half, studs up)",
       "goal": "Verify bearing fit and alignment before final assembly.",
       "parts": [
-        "Left case half, Moresa main set, Kolbenschmidt cam bearings, crank assembly from {B2}.",
+        "Left case half, main bearing set, cam bearings, crank assembly from {B2}.",
         "From the parts list: {P1}, {P3}, {P4}."
       ],
       "tools": [
@@ -181,7 +181,7 @@
         "Crank spins with no drag. Bearing tabs seated. Cam bearing parting lines aligned."
       ],
       "gotchas": [
-        "Main bearing set is marked for case .020 line bore. Do not mix bearings between positions. {src:jbugs-crank-rods-video}"
+        "The main bearing set is marked for the case line bore. Do not mix bearings between positions. {src:jbugs-crank-rods-video}"
       ],
       "assets": [
         "case-top-left"
@@ -201,7 +201,7 @@
         "Socket for the case nuts"
       ],
       "procedure": [
-        "Insert the alignment dowel in the right half. Set the right half on the left, keeping rods 1 and 2 upright. Install washers and nuts snug. Rotate the crank to check for interference. The rod bolt heads and nuts must clear the case at full stroke. This build uses the stock crank and rods, which clear."
+        "Insert the alignment dowel in the right half. Set the right half on the left, keeping rods 1 and 2 upright. Install washers and nuts snug. Rotate the crank to check for interference. The rod bolt heads and nuts must clear the case at full stroke."
       ],
       "checks": [
         "No contact. Free rotation."
@@ -218,7 +218,7 @@
       "title": "Cam and lifters",
       "goal": "Cam installed, timed, lifters held up for case closing.",
       "parts": [
-        "Engle W100, EMPI 21-2500 gear, gear bolts, Scat SC 20018 lifters (8).",
+        "Cam, cam gear, gear bolts, and eight new lifters.",
         "From the parts list: {P4}, {P5}."
       ],
       "tools": [
@@ -258,7 +258,7 @@
       "title": "Close the case",
       "goal": "Case halves sealed, torqued in order, crank turning freely.",
       "parts": [
-        "Case nuts and washers from the EMPI hardware kit (use 8mm head nuts and washers, not the kit's 10mm), sealant, six main studs, two cam studs. Six stud O-rings (113-101-125) if the case is cut for them.",
+        "Case nuts and washers, sealant, six main studs, two cam studs. Six stud O-rings (113-101-125) if the case is cut for them.",
         "From the parts list: {P1}, {P19}."
       ],
       "tools": [
@@ -279,7 +279,7 @@
         "Check that the lifter retaining clips (5759) are holding the lifters in the right half. Set the right half on, with rods 1 and 2 and the lifters clear of the case.",
         "Thread all nuts on by hand.",
         "Torque the two 13mm cam stud nuts to {T3}.",
-        "Torque the six 12mm main nuts in the pattern in {diagram:case-nut-sequence}, in stages {T2.stages}. Seen from the right half (cylinders 1 and 2 side) with the case top up, the pulley end on the left and the flywheel end on the right, the top row is 4-2-5 and the bottom row is 6-1-3. Nuts 1 and 2 are the centre pair between the cylinders, and the two cam stud nuts are low at the flywheel end. {src:dune-buggy-warehouse-torque} {src:zuczek-short-block}",
+        "Torque the six 12mm main nuts in the pattern in {diagram:case-nut-sequence}, in stages up to {T2}. Seen from the right half (cylinders 1 and 2 side) with the case top up, the pulley end on the left and the flywheel end on the right, the top row is 4-2-5 and the bottom row is 6-1-3. Nuts 1 and 2 are the centre pair between the cylinders, and the two cam stud nuts are low at the flywheel end. {src:dune-buggy-warehouse-torque} {src:zuczek-short-block}",
         "Torque the perimeter nuts and bolts to {T4}.",
         "Turn the crank after each stage. It must turn freely."
       ],
@@ -311,7 +311,7 @@
       "title": "Oil pump",
       "goal": "Pump installed flush with the cam drive engaged, no interference.",
       "parts": [
-        "Schadek BA10-042 pump, cover, two gaskets, pump studs.",
+        "Flat-cam oil pump, cover, two gaskets, pump studs.",
         "From the parts list: {P6}."
       ],
       "tools": [
@@ -342,7 +342,7 @@
         "Pump turns when the cam turns. No binding."
       ],
       "gotchas": [
-        "This is a flat-cam pump. Do not install a dished-cam pump. {confirm:source not recorded}"
+        "Use a flat-cam pump. Do not install a dished-cam pump. {confirm:source not recorded}"
       ],
       "assets": [
         "oil-pump-exploded"
@@ -360,7 +360,6 @@
         "Torque wrench"
       ],
       "procedure": [
-        "This build has no oil filter, so the stock strainer goes in here.",
         "Clean the strainer and sump plate. Install new gaskets and 10mm copper washers. Torque the sealing nuts to {T6}."
       ],
       "torque": {
@@ -419,7 +418,7 @@
         "Crank still turns freely after the gland nut is torqued."
       ],
       "gotchas": [
-        "Gland nut torque is {T7} (builder's decision). Do not exceed .006\". {src:jbugs-oil-pump-video}"
+        "Gland nut torque is {T7}. Do not exceed .006\". {src:jbugs-oil-pump-video}"
       ],
       "assets": [
         "flywheel-end-play"
@@ -429,11 +428,11 @@
       "id": "C1",
       "title": "Head studs",
       "parts": [
-        "{P10}, EMPI E00-4020-0"
+        "{P10}"
       ],
       "tools": [],
       "procedure": [
-        "Install the E00-4020-0 studs hand tight only, no torque on the stud hex. Dune Buggy Warehouse suggests leaving the studs sticking out about 1/2\" above the cylinder when installing pushrod tubes and heads. Stock length studs may be long; check thread engagement on the nut and trim only if needed."
+        "Install the studs hand tight only, no torque on the stud hex. Dune Buggy Warehouse suggests leaving the studs sticking out about 1/2\" above the cylinder when installing pushrod tubes and heads. Stock length studs may be long; check thread engagement on the nut and trim only if needed."
       ],
       "torque": {
         "ids": [],
@@ -452,12 +451,12 @@
       "title": "Pistons and rings",
       "goal": "Ring gaps indexed. Pistons oriented.",
       "parts": [
-        "EMPI 98-1952-B pistons, rings, wrist pins, clips (clips come with the pistons).",
+        "Pistons, rings, wrist pins, and clips.",
         "From the parts list: {P7}."
       ],
       "tools": [],
       "procedure": [
-        "The rings come installed on the pistons, so there is no gapping or filing. As installed: the expander ring in the bottom groove with the painted marks lined up, not overlapped; the upper and lower oil rails above and below the expander; the lower compression ring with its notch at the lower outer edge; the upper compression ring with the slanted edge on the upper inner side.",
+        "Fit the rings the way the piston or ring maker's sheet shows. If they don't come gapped, gap them to {M5}. {diagram:piston-rings} shows how the rings sat on one set of pistons that came with them installed: the expander in the bottom groove with the painted marks lined up, not overlapped; the upper and lower oil rails above and below the expander; the lower compression ring with its notch at the lower outer edge; the upper compression ring with the slanted edge on the upper inner side.",
         "Lube pistons and rings with light oil.",
         "Index the gaps: oil rails at the top of the cylinder and the two compression rings offset (JBugs: just above horizontal on the piston, about 120 degrees apart in factory manuals).",
         "Note the arrow on the piston crown. It points toward the flywheel."
@@ -490,8 +489,8 @@
         "With no base shims, set each cylinder on the case dry (no sealant) with its piston and rod.",
         "Turn the crank to TDC for that cylinder.",
         "Lay a straightedge across the top of the cylinder and measure how far the piston crown sits below the cylinder top with a depth gauge. Do this on all four.",
-        "Gap = depth plus base shim thickness. Choose the shim stack so every cylinder has at least .045\" and as close to .045\" as possible. Shims for this build: .020\", .040\" (stack to .060\").",
-        "Optional clay check at TDC with the heads on confirms the gap (builder's call)."
+        "Gap = depth plus base shim thickness. Choose the shim stack so every cylinder has at least .045\" and as close to .045\" as possible.",
+        "Optional: a clay check at TDC with the heads on confirms the gap."
       ],
       "measurements": {
         "ids": [
@@ -499,10 +498,10 @@
         ]
       },
       "checks": [
-        "With 56cc chambers and flat tops: .045\" is about 8.0:1, .050\" about 7.9:1, .060\" about 7.7:1. Valve reliefs add a little volume."
+        "Work out the compression from your head maker's chamber size and the gap. A bigger gap lowers it. Valve reliefs add a little volume."
       ],
       "gotchas": [
-        "Never go below .045\". If one cylinder needs a different shim stack, write the stack down per cylinder. No head shims will be used (builder's decision), so only the base shims count toward the gap."
+        "Never go below .045\". If one cylinder needs a different shim stack, write the stack down per cylinder. If you use head shims, they count toward the gap too."
       ],
       "assets": [
         "deck-depth"
@@ -548,16 +547,16 @@
     {
       "id": "C5",
       "title": "Cylinder cool tins",
-      "goal": "EMPI cylinder cool tins installed. They cannot go in after the heads and pushrod tubes.",
+      "goal": "Cylinder cool tins installed. They cannot go in after the heads and pushrod tubes.",
       "parts": [
-        "EMPI cylinder cool tins EM-008877B ({P14})"
+        "Cylinder cool tins ({P14})"
       ],
       "tools": [
         "Hand tools that fit the tin's fasteners"
       ],
       "procedure": [
         "Jumping ahead: these are cooling tin, but they go on now, before the pushrod tubes. The rest of the tin is in {F1} to {F4}.",
-        "Fit the EMPI cylinder cool tins (EM-008877B) under the cylinders on both sides. They replace the standard lower deflector tins, so leave those out."
+        "Fit the cylinder cool tins under the cylinders on both sides. They replace the standard lower deflector tins, so leave those out."
       ],
       "checks": [
         "The tins are on both sides before any pushrod tube goes in.",
@@ -577,13 +576,13 @@
         "C5"
       ],
       "parts": [
-        "{P11}, EMPI 9096, with new seals"
+        "{P11}, with new seals"
       ],
       "tools": [
         "Brush for the sealant"
       ],
       "procedure": [
-        "Install new seals on each end of the EMPI 9096 tubes. Brush aviation sealant onto the seals. Seat the tube ends in the case. The tubes are spring loaded; follow the kit sheet for the tube direction. If the stainless style tubes are used, the welded seam goes on top."
+        "Install new seals on each end of the tubes. Brush aviation sealant onto the seals. Seat the tube ends in the case. If your tubes are spring loaded, follow the kit sheet for the tube direction. If the stainless style tubes are used, the welded seam goes on top."
       ],
       "checks": [
         "Every tube end is seated in the case."
@@ -635,20 +634,20 @@
       "parts": [
         "{P12}",
         "{P13}, with the shaft shims",
-        "Lash caps, EMPI 4006-0"
+        "Lash caps, if your heads need them ({P9})"
       ],
       "tools": [
         "Sharpie",
         "Torque wrench"
       ],
       "procedure": [
-        "Lube pushrod ends and drop them into the tubes. Put lash caps (EMPI 4006-0) on the valve tips.",
-        "Set the rocker shaft shims over the rocker studs and install the rocker assemblies with the stock German rockers on the solid shafts.",
+        "Lube pushrod ends and drop them into the tubes. Put lash caps on the valve tips if your heads need them.",
+        "Set the rocker shaft shims over the rocker studs and install the rocker assemblies.",
         "Hand tighten the nuts only.",
         "Paint each valve tip with a Sharpie.",
         "Turn the engine by hand three to four times, watching every valve for coil bind (see Look out for: Valvetrain and cam).",
         "Inspect the witness mark on each tip. It must be centered.",
-        "If it is not centered, change the rocker shaft shims and recheck. Try both the Scat rods and the old stock rods.",
+        "If it is not centered, change the rocker shaft shims and recheck.",
         "When done, torque the rocker nuts.",
         "Leave the valve covers off for now. They go on in {J4}. With them off you can watch the valves as you turn the engine, check that the rockers hit correctly, set the lash ({C9}) and find #1 for the distributor ({J1}).",
         "Use the valves to picture what's happening inside. When a valve opens, a cam lobe is pushing its lifter and pushrod. When both valves on a cylinder are closed and its piston is at the top, that cylinder is ready to fire. The crank turns twice for each turn of the cam, so the pulley mark alone can't tell you if it's #1 or #3 that's ready to fire. The valves can."
@@ -665,7 +664,7 @@
       },
       "checks": [
         "The witness mark is centered on every valve tip.",
-        "Base shims lengthen the length needed, so the 11.050\" Scat rods may be short by .02\" to .04\". Shim the rockers rather than cutting pushrods."
+        "Base shims raise the heads, so the pushrods may come up short. Shim the rockers rather than cutting pushrods."
       ],
       "assets": [
         "rocker-witness"
@@ -750,7 +749,7 @@
       ],
       "tools": [],
       "procedure": [
-        "No thermostat rod or flaps are used (builder's decision). Fit the small head deflector tin (press the four legs between the head fins)."
+        "This guide doesn't cover the thermostat rod or flaps (see Thermostat and cooling flaps). Fit the small head deflector tin (press the four legs between the head fins)."
       ],
       "checks": [
         "All four legs are pressed between the head fins."
@@ -797,13 +796,13 @@
       "parts": [
         "Fan shroud and wire holders ({P14})",
         "{P20}, with its stand and oil filler, oil deflector plate, backing plate and fan hub",
-        "36mm fan 98-2004 ({P15}), washer and fan nut"
+        "Late 36mm fan ({P15}), washer and fan nut"
       ],
       "tools": [
         "Torque wrench"
       ],
       "procedure": [
-        "Fan shroud and wire holders. Alternator stand, oil deflector plate, alternator, backing plate, fan hub, 36mm fan (98-2004), washer and fan nut at {T17}. Center the shroud between the cylinder shrouds. No thermostat rod is used.",
+        "Fan shroud and wire holders. Alternator stand, oil deflector plate, alternator, backing plate, fan hub, 36mm fan, washer and fan nut at {T17}. Center the shroud between the cylinder shrouds. This guide doesn't use a thermostat rod.",
         "The oil filler is part of the alternator stand, so it goes on here too."
       ],
       "torque": {
@@ -949,7 +948,7 @@
       "id": "J3",
       "title": "Spark plugs",
       "parts": [
-        "Four NGK D8EA spark plugs"
+        "Four spark plugs to suit the heads ({P9})"
       ],
       "tools": [
         "Spark plug gap gauge",
@@ -957,7 +956,7 @@
         "Torque wrench"
       ],
       "procedure": [
-        "NGK D8EA, 12mm. Set the gap to .030\" (.028\" to .030\" is fine). Torque to {T16}."
+        "Set the gap to the plug maker's figure. Torque to {T16}, which is for 12mm flat-seat plugs. For another size, use the plug maker's chart."
       ],
       "torque": {
         "ids": [
@@ -972,7 +971,7 @@
       "id": "J4",
       "title": "Valve covers",
       "parts": [
-        "{P16}, EMPI 00-9152-0, with gaskets and hardware"
+        "{P16}, with gaskets and hardware"
       ],
       "tools": [
         "Feeler gauge",
@@ -982,7 +981,7 @@
         "The covers were left off since {C8} so you could see the valves while you set the lash and the distributor. Make sure both are done ({C9} and {J1}).",
         "Turn the engine by hand two full turns and watch every valve open and close. Check the rocker geometry one last time.",
         "Check the valve lash again, {M9}, with the engine fully cold. Set it the same way as in {C9}.",
-        "Install the EMPI bolt-on valve covers (00-9152-0) with their gaskets and hardware. Check cover clearance to the rockers. They stay on until the lash check after break-in ({L4})."
+        "Install the valve covers with their gaskets and hardware. Check cover clearance to the rockers. They stay on until the lash check after break-in ({L4})."
       ],
       "checks": [
         "Every valve opens and closes, and the rockers hit correctly.",
@@ -994,7 +993,7 @@
       "id": "J5",
       "title": "Ignition and carburetor wiring",
       "parts": [
-        "Blue Bosch 00012 coil",
+        "Coil",
         "Wire and terminals"
       ],
       "tools": [
@@ -1007,7 +1006,7 @@
         "Coil + to the automatic choke on the carburetor.",
         "Coil + to the idle cutoff solenoid on the carburetor.",
         "Coil - (1) to the distributor, the green wire.",
-        "Battery negative to ground. The coil is the blue Bosch 00012 and the distributor is the SVDA with the red cap. The choke and the solenoid get power only with the ignition on. Alternator wiring is {K1} and starter wiring is {K2}. {src:builder-wiring-diagram}"
+        "Battery negative to ground. The choke and the solenoid get power only with the ignition on. Alternator wiring is {K1} and starter wiring is {K2}. {src:builder-wiring-diagram}"
       ],
       "checks": [
         "The choke and the idle cutoff solenoid have power only with the ignition on."
@@ -1045,7 +1044,7 @@
         "STOP. D+ means something different on each one. On the generator it's the large charging wire. On the alternator it's the small warning light terminal. The large red wire goes to B+.",
         "This is for a 12-volt car that came with a generator. A car that is still 6-volt has to be converted to 12 volts first. {src:jbugs-al82nec}",
         "Use a standard incandescent bulb in the warning light, not an LED. An LED doesn't draw enough current to turn on the regulator. The other side of the bulb needs power with the key on. {src:jbugs-al82nec}",
-        "The original large red wires are 6.0 mm², sized for a generator. {src:vw-wiring-1968-69} {confirm:that the original 6.0 mm² charging wire is heavy enough for the 55 amp alternator}",
+        "The original large red wires are 6.0 mm², sized for a generator. {src:vw-wiring-1968-69} {confirm:that the original 6.0 mm² charging wire is heavy enough for your alternator's output}",
         "Wire sizes here are from the US Beetle diagram for August 1967 to July 1969. For another year or model, use its own diagram. Go by the terminals, not only the colors, because wires may have been changed since the car was new. {src:vw-wiring-1968-69}"
       ],
       "assets": [
@@ -1152,7 +1151,7 @@
       "parts": [],
       "tools": [],
       "procedure": [
-        "There is no thermostat or flaps, so the cylinders get full cooling air from the first second. Warm the engine up gently every start, keep the rpm and load low until oil temperature comes up, and do not run hard while cold."
+        "Without a thermostat and flaps, the cylinders get full cooling air from the first second. Warm the engine up gently every start, keep the rpm and load low until oil temperature comes up, and do not run hard while cold."
       ],
       "checks": [
         "Oil temperature is up before you work the engine hard."

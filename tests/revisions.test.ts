@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { revisionLabel } from '../src/builds/labels';
 import { changedProblems, type Snapshot } from '../src/builds/revisions';
+import { inGuide } from '../scripts/guides';
 
 const first = { number: 1, date: '2026-01-02', changes: ['First.'] };
 const snap = (over: Partial<Snapshot> = {}): Snapshot => ({ files: { 'steps.json': 'a' }, revisions: [first], ids: ['A1', 'B1', 'T1'], ...over });
@@ -83,3 +84,11 @@ it('releases a draft: a date, a commit and a tag, and then changes need a new dr
   expect(git('tag').trim().split('\n')).toEqual(['twin-engine-r1', 'twin-engine-r2']);
   rmSync(dir, { recursive: true, force: true });
 }, 60_000);
+
+it("counts a guide's own files as the guide, but not its builds or the code that draws its diagrams", () => {
+  expect(inGuide('steps.json')).toBe(true);
+  expect(inGuide('assets/diagrams/crank.svg')).toBe(true);
+  expect(inGuide('diagrams-src/crank.ts')).toBe(false);
+  expect(inGuide('built/maintainer/build.json')).toBe(false);
+  expect(inGuide('built/maintainer/photos/head.jpg')).toBe(false);
+});
