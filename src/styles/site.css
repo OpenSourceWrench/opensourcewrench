@@ -611,3 +611,20 @@ a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
   text-transform: uppercase;
 }
 @media print { .draft-banner { border-color: #000; background: none; } }
+
+/* The Ko-fi link: a badge, so it stands out from the small footer text. */
+.badge {
+  display: inline-block;
+  margin: 0.35rem 0.25rem 0.35rem 0;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  background: var(--amber);
+  color: var(--amber-ink);
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+}
+.badge:hover, .badge:focus-visible { background: #f2c440; color: var(--amber-ink); text-decoration: none; }
+@media print { .badge { background: none; border: 1px solid #000; box-shadow: none; } }

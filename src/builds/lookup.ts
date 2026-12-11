@@ -118,9 +118,15 @@ export class BuildLookup {
   }
 }
 
+/** Released guides first, oldest first release first. Drafts after them. Ties go by name. */
+function byRelease(a: BuildLookup, b: BuildLookup) {
+  const first = (x: BuildLookup) => x.build.revisions.findLast((r) => r.date)?.date ?? '9999';
+  return first(a).localeCompare(first(b)) || a.name.localeCompare(b.name);
+}
+
 let cache: BuildLookup[] | undefined;
 /** Every build. Read once in a production build, and every time while developing. */
 export function allBuilds(): BuildLookup[] {
-  if (!cache || process.env.NODE_ENV === 'development') cache = loadBuilds().map((b) => new BuildLookup(b));
+  if (!cache || process.env.NODE_ENV === 'development') cache = loadBuilds().map((b) => new BuildLookup(b)).sort(byRelease);
   return cache;
 }
