@@ -27,7 +27,9 @@ People use these numbers to build real engines. A wrong torque value can wreck o
   fails if one is on the built site. The one exception is the Ko-fi address, `KOFI` in `src/site.ts`. Commit as `OpenSourceWrench <noreply@opensourcewrench.com>`.
 - Never put Twitter/X or any other social network on the site: no links, share buttons, icons,
   `twitter:` tags, or scripts. A test fails if one is there. Open Graph tags are enough for previews.
-- Cite other sites by linking to them. Don't recreate their pages, layouts, or text.
+- Credit every source by name, with a link to it. Never embed another site: no frames, widgets,
+  videos, or scripts or pictures loaded from it. Don't recreate its pages, layouts, or text. A test
+  fails if a page loads anything from another site.
 - Don't loosen a test or the checker to make a build pass. Fix the build, or propose a
   change to the format.
 - Tell the person you're working for which numbers and steps they need to check themselves.
