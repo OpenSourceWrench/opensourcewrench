@@ -124,14 +124,14 @@ export class BuildLookup {
         if (s.url) throw new Error(`${this.slug}: source ${s.id} (${s.url}) has no provider. Add the site to builds/providers.json.`);
         continue;
       }
-      if (!groups.has(p.id)) groups.set(p.id, { id: p.id, name: p.name, url: p.url, thanks: p.thanks, phone: p.phone, sources: [], uses: 0, types: [] });
+      if (!groups.has(p.id)) groups.set(p.id, { id: p.id, name: p.name, url: p.url, thanks: p.thanks, phone: p.phone, videos: p.videos, sources: [], uses: 0, types: [] });
       const g = groups.get(p.id)!;
       g.sources.push(s);
       g.uses += this.sourceUses(s.id);
       if (!g.types.includes(s.type)) g.types.push(s.type);
     }
     for (const p of all.filter((x) => x.recommendFor?.includes(this.slug))) {
-      if (!groups.has(p.id)) groups.set(p.id, { id: p.id, name: p.name, url: p.url, thanks: p.thanks, phone: p.phone, sources: [], uses: 0, types: [] });
+      if (!groups.has(p.id)) groups.set(p.id, { id: p.id, name: p.name, url: p.url, thanks: p.thanks, phone: p.phone, videos: p.videos, sources: [], uses: 0, types: [] });
       groups.get(p.id)!.recommended = true;
     }
     return [...groups.values()].sort((a, b) =>
@@ -161,7 +161,7 @@ function byRelease(a: BuildLookup, b: BuildLookup) {
   return first(a).localeCompare(first(b)) || a.name.localeCompare(b.name);
 }
 
-export interface ProviderGroup { id: string; name: string; url?: string; thanks?: string; phone?: string; recommended?: boolean; sources: Source[]; uses: number; types: Source['type'][] }
+export interface ProviderGroup { id: string; name: string; url?: string; thanks?: string; phone?: string; videos?: string; recommended?: boolean; sources: Source[]; uses: number; types: Source['type'][] }
 
 let providerCache: Provider[] | undefined;
 const providers = () => (providerCache && process.env.NODE_ENV !== 'development' ? providerCache : (providerCache = loadProviders()));

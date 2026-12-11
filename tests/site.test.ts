@@ -229,7 +229,12 @@ describe('the Sources page', () => {
     expect(vw).toEqual(expect.arrayContaining(['JBugs', 'TheSamba']));
     const cm = cards('honda-cb360').find((c) => c.querySelector('.provider-name')!.text === 'Common Motor Collective')!;
     expect(cm.querySelector('a.provider-name')!.getAttribute('href')).toBe('https://www.common-motor.com');
-    expect(cm.querySelector('.provider-thanks')!.text).toMatch(/^Thanks to Common Motor Collective for hosting the factory service manuals/);
+    expect(cm.querySelector('.provider-thanks')!.text).toMatch(/^I've bought a lot of parts from Common Motor Collective, and their videos are great\. Thanks to them for hosting the factory service manuals/);
+    expect(cm.classList.contains('provider-recommended')).toBe(true);
+    expect(cm.querySelector('.provider-tag')!.text).toBe('Recommended');
+    expect(cm.querySelector('a.provider-videos')!.getAttribute('href')).toBe('https://www.youtube.com/@common-motor');
+    expect(cards('honda-cb360')[0].querySelector('.provider-name')!.text).toBe('Common Motor Collective');
+    expect(cards('vw-air-cooled-1776').some((c) => c.classList.contains('provider-recommended') && c.text.includes('Common Motor'))).toBe(false);
     for (const slug of ['vw-air-cooled-1776', 'honda-cb360']) {
       const uses = cards(slug).filter((c) => !c.classList.contains('provider-recommended')).map((c) => { const u = c.querySelector('.provider-uses')?.text ?? ''; return /once/.test(u) ? 1 : Number(u.match(/\d+/)?.[0] ?? 0); });
       expect(uses, slug).toEqual([...uses].sort((a, b) => b - a));

@@ -662,3 +662,4 @@ a.provider-name { color: var(--blue-dark); }
 .provider-recommended { grid-column: 1 / -1; }
 .provider-recommended .provider-name { font-size: 1.45rem; }
 .provider-recommended .provider-thanks { font-size: 1.05rem; max-width: 46rem; }
+.provider-videos { align-self: flex-start; font-weight: 600; }

@@ -19,6 +19,7 @@ const listed = (xs: string[]) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice
         {g.url ? <a class="provider-name" href={g.url} rel="noreferrer">{g.name}</a> : <span class="provider-name">{g.name}</span>}
         {g.types.length > 0 && <span class="provider-kind">{listed(g.types.map((t) => SOURCE_TYPE[t]))}</span>}
         {g.thanks && <span class="provider-thanks">{g.thanks}</span>}
+        {g.videos && <a class="provider-videos" href={g.videos} rel="noreferrer">Watch their videos</a>}
         {g.phone && <a class="provider-phone" href={`tel:+1${g.phone.replaceAll('-', '')}`}>Call {g.phone}</a>}
         {g.uses > 0 && <span class="provider-uses">{times(g.uses)} in this guide</span>}
         {g.sources.length > 0 && <a class="provider-more" href={`#provider-${g.id}`}>What they provided</a>}
