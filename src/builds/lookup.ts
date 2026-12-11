@@ -1,5 +1,5 @@
 // Finds and links things inside one build. Nothing here looks at another build.
-import { formatQuantity, formatStage, formatStages } from './format';
+import { formatFinal, formatQuantity, formatStage, formatStages } from './format';
 import { engineName } from './labels';
 import { loadBuilds, loadProviders, type FullBuild } from './load';
 import { CATEGORIES, type Asset, type CategoryId, type Provider, type Source, type Step } from './schema';
@@ -67,11 +67,11 @@ export class BuildLookup {
     const unit = this.build.conventions.torqueUnit;
     const t = this.torque(id);
     if (t) {
-      const text = part === 'stages' ? formatStages(t, unit) : part ? formatStage(t, part.stage, unit)! : formatQuantity(t.final);
+      const text = part === 'stages' ? formatStages(t, unit) : part ? formatStage(t, part.stage, unit)! : formatFinal(t);
       return `${text} (${id})`;
     }
     const m = this.measurement(id);
-    if (m) return m.target ? `${formatQuantity(m.target)} (${id})` : `${id}, not checked`;
+    if (m) return m.target ? `${formatQuantity(m.target)} (${id})` : m.status === 'from-your-parts' ? `${id}, from your parts` : `${id}, not checked`;
     const found = this.find(id);
     if (!found) throw new Error(`${this.slug}: {${id}} does not exist`);
     return found.kind === 'step' ? id : found.label;

@@ -1,5 +1,5 @@
 ---
-import { formatQuantity, formatRange, formatStages } from '../builds/format';
+import { formatFinal, formatQuantity, formatRange, formatStages } from '../builds/format';
 import type { BuildLookup } from '../builds/lookup';
 import type { Step } from '../builds/schema';
 import Figure from './Figure.astro';
@@ -39,7 +39,7 @@ const sealant = step.sealant?.ids.map((id) => lookup.sealant(id)!) ?? [];
           <dt>Torque</dt>
           <dd>
             {torque.length > 0 && <ul class="value-list">{torque.map((t) => (
-              <li><a class="ref" href={lookup.find(t.id)!.href}>{t.id}</a> {t.stages ? formatStages(t, unit) : formatQuantity(t.final)}{'range' in t.final && 'value' in t.final && t.final.range && ` (${formatRange(t.final.range, t.final.unit)})`} <span class="soft">{t.fastener}</span></li>
+              <li><a class="ref" href={lookup.find(t.id)!.href}>{t.id}</a> {t.stages ? formatStages(t, unit) : formatFinal(t)}{t.final && 'range' in t.final && 'value' in t.final && t.final.range && ` (${formatRange(t.final.range, t.final.unit)})`} <span class="soft">{t.fastener}</span></li>
             ))}</ul>}
             {step.torque.note && <p class="cell-text"><RichText text={step.torque.note} lookup={lookup} /></p>}
           </dd>
@@ -50,7 +50,7 @@ const sealant = step.sealant?.ids.map((id) => lookup.sealant(id)!) ?? [];
           <dt>Measure</dt>
           <dd>
             <ul class="value-list">{measurements.map((m) => (
-              <li><a class="ref" href={lookup.find(m.id)!.href}>{m.id}</a> {m.target ? formatQuantity(m.target) : 'not checked'} <span class="soft">{m.check}</span></li>
+              <li><a class="ref" href={lookup.find(m.id)!.href}>{m.id}</a> {m.target ? formatQuantity(m.target) : m.status === 'from-your-parts' ? 'from your parts' : 'not checked'} <span class="soft">{m.check}</span></li>
             ))}</ul>
             {step.measurements.note && <p><RichText text={step.measurements.note} lookup={lookup} /></p>}
           </dd>

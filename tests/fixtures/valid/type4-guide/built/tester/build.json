@@ -1,0 +1,21 @@
+{
+  "label": "A test builder's build",
+  "guideRevision": 1,
+  "summary": "A made-up build for testing. Every value is fake. It used a made-up gasket kit. {src:fake-gasket}",
+  "cover": "oil-pump",
+  "parts": [
+    { "id": "P1", "spec": "A made-up case, number 000-000" },
+    { "id": "X1", "item": "Spacer", "spec": "A made-up spacer under the pump" }
+  ],
+  "tweaks": [
+    { "step": "C2", "text": "Fitted a made-up spacer under the pump, then tightened to {T1}. {src:fake-gasket}" }
+  ],
+  "values": [
+    { "id": "T2", "status": "decision", "value": { "value": "22", "unit": "ft-lb" }, "reason": "A made-up reason." },
+    { "id": "M1", "status": "measured", "result": { "value": ".004", "unit": "in" }, "note": "Made up." },
+    { "id": "S1", "status": "not-checked", "reason": "A made-up reason." }
+  ],
+  "sources": [
+    { "id": "fake-gasket", "title": "Example Forum: a made-up gasket kit", "type": "vendor", "appliesTo": ["vw-type4"], "url": "https://example.com/gasket" }
+  ]
+}

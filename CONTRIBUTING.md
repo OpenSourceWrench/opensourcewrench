@@ -74,6 +74,20 @@ run `npm run gen:diagrams` after changing them.
 To list an engine as "Coming soon", add a folder with only `stub.json` (its name and
 picture) and the picture in `assets/`. `tests/fixtures/valid/planned-engine` is an example.
 
+## Add your build
+
+Built an engine from one of the guides? Add it, so others can see what you did.
+
+1. Copy `tests/fixtures/valid/type4-guide/built/tester` into the guide's `built/` folder, and rename it
+   with a short id, such as `built/blue-bus`. Everything in the example is made up.
+2. In `build.json`, give it a `label`: a handle you pick, never your legal name. Say which guide revision you
+   followed, what parts you used, what you did differently at each step, and your own calls on the guide's
+   values. Cite sources the same way a guide does.
+3. Add photos to `photos/` and list each one in `photos.json`, with the step it shows. Before you add one:
+   remove its metadata (EXIF, location), and make sure nothing in it shows a place or a person: no
+   addresses, plates, house numbers, faces, mail, or screens.
+4. Run `npm run check:builds` and `npm test`. A build doesn't change the guide, so it needs no revision.
+
 ## Say what changed
 
 Every guide has a revision number, so people can tell which copy they have. Any change to a

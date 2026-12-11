@@ -2,8 +2,10 @@
 import type { RawBuild } from './load';
 import {
   CATEGORIES, FILES,
-  type Asset, type Build, type FileName, type Source, type SourceRef, type Step, type Torque, type Values,
+  BuiltSchema, PhotosFileSchema,
+  type Asset, type Build, type Built, type FileName, type Photo, type Source, type SourceRef, type Step, type Torque, type Values,
 } from './schema';
+import type { ZodType } from 'zod';
 import { parseText } from './text';
 
 export interface Problem { build: string; file: string; id?: string; message: string }
@@ -27,19 +29,12 @@ export function checkBuild(raw: RawBuild): Problem[] {
 
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(raw.slug)) add('build.json', undefined, 'folder name must be lowercase words joined with hyphens');
 
-  // Each file against its schema first. The rules below run only on files that
-  // passed, so one mistake doesn't hide the others.
-  const valid: Partial<Record<FileName, unknown>> = {};
-  for (const file of Object.keys(FILES) as FileName[]) {
-    if (!(file in raw.files)) continue;
-    const result = FILES[file].schema.safeParse(raw.files[file]);
-    if (result.success) {
-      valid[file] = raw.files[file];
-      continue;
-    }
+  /** A file against its schema. Problems name the item they're in, when it has an ID. */
+  function parse<T>(file: string, schema: ZodType, data: unknown): T | undefined {
+    const result = schema.safeParse(data);
+    if (result.success) return data as T;
     for (const issue of result.error.issues) {
-      // Name the item the problem is in, when it has an ID.
-      let node: any = raw.files[file];
+      let node: any = data;
       let id: string | undefined;
       let at = 0;
       issue.path.forEach((key, i) => {
@@ -49,6 +44,14 @@ export function checkBuild(raw: RawBuild): Problem[] {
       const path = issue.path.slice(at).join('.');
       add(file, id, `${path ? `${path}: ` : ''}${issue.message}`);
     }
+    return undefined;
+  }
+
+  // Each file against its schema first. The rules below run only on files that
+  // passed, so one mistake doesn't hide the others.
+  const valid: Partial<Record<FileName, unknown>> = {};
+  for (const file of Object.keys(FILES) as FileName[]) {
+    if (file in raw.files) valid[file] = parse(file, FILES[file].schema, raw.files[file]);
   }
 
   const build = valid['build.json'] as Build | undefined;
@@ -56,6 +59,13 @@ export function checkBuild(raw: RawBuild): Problem[] {
   const values = valid['values.json'] as Values | undefined;
   const sources = (valid['sources.json'] as { sources: Source[] } | undefined)?.sources;
   const assets = (valid['assets.json'] as { assets: Asset[] } | undefined)?.assets;
+
+  function checkTyped(file: string, id: string | undefined, item: unknown) {
+    for (const text of strings(item)) {
+      const plain = text.replace(/\{[^{}]*\}/g, '');
+      if (TYPED_TORQUE.some((re) => re.test(plain))) add(file, id, `has a typed torque. Use a reference such as {T1}: "${text}"`);
+    }
+  }
 
   // ---------- Revisions ----------
   build?.revisions.forEach((r, i, all) => {
@@ -79,11 +89,11 @@ export function checkBuild(raw: RawBuild): Problem[] {
   const homeOf = (id: string): [{ id: string }[] | undefined, string] =>
     id[0] === 'P' ? [build?.sheet, 'build.json'] : 'TMS'.includes(id[0]) ? [rows, 'values.json'] : [steps, 'steps.json'];
 
-  function checkText(file: string, id: string | undefined, item: unknown) {
+  function checkText(file: string, id: string | undefined, item: unknown, more: Source[] = []) {
     for (const s of strings(item)) {
       for (const t of parseText(s)) {
         if (t.type === 'bad') add(file, id, `${t.raw} is not a reference. Write {T1}, {C5}, {src:id}, {diagram:id} or {confirm:text}`);
-        else if (t.type === 'src' && !has(sources, t.id)) add(file, id, `{src:${t.id}} is not in sources.json`);
+        else if (t.type === 'src' && !has(sources, t.id) && !more.some((x) => x.id === t.id)) add(file, id, `{src:${t.id}} is not in sources.json`);
         else if (t.type === 'diagram' && !has(assets?.filter((a) => a.type === 'diagram'), t.id) && assets) add(file, id, `{diagram:${t.id}} is not in assets.json`);
         else if (t.type === 'ref') {
           const [list, where] = homeOf(t.id);
@@ -138,10 +148,7 @@ export function checkBuild(raw: RawBuild): Problem[] {
       for (const id of [s.torque, s.measurements, s.sealant].flatMap((r) => r?.ids ?? [])) {
         if (!has(rows, id)) add('steps.json', s.id, `${id} is not in values.json`);
       }
-      for (const text of strings(s)) {
-        const plain = text.replace(/\{[^{}]*\}/g, '');
-        if (TYPED_TORQUE.some((re) => re.test(plain))) add('steps.json', s.id, `has a typed torque. Use a reference such as {T1}: "${text}"`);
-      }
+      checkTyped('steps.json', s.id, s);
     }
     if (build) {
       const order = CATEGORIES.flatMap((c) => build.categories[c.id].steps ?? []);
@@ -195,12 +202,48 @@ export function checkBuild(raw: RawBuild): Problem[] {
     });
     for (const f of raw.assetFiles) if (!assets.some((a) => a.file === f)) add('assets.json', undefined, `assets/${f} is not listed`);
   }
+
+  // ---------- built/: builds made from this guide ----------
+  for (const b of raw.built) {
+    const B = `built/${b.id}/build.json`;
+    const P = `built/${b.id}/photos.json`;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(b.id)) add(B, undefined, 'folder name must be lowercase words joined with hyphens');
+    if (!('build.json' in b.files) && !raw.problems.some((p) => p.file === B)) add(B, undefined, 'is missing');
+    const built = 'build.json' in b.files ? parse<Built>(B, BuiltSchema, b.files['build.json']) : undefined;
+    const photos = 'photos.json' in b.files ? parse<{ photos: Photo[] }>(P, PhotosFileSchema, b.files['photos.json'])?.photos : [];
+    const isStep = (id: string) => !steps || steps.some((s) => s.id === id);
+
+    if (built) {
+      const newest = build?.revisions[0].number;
+      if (newest && built.guideRevision > newest) add(B, undefined, `guideRevision ${built.guideRevision} is newer than the guide's newest revision, ${newest}`);
+      for (const p of built.parts) if (p.id[0] === 'P' && build && !build.sheet.some((x) => x.id === p.id)) add(B, p.id, 'is not a part in the guide');
+      for (const id of duplicates(built.parts.map((p) => p.id))) add(B, String(id), 'is listed more than once');
+      for (const t of built.tweaks) if (!isStep(t.step)) add(B, undefined, `tweak on ${t.step}, which is not a step in the guide`);
+      for (const v of built.values) if (rows && !rows.some((x) => x.id === v.id)) add(B, v.id, 'is not a value in the guide');
+      for (const id of duplicates(built.values.map((v) => v.id))) add(B, String(id), 'is listed more than once');
+      if (built.cover && photos && !photos.some((p) => p.id === built.cover)) add(B, undefined, `cover ${built.cover} is not in photos.json`);
+      for (const s of built.sources) if (sources?.some((x) => x.id === s.id)) add(B, s.id, 'the guide has a source with this id');
+      for (const id of duplicates(built.sources.map((s) => s.id))) add(B, String(id), 'ID is used more than once');
+      const { sources: own, ...rest } = built;
+      checkText(B, undefined, rest, own);
+      checkTyped(B, undefined, [rest.summary, rest.parts, rest.tweaks, rest.values.map((v) => ('reason' in v ? v.reason : v.note))]);
+    }
+    if (photos) {
+      for (const p of photos) {
+        if (!b.photoFiles.includes(p.file)) add(P, p.id, `photos/${p.file} is missing`);
+        if (p.step && !isStep(p.step)) add(P, p.id, `step ${p.step} is not a step in the guide`);
+        checkText(P, p.id, p, built?.sources);
+      }
+      for (const id of duplicates(photos.map((p) => p.id))) add(P, String(id), 'ID is used more than once');
+      for (const f of b.photoFiles) if (!photos.some((p) => p.file === f)) add(P, undefined, `photos/${f} is not listed`);
+    }
+  }
   return out;
 }
 
 function checkStages(t: Torque, problem: (message: string) => void) {
   const last = t.stages?.at(-1);
-  if (!last) return;
+  if (!last || !t.final) return;
   if ('angle' in last) {
     if (!('text' in t.final)) problem('the last stage is an angle, so final must be text giving the whole sequence');
   } else {

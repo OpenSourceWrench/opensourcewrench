@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative, sep } from 'node:path';
 import { checkBuild, formatProblem, type Problem } from './check';
-import { FILES, ProvidersFileSchema, StubSchema, type Asset, type Provider, type Build, type FileName, type Purchased, type Source, type Step, type Stub, type Values } from './schema';
+import { FILES, ProvidersFileSchema, StubSchema, type Asset, type Built, type Photo, type Provider, type Build, type FileName, type Purchased, type Source, type Step, type Stub, type Values } from './schema';
 
 export interface RawBuild {
   slug: string;
@@ -10,8 +10,22 @@ export interface RawBuild {
   files: Partial<Record<FileName, unknown>>;
   /** Paths inside assets/. */
   assetFiles: string[];
+  /** The builds made from this guide, in built/. */
+  built: RawBuilt[];
   problems: Problem[];
 }
+
+export type BuiltFileName = 'build.json' | 'photos.json';
+export interface RawBuilt {
+  id: string;
+  dir: string;
+  files: Partial<Record<BuiltFileName, unknown>>;
+  /** Files inside photos/. */
+  photoFiles: string[];
+}
+
+/** One real engine made from a guide. */
+export interface FullBuilt { id: string; dir: string; built: Built; photos: Photo[] }
 
 export interface FullBuild {
   slug: string;
@@ -22,6 +36,8 @@ export interface FullBuild {
   sources: Source[];
   assets: Asset[];
   purchased?: Purchased;
+  /** The maintainer's build first, then the rest by id. */
+  built: FullBuilt[];
 }
 
 export const buildsDir = () => process.env.BUILDS_DIR ?? 'builds';
@@ -63,7 +79,7 @@ export function loadStubs(dir = buildsDir()): FullStub[] {
 /** Bad JSON and missing files become problems, not exceptions. */
 export function readBuild(dir: string): RawBuild {
   const slug = basename(dir);
-  const raw: RawBuild = { slug, dir, files: {}, assetFiles: [], problems: [] };
+  const raw: RawBuild = { slug, dir, files: {}, assetFiles: [], built: [], problems: [] };
   for (const file of Object.keys(FILES) as FileName[]) {
     const path = join(dir, file);
     if (!existsSync(path)) {
@@ -83,7 +99,26 @@ export function readBuild(dir: string): RawBuild {
       .map((e) => relative(assets, join(e.parentPath, e.name)).split(sep).join('/'))
       .sort();
   }
+  raw.built = folders(join(dir, 'built')).map((b) => readBuilt(slug, b, raw.problems));
   return raw;
+}
+
+/** One build's files. Bad JSON and a missing build.json become problems, not exceptions. */
+function readBuilt(slug: string, dir: string, problems: Problem[]): RawBuilt {
+  const id = basename(dir);
+  const built: RawBuilt = { id, dir, files: {}, photoFiles: [] };
+  for (const file of ['build.json', 'photos.json'] as const) {
+    const path = join(dir, file);
+    if (!existsSync(path)) continue;
+    try {
+      built.files[file] = JSON.parse(readFileSync(path, 'utf8'));
+    } catch (e) {
+      problems.push({ build: slug, file: `built/${id}/${file}`, message: `is not valid JSON (${(e as Error).message})` });
+    }
+  }
+  const photos = join(dir, 'photos');
+  if (existsSync(photos)) built.photoFiles = readdirSync(photos, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name).sort();
+  return built;
 }
 
 /** The providers in builds/providers.json, or none if there's no such file. */
@@ -100,7 +135,7 @@ export function loadBuilds(dir = buildsDir()): FullBuild[] {
   const raws = buildFolders(dir).map(readBuild);
   const problems = raws.flatMap(checkBuild);
   if (problems.length) throw new Error(`Problems in ${dir}:\n${problems.map(formatProblem).join('\n')}`);
-  return raws.map(({ slug, dir, files }) => ({
+  return raws.map(({ slug, dir, files, built }) => ({
     slug,
     dir,
     build: files['build.json'] as Build,
@@ -109,5 +144,8 @@ export function loadBuilds(dir = buildsDir()): FullBuild[] {
     sources: (files['sources.json'] as { sources: Source[] }).sources,
     assets: (files['assets.json'] as { assets: Asset[] }).assets,
     purchased: files['purchased.json'] as Purchased | undefined,
+    built: built
+      .map((b) => ({ id: b.id, dir: b.dir, built: b.files['build.json'] as Built, photos: (b.files['photos.json'] as { photos: Photo[] } | undefined)?.photos ?? [] }))
+      .sort((a, b) => Number(b.id === 'maintainer') - Number(a.id === 'maintainer') || a.id.localeCompare(b.id)),
   }));
 }

@@ -198,7 +198,8 @@ type Standing =
   | { status: 'sourced'; sources: SourceRef[] }                      // at least one source
   | { status: 'decision'; reason: Text; sources?: SourceRef[] }      // the builder chose it
   | { status: 'confirm'; confirm: Text; sources?: SourceRef[] }      // what still needs checking
-  | { status: 'not-checked'; reason: Text };                         // measurements only
+  | { status: 'not-checked'; reason: Text }                          // measurements only
+  | { status: 'from-your-parts'; fromYourParts: Text; sources?: SourceRef[] }; // the number comes from the reader's own parts
 
 type Torque = {
   id: string;                          // T1
@@ -407,7 +408,7 @@ Every guide has a revision number, so people can tell which copy they have.
   ```
 
 - **A revision with a date is published and never changes again.** One without a date is a draft. Only the newest can be a draft. Revision 2 above is a draft.
-- Any change to a guide's files needs a new revision, even a typo. The exception is `diagrams-src/`, which is code. Changes made before the next publish share one draft.
+- Any change to a guide's files needs a new revision, even a typo. The exceptions are `diagrams-src/`, which is code, and `built/`, which holds builds made from the guide, not the guide itself. Changes made before the next publish share one draft.
 - Each change is one short line. Start it with the step, value or diagram it's about, such as `C8:`.
 - From revision 1 on, the number of a step, value, part or diagram is never given to something else. A removed one leaves a gap, and the changes name it.
 
@@ -419,6 +420,32 @@ How it works:
 4. The site is only published when `npm run check:revisions -- --published` passes, so it never shows unreleased changes to a released guide. A guide that has never been released can go on the site as a draft: every page of it says DRAFT at the top, it's tagged Draft on the home page, and it stays out of search and the sitemap until its first release.
 
 The revision is under the guide's name on every page, at the top of the printable version, and in the zip's README and file name. Any old revision can be downloaded from GitHub by its tag.
+
+### 3.10 Builds: real engines made from a guide
+
+A guide is the recipe for an engine of its kind. A build is one real engine made from it: the parts its builder
+chose, what they did differently at a step, their own calls, and photos. Each build is a folder in the guide's
+`built/`, named with a permanent id. The maintainer's builds are `maintainer`.
+
+```
+builds/<slug>/built/<build-id>/
+  build.json     label, guideRevision, summary, cover, parts, tweaks, values, sources
+  photos.json    each photo: id, file, alt, caption, and the step it shows
+  photos/        .jpg or .webp, with no metadata
+```
+
+- `label` is a handle the builder picks, such as "The maintainer's build". Never a legal name.
+- `guideRevision` is the guide revision the build followed.
+- `parts` fills the guide's parts (`P1`) with what this build used, and can add parts of its own (`X1`).
+- `tweaks` says what the build did differently at a step.
+- `values` holds the build's own calls on the guide's values: `decision` with a reason, `measured` with the
+  result, or `not-checked` with a reason.
+- `sources` are the build's own, credited on the guide's Sources page like any other.
+
+**A guide never takes a number from a build.** A build is a record of what one builder did, not instructions.
+Where a guide's value depends on the reader's parts, its status is `from-your-parts`, and it says whose spec the
+reader's number comes from. Builds don't have revisions: their history is git. The checker makes sure every
+step, part, value, and photo a build names is in its guide.
 
 ## 4. The site
 
