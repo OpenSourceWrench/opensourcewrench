@@ -8,7 +8,7 @@ const groups = Astro.props.lookup.providers();
 const times = (n: number) => (n === 1 ? 'Cited once' : `Cited ${n} times`);
 const listed = (xs: string[]) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')}, and ${xs.at(-1)}`);
 ---
-<p class="trust-badge">We only use sources we trust: ones we've found and relied on over the years, and ones we've done business with.</p>
+<p class="trust-badge">We only use sources we trust: ones we've found and relied on over the years, or ones we've done business with.</p>
 
 <section class="providers-wrap" aria-labelledby="providers-h">
   <h2 id="providers-h">Thanks to</h2>
