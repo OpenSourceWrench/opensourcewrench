@@ -43,7 +43,7 @@ these numbers to build real engines, so the rules are mostly about getting them 
    | `build.json` | The engine, the parts, the 12 categories, notes |
    | `steps.json` | Every step |
    | `values.json` | Torque, measurements, sealant, and lube |
-   | `sources.json` | Where the numbers come from |
+   | `sources.json` | Where the numbers come from. If a source is on a site that isn't in `builds/providers.json` yet, add the site there too, so it's credited on the Sources page. |
    | `assets.json` and `assets/` | Pictures and diagrams |
 
    - `engine.manufacturer` and `engine.name` make its name, such as "VW: Air Cooled 1776".

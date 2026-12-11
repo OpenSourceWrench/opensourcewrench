@@ -170,6 +170,21 @@ const SourceSchema = obj({
 });
 export const SourcesFileSchema = obj({ sources: z.array(SourceSchema) });
 
+/** builds/providers.json: the people and places sources come from, credited on every Sources page.
+ *  A source belongs to the first provider whose `hosts` has its web address, or else whose `titles`
+ *  starts its title. It's not part of any guide, so changing it needs no revision. */
+const ProviderSchema = obj({
+  id: kebab,
+  name: Str,
+  url: z.url().optional(),
+  hosts: z.array(Str).optional(),
+  titles: z.array(Str).optional(),
+  /** A line of thanks on their card, for what they did beyond the sources listed. */
+  thanks: Str.optional(),
+});
+export const ProvidersFileSchema = obj({ providers: z.array(ProviderSchema) });
+export type Provider = z.infer<typeof ProviderSchema>;
+
 const AssetSchema = obj({
   id: kebab,
   type: z.enum(['diagram', 'photo', 'drawing', 'render']),

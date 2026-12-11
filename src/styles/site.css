@@ -628,3 +628,31 @@ a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
 }
 .badge:hover, .badge:focus-visible { background: #f2c440; color: var(--amber-ink); text-decoration: none; }
 @media print { .badge { background: none; border: 1px solid #000; box-shadow: none; } }
+
+/* Sources page: the trust badge, then who provided the sources, then what each one provided. */
+.trust-badge {
+  display: inline-block;
+  margin: 0 0 1.75rem;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 600;
+  max-width: 52rem;
+}
+.providers { list-style: none; margin: 0 0 2.5rem; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); max-width: 58rem; }
+.provider { display: flex; flex-direction: column; gap: 0.2rem; padding: 1rem 1.1rem; background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--blue); border-radius: 6px; }
+.provider-other { border-left-color: var(--rule); }
+.provider-name { font-family: var(--display); font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+a.provider-name { color: var(--blue-dark); }
+.provider-kind, .provider-uses { color: var(--ink-2); font-size: var(--t-sm); }
+.provider-more { margin-top: 0.35rem; font-size: var(--t-sm); font-weight: 600; }
+.provided-group { margin-bottom: 1.75rem; }
+.provided-group h3 { margin: 0 0 0.25rem; }
+.planned .lead { margin: -0.25rem 0 1rem; color: var(--ink-2); }
+@media print { .trust-badge { background: none; color: #000; border: 1px solid #000; } .provider-more { display: none; } }
+.provider-thanks { margin: 0.25rem 0; font-size: 0.95rem; }
+.source-title { flex: 1 1 30rem; }
+.support { margin-top: 0.75rem; }
+.support-lead { display: block; margin-bottom: 0.15rem; font-family: var(--display); font-size: 1.15rem; font-weight: 700; color: var(--ink); }

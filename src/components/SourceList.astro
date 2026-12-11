@@ -1,15 +1,43 @@
 ---
+// The sources behind a guide: who provided them first, then what each one provided.
 import { SOURCE_TYPE } from '../builds/labels';
 import type { BuildLookup } from '../builds/lookup';
 
 interface Props { lookup: BuildLookup }
-const { sources } = Astro.props.lookup.full;
+const groups = Astro.props.lookup.providers();
+const times = (n: number) => (n === 1 ? 'Cited once' : `Cited ${n} times`);
+const listed = (xs: string[]) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')}, and ${xs.at(-1)}`);
 ---
-<ul class="sources">
-  {sources.map((s) => (
-    <li>
-      {s.url ? <a href={s.url} rel="noreferrer">{s.title}</a> : s.title}{s.edition && `, ${s.edition}`}
-      <span class="source-type">{SOURCE_TYPE[s.type]}</span>
-    </li>
+<p class="trust-badge">We only use sources we trust: ones we've found and relied on over the years, and ones we've done business with.</p>
+
+<section class="providers-wrap" aria-labelledby="providers-h">
+  <h2 id="providers-h">Thanks to</h2>
+  <ul class="providers">
+    {groups.map((g) => (
+      <li class:list={['provider', g.id === 'other' && 'provider-other']}>
+        {g.url ? <a class="provider-name" href={g.url} rel="noreferrer">{g.name}</a> : <span class="provider-name">{g.name}</span>}
+        <span class="provider-kind">{listed(g.types.map((t) => SOURCE_TYPE[t]))}</span>
+        {g.thanks && <span class="provider-thanks">{g.thanks}</span>}
+        {g.uses > 0 && <span class="provider-uses">{times(g.uses)} in this guide</span>}
+        <a class="provider-more" href={`#provider-${g.id}`}>What they provided</a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="provided" aria-labelledby="provided-h">
+  <h2 id="provided-h">What each one provided</h2>
+  {groups.map((g) => (
+    <section id={`provider-${g.id}`} class="provided-group">
+      <h3>{g.url ? <a href={g.url} rel="noreferrer">{g.name}</a> : g.name}</h3>
+      <ul class="sources">
+        {g.sources.map((s) => (
+          <li>
+            <span class="source-title">{s.url ? <a href={s.url} rel="noreferrer">{s.title}</a> : s.title}{s.edition && `, ${s.edition}`}</span>
+            <span class="source-type">{SOURCE_TYPE[s.type]}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   ))}
-</ul>
+</section>
