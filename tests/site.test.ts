@@ -199,6 +199,23 @@ it('credits other sites with plain links, and never embeds or loads anything fro
   }
 });
 
+it('lists released guides first, oldest release first, and drafts after them', () => {
+  const order = (site: string) => doc(site, 'index').querySelectorAll('.cards .card').map((c) => c.getAttribute('href')).filter((h) => h?.startsWith('/builds/'));
+  expect(order(real).slice(0, 2)).toEqual(['/builds/vw-air-cooled-1776', '/builds/honda-cb360']);
+  expect(order(fixture).at(-1)).toBe('/builds/type4-guide');
+});
+
+it('titles the disclaimer "Disclaimer", in two paragraphs, everywhere it appears', () => {
+  for (const site of [real, fixture]) for (const f of files(site).filter((x) => !/404/.test(x))) {
+    const d = doc(site, f.replace('.html', '')).querySelector('#disclaimer')!;
+    expect(d.querySelector('h2')!.text, f).toBe('Disclaimer');
+    expect(d.querySelectorAll('p'), f).toHaveLength(2);
+    expect(d.text, f).not.toMatch(/apply only to the exact engine/);
+  }
+  expect(readFileSync('README.md', 'utf8')).toContain('## Disclaimer');
+  expect(readFileSync('README.md', 'utf8')).not.toMatch(/apply only to the exact engine/);
+});
+
 it('names the 1776 overview for search', () => {
   expect(doc(real, ENGINE).querySelector('title')!.text).toBe('VW Air Cooled 1776 rebuild guide | OpenSourceWrench');
 });
@@ -249,6 +266,7 @@ it('asks for support on Ko-fi at the bottom of every page, with a plain link and
     const support = d.querySelector('.foot .support');
     expect(words(support!.text), f).toContain('Hey, if this is helpful to you, your support in any way helps me keep it going. Thanks!');
     expect(support!.querySelector('a')!.getAttribute('href'), f).toBe(KOFI);
+    expect(support!.querySelector('a')!.classList.contains('badge'), `${f}: Ko-fi link is a badge`).toBe(true);
     expect(d.querySelectorAll('script[src*="ko-fi"], iframe').length, f).toBe(0);
   }
 });
