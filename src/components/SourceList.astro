@@ -14,7 +14,7 @@ const listed = (xs: string[]) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice
   <h2 id="providers-h">Thanks to</h2>
   <ul class="providers">
     {groups.map((g) => (
-      <li class:list={['provider', g.id === 'other' && 'provider-other', g.recommended && 'provider-recommended']}>
+      <li class:list={['provider', g.recommended && 'provider-recommended']}>
         {g.recommended && <span class="provider-tag">Recommended</span>}
         {g.url ? <a class="provider-name" href={g.url} rel="noreferrer">{g.name}</a> : <span class="provider-name">{g.name}</span>}
         {g.types.length > 0 && <span class="provider-kind">{listed(g.types.map((t) => SOURCE_TYPE[t]))}</span>}

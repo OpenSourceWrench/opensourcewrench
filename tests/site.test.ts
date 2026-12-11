@@ -231,7 +231,7 @@ describe('the Sources page', () => {
     expect(cm.querySelector('a.provider-name')!.getAttribute('href')).toBe('https://www.common-motor.com');
     expect(cm.querySelector('.provider-thanks')!.text).toMatch(/^Thanks to Common Motor Collective for hosting the factory service manuals/);
     for (const slug of ['vw-air-cooled-1776', 'honda-cb360']) {
-      const uses = cards(slug).filter((c) => !c.classList.contains('provider-other') && !c.classList.contains('provider-recommended')).map((c) => { const u = c.querySelector('.provider-uses')?.text ?? ''; return /once/.test(u) ? 1 : Number(u.match(/\d+/)?.[0] ?? 0); });
+      const uses = cards(slug).filter((c) => !c.classList.contains('provider-recommended')).map((c) => { const u = c.querySelector('.provider-uses')?.text ?? ''; return /once/.test(u) ? 1 : Number(u.match(/\d+/)?.[0] ?? 0); });
       expect(uses, slug).toEqual([...uses].sort((a, b) => b - a));
       const first = page(slug).querySelector('main')!.innerHTML;
       expect(first.indexOf('class="providers"'), slug).toBeLessThan(first.indexOf('class="provided"'));
@@ -249,19 +249,21 @@ describe('the Sources page', () => {
     expect(first.querySelector('.provider-uses')).toBeNull();
     expect(page('honda-cb360').text).not.toMatch(/Larry/);
   });
-  it('then lists every source once, under who provided it', () => {
+  it('then lists every source on the web once, under who provided it', () => {
     for (const slug of ['vw-air-cooled-1776', 'honda-cb360']) {
-      const titles = page(slug).querySelectorAll('.provided .sources li').length;
-      const count = JSON.parse(readFileSync(`builds/${slug}/sources.json`, 'utf8')).sources.length;
-      expect(titles, slug).toBe(count);
+      const links = page(slug).querySelectorAll('.provided .sources a').map((a) => a.getAttribute('href'));
+      const web = JSON.parse(readFileSync(`builds/${slug}/sources.json`, 'utf8')).sources.filter((s: { url?: string }) => s.url);
+      for (const s of web) expect(links, `${slug}: ${s.id}`).toContain(s.url);
     }
     expect(words(page('honda-cb360').querySelector('#provider-dotheton')!.text)).toMatch(/DO THE TON/);
   });
-  it('credits every source on the web to a named provider', () => {
+  it('has no "Other sources": a source that links to nothing and credits no one is left off', () => {
     for (const slug of ['vw-air-cooled-1776', 'honda-cb360']) {
-      const other = page(slug).querySelector('#provider-other');
-      for (const a of other?.querySelectorAll('.sources a') ?? []) expect.fail(`${slug}: ${a.text} has no provider in builds/providers.json`);
+      expect(page(slug).querySelector('#provider-other'), slug).toBeNull();
+      expect(page(slug).text, slug).not.toMatch(/Other sources/);
     }
+    expect(page('vw-air-cooled-1776').querySelector('.provided')!.text).not.toMatch(/Builder.s wiring diagram/);
+    expect(words(page('vw-air-cooled-1776').querySelector('.provider-thanks')!.text)).toMatch(/^A lot of this guide comes from/);
   });
 });
 
@@ -380,7 +382,9 @@ describe('the 1776', () => {
     for (const page of [d, doc(real, 'index')]) expect(page.querySelectorAll('.hero, .card').map((x) => x.text).join(' ')).not.toMatch(/1969|being (re)?built|in progress/i);
   });
   it('has every source on its own page, after Reference in the menu, and not on the overview', () => {
-    const { sources } = JSON.parse(readFileSync(join(ENGINE, 'sources.json'), 'utf8')) as { sources: { title: string; url?: string }[] };
+    // The builder's own wiring diagram links to nothing and credits no one, so it's left off.
+    const { sources } = JSON.parse(readFileSync(join(ENGINE, 'sources.json'), 'utf8')) as { sources: { id: string; title: string; url?: string }[] };
+    sources.splice(sources.findIndex((s) => s.id === 'builder-wiring-diagram'), 1);
     const d = doc(real, `${ENGINE}/sources`);
     const items = d.querySelectorAll('.sources li');
     expect(items).toHaveLength(sources.length);

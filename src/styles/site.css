@@ -643,7 +643,6 @@ a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
 }
 .providers { list-style: none; margin: 0 0 2.5rem; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); max-width: 58rem; }
 .provider { display: flex; flex-direction: column; gap: 0.2rem; padding: 1rem 1.1rem; background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--blue); border-radius: 6px; }
-.provider-other { border-left-color: var(--rule); }
 .provider-name { font-family: var(--display); font-size: 1.2rem; font-weight: 700; color: var(--ink); }
 a.provider-name { color: var(--blue-dark); }
 .provider-kind, .provider-uses { color: var(--ink-2); font-size: var(--t-sm); }
