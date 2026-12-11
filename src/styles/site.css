@@ -379,6 +379,8 @@ a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
   margin-bottom: 1.25rem;
 }
 .hero-summary { font-size: var(--t-md); line-height: 1.5; max-width: var(--measure); }
+.hero-sub { margin: 1.5rem 0 0.4rem; font-size: var(--t-md); }
+.hero-build { line-height: 1.55; max-width: var(--measure); }
 
 
 .overview-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 3rem; margin-bottom: 3rem; }
