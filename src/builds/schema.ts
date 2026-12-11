@@ -181,6 +181,10 @@ const ProviderSchema = obj({
   titles: z.array(Str).optional(),
   /** A line of thanks on their card, for what they did beyond the sources listed. */
   thanks: Str.optional(),
+  /** Guides (by slug) where this provider is recommended: their card comes first, even if no value cites them. */
+  recommendFor: z.array(kebab).optional(),
+  /** A public business phone number, as the provider lists it on their own site. */
+  phone: z.string().regex(/^\d{3}-\d{3}-\d{4}$/, 'must look like 937-275-9501').optional(),
 });
 export const ProvidersFileSchema = obj({ providers: z.array(ProviderSchema) });
 export type Provider = z.infer<typeof ProviderSchema>;
