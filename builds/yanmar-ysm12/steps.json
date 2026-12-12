@@ -959,7 +959,7 @@
         "Torque wrench"
       ],
       "procedure": [
-        "If the injector comes apart, wash the parts in clean diesel and get every bit of carbon off the nozzle end and where the nozzle meets its nut. Put it together with the nozzle spring loose, then tighten the nuts ({T10}). {src:yanmar-service-manual|p.3-17}",
+        "If the injector comes apart, wash the parts in clean diesel and get every bit of carbon off the nozzle end and where the nozzle meets its nut. Put it together with the nozzle spring loose, then tighten the nozzle nut ({T10}) and, after it, the nozzle spring nut ({T11}). {src:yanmar-service-manual|p.3-17}",
         "A new nozzle comes in rust-preventive oil. Wash that off inside and out in diesel. {src:yanmar-service-manual|p.3-17}",
         "Hold the nozzle body upright and lift the needle about a third of its length. It should drop back smoothly under its own weight. {src:yanmar-service-manual|p.3-17}",
         "On the tester, check the opening pressure ({M35}), that it doesn't drip just below that pressure, and that the spray is even at four to six strokes a second. {src:yanmar-service-manual|p.3-18}",
@@ -969,7 +969,8 @@
       "torque": {
         "ids": [
           "T4",
-          "T10"
+          "T10",
+          "T11"
         ]
       },
       "measurements": {

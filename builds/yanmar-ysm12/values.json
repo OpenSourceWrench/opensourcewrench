@@ -171,30 +171,56 @@
         "text": "Even, in turns"
       },
       "status": "confirm",
-      "confirm": "The manual says to loosen the four pump nuts evenly to take the pump off (p.3-5), but the copy used gives no torque for them. Find it in the tightening torque table, p.14-21.",
+      "confirm": "Neither the pump's removal steps (p.3-5) nor the torque table (p.14-21) give a figure for these four nuts. The table's general figures, by thread size and bolt grade, are the nearest the manual comes. Measure the studs and read the grade before you use one.",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.3-5",
           "says": "Loosen the four fuel injection pump lock nuts evenly and remove the pump"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.14-21",
+          "says": "General bolt and nut tightening torque, hex bolts, by thread diameter for 4T and 7T bolts"
         }
       ]
     },
     {
       "id": "T10",
-      "fastener": "Injection nozzle nut and nozzle spring nut, on the injector itself",
+      "fastener": "Injection nozzle nut, on the injector itself",
       "final": {
-        "text": "See the manual, p.3-17"
+        "value": "72.36",
+        "unit": "ft-lb"
       },
-      "status": "confirm",
-      "confirm": "The copy used shows a small table on p.3-17 with 1000 kg-cm (72.36 ft-lb) and 700 kg-cm, but it doesn't say clearly which figure is the nozzle nut and which the spring nut. Read the printed table before you take an injector apart.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.3-17",
-          "says": "Nozzle tightening torque: nozzle nut, nozzle spring nut; figures 1000 (72.36) and 700, kg-cm (lb-ft), poorly printed"
+          "says": "Nozzle tightening torque, kg-cm (lb-ft): nozzle nut 1000 (72.36); nozzle spring nut 700 to 800 (50.65 to 57.89)"
         }
-      ]
+      ],
+      "notes": "The manual gives 1,000 kg-cm, which is 10 kg-m. Tighten it with the nozzle spring nut still loose, then tighten that ({T11})."
+    },
+    {
+      "id": "T11",
+      "fastener": "Nozzle spring nut, on the injector itself",
+      "final": {
+        "range": [
+          "50.65",
+          "57.89"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.3-17",
+          "says": "Nozzle tightening torque, kg-cm (lb-ft): nozzle spring nut 700 to 800 (50.65 to 57.89). The nozzle must be assembled to the nozzle holder with the nozzle spring retainer loosened"
+        }
+      ],
+      "notes": "The manual gives 700 to 800 kg-cm. Leave it loose until the nozzle nut is tight ({T10}): with the spring tight, the nozzle nut tightens unevenly and the injector leaks."
     }
   ],
   "measurements": [
@@ -222,20 +248,23 @@
       "id": "M2",
       "check": "Cylinder liner bore diameter",
       "target": {
-        "text": "85 mm nominal"
+        "range": [
+          "85.000",
+          "85.035"
+        ],
+        "unit": "mm"
       },
       "limit": {
         "value": "85.19",
         "unit": "mm"
       },
-      "action": "Measure with a cylinder gauge at the points in the manual's figure, top, middle, and bottom, in both directions. Past the limit: new liner.",
-      "status": "confirm",
-      "confirm": "The YSM12 bore is 85 mm. The copy used reads the wear limit as 85.19 mm (3.3539 in), but the new size tolerance next to it is hard to read. Check the YSM12 row of the table on p.2-3.",
+      "action": "Measure with a cylinder gauge at the points in the manual's figure, top, middle, and bottom, in both directions. Past the limit: new liner. The manual's maximum clearance between the liner and the piston is 0.3 mm.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.2-3",
-          "says": "YSM12: cylinder liner diameter 85 (3.3465); wear limit read as 85.19 (3.3539); maximum allowable clearance 0.3 (0.0118)"
+          "says": "YSM12 cylinder liner diameter 85 +0.035/0 (3.3465 +0.00137/0), wear limit 85.19 (3.3539); maximum allowable clearance 0.3 (0.0118)"
         }
       ]
     },
@@ -243,15 +272,20 @@
       "id": "M3",
       "check": "Cylinder liner roundness",
       "target": {
-        "text": "Read from the manual"
+        "value": "0.02",
+        "unit": "mm"
       },
-      "status": "confirm",
-      "confirm": "The copy used shows 0.02 mm (0.0008 in) and 0.1 mm (0.0039 in) on the circularity row for the YSM12, likely new and limit. Check the table on p.2-3.",
+      "limit": {
+        "value": "0.1",
+        "unit": "mm"
+      },
+      "action": "The difference between the largest and smallest bore readings at one height. Past the limit: new liner.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.2-3",
-          "says": "Cylinder liner circularity: 0.02 (0.0008), 0.1 (0.0039)"
+          "says": "YSM12 cylinder liner circularity: maintenance standard 0.02 (0.0008), wear limit 0.1 (0.0039)"
         }
       ]
     },
@@ -279,20 +313,23 @@
       "id": "M5",
       "check": "Piston outside diameter",
       "target": {
-        "text": "Read from the manual"
+        "range": [
+          "84.855",
+          "84.885"
+        ],
+        "unit": "mm"
       },
       "limit": {
         "value": "84.8",
         "unit": "mm"
       },
       "action": "Measure across the skirt at right angles to the pin, where the manual's figure shows.",
-      "status": "confirm",
-      "confirm": "The copy used reads the YSM12 new size as about 84.85 to 84.88 mm (3.3407 to 3.3419 in) and the wear limit as 84.8 mm (3.3386 in), but the digits are blurred. Check the YSM12 column on p.2-18.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.2-18",
-          "says": "YSM12 piston outside diameter: maintenance standard (3.3407 to 3.3419 in), wear limit 84.8 (3.3386)"
+          "says": "YSM12 piston outside diameter (axial direction) 85 -0.115/-0.145 (3.3407 to 3.3419), wear limit 84.8 (3.3386)"
         }
       ]
     },
@@ -300,20 +337,19 @@
       "id": "M6",
       "check": "Piston ring end gap",
       "target": {
-        "text": "Read from the manual"
+        "text": "Compression rings 0.3 to 0.5 mm; oil ring 0.2 to 0.4 mm"
       },
       "limit": {
         "value": "1.5",
         "unit": "mm"
       },
       "action": "Push the ring square into the liner with the piston head, about 120 mm down from the top of the liner, and measure the gap with a feeler gauge.",
-      "status": "confirm",
-      "confirm": "The copy used shows 0.3 to 0.5 mm and 0.2 to 0.4 mm for the ring gaps and 1.5 mm as the limit, but not clearly which is the YSM12's. Check the table on p.2-20.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.2-20",
-          "says": "Piston ring gap (1,2,3): 0.3 to 0.5 (0.0118 to 0.0197); 0.2 to 0.4 (0.00787 to 0.01574); limit 1.5 (0.0591). Measure about 120 mm from the top of the liner"
+          "says": "YSM12 piston ring gap (1, 2, 3) 0.3 to 0.5 (0.0118 to 0.0197), wear limit 1.5 (0.0591); oil ring gap 0.2 to 0.4 (0.00787 to 0.01574), wear limit 1.5 (0.0591). Measure about 120 mm from the top of the cylinder liner"
         }
       ]
     },
@@ -321,16 +357,18 @@
       "id": "M7",
       "check": "Piston ring to groove clearance",
       "target": {
-        "text": "Read from the manual"
+        "text": "Top ring 0.050 to 0.095 mm; second, third, and oil rings 0.020 to 0.055 mm"
+      },
+      "limit": {
+        "text": "0.2 mm for the compression rings, 0.15 mm for the oil ring"
       },
       "action": "Feeler gauge between each ring and the side of its groove.",
-      "status": "confirm",
-      "confirm": "The copy used shows 0.050 to 0.080 mm and 0.050 to 0.095 mm for the first ring, 0.020 to 0.055 mm for the others, and limits of 0.2 and 0.15 mm, but the rows and columns don't line up. Check the YSM12 column on p.2-18.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.2-18",
-          "says": "First ring 0.050 to 0.080 / 0.050 to 0.095; second, third, and oil rings 0.020 to 0.055; limits 0.2 and 0.15 (columns unclear)"
+          "says": "YSM12 ring-to-groove clearance: first compression 0.050 to 0.095 (0.00197 to 0.00374), limit 0.2 (0.00787); second and third compression 0.020 to 0.055 (0.00078 to 0.00216), limit 0.2; oil ring 0.020 to 0.055, limit 0.15 (0.0059)"
         }
       ]
     },
@@ -581,16 +619,20 @@
       "id": "M18",
       "check": "Valve seat width",
       "target": {
-        "text": "Read from the manual"
+        "value": "2.12",
+        "unit": "mm"
       },
-      "action": "Measure with vernier calipers after the carbon is off. Too wide or too narrow: recut the seat, 45 degrees first, then 15 and 75 degrees to place the contact in the middle of the valve face.",
-      "status": "confirm",
-      "confirm": "The copy used shows 2.12 mm (0.0835 in) as the YSM12 new width, but its wear limit could be 2.5 mm (0.0984 in) or another figure on that page. Check the table on p.2-7.",
+      "limit": {
+        "value": "2.5",
+        "unit": "mm"
+      },
+      "action": "Measure with vernier calipers after the carbon is off. Too wide or too narrow: recut the seat, 45 degrees first, then 15 and 75 degrees to place the contact in the middle of the valve face. The seat angle is 90 degrees.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.2-7",
-          "says": "Seat width: YSM12 maintenance standard 2.12 (0.0835); YSM8 1.41 (0.0555); also 2.1 (0.0827) and 2.5 (0.0984) on the page; seat angle 90°"
+          "says": "YSM12 seat width: maintenance standard 2.12 (0.0835), wear limit 2.5 (0.0984); seat angle 90°"
         }
       ]
     },
@@ -598,16 +640,20 @@
       "id": "M19",
       "check": "Valve recess below the head face",
       "target": {
-        "text": "Read from the manual"
+        "value": "1.15",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "1.45",
+        "unit": "mm"
       },
       "action": "Depth gauge from the head face to the valve head, after lapping or grinding. Past the limit: new valve, or a new head.",
-      "status": "confirm",
-      "confirm": "The copy used shows 1.25, 1.55, 1.15, and 1.45 mm for the two engines' new and limit figures, without saying clearly which belong to the YSM12. Check p.2-9.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.2-9",
-          "says": "Valve recess, YSM8 and YSM12, maintenance standard and wear limit: 1.25 (0.0492), 1.55 (0.0610), 1.15 (0.0453), 1.45 (0.0570)"
+          "says": "YSM12 valve recess: maintenance standard 1.15 (0.0453), wear limit 1.45 (0.0570). Replace the valve and cylinder head when the wear limit is exceeded"
         }
       ]
     },
@@ -699,16 +745,20 @@
       "id": "M24",
       "check": "Valve spring free length",
       "target": {
-        "text": "Read from the manual"
+        "value": "40",
+        "unit": "mm"
       },
-      "action": "Measure the free length, and the load at the fitted length on a spring tester.",
-      "status": "confirm",
-      "confirm": "The copy used shows free lengths of 41, 39.5, 40, and 38.5 mm, fitted lengths of 30.8 and 33.3 mm, and loads of 16.4 and 15.3 kg, without saying clearly which are the YSM12's. Check the table on p.2-13.",
+      "limit": {
+        "value": "38.5",
+        "unit": "mm"
+      },
+      "action": "Measure the free length. On a spring tester, the YSM12 spring should take 15.3 kg (33.73 lb) at its fitted length of 33.3 mm. Short, or weak: new spring.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.2-13",
-          "says": "Valve spring free length 41 / 39.5 / 40 / 38.5 mm; length when attached 30.8 / 33.3 mm; load when attached 16.4 / 15.3 kg (columns unclear)"
+          "says": "YSM12 valve spring free length 40 mm (1.5748), wear limit 38.5 mm (1.5157); length when attached 33.3 mm (1.3110); load applied when attached 15.3 kg (33.73 lb)"
         }
       ]
     },
@@ -802,16 +852,18 @@
       "id": "M29",
       "check": "Cam heights: intake and exhaust cam, and fuel cam",
       "target": {
-        "text": "Read from the manual"
+        "text": "Intake and exhaust cam 34.5 mm; fuel cam 60 mm"
+      },
+      "limit": {
+        "text": "34.2 mm; 59.9 mm"
       },
       "action": "Micrometer across each lobe's highest point. Past the limit: new camshaft.",
-      "status": "confirm",
-      "confirm": "The copy used shows 45 and 44.9 mm, and 60 and 59.9 mm, near the YSM12 heading, likely the intake and exhaust cam and the fuel cam, new and limit. Check the table on p.2-32.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.2-32",
-          "says": "YSM12 cam height: 45, 44.9 and 60, 59.9 (columns unclear)"
+          "says": "YSM12 camshaft height: intake and exhaust cam 34.5 (1.3582), wear limit 34.2 (1.3464); fuel cam 60 (2.3622), wear limit 59.9 (2.3582). The YSM8's fuel cam is 45, limit 44.9"
         }
       ]
     },

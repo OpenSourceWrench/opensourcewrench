@@ -17,7 +17,7 @@ it('has every step, value, and part, in order', () => {
   expect(b.orderedSteps().map((s) => s.id)).toEqual([
     ...ids('A', 6), ...ids('B', 4), ...ids('C', 9), ...ids('D', 3), ...ids('E', 2), ...ids('F', 2), ...ids('G', 4), 'H1', 'I1', 'K1', ...ids('L', 3),
   ]);
-  expect(b.values.torque.map((t) => t.id)).toEqual(ids('T', 10));
+  expect(b.values.torque.map((t) => t.id)).toEqual(ids('T', 11));
   expect(b.values.measurements.map((m) => m.id)).toEqual(ids('M', 42));
   expect(b.values.sealant.map((s) => s.id)).toEqual(ids('S', 4));
   expect(b.build.sheet.map((p) => p.id)).toEqual(ids('P', 22));
@@ -51,11 +51,17 @@ it('uses the YSM12 figures, not the YSM8 ones printed beside them', () => {
   expect(m('M21').target).toEqual({ value: '10', unit: 'mm' });
   expect(m('M15').target).toEqual({ range: ['0.114', '0.294'], unit: 'mm' });
   expect(m('M11').target).toEqual({ range: ['0.027', '0.090'], unit: 'mm' });
+  expect(m('M5').target).toEqual({ range: ['84.855', '84.885'], unit: 'mm' });
+  expect(m('M19').target).toEqual({ value: '1.15', unit: 'mm' });
+  expect(m('M24').target).toEqual({ value: '40', unit: 'mm' });
+  expect(m('M29').target).toEqual({ text: 'Intake and exhaust cam 34.5 mm; fuel cam 60 mm' });
+  expect(final('T10')).toEqual({ value: '72.36', unit: 'ft-lb' });
+  expect(final('T11')).toEqual({ range: ['50.65', '57.89'], unit: 'ft-lb' });
 });
 
 it('says what to check for every value it could not settle', () => {
   const open = [...b.values.torque, ...b.values.measurements].filter((v) => v.status === 'confirm').map((v) => v.id);
-  expect(open).toEqual(['T5', 'T7', 'T8', 'T9', 'T10', 'M2', 'M3', 'M5', 'M6', 'M7', 'M18', 'M19', 'M24', 'M29']);
+  expect(open).toEqual(['T5', 'T7', 'T8', 'T9']);
   for (const v of [...b.values.torque, ...b.values.measurements]) if (v.status === 'confirm') expect(v.confirm.length, v.id).toBeGreaterThan(40);
 });
 
