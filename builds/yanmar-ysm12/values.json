@@ -1,0 +1,949 @@
+{
+  "torque": [
+    {
+      "id": "T1",
+      "fastener": "Cylinder head stud bolts, into the block",
+      "final": {
+        "value": "32.55",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-1",
+          "says": "Stud bolt tightening torque, YSM12: 450 kg-cm (32.56 ft-lb)"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-9",
+          "says": "Cylinder head stud bolt tightening torque: 4.5 kg-m (32.55 ft-lb)"
+        }
+      ],
+      "notes": "The manual gives 4.5 kg-m. Its two pages differ in the last digit of the ft-lb figure. Lock a loose stud with two nuts to tighten it."
+    },
+    {
+      "id": "T2",
+      "fastener": "Cylinder head nuts",
+      "final": {
+        "value": "98.37",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-9 to 2-10",
+          "says": "Cylinder head nut, YSM12: 13.6 kg-m (98.37 ft-lb); YSM8 is 9.7 (70.16). Tighten in sequence to 1/3, then 2/3, then the full torque, threads oiled"
+        }
+      ],
+      "notes": "The manual gives 13.6 kg-m. Oil the threads, then go around the nuts in the manual's sequence three times: about a third of the torque, about two thirds, then the full figure. Loosen them in the reverse order."
+    },
+    {
+      "id": "T3",
+      "fastener": "Connecting rod bolts",
+      "final": {
+        "value": "39.8",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-23",
+          "says": "Connecting rod bolt tightening torque, YSM12: 5.5 kg-m (39.8 ft-lb); YSM8 is 4 kg-m (28.9 ft-lb)"
+        }
+      ],
+      "notes": "The manual gives 5.5 kg-m. Oil the bolts and bring them up a little at a time, one then the other. Measure the big end bushing and its clearance only with the bolts at this torque."
+    },
+    {
+      "id": "T4",
+      "fastener": "Injection nozzle holder nuts, injector to head",
+      "final": {
+        "value": "14.5",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.3-17",
+          "says": "Tightening torque: 2 kg-m (14.5 ft-lb). Tighten the nozzle holder nuts alternately and evenly"
+        }
+      ],
+      "notes": "The manual gives 2 kg-m. Bring the two nuts up evenly, a little at a time."
+    },
+    {
+      "id": "T5",
+      "fastener": "Injection pump delivery valve holder",
+      "final": {
+        "range": [
+          "39.77",
+          "43.38"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "confirm",
+      "confirm": "The manual gives three figures for this holder. On p.3-9 and 3-10 it's 400 to 450 kg-cm while assembling, then 550 to 600 kg-cm once the plunger guide is in. On p.3-13, after the pump test, it says 4.0 to 4.5 kg-m. Check which one is final before you tighten it, and never more than it needs: a tight holder distorts the barrel and makes the rack stick.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.3-9",
+          "says": "Tightening torque 400 to 450 kg-cm (28.92 to 32.54 lb-ft)"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.3-10",
+          "says": "Tightening torque 550 to 600 kg-cm (39.77 to 43.38 lb-ft)"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.3-13",
+          "says": "Delivery valve holder tightening torque: 4.0 to 4.5 kg-m (29 to 32.6 lb-ft)"
+        }
+      ],
+      "notes": "The manual has it tightened twice: 400 to 450 kg-cm once the plunger is in, while checking the rack slides, then 550 to 600 kg-cm once the plunger guide is in. The figure here is the second."
+    },
+    {
+      "id": "T6",
+      "fastener": "Flywheel end nut",
+      "final": {
+        "text": "See the manual's torque table"
+      },
+      "status": "confirm",
+      "confirm": "Not found yet. The manual has a tightening torque table on p.14-21, which wasn't readable in the copy used. Find the flywheel nut figure there before you fit the flywheel."
+    },
+    {
+      "id": "T7",
+      "fastener": "Bearing housing (mounting flange) bolts, flywheel end",
+      "final": {
+        "text": "See the manual's torque table"
+      },
+      "status": "confirm",
+      "confirm": "Not found yet. Find it in the manual's tightening torque table, p.14-21."
+    },
+    {
+      "id": "T8",
+      "fastener": "Rocker arm support nuts",
+      "final": {
+        "text": "See the manual's torque table"
+      },
+      "status": "confirm",
+      "confirm": "Not found yet. Find it in the manual's tightening torque table, p.14-21."
+    },
+    {
+      "id": "T9",
+      "fastener": "Injection pump nuts, pump to gear case",
+      "final": {
+        "text": "Even, in turns"
+      },
+      "status": "confirm",
+      "confirm": "The manual says to loosen the four pump nuts evenly to take the pump off (p.3-5), but the copy used gives no torque for them. Find it in the tightening torque table, p.14-21.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.3-5",
+          "says": "Loosen the four fuel injection pump lock nuts evenly and remove the pump"
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "fastener": "Injection nozzle nut and nozzle spring nut, on the injector itself",
+      "final": {
+        "text": "See the manual, p.3-17"
+      },
+      "status": "confirm",
+      "confirm": "The copy used shows a small table on p.3-17 with 1000 kg-cm (72.36 ft-lb) and 700 kg-cm, but it doesn't say clearly which figure is the nozzle nut and which the spring nut. Read the printed table before you take an injector apart.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.3-17",
+          "says": "Nozzle tightening torque: nozzle nut, nozzle spring nut; figures 1000 (72.36) and 700, kg-cm (lb-ft), poorly printed"
+        }
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": "M1",
+      "check": "Water jacket corrosion in the block",
+      "target": {
+        "text": "Clean metal, with no deep pitting"
+      },
+      "limit": {
+        "value": "1.5",
+        "unit": "mm"
+      },
+      "action": "Look at the cooling passages and where the liner sits for sea water corrosion, scale, and rust. Corrosion deeper than the limit means a new block.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-1",
+          "says": "Cylinder body jacket corrosion depth limit: 1.5 mm"
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "check": "Cylinder liner bore diameter",
+      "target": {
+        "text": "85 mm nominal"
+      },
+      "limit": {
+        "value": "85.19",
+        "unit": "mm"
+      },
+      "action": "Measure with a cylinder gauge at the points in the manual's figure, top, middle, and bottom, in both directions. Past the limit: new liner.",
+      "status": "confirm",
+      "confirm": "The YSM12 bore is 85 mm. The copy used reads the wear limit as 85.19 mm (3.3539 in), but the new size tolerance next to it is hard to read. Check the YSM12 row of the table on p.2-3.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-3",
+          "says": "YSM12: cylinder liner diameter 85 (3.3465); wear limit read as 85.19 (3.3539); maximum allowable clearance 0.3 (0.0118)"
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "check": "Cylinder liner roundness",
+      "target": {
+        "text": "Read from the manual"
+      },
+      "status": "confirm",
+      "confirm": "The copy used shows 0.02 mm (0.0008 in) and 0.1 mm (0.0039 in) on the circularity row for the YSM12, likely new and limit. Check the table on p.2-3.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-3",
+          "says": "Cylinder liner circularity: 0.02 (0.0008), 0.1 (0.0039)"
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "check": "Cylinder liner projection above the block",
+      "target": {
+        "range": [
+          "0.05",
+          "0.14"
+        ],
+        "unit": "mm"
+      },
+      "action": "Measure how far the top of the liner stands above the block face, at several places around it. Too high most often means rust left on the ledge under the liner's top lip: pull it, clean the ledge, and try again. Too much projection lowers the compression and damages the head gasket.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-5",
+          "says": "Cylinder liner projection (YSM8/YSM12): 0.05 to 0.14 mm (0.0024 to 0.0055 in)"
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "check": "Piston outside diameter",
+      "target": {
+        "text": "Read from the manual"
+      },
+      "limit": {
+        "value": "84.8",
+        "unit": "mm"
+      },
+      "action": "Measure across the skirt at right angles to the pin, where the manual's figure shows.",
+      "status": "confirm",
+      "confirm": "The copy used reads the YSM12 new size as about 84.85 to 84.88 mm (3.3407 to 3.3419 in) and the wear limit as 84.8 mm (3.3386 in), but the digits are blurred. Check the YSM12 column on p.2-18.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-18",
+          "says": "YSM12 piston outside diameter: maintenance standard (3.3407 to 3.3419 in), wear limit 84.8 (3.3386)"
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "check": "Piston ring end gap",
+      "target": {
+        "text": "Read from the manual"
+      },
+      "limit": {
+        "value": "1.5",
+        "unit": "mm"
+      },
+      "action": "Push the ring square into the liner with the piston head, about 120 mm down from the top of the liner, and measure the gap with a feeler gauge.",
+      "status": "confirm",
+      "confirm": "The copy used shows 0.3 to 0.5 mm and 0.2 to 0.4 mm for the ring gaps and 1.5 mm as the limit, but not clearly which is the YSM12's. Check the table on p.2-20.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-20",
+          "says": "Piston ring gap (1,2,3): 0.3 to 0.5 (0.0118 to 0.0197); 0.2 to 0.4 (0.00787 to 0.01574); limit 1.5 (0.0591). Measure about 120 mm from the top of the liner"
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "check": "Piston ring to groove clearance",
+      "target": {
+        "text": "Read from the manual"
+      },
+      "action": "Feeler gauge between each ring and the side of its groove.",
+      "status": "confirm",
+      "confirm": "The copy used shows 0.050 to 0.080 mm and 0.050 to 0.095 mm for the first ring, 0.020 to 0.055 mm for the others, and limits of 0.2 and 0.15 mm, but the rows and columns don't line up. Check the YSM12 column on p.2-18.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-18",
+          "says": "First ring 0.050 to 0.080 / 0.050 to 0.095; second, third, and oil rings 0.020 to 0.055; limits 0.2 and 0.15 (columns unclear)"
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "check": "Piston pin bushing inside diameter, pressed into the rod",
+      "target": {
+        "range": [
+          "28.025",
+          "28.038"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "28.12",
+        "unit": "mm"
+      },
+      "action": "Measure after the bushing is pressed in and finished. Past the limit: new pin and bushing.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-25",
+          "says": "YSM12 piston pin bushing inside diameter 28.025 to 28.038 (1.1033 to 1.1038), wear limit 28.12 (1.1071)"
+        }
+      ]
+    },
+    {
+      "id": "M9",
+      "check": "Piston pin to bushing clearance",
+      "target": {
+        "range": [
+          "0.025",
+          "0.048"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.1",
+        "unit": "mm"
+      },
+      "action": "Bushing inside diameter less pin outside diameter. Past the limit: new pin and bushing. A finished bushing lets an oiled pin push in with your thumb.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-25",
+          "says": "YSM12 piston pin and bushing clearance 0.025 to 0.048 (0.00098 to 0.00189), limit 0.1 (0.00394)"
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "check": "Connecting rod twist and parallel",
+      "target": {
+        "text": "0.03 mm per 100 mm or less"
+      },
+      "limit": {
+        "text": "0.08 mm per 100 mm"
+      },
+      "action": "Test bars through both ends of the rod, on V-blocks, with a dial indicator on the small end bar. Past the limit: new rod.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-22",
+          "says": "Connecting rod twist and parallelity: maintenance standard 0.03/100 or less, limit 0.08/100 or less"
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "check": "Crank pin to big end bushing oil clearance",
+      "target": {
+        "text": "Read from the manual"
+      },
+      "limit": {
+        "text": "Read from the manual"
+      },
+      "action": "Plastigage with the rod bolts at {T3}, or measure the bushing and the pin and take the difference. Keep the Plastigage off the oil hole, and don't let the crank turn. Over the limit: new bushing. Never shim or machine it.",
+      "status": "confirm",
+      "confirm": "The copy used reads the YSM12 clearance as 0.027 to 0.090 mm with a limit of 0.17 mm, and the bushing inside diameter as 46.000 to 46.042 mm with a limit of 46.1 mm, but the two tables are blurred and don't quite agree. Check p.2-23 and p.2-27.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-23",
+          "says": "Crank pin bushing inside diameter 46.000 to 46.042, wear limit 46.1; crank pin and bushing oil clearance, limit 0.17 (columns unclear)"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-27",
+          "says": "YSM12 crank pin and crank pin bushing oil clearance 0.027 to 0.090 (0.0011 to 0.0035), limit 0.17 (0.0067)"
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "check": "Connecting rod side clearance",
+      "target": {
+        "range": [
+          "0.15",
+          "0.35"
+        ],
+        "unit": "mm"
+      },
+      "action": "Rod bolts at {T3}. Push the rod to one side and put a feeler gauge in the gap on the other.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-24",
+          "says": "Connecting rod side clearance 0.25 ±0.1 (0.0059 to 0.0137)"
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "check": "Main bearing oil clearance, flywheel end",
+      "target": {
+        "text": "Read from the manual"
+      },
+      "limit": {
+        "text": "Read from the manual"
+      },
+      "action": "Measure the bearing inside diameter at the four points in the manual's figure, and the journal. Past the limit at any point: new bearing.",
+      "status": "confirm",
+      "confirm": "The copy used reads, for the YSM12 flywheel end: bearing 52.010 to 52.040 mm (limit 52.14), journal 51.952 to 51.973 mm (limit 51.85), oil clearance 0.037 to 0.088 mm (limit 0.18). The crankshaft page gives 0.037 to 0.092 mm for the same thing. Check p.2-27 and p.2-28.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-28",
+          "says": "YSM12 flywheel side: main bearing inside diameter 52.010 to 52.040, limit 52.14; journal 51.952 to 51.973, limit 51.85; oil clearance 0.037 to 0.088, limit 0.18"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-27",
+          "says": "YSM12 journal 51.952 to 51.973, limit 51.85; oil clearances 0.027 to 0.088 and 0.037 to 0.092, limit 0.18"
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "check": "Main bearing oil clearance, gear end",
+      "target": {
+        "text": "Read from the manual"
+      },
+      "limit": {
+        "text": "Read from the manual"
+      },
+      "action": "As {M13}.",
+      "status": "confirm",
+      "confirm": "The copy used reads, for the YSM12 gear end: bearing 52.000 to 52.060 mm, journal 51.952 to 51.973 mm, oil clearance 0.027 to 0.108 mm, limit 0.18 mm. The crankshaft page gives 0.027 to 0.088 mm. Check p.2-27 and p.2-28.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-28",
+          "says": "YSM12 opposite side of flywheel: bearing 52.000 to 52.060; journal 51.952 to 51.973; oil clearance 0.027 to 0.108, limit 0.18"
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "check": "Crankshaft side gap (end play)",
+      "target": {
+        "text": "Read from the manual"
+      },
+      "limit": {
+        "value": "0.45",
+        "unit": "mm"
+      },
+      "action": "Push the crank to one end and measure with a dial gauge on its end, or a feeler gauge between the thrust metal and the crank. Past the limit: new thrust metal.",
+      "status": "confirm",
+      "confirm": "The copy used shows 0.155 to 0.315 mm and 0.114 to 0.294 mm as the two engines' new figures and 0.45 mm as both limits, but not clearly which is the YSM12's. Check p.2-28.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-28",
+          "says": "Crankshaft side gap: 0.155 to 0.315 (0.0061 to 0.0124) and 0.114 to 0.294 (0.0045 to 0.0116), wear limit 0.45 (0.0177)"
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "check": "Thrust metal thickness",
+      "target": {
+        "value": "2.5",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "2.30",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-29",
+          "says": "Thrust metal thickness: maintenance standard 2.5 (0.098), wear limit 2.30 (0.090)"
+        }
+      ]
+    },
+    {
+      "id": "M17",
+      "check": "Corrosion pitting in the head's water passages",
+      "target": {
+        "text": "Clean metal, with no deep pitting"
+      },
+      "limit": {
+        "value": "2",
+        "unit": "mm"
+      },
+      "action": "Clean out deposits first. Past the limit: new head.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-7",
+          "says": "Corrosion pitting limit: 2 mm (0.0787 in)"
+        }
+      ]
+    },
+    {
+      "id": "M18",
+      "check": "Valve seat width",
+      "target": {
+        "text": "Read from the manual"
+      },
+      "action": "Measure with vernier calipers after the carbon is off. Too wide or too narrow: recut the seat, 45 degrees first, then 15 and 75 degrees to place the contact in the middle of the valve face.",
+      "status": "confirm",
+      "confirm": "The copy used shows 2.12 mm (0.0835 in) as the YSM12 new width, but its wear limit could be 2.5 mm (0.0984 in) or another figure on that page. Check the table on p.2-7.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-7",
+          "says": "Seat width: YSM12 maintenance standard 2.12 (0.0835); YSM8 1.41 (0.0555); also 2.1 (0.0827) and 2.5 (0.0984) on the page; seat angle 90°"
+        }
+      ]
+    },
+    {
+      "id": "M19",
+      "check": "Valve recess below the head face",
+      "target": {
+        "text": "Read from the manual"
+      },
+      "action": "Depth gauge from the head face to the valve head, after lapping or grinding. Past the limit: new valve, or a new head.",
+      "status": "confirm",
+      "confirm": "The copy used shows 1.25, 1.55, 1.15, and 1.45 mm for the two engines' new and limit figures, without saying clearly which belong to the YSM12. Check p.2-9.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-9",
+          "says": "Valve recess, YSM8 and YSM12, maintenance standard and wear limit: 1.25 (0.0492), 1.55 (0.0610), 1.15 (0.0453), 1.45 (0.0570)"
+        }
+      ]
+    },
+    {
+      "id": "M20",
+      "check": "Valve stem bend",
+      "target": {
+        "text": "Straight"
+      },
+      "limit": {
+        "value": "0.03",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-10",
+          "says": "Valve stem bend limit, YSM12: 0.03 (0.00118)"
+        }
+      ]
+    },
+    {
+      "id": "M21",
+      "check": "Valve guide protrusion above the head",
+      "target": {
+        "value": "10",
+        "unit": "mm"
+      },
+      "action": "Press a new guide in from the spring side until the groove on its outside reaches the head surface, then ream it.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-11 to 2-12",
+          "says": "Valve guide protrusion, YSM12: 10 (0.3937). Insert the guide until the groove on its outer surface reaches the cylinder head surface"
+        }
+      ]
+    },
+    {
+      "id": "M22",
+      "check": "Intake valve stem to guide clearance",
+      "target": {
+        "range": [
+          "0.040",
+          "0.065"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.15",
+        "unit": "mm"
+      },
+      "action": "Guide inside diameter less stem outside diameter. The manual also gives wear limits of 8.08 mm for the guide and 7.90 mm for the stem.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-11",
+          "says": "YSM12 intake: clearance at assembly 0.040 to 0.065 (0.0016 to 0.0026), maximum 0.15 (0.0059); guide wear limit 8.08 (0.3181); stem wear limit 7.90 (0.3110)"
+        }
+      ]
+    },
+    {
+      "id": "M23",
+      "check": "Exhaust valve stem to guide clearance",
+      "target": {
+        "range": [
+          "0.045",
+          "0.070"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.15",
+        "unit": "mm"
+      },
+      "action": "As {M22}. The exhaust guide has a gas cut inside, so don't swap the guides.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-11",
+          "says": "YSM12 exhaust: clearance 0.045 to 0.070 (0.0018 to 0.0028), maximum 0.15 (0.0059)"
+        }
+      ]
+    },
+    {
+      "id": "M24",
+      "check": "Valve spring free length",
+      "target": {
+        "text": "Read from the manual"
+      },
+      "action": "Measure the free length, and the load at the fitted length on a spring tester.",
+      "status": "confirm",
+      "confirm": "The copy used shows free lengths of 41, 39.5, 40, and 38.5 mm, fitted lengths of 30.8 and 33.3 mm, and loads of 16.4 and 15.3 kg, without saying clearly which are the YSM12's. Check the table on p.2-13.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-13",
+          "says": "Valve spring free length 41 / 39.5 / 40 / 38.5 mm; length when attached 30.8 / 33.3 mm; load when attached 16.4 / 15.3 kg (columns unclear)"
+        }
+      ]
+    },
+    {
+      "id": "M25",
+      "check": "Valve spring squareness (gap at the top against a square)",
+      "target": {
+        "text": "No gap"
+      },
+      "limit": {
+        "value": "1.4",
+        "unit": "mm"
+      },
+      "action": "Stand the spring on a flat surface beside a square and measure any gap with a feeler gauge.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-12",
+          "says": "Inclination limit (gap B): 1.4 (0.0551)"
+        }
+      ]
+    },
+    {
+      "id": "M26",
+      "check": "Top clearance, head to piston at top dead center",
+      "target": {
+        "range": [
+          "1.10",
+          "1.50"
+        ],
+        "unit": "mm"
+      },
+      "action": "With the head torqued, take out the injector and precombustion chamber and feed a 1.5 mm fuse wire in through the nozzle holder hole, clear of the valves. Turn the crank slowly by hand over top dead center, take the wire out, and measure the crushed part. Too large: check the head gasket, the head's tightening, and worn pin, crank pin, or main bearings.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-14",
+          "says": "YSM12 top clearance 1.10 to 1.50 (0.0433 to 0.0551), fuse to be used 1.5 (0.059)"
+        }
+      ]
+    },
+    {
+      "id": "M27",
+      "check": "Rocker arm shaft to bushing clearance",
+      "target": {
+        "range": [
+          "0.016",
+          "0.052"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.15",
+        "unit": "mm"
+      },
+      "action": "The YSM12 shaft is 16 mm. The manual's wear limits are 15.9 mm for the shaft and 16.1 mm for the bushing. A loose bushing gets a new bushing; with no press fit left, a new rocker arm.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-15",
+          "says": "YSM12 rocker shaft 16 (0.6292 to 0.6299), clearance 0.016 to 0.052 (0.00063 to 0.00205), maximum 0.15 (0.0059); shaft limit 15.9, bushing limit 16.1"
+        }
+      ]
+    },
+    {
+      "id": "M28",
+      "check": "Valve clearance, intake and exhaust, engine cold",
+      "target": {
+        "value": "0.20",
+        "unit": "mm"
+      },
+      "action": "Piston at top dead center on the compression stroke. Set with a feeler gauge between the rocker arm and the valve. Or run the adjusting screw down to zero and back it off about one flat of its nut, 58 to 60 degrees.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-16",
+          "says": "Intake and exhaust valve head clearance (cold engine): 0.20 (0.00787). Without a feeler gauge: M8 x 1.25 screw, back off approx 58 to 60°"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-31",
+          "says": "Intake and exhaust valve head clearance 0.20 mm (0.00787 in)"
+        }
+      ]
+    },
+    {
+      "id": "M29",
+      "check": "Cam heights: intake and exhaust cam, and fuel cam",
+      "target": {
+        "text": "Read from the manual"
+      },
+      "action": "Micrometer across each lobe's highest point. Past the limit: new camshaft.",
+      "status": "confirm",
+      "confirm": "The copy used shows 45 and 44.9 mm, and 60 and 59.9 mm, near the YSM12 heading, likely the intake and exhaust cam and the fuel cam, new and limit. Check the table on p.2-32.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-32",
+          "says": "YSM12 cam height: 45, 44.9 and 60, 59.9 (columns unclear)"
+        }
+      ]
+    },
+    {
+      "id": "M30",
+      "check": "Tappet stem to tappet guide clearance",
+      "target": {
+        "range": [
+          "0.005",
+          "0.047"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.1",
+        "unit": "mm"
+      },
+      "action": "The YSM12 tappet stem is 10.980 to 10.995 mm, wear limit 10.95 mm, in an 11.000 to 11.027 mm guide in the block. Keep the intake and exhaust tappets apart and marked.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-32",
+          "says": "YSM12 tappet stem 10.980 to 10.995, limit 10.95; tappet guide 11.000 to 11.027; oil clearance 0.005 to 0.047, limit 0.1 (0.00393)"
+        }
+      ]
+    },
+    {
+      "id": "M31",
+      "check": "Push rod bend",
+      "target": {
+        "text": "0.03 mm or less"
+      },
+      "limit": {
+        "value": "0.3",
+        "unit": "mm"
+      },
+      "action": "Lay the push rod on a flat surface and measure the gap under its middle with a feeler gauge. Look at both ends for wear too.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-33",
+          "says": "Push rod bend: maintenance standard 0.03 or less, wear limit 0.3 (0.0118)"
+        }
+      ]
+    },
+    {
+      "id": "M32",
+      "check": "Timing gear backlash: crank to camshaft gear, and crank to P.T.O. shaft gear",
+      "target": {
+        "range": [
+          "0.08",
+          "0.16"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.3",
+        "unit": "mm"
+      },
+      "action": "Hold one gear and rock the other against a dial gauge, or roll a piece of solder through the mesh and measure it. Past the limit: replace the gears as a set.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-35",
+          "says": "Crankshaft gear and camshaft gear backlash, crankshaft gear and P.T.O. shaft gear backlash: 0.08 to 0.16 (0.0031 to 0.0062), wear limit 0.3 (0.0118)"
+        }
+      ]
+    },
+    {
+      "id": "M33",
+      "check": "Injection pump plunger head gap",
+      "target": {
+        "range": [
+          "1.15",
+          "1.25"
+        ],
+        "unit": "mm"
+      },
+      "action": "Pump installation dimension set to 83 mm, delivery valve holder and valve out, plunger at top dead center: measure the plunger top below the barrel top with a dial gauge. Too big: add plunger shims under the spring's lower retainer. Too small and the crank won't turn freely once the pump is on.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.3-12",
+          "says": "Plunger head gap 1.15 to 1.25 (0.0453 to 0.0492); installation dimension 83 mm (3.268 in); plunger shims 0.1 and 0.2 mm"
+        }
+      ]
+    },
+    {
+      "id": "M34",
+      "check": "Fuel injection timing",
+      "target": {
+        "text": "25 degrees before top dead center"
+      },
+      "action": "Read the flywheel mark at the moment fuel moves in a measuring pipe on the pump outlet, rack at mid position. Change it with shims under the pump: 0.1 mm moves it 1 degree of crank. Add shims if it's early, take them out if it's late. The copy of the manual used prints the tolerance unclearly, so check it on p.3-11.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.1-2",
+          "says": "Fuel injection timing: bTDC 25"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.3-11",
+          "says": "Fuel injection timing b. TDC 25°, tolerance printed as -1° in the copy used. Injection timing change 1° (crankshaft) per 0.1 mm shim"
+        }
+      ]
+    },
+    {
+      "id": "M35",
+      "check": "Injection nozzle opening pressure",
+      "target": {
+        "text": "155 to 165 kg/cm²"
+      },
+      "action": "On a nozzle tester, read the pressure the moment it starts to spray. Low: add a shim under the nozzle spring; 0.1 mm raises it about 10 kg/cm². Then check that it doesn't drip at 20 kg/cm² below the opening pressure, and that the spray is even.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.3-4",
+          "says": "When this oil pressure builds up to 155 to 165 kg/cm², the nozzle opens"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.3-18",
+          "says": "Injection pressure 160 ±5 kg/cm² (2204 to 2346 lb/in²); about 10 kg/cm² per 0.1 mm shim"
+        }
+      ]
+    },
+    {
+      "id": "M36",
+      "check": "Oil pressure, warm, above idle",
+      "target": {
+        "text": "Not settled"
+      },
+      "status": "confirm",
+      "confirm": "The lubrication chapter of the manual (chapter 6) wasn't readable in the copy used. A forum post says the manual's figure is 35 to 50 psi above idle, with the low pressure alarm working between 1.5 and 4.3 psi. Find the figure in chapter 6 before you judge a pump.",
+      "sources": [
+        {
+          "id": "sailboatowners-oil-pump",
+          "at": "post 14",
+          "says": "As far as I can see in the manual, between 35 and 50 psi above idle speed; alarm between 1.5 and 4.3 psi"
+        }
+      ]
+    },
+    {
+      "id": "M37",
+      "check": "Engine oil capacity",
+      "target": {
+        "text": "Not settled"
+      },
+      "status": "confirm",
+      "confirm": "The specification table on p.1-2 is blurred in the copy used. It seems to give 3.0 total and 1.0 effective for the crankcase, measured with the engine at 8 degrees, and 0.7 and 0.2 for the clutch, but the units and columns aren't clear. Fill to the mark on the dipstick, and check the capacity in the manual.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.1-2",
+          "says": "Lubricating oil capacity (rake angle 8°), crankcase total/effective, clutch total/effective: 1.9/0.8, 3.0/1.0, 0.7/0.2 (columns unclear)"
+        }
+      ]
+    }
+  ],
+  "sealant": [
+    {
+      "id": "S1",
+      "location": "Head gasket, both sides",
+      "product": "Three Bond 50",
+      "how": "Check the gasket is the right way round, front to back, then coat both sides. {src:yanmar-service-manual|p.2-9}"
+    },
+    {
+      "id": "S2",
+      "location": "Outside of the cylinder liner, and its two O-rings",
+      "product": "Waterproof paint or grease",
+      "how": "Coat the outside of the liner before it goes in. Always use new O-rings. {src:yanmar-service-manual|p.2-4} A forum thread suggests packing the O-rings with waterproof grease so they stay in their grooves. {src:sailboatowners-liner}"
+    },
+    {
+      "id": "S3",
+      "location": "Cylinder head nut threads and connecting rod bolts",
+      "product": "Engine oil",
+      "how": "A light coat on the threads before the nuts or bolts go on. {src:yanmar-service-manual|p.2-9} {src:yanmar-service-manual|p.2-24}"
+    },
+    {
+      "id": "S4",
+      "location": "Outside of the main bearings, before pressing in",
+      "product": "Engine oil",
+      "how": "Oil the outside of the bearing, then press it in with the oil holes lined up. {src:yanmar-service-manual|p.2-29}"
+    }
+  ]
+}

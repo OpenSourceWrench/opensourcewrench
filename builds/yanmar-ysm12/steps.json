@@ -1,0 +1,1125 @@
+{
+  "steps": [
+    {
+      "id": "A1",
+      "title": "Identify the engine",
+      "goal": "You know you have a YSM12, not a YSM8, and whether it's the R or the Y type.",
+      "parts": [
+        "{P1}"
+      ],
+      "tools": [
+        "Flashlight",
+        "Notebook"
+      ],
+      "procedure": [
+        "Find the engine's model plate and write down the model and serial number. Parts sellers ask for both. {confirm:where the plate is on the YSM12}",
+        "Check it says YSM12. The YSM8 looks much the same and shares the manual, but it's 75 x 75 mm where the YSM12 is 85 x 90 mm, and most of its values differ. {src:yanmar-service-manual|p.1-2}",
+        "Note whether it's the R or the Y type. The manual covers both. Its cooling diagram shows a thermostat, a zinc, and a mixing elbow on the R type, so check which of these your engine has. {src:yanmar-service-manual|p.1-12}",
+        "Before you take anything apart, read Look out for: Common problems and mistakes."
+      ],
+      "checks": [
+        "You have the model and serial number, and the model is a YSM12."
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Strip the engine and clean every part",
+      "requires": [
+        "A1"
+      ],
+      "goal": "The engine is in pieces on the bench, clean, with every part marked so it goes back where it came from.",
+      "parts": [],
+      "tools": [
+        "Metric hand tools",
+        "Drain pans",
+        "Parts washer or solvent and brushes",
+        "Paint marker and bags for small parts"
+      ],
+      "procedure": [
+        "Drain the oil and close the seacock. Drain the sea water from the block and head: the head has a cooling water drain cock. {src:yanmar-service-manual|p.2-6}",
+        "Take off the outside parts first: the exhaust and mixing elbow, the fuel pipes, the injector, the sea water pump, the alternator and starter, and the belt. Then the rocker cover, rocker arms, and push rods. Follow the disassembly order in chapter 14 of the manual. {confirm:the order in the manual's disassembly section, p.14-12}",
+        "Look at the timing marks on the crank gear and the camshaft gear before they come apart, so you know what lined up looks like. {src:yanmar-service-manual|p.2-35}",
+        "Loosen the head nuts in the reverse of their tightening sequence, a little at a time, and lift the head off. {src:yanmar-service-manual|p.2-10}",
+        "When the injection pump comes off, keep its timing shims together and note how thick they are. If you open the pump, don't lose the plunger shim inside the plunger guide. {src:yanmar-service-manual|p.3-6} {src:yanmar-service-manual|p.3-11}",
+        "Mark the intake and exhaust tappets so they go back in their own holes, and mark the rod cap so it goes back on the same rod the same way. {src:yanmar-service-manual|p.2-32} {src:yanmar-service-manual|p.2-24}",
+        "Wash every part. Clean carbon off the combustion face, the valve ports, and the precombustion chamber. {src:yanmar-service-manual|p.2-7}"
+      ],
+      "checks": [
+        "The timing shims are bagged and their thickness written down.",
+        "The tappets and the rod cap are marked."
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Look for cracks and corrosion",
+      "requires": [
+        "A2"
+      ],
+      "goal": "You know the block and head are worth rebuilding before you spend money on parts.",
+      "parts": [],
+      "tools": [
+        "Dye penetrant kit (cleaner, penetrant, and developer)",
+        "Depth gauge or calipers",
+        "Small picks and brushes"
+      ],
+      "procedure": [
+        "Look over the block, especially if the engine was ever frozen or dropped. Use dye penetrant wherever you suspect a crack: clean, spray the red penetrant and leave it 5 to 10 minutes, wipe it off, then spray the developer. Red dots or lines are cracks. {src:yanmar-service-manual|p.2-1} {src:yanmar-service-manual|p.2-2}",
+        "Check the block's water jacket and the seat for the liner for sea water corrosion, scale, and rust ({M1}). {src:yanmar-service-manual|p.2-1}",
+        "Check the ledge at the top of the cylinder bore with dye penetrant. A crack there means a new block. {src:yanmar-service-manual|p.2-1}",
+        "Make sure every oil hole and water hole in the block is clear. {src:yanmar-service-manual|p.2-1}",
+        "Clean the deposits out of the head's water passages and check them for corrosion ({M17}). Check the combustion face for cracks with dye penetrant. {src:yanmar-service-manual|p.2-7}",
+        "Check the hole the precombustion chamber sits in for corrosion and cracks, the head bolts and studs for bending, and the drain plug for leaks. {src:yanmar-service-manual|p.2-9}"
+      ],
+      "measurements": {
+        "ids": [
+          "M1",
+          "M17"
+        ]
+      },
+      "checks": [
+        "No cracks in the block, the cylinder ledge, or the combustion face.",
+        "Corrosion is inside the limits in {M1} and {M17}."
+      ],
+      "ifItFails": "A cracked or badly corroded block or head has to be replaced. The manual doesn't allow repairs to either."
+    },
+    {
+      "id": "A4",
+      "title": "Measure the crank, rod, and bearings",
+      "requires": [
+        "A2"
+      ],
+      "goal": "You know which bottom end parts to replace.",
+      "parts": [],
+      "tools": [
+        "Outside micrometers",
+        "Inside micrometer or bore gauge",
+        "Plastigage",
+        "V-blocks and a dial indicator",
+        "Test bars for the rod",
+        "Feeler gauges",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Check the crank pin and journals for cracks with dye penetrant, and for scoring. Light scoring can be dressed with emery cloth. A crack means a new crank. {src:yanmar-service-manual|p.2-27}",
+        "Measure the crank journals and the main bearings for their clearances, {M13} and {M14}, and the thrust metal ({M16}). {src:yanmar-service-manual|p.2-28} {src:yanmar-service-manual|p.2-29}",
+        "Fit the rod and cap to the crank pin with the bolts at {T3}, and check the crank pin clearance ({M11}). {src:yanmar-service-manual|p.2-23}",
+        "Check the rod for twist and bend ({M10}). {src:yanmar-service-manual|p.2-22}",
+        "Measure the piston pin and its bushing ({M8} and {M9}). {src:yanmar-service-manual|p.2-25}"
+      ],
+      "torque": {
+        "ids": [
+          "T3"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M8",
+          "M9",
+          "M10",
+          "M11",
+          "M13",
+          "M14",
+          "M16"
+        ]
+      },
+      "checks": [
+        "Every measurement is written down, with what it means for the parts list."
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Measure the liner, piston, head, valves, and cam",
+      "requires": [
+        "A2"
+      ],
+      "goal": "You know which top end and valve train parts to replace, and what the head needs from a machine shop.",
+      "parts": [],
+      "tools": [
+        "Cylinder bore gauge",
+        "Outside micrometers",
+        "Small hole gauges",
+        "Vernier calipers and depth gauge",
+        "Feeler gauges",
+        "Square",
+        "Valve spring tester",
+        "Flat surface plate"
+      ],
+      "procedure": [
+        "Measure the liner bore and its roundness ({M2} and {M3}), and look for scoring and rust inside it. {src:yanmar-service-manual|p.2-3}",
+        "If you'll reuse the piston, measure it ({M5}), its ring gaps ({M6}), and its ring grooves ({M7}). {src:yanmar-service-manual|p.2-18} {src:yanmar-service-manual|p.2-20}",
+        "Measure the valve seats ({M18}) and how far each valve sits below the head face ({M19}). {src:yanmar-service-manual|p.2-7} {src:yanmar-service-manual|p.2-9}",
+        "Check each valve stem for bend ({M20}) and each stem in its guide ({M22} and {M23}). {src:yanmar-service-manual|p.2-10} {src:yanmar-service-manual|p.2-11}",
+        "Check each valve spring's length and load ({M24}) and that it stands square ({M25}). {src:yanmar-service-manual|p.2-12} {src:yanmar-service-manual|p.2-13}",
+        "Check the rocker arms on their shaft ({M27}), and the faces where they meet the valves and push rods for wear. {src:yanmar-service-manual|p.2-15}",
+        "Measure the cam lobes ({M29}), the tappets in their guides ({M30}), and the push rods ({M31}). Spin the camshaft ball bearing by hand: it should turn smoothly and quietly. {src:yanmar-service-manual|p.2-32} {src:yanmar-service-manual|p.2-33}"
+      ],
+      "measurements": {
+        "ids": [
+          "M2",
+          "M3",
+          "M5",
+          "M6",
+          "M7",
+          "M18",
+          "M19",
+          "M20",
+          "M22",
+          "M23",
+          "M24",
+          "M25",
+          "M27",
+          "M29",
+          "M30",
+          "M31"
+        ]
+      },
+      "checks": [
+        "Every measurement is written down, and you have a list of parts and machine work."
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Pull the old liner and clean the block",
+      "requires": [
+        "A3"
+      ],
+      "goal": "The old liner is out, and the ledge it sits on and the O-ring seats are clean metal.",
+      "parts": [],
+      "tools": [
+        "Cylinder liner puller",
+        "Wire wheel and drill",
+        "Scrapers"
+      ],
+      "procedure": [
+        "Pull the liner out of the top of the block with the liner puller. {src:yanmar-service-manual|p.2-4}",
+        "With the crank out, owners in a forum thread knocked the liner out from the crankcase side instead. One packed it with dry ice for half an hour first, and it came out easily. Dry ice burns skin, so wear gloves. {src:sailboatowners-liner}",
+        "Take all the rust off where the liner meets the block, above all the ledge under its top lip. {src:yanmar-service-manual|p.2-4} {src:yanmar-service-manual|p.2-5} One owner used a wire wheel about half an inch bigger than the bore, in a drill, to clean the ledge and the O-ring grooves. {src:sailboatowners-liner}",
+        "Try the new liner in the block without its O-rings. It should go in lightly. {src:yanmar-service-manual|p.2-4}"
+      ],
+      "checks": [
+        "The new liner slides in lightly without its O-rings, and sits down on its ledge."
+      ],
+      "gotchas": [
+        "Owners have found the water jacket around the liner badly clogged, with only a couple of small holes left open to the head. Clean it out now, while you can reach it. {src:sailboatowners-liner}"
+      ],
+      "ifItFails": "If the liner sticks, the block isn't clean enough. Never force it in. {src:yanmar-service-manual|p.2-4}"
+    },
+    {
+      "id": "B1",
+      "title": "Main bearings",
+      "requires": [
+        "A4"
+      ],
+      "goal": "New main bearings are pressed straight into the block and the bearing housing, with their oil holes lined up.",
+      "parts": [
+        "{P6}"
+      ],
+      "tools": [
+        "Yanmar crank bearing puller and installer (spacer, plates A and B, and guide)",
+        "Press or the tool's bolt and nut"
+      ],
+      "procedure": [
+        "Take the oil seal out of the bearing housing before you pull its bearing. {src:yanmar-service-manual|p.2-29}",
+        "Pull the old bearings with the special tool. They take one to one and a half tons to move. {src:yanmar-service-manual|p.2-29}",
+        "Oil the outside of each new bearing ({S4}) and line up its oil hole with the oil hole in the block or housing. {src:yanmar-service-manual|p.2-29}",
+        "Press it in with the tool until plate B meets the block or housing, with the side that has the outside fillet facing out. Don't let it tilt. {src:yanmar-service-manual|p.2-29}",
+        "Measure each bearing again once it's in. If it's distorted, take it out and fit a new one. {src:yanmar-service-manual|p.2-29}"
+      ],
+      "sealant": {
+        "ids": [
+          "S4"
+        ]
+      },
+      "checks": [
+        "The oil holes line up.",
+        "The bearings measure round and within {M13} and {M14}."
+      ]
+    },
+    {
+      "id": "B2",
+      "title": "Flywheel end oil seal",
+      "requires": [
+        "B1"
+      ],
+      "goal": "A new oil seal is pressed square into the bearing housing.",
+      "parts": [
+        "{P7}"
+      ],
+      "tools": [
+        "Press, or a block that covers the whole seal and a hammer"
+      ],
+      "procedure": [
+        "Clean the seal bore and check it wasn't dented when the old seal came out. {src:yanmar-service-manual|p.2-29}",
+        "Fit the seal with its main lip, the one with the spring, facing in toward the oil. {src:yanmar-service-manual|p.2-29}",
+        "Press it in. If you have to tap it, tap all the way round on a block, never on the seal itself, and keep it square. {src:yanmar-service-manual|p.2-30}"
+      ],
+      "checks": [
+        "The spring lip faces in, and the seal is square in its bore."
+      ]
+    },
+    {
+      "id": "B3",
+      "title": "Crankshaft and bearing housing",
+      "requires": [
+        "B2"
+      ],
+      "goal": "The crank is in, turning freely, with the right end float.",
+      "parts": [
+        "Crankshaft, with its balance weights",
+        "Bearing housing (mounting flange) and its gasket from {P8}"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Dial indicator or feeler gauges"
+      ],
+      "procedure": [
+        "If the balance weights came off the crank arms, put them back on the same serrations. {src:yanmar-service-manual|p.2-26} {confirm:the balance weight bolt torque, from the manual's torque table, p.14-21}",
+        "Oil the journals and the bearings, put the thrust metal in place, and fit the crank. {src:yanmar-service-manual|p.2-28}",
+        "Fit the bearing housing over the flywheel end, taking care of the seal lip, and tighten its bolts evenly ({T7}).",
+        "Check the crank turns easily with the thrust metal and housing in place. {src:yanmar-service-manual|p.2-29}",
+        "Push the crank to one end and measure the end float ({M15}). {src:yanmar-service-manual|p.2-27}"
+      ],
+      "torque": {
+        "ids": [
+          "T7"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M15"
+        ]
+      },
+      "checks": [
+        "The crank turns by hand with no tight spots.",
+        "The end float is within {M15}."
+      ],
+      "ifItFails": "Too much end float: a new thrust metal. Too little and the engine cranks stiffly. {src:yanmar-service-manual|p.2-27}"
+    },
+    {
+      "id": "B4",
+      "title": "Flywheel",
+      "requires": [
+        "B3"
+      ],
+      "goal": "The flywheel is on the crank, so you can turn the engine and read its timing marks.",
+      "parts": [
+        "Flywheel and its end nut"
+      ],
+      "tools": [
+        "Torque wrench",
+        "A way to hold the flywheel"
+      ],
+      "procedure": [
+        "Clean the crank taper and the flywheel's bore, dry, and fit the flywheel. {src:yanmar-service-manual|p.1-3}",
+        "Fit the end nut and tighten it ({T6}).",
+        "Find the TD mark on the flywheel. You'll use it to set the valves and the injection timing. {src:yanmar-service-manual|p.3-11}"
+      ],
+      "torque": {
+        "ids": [
+          "T6"
+        ]
+      },
+      "checks": [
+        "The flywheel is tight on its taper, and you can see the TD mark."
+      ]
+    },
+    {
+      "id": "C1",
+      "title": "Cylinder liner",
+      "requires": [
+        "A6",
+        "B3"
+      ],
+      "goal": "The new liner is in, sealed with new O-rings, and stands the right height above the block.",
+      "parts": [
+        "{P2}",
+        "{P18}"
+      ],
+      "tools": [
+        "Depth gauge or dial indicator on a stand",
+        "Cylinder bore gauge"
+      ],
+      "procedure": [
+        "Fit two new O-rings in their grooves. The manual puts the grooves on the liner. If yours are in the block, as owners in a forum thread found, set the O-rings in the block. {src:yanmar-service-manual|p.2-3} {src:yanmar-service-manual|p.2-4} {src:sailboatowners-liner}",
+        "Coat the outside of the liner with waterproof paint or grease ({S2}). {src:yanmar-service-manual|p.2-4}",
+        "Push the liner into the block. Don't force it: if it resists, something isn't clean. {src:yanmar-service-manual|p.2-4} One owner put a hand in through the crankcase to feel the O-rings as the liner went past them. {src:sailboatowners-liner}",
+        "Measure the bore again, now that it's in. {src:yanmar-service-manual|p.2-4}",
+        "Measure the liner projection ({M4}) at several places around it. {src:yanmar-service-manual|p.2-5}"
+      ],
+      "measurements": {
+        "ids": [
+          "M4",
+          "M2"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S2"
+        ]
+      },
+      "checks": [
+        "The projection is within {M4} all the way round.",
+        "The bore is still round."
+      ],
+      "ifItFails": "Too high: pull the liner and clean the ledge again. STOP. Don't fit the head with the liner too high. {src:yanmar-service-manual|p.2-5}"
+    },
+    {
+      "id": "C2",
+      "title": "Piston pin bushing, and the piston onto the rod",
+      "requires": [
+        "A4"
+      ],
+      "goal": "The rod has a new pin bushing that fits the pin, and the piston is on the rod.",
+      "parts": [
+        "{P4}",
+        "{P3}"
+      ],
+      "tools": [
+        "Press and the piston pin bushing tool",
+        "Pin hone or reamer",
+        "Pan of oil and a thermometer",
+        "Circlip pliers",
+        "Soft hammer"
+      ],
+      "procedure": [
+        "Press the old bushing out and the new one in, with the bushing's oil hole lined up with the hole in the small end. {src:yanmar-service-manual|p.2-25}",
+        "Hone or ream the bushing to fit your pin ({M8} and {M9}). It's right when the oiled pin pushes in with your thumb. {src:yanmar-service-manual|p.2-25}",
+        "Fit one circlip in the piston. {src:yanmar-service-manual|p.2-18}",
+        "Heat the piston in hot oil. The manual says 80°C oil for 10 to 15 minutes on p.2-18, and gives a pin fitting temperature of 50 to 60 on p.2-19. {confirm:which temperature applies} {src:yanmar-service-manual|p.2-18} {src:yanmar-service-manual|p.2-19}",
+        "Set the piston crown down on the bench, put the rod's small end in, oil the pin, and push it through with a twist before the piston cools. A wooden hammer is all right if it needs help. Fit the second circlip. {src:yanmar-service-manual|p.2-18}"
+      ],
+      "measurements": {
+        "ids": [
+          "M8",
+          "M9"
+        ]
+      },
+      "checks": [
+        "Both circlips are fully in their grooves.",
+        "The rod and piston move freely on the pin."
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Piston rings",
+      "requires": [
+        "C2"
+      ],
+      "goal": "The rings are on, in the right grooves and the right way up, with their gaps spread.",
+      "parts": [
+        "The rings from {P3}"
+      ],
+      "tools": [
+        "Ring expander",
+        "Feeler gauges"
+      ],
+      "procedure": [
+        "Check each new ring's gap in the liner ({M6}) and its clearance in its groove ({M7}). Clean the grooves first. {src:yanmar-service-manual|p.2-20} {src:yanmar-service-manual|p.2-18}",
+        "From the top: the first ring is the barrel faced ring, the second the taper ring, the third the bevel undercut ring, and the bottom one the oil ring with its coil expander. {src:yanmar-service-manual|p.2-19} {src:yanmar-service-manual|p.2-20}",
+        "Fit each ring with the maker's mark near its gap facing the top of the piston. {src:yanmar-service-manual|p.2-20}",
+        "Turn the rings so their gaps are 180 degrees apart, and not on the side of the piston that takes the thrust. Put the oil ring's gap 180 degrees from the joint of its coil expander. {src:yanmar-service-manual|p.2-20} {src:yanmar-service-manual|p.2-21}"
+      ],
+      "measurements": {
+        "ids": [
+          "M6",
+          "M7"
+        ]
+      },
+      "checks": [
+        "The marks face up.",
+        "Every ring moves freely in its groove."
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "Piston and rod into the engine",
+      "requires": [
+        "C1",
+        "C3"
+      ],
+      "goal": "The piston is in the liner and the rod is on the crank pin, with the bolts at their torque.",
+      "parts": [
+        "{P5}"
+      ],
+      "tools": [
+        "Ring compressor",
+        "Torque wrench",
+        "Plastigage",
+        "Feeler gauges"
+      ],
+      "procedure": [
+        "Clean the new crank pin bushing halves, front and back, and the rod and cap. Fit the bushing halves and check they sit close against the cap. {src:yanmar-service-manual|p.2-24}",
+        "Oil the liner, the piston, and the rings. Compress the rings and slide the piston in. {confirm:which way the piston faces, from any mark on its crown and the manual's assembly chapter}",
+        "Guide the rod onto the crank pin. Fit the cap with its number matching the rod's. {src:yanmar-service-manual|p.2-24}",
+        "Oil the bolts ({S3}) and tighten them a little at a time, one then the other, to {T3}. {src:yanmar-service-manual|p.2-24}",
+        "Check the crank pin clearance ({M11}) and the rod side clearance ({M12}). {src:yanmar-service-manual|p.2-23} {src:yanmar-service-manual|p.2-24}"
+      ],
+      "torque": {
+        "ids": [
+          "T3"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M11",
+          "M12"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S3"
+        ]
+      },
+      "checks": [
+        "The cap number matches the rod.",
+        "The crank turns smoothly through a full turn."
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "Valve guides and seats",
+      "requires": [
+        "A5"
+      ],
+      "goal": "The guides and seats are ready for the valves.",
+      "parts": [
+        "New guides from {P10}, if they need replacing"
+      ],
+      "tools": [
+        "Valve guide puller and installer",
+        "Reamer",
+        "Valve seat cutters, 15, 45, and 75 degrees",
+        "Lapping tool and compound"
+      ],
+      "procedure": [
+        "A loose guide gets an oversize one. To replace a guide, drive the old one out with the guide tool, and drive the new one in from the valve spring side until the groove on its outside reaches the head ({M21}). Then ream it. {src:yanmar-service-manual|p.2-10} {src:yanmar-service-manual|p.2-12}",
+        "The exhaust guide has a gas cut inside, so make sure each guide goes in its own place. {src:yanmar-service-manual|p.2-10}",
+        "Light marks on a seat can be lapped out with compound and oil, then oil alone. Keep the compound off the stem and guide. {src:yanmar-service-manual|p.2-8}",
+        "To cut a seat, use the 45 degree cutter first, then the 15 and 75 degree cutters lightly to bring the contact to the middle of the valve face ({M18}). Check the guides before you cut, since a worn guide throws the cut off. {src:yanmar-service-manual|p.2-7} {src:yanmar-service-manual|p.2-8}",
+        "After cutting a seat, a shim goes between the valve spring and the head. Check the valve recess again ({M19}). {src:yanmar-service-manual|p.2-8} {src:yanmar-service-manual|p.2-9}"
+      ],
+      "measurements": {
+        "ids": [
+          "M18",
+          "M19",
+          "M21"
+        ]
+      },
+      "checks": [
+        "Each valve contacts its seat in the middle of its face, all the way round."
+      ]
+    },
+    {
+      "id": "C6",
+      "title": "Valves and springs",
+      "requires": [
+        "C5"
+      ],
+      "goal": "The valves are in the head with their springs, retainers, and cotters.",
+      "parts": [
+        "Valves, springs, retainers, cotters, and seat shims from {P10}"
+      ],
+      "tools": [
+        "Valve spring compressor"
+      ],
+      "procedure": [
+        "Check the inside of each spring retainer and the outside of the cotters. If they touch over less than 70% of their faces, or the cotters have worn into the stem, replace them. {src:yanmar-service-manual|p.2-13}",
+        "Oil the stems and fit the valves, any seat shims, the springs, retainers, and cotters. {src:yanmar-service-manual|p.2-8}",
+        "Fit the valve top retainers and check they're not worn where the rocker arms touch them. {src:yanmar-service-manual|p.2-13}",
+        "The decompression lever pushes a valve open for easy cranking. The manual says its lift doesn't need adjusting on this engine. {src:yanmar-service-manual|p.2-16}"
+      ],
+      "checks": [
+        "The cotters are fully seated: tap each valve tip lightly with a soft hammer."
+      ]
+    },
+    {
+      "id": "C7",
+      "title": "Cylinder head",
+      "requires": [
+        "C4",
+        "C6"
+      ],
+      "goal": "The head is on and its nuts are at their torque, in sequence.",
+      "parts": [
+        "Head gasket from {P8}",
+        "{P17}"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Two nuts for locking a stud"
+      ],
+      "procedure": [
+        "Check the head studs. Lock a loose one with two nuts and tighten it ({T1}). {src:yanmar-service-manual|p.2-9}",
+        "Check the gasket is the right way round, front to back, and coat both sides with Three Bond 50 ({S1}). {src:yanmar-service-manual|p.2-9}",
+        "Lower the head on square to the block, keeping it off the stud threads. {src:yanmar-service-manual|p.2-9}",
+        "Oil the stud threads ({S3}) and run the nuts down. {src:yanmar-service-manual|p.2-9}",
+        "Tighten the nuts in the manual's sequence, in three rounds: about a third of {T2}, then about two thirds, then the full torque. Then check every nut once more. {src:yanmar-service-manual|p.2-10}"
+      ],
+      "torque": {
+        "ids": [
+          "T1",
+          "T2"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S1",
+          "S3"
+        ]
+      },
+      "checks": [
+        "Every nut holds at {T2} on the last check."
+      ]
+    },
+    {
+      "id": "C8",
+      "title": "Top clearance",
+      "requires": [
+        "C7"
+      ],
+      "goal": "You know the gap between the piston and the head at top dead center is right.",
+      "parts": [],
+      "tools": [
+        "1.5 mm fuse wire",
+        "Micrometer or vernier calipers"
+      ],
+      "procedure": [
+        "With the head at {T2} and no precombustion chamber or injector in, lower the piston. {src:yanmar-service-manual|p.2-14}",
+        "Feed the fuse wire in through the nozzle holder hole, keeping it out of the valves and the groove in the combustion face. {src:yanmar-service-manual|p.2-14}",
+        "Turn the crank slowly by hand over top dead center to crush the wire, turn it back, and take the wire out without dropping it. {src:yanmar-service-manual|p.2-14}",
+        "Measure the thinnest part of the wire ({M26}). {src:yanmar-service-manual|p.2-14}"
+      ],
+      "measurements": {
+        "ids": [
+          "M26"
+        ]
+      },
+      "checks": [
+        "The crushed wire is within {M26}."
+      ],
+      "ifItFails": "Too big: check the head gasket and the head's tightening, and look for wear in the pin, crank pin, and main bearings, or a bent rod. {src:yanmar-service-manual|p.2-14}"
+    },
+    {
+      "id": "C9",
+      "title": "Precombustion chamber",
+      "requires": [
+        "C8"
+      ],
+      "goal": "The precombustion chamber is back in the head with new packings.",
+      "parts": [
+        "{P9}",
+        "Precombustion chamber, front and rear"
+      ],
+      "tools": [],
+      "procedure": [
+        "Check the front end of the front chamber for burning, and the rear chamber for acid corrosion. Replace either if it's bad. {src:yanmar-service-manual|p.2-13}",
+        "Fit the chambers with new packings, in the order the manual's figure shows. {src:yanmar-service-manual|p.2-13} {confirm:the order of the chambers and packings, from the figure on p.2-13}",
+        "The heat insulator packing goes in with the injector ({G4}). Always use a new one. {src:yanmar-service-manual|p.2-13}"
+      ],
+      "checks": [
+        "New packings are in, and none of the old ones are left behind in the hole."
+      ]
+    },
+    {
+      "id": "D1",
+      "title": "Tappets, camshaft, and fuel cam",
+      "requires": [
+        "A5",
+        "C7"
+      ],
+      "goal": "The tappets are in their own guides and the camshaft is in, with the fuel cam on the right way.",
+      "parts": [
+        "Tappets, camshaft, its ball bearing, the fuel cam, and the camshaft gear and end nut"
+      ],
+      "tools": [
+        "Hand tools"
+      ],
+      "procedure": [
+        "Oil the tappets and put each back in the guide it came from, intake and exhaust as marked. {src:yanmar-service-manual|p.2-32}",
+        "Oil the camshaft and fit it with its ball bearing and gear. {confirm:the order the camshaft, bearing, and gear go in, from the manual's reassembly chapter, p.14-16}",
+        "Fit the fuel cam on the camshaft's key with the side marked \"0\" away from the camshaft gear. {src:yanmar-service-manual|p.2-33}",
+        "Line up the timing marks on the crank gear and the camshaft gear. {src:yanmar-service-manual|p.2-35}"
+      ],
+      "checks": [
+        "The fuel cam's \"0\" mark faces away from the camshaft gear.",
+        "The timing marks line up."
+      ],
+      "gotchas": [
+        "STOP. A fuel cam on backward puts the injection timing far off, and the engine won't start. {src:yanmar-service-manual|p.2-33}"
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Timing gears and backlash",
+      "requires": [
+        "D1"
+      ],
+      "goal": "The timing gears mesh with the right backlash.",
+      "parts": [
+        "P.T.O. shaft and gear, and the starting gear and starting shaft gear"
+      ],
+      "tools": [
+        "Dial indicator, or soft solder wire and a micrometer"
+      ],
+      "procedure": [
+        "Fit the P.T.O. shaft and gear. The P.T.O. shaft works the fuel feed pump. {src:yanmar-service-manual|p.2-34} {src:yanmar-service-manual|p.3-21}",
+        "Fit the starting gear and starting shaft gear as they came out. {src:yanmar-service-manual|p.2-34}",
+        "Check the backlash of the crank gear with the camshaft gear and with the P.T.O. shaft gear ({M32}). {src:yanmar-service-manual|p.2-35}",
+        "Check the tooth faces for pitting, cracks, and corrosion. {src:yanmar-service-manual|p.2-35}"
+      ],
+      "measurements": {
+        "ids": [
+          "M32"
+        ]
+      },
+      "checks": [
+        "The backlash is within {M32}.",
+        "The crank and camshaft timing marks still line up."
+      ],
+      "ifItFails": "Too much backlash, or noisy, worn gears: replace the gears as a set. {src:yanmar-service-manual|p.2-35}"
+    },
+    {
+      "id": "D3",
+      "title": "Push rods, rocker arms, and valve clearance",
+      "requires": [
+        "B4",
+        "D2"
+      ],
+      "goal": "The valve train is in and the valve clearance is set.",
+      "parts": [
+        "Push rods, rocker arms, shaft, support, and the rocker cover gasket from {P8}"
+      ],
+      "tools": [
+        "Feeler gauges",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Put the push rods in on their tappets. {src:yanmar-service-manual|p.2-33}",
+        "Fit the rocker arm assembly and tighten its support nuts ({T8}).",
+        "Turn the crank to top dead center on the compression stroke, at the TD mark. The right spot is where the rocker arms don't move when you rock the crank a little either side of the mark. {src:yanmar-service-manual|p.2-15} {src:yanmar-service-manual|p.2-16}",
+        "Loosen each adjusting screw's lock nut, set the clearance with a feeler gauge ({M28}), and tighten the lock nut. Without a feeler gauge, run the screw down to zero clearance and back it off about one flat of the nut. {src:yanmar-service-manual|p.2-16}",
+        "Fit the rocker cover with a new gasket."
+      ],
+      "torque": {
+        "ids": [
+          "T8"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M28"
+        ]
+      },
+      "checks": [
+        "Both valves have {M28} with the engine cold.",
+        "The lock nuts are tight."
+      ]
+    },
+    {
+      "id": "E1",
+      "title": "Oil pump",
+      "requires": [
+        "A2"
+      ],
+      "goal": "The oil pump will hold pressure: its shaft is a close fit in its bore and the rotors are within their clearances.",
+      "parts": [
+        "{P19}"
+      ],
+      "tools": [
+        "Feeler gauges",
+        "Straightedge"
+      ],
+      "procedure": [
+        "The pump is a trochoid pump with an inner and an outer rotor, driven by the slot in the end of the camshaft. {src:yanmar-service-manual|p.1-3} {src:yanmar-service-manual|p.2-31}",
+        "Check the rotors' clearances. {confirm:the oil pump clearances, from the manual's lubrication chapter, chapter 6}",
+        "Check the pump shaft in its bore in the aluminum cover. Any side play there lets oil escape back along the shaft. Owners have had the bore bushed in bronze, or reamed round with a new shaft, by a machine shop. {src:sailboatowners-oil-pump}",
+        "Fit the rotors, oiled, with a new O-ring."
+      ],
+      "checks": [
+        "No side play of the shaft in its bore.",
+        "The rotors turn freely."
+      ],
+      "gotchas": [
+        "If the bore has been bushed or the cover machined, have the rotors' end clearance checked after. It's what lets the pump make pressure. {src:sailboatowners-oil-pump}"
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Oil filter, pressure regulator, and side cover",
+      "requires": [
+        "D2",
+        "E1"
+      ],
+      "goal": "The gear case is closed, with the oil pump engaged on the camshaft and the filter and regulator in place.",
+      "parts": [
+        "{P15}",
+        "Side cover gasket from {P8}"
+      ],
+      "tools": [
+        "Hand tools"
+      ],
+      "procedure": [
+        "Clean the oil suction pipe and the oil pressure regulator valve, and check the valve moves freely. {src:yanmar-service-manual|p.1-13}",
+        "Fit a new oil filter element. {src:yanmar-service-manual|p.1-3}",
+        "Fit the side cover with a new gasket, lining up the oil pump drive with the slot in the camshaft. Tighten its bolts evenly. {src:yanmar-service-manual|p.2-31} {confirm:the side cover bolt torque, from the manual's torque table, p.14-21}",
+        "Fit the oil pressure sender. {src:yanmar-service-manual|p.1-13}"
+      ],
+      "checks": [
+        "The crank still turns freely by hand, with the oil pump turning."
+      ]
+    },
+    {
+      "id": "F1",
+      "title": "Sea water pump",
+      "requires": [
+        "D2"
+      ],
+      "goal": "The sea water pump has a new impeller and seals, and is on the engine.",
+      "parts": [
+        "{P14}"
+      ],
+      "tools": [
+        "Hand tools"
+      ],
+      "procedure": [
+        "The sea water pump is a rubber impeller pump, mounted on the gear case. {src:yanmar-service-manual|p.1-3} {src:yanmar-service-manual|p.2-34}",
+        "Open the pump, check the cover and the body for wear, and fit a new impeller and cover gasket. {confirm:the pump's wear limits and seal parts, from the manual's cooling chapter, chapter 7}",
+        "Fit the pump to the engine."
+      ],
+      "checks": [
+        "The pump turns, and the impeller blades all lie the same way."
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Thermostat, zinc, and water passages",
+      "requires": [
+        "C7"
+      ],
+      "goal": "The cooling passages are clear, and the thermostat and zinc are new.",
+      "parts": [
+        "{P20}"
+      ],
+      "tools": [
+        "Hand tools"
+      ],
+      "procedure": [
+        "Check the head's drain cock opens and closes. {src:yanmar-service-manual|p.2-6}",
+        "Fit a new thermostat with a new gasket. It's a wax pellet thermostat. {src:yanmar-service-manual|p.1-3}",
+        "Fit a new anticorrosion zinc. {src:yanmar-service-manual|p.1-12}",
+        "Connect the water hoses from the seacock to the pump and on to the engine as they came off. {src:yanmar-service-manual|p.1-12}"
+      ],
+      "checks": [
+        "The thermostat and zinc are new, and the hoses are tight."
+      ]
+    },
+    {
+      "id": "G1",
+      "title": "Injection pump",
+      "requires": [
+        "A2"
+      ],
+      "goal": "The injection pump is clean and sound, with its plunger head gap set.",
+      "parts": [
+        "Plunger shims from {P12}"
+      ],
+      "tools": [
+        "Clean bench and clean diesel",
+        "Needle nose pliers",
+        "Torque wrench",
+        "Dial gauge and plunger head gap jig",
+        "Spring scale"
+      ],
+      "procedure": [
+        "Wash the pump in clean diesel before you open it, and work somewhere very clean. Don't touch the plunger's or the delivery valve's sliding faces with your fingers. {src:yanmar-service-manual|p.3-5} {src:yanmar-service-manual|p.3-6}",
+        "Check the plunger: tilt it to about 60 degrees in its barrel and let it slide. It should go slowly and smoothly, turning it as you go. Look at it under a magnifying glass for scoring or cracks. {src:yanmar-service-manual|p.3-7}",
+        "Check the delivery valve: lift it, close the hole under the seat with a finger, and let go. It should drop and stop where the suck-back collar closes the hole. {src:yanmar-service-manual|p.3-7}",
+        "Check the rack and pinion teeth, the springs, and the plunger guide's roller and pin, and the guide's clearance on the plunger. {src:yanmar-service-manual|p.3-6} {src:yanmar-service-manual|p.3-8}",
+        "Put it back together in the manual's order: the barrel onto its dowel, the delivery valve and packing, the holder to the first figure of {T5}, the rack with its mark facing down, the pinion with its mark to the rack's, the plunger with its flange mark to the pinion's, the spring and retainers, the same plunger shims, and the plunger guide and its clip. Then the holder to the final figure. {src:yanmar-service-manual|p.3-8} {src:yanmar-service-manual|p.3-9} {src:yanmar-service-manual|p.3-10}",
+        "Check the rack slides down under its own weight over its whole travel, with the pump on its side and on its end. {src:yanmar-service-manual|p.3-10}",
+        "Check the plunger head gap ({M33}) and change plunger shims if it's out. {src:yanmar-service-manual|p.3-12}"
+      ],
+      "torque": {
+        "ids": [
+          "T5"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M33"
+        ]
+      },
+      "checks": [
+        "The rack slides freely.",
+        "The plunger head gap is within {M33}."
+      ],
+      "ifItFails": "If the plunger or delivery valve fails, replace it with its mate: they're lapped pairs. Testing the pump's pressure and delivery needs a pump tester, so a diesel injection shop should do it. {src:yanmar-service-manual|p.3-2} {src:yanmar-service-manual|p.3-13}"
+    },
+    {
+      "id": "G2",
+      "title": "Fuel feed pump and filter",
+      "requires": [
+        "D2"
+      ],
+      "goal": "The feed pump works and the filter is new.",
+      "parts": [
+        "{P13}"
+      ],
+      "tools": [
+        "Kerosene and a container",
+        "A length of clear hose"
+      ],
+      "procedure": [
+        "The feed pump is a diaphragm pump on the gear case side, worked by a cam on the P.T.O. shaft. It's only needed when the fuel tank is lower than the injection pump. {src:yanmar-service-manual|p.3-1} {src:yanmar-service-manual|p.3-21}",
+        "Test it: with the pump in kerosene, block its outlet and work the lever. Bubbles mean a leak. Then put a hose on the inlet, hold the pump above the fuel, and work the lever: fuel should spurt out. {src:yanmar-service-manual|p.3-22}",
+        "If the diaphragm, valves, or springs are bad, replace the whole pump. {src:yanmar-service-manual|p.3-23}",
+        "Fit a new filter element. {src:yanmar-service-manual|p.3-20}"
+      ],
+      "checks": [
+        "The feed pump moves fuel, and the filter element is new."
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "Injection pump onto the engine, and injection timing",
+      "requires": [
+        "B4",
+        "D1",
+        "E2",
+        "G1"
+      ],
+      "goal": "The injection pump is on, and fuel is delivered at the right point before top dead center.",
+      "parts": [
+        "Timing shims from {P12}"
+      ],
+      "tools": [
+        "Measuring pipe for the pump outlet",
+        "Hand tools",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Fit the pump with the same timing shims that came out, keeping the rack and the timing plate from knocking the block. Tighten its four nuts evenly ({T9}). {src:yanmar-service-manual|p.3-5} {src:yanmar-service-manual|p.3-11}",
+        "Turn the crank slowly through a full turn. If it's stiff or stops, the plunger head gap is too small: go back to {G1}. {src:yanmar-service-manual|p.3-11}",
+        "Fit the measuring pipe to the pump outlet, bleed the air from the pump, and set the rack to its middle position. {src:yanmar-service-manual|p.3-11}",
+        "Turn the crank slowly and read the flywheel mark the moment fuel moves in the pipe ({M34}). {src:yanmar-service-manual|p.3-11}",
+        "If it's early, add shims under the pump; if it's late, take some out. 0.1 mm is 1 degree of crank. {src:yanmar-service-manual|p.3-11}",
+        "Connect the governor linkage and the fuel limiter as they came off. {confirm:the governor and fuel limiter settings, from the manual's governor chapter, chapter 4}"
+      ],
+      "torque": {
+        "ids": [
+          "T9"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M34"
+        ]
+      },
+      "checks": [
+        "The timing is {M34}.",
+        "The crank turns freely with the pump on."
+      ]
+    },
+    {
+      "id": "G4",
+      "title": "Injector",
+      "requires": [
+        "C9"
+      ],
+      "goal": "The injector opens at the right pressure, sprays well, and is in the head with a new insulator.",
+      "parts": [
+        "{P11}",
+        "The heat insulator packing from {P9}"
+      ],
+      "tools": [
+        "Nozzle tester",
+        "Clean diesel",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "If the injector comes apart, wash the parts in clean diesel and get every bit of carbon off the nozzle end and where the nozzle meets its nut. Put it together with the nozzle spring loose, then tighten the nuts ({T10}). {src:yanmar-service-manual|p.3-17}",
+        "A new nozzle comes in rust-preventive oil. Wash that off inside and out in diesel. {src:yanmar-service-manual|p.3-17}",
+        "Hold the nozzle body upright and lift the needle about a third of its length. It should drop back smoothly under its own weight. {src:yanmar-service-manual|p.3-17}",
+        "On the tester, check the opening pressure ({M35}), that it doesn't drip just below that pressure, and that the spray is even at four to six strokes a second. {src:yanmar-service-manual|p.3-18}",
+        "Fit a new heat insulator packing, then the injector with the notch on the holder toward the nozzle side. Tighten the holder nuts evenly, one then the other ({T4}). {src:yanmar-service-manual|p.2-13} {src:yanmar-service-manual|p.3-17}",
+        "Connect the high pressure pipe and the return pipe."
+      ],
+      "torque": {
+        "ids": [
+          "T4",
+          "T10"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M35"
+        ]
+      },
+      "checks": [
+        "The injector opens at {M35} and doesn't drip.",
+        "The insulator packing is new."
+      ]
+    },
+    {
+      "id": "H1",
+      "title": "Exhaust elbow and mixing elbow",
+      "requires": [
+        "C7",
+        "F2"
+      ],
+      "goal": "The exhaust elbow and the water mixing elbow are clean inside and sealed.",
+      "parts": [
+        "{P21}"
+      ],
+      "tools": [
+        "Hand tools",
+        "Scraper"
+      ],
+      "procedure": [
+        "The exhaust is water cooled: sea water is mixed into it in the mixing elbow. {src:yanmar-service-manual|p.1-3} {src:yanmar-service-manual|p.1-12}",
+        "Look inside the elbow for carbon and scale, and for corrosion or cracks. A blocked or leaking elbow can let water back into the engine.",
+        "Fit the exhaust elbow and the mixing elbow with new gaskets, and connect the water hose from the engine."
+      ],
+      "checks": [
+        "The passages are clear and every joint has a new gasket."
+      ]
+    },
+    {
+      "id": "I1",
+      "title": "V-belt",
+      "requires": [
+        "D2"
+      ],
+      "goal": "The V-belt is on and tensioned.",
+      "parts": [
+        "{P22}"
+      ],
+      "tools": [
+        "Hand tools"
+      ],
+      "procedure": [
+        "The V-belt runs from the pulley on the P.T.O. shaft. {src:yanmar-service-manual|p.3-21} Check what it drives on your engine before you take it off.",
+        "Fit a new belt and set its tension. {confirm:the belt tension, from the manual}"
+      ],
+      "checks": [
+        "The belt sits in the pulley grooves and doesn't slip."
+      ]
+    },
+    {
+      "id": "K1",
+      "title": "Starter, alternator, and senders",
+      "requires": [
+        "I1"
+      ],
+      "goal": "The starter, alternator, and warning senders are on and wired.",
+      "parts": [
+        "Starter motor and alternator, checked or rebuilt",
+        "Oil pressure sender and water temperature sender"
+      ],
+      "tools": [
+        "Hand tools",
+        "Multimeter"
+      ],
+      "procedure": [
+        "The manual's wiring diagram names the alternator LR135-31 and the starter S114-194. {src:yanmar-service-manual|p.1-15}",
+        "Fit the starter and the alternator, and connect the wiring harness. {src:yanmar-service-manual|p.1-15}",
+        "Connect the oil pressure sender and, if fitted, the water temperature sender. They light the warning lamps on the panel when oil pressure drops or the water gets hot. {src:yanmar-service-manual|p.1-6} {src:yanmar-service-manual|p.1-15}"
+      ],
+      "checks": [
+        "With the key on, the charge lamp and the oil pressure lamp light."
+      ]
+    },
+    {
+      "id": "L1",
+      "title": "Fill it up and bleed the fuel",
+      "requires": [
+        "E2",
+        "F1",
+        "G3",
+        "G4",
+        "K1"
+      ],
+      "goal": "The engine has oil, the seacock is open, and the fuel system is full with no air.",
+      "parts": [
+        "{P16}"
+      ],
+      "tools": [
+        "Rags and a container for fuel",
+        "Hand tools"
+      ],
+      "procedure": [
+        "Fill the oil to the mark on the dipstick ({M37}).",
+        "Open the seacock.",
+        "Bleed the air from the fuel system in order: the filter's air bleeding bolt first, then the injection pump, then the high pressure pipe at the injector. Use the feed pump's lever if it has one. {src:yanmar-service-manual|p.3-20} {src:yanmar-service-manual|p.3-11} {confirm:the full bleeding steps, from the manual's operating chapter}",
+        "Crank it over with the decompression lever until fuel reaches the injector. The lever opens a valve so the engine turns over easily. {src:yanmar-service-manual|p.2-16}"
+      ],
+      "measurements": {
+        "ids": [
+          "M37"
+        ]
+      },
+      "checks": [
+        "Oil is at the mark, and fuel comes from the injector pipe with no bubbles."
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "First start",
+      "requires": [
+        "L1"
+      ],
+      "goal": "The engine runs, makes oil pressure, and pumps water.",
+      "parts": [],
+      "tools": [
+        "Oil pressure gauge, if the engine has no gauge"
+      ],
+      "procedure": [
+        "Start the engine. If the battery is weak or it's cold, the decompression lever lets it spin up before you let the compression come in. {src:yanmar-service-manual|p.2-16}",
+        "Check the oil pressure lamp goes out at once, and the oil pressure ({M36}). STOP the engine if it doesn't.",
+        "Check water comes out with the exhaust within a few seconds. STOP the engine if it doesn't.",
+        "Look for fuel, oil, and water leaks, and listen for knocks.",
+        "One owner changed the oil after 30 minutes at a low idle and again after two more hours at a higher idle, to flush out assembly grease and dirt. {src:sailboatowners-liner}"
+      ],
+      "measurements": {
+        "ids": [
+          "M36"
+        ]
+      },
+      "checks": [
+        "The oil pressure lamp is out and water flows from the exhaust."
+      ],
+      "gotchas": [
+        "STOP. No oil pressure or no water flow: shut it down right away and find out why."
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "After the first run",
+      "requires": [
+        "L2"
+      ],
+      "goal": "The settings are checked once the engine has been run, and you know what's due when.",
+      "parts": [
+        "A new fuel filter element and oil for the first service"
+      ],
+      "tools": [
+        "Feeler gauges",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "With the engine cold, check the valve clearance again ({M28}). The manual says to check it after every reassembly, and every 300 hours. {src:yanmar-service-manual|p.2-15}",
+        "Check whether the head nuts need tightening again after the first run. {confirm:whether the manual calls for a retorque of the head nuts, and when}",
+        "Change the oil and clean or change the oil filter element.",
+        "Change the fuel filter element every 100 hours, or sooner if it's dirty. {src:yanmar-service-manual|p.3-20}"
+      ],
+      "measurements": {
+        "ids": [
+          "M28"
+        ]
+      },
+      "checks": [
+        "The valve clearance is {M28} cold, and the first oil change is done."
+      ]
+    }
+  ]
+}

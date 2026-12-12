@@ -1,0 +1,353 @@
+{
+  "formatVersion": 3,
+  "revisions": [
+    {
+      "number": 1,
+      "changes": [
+        "The first guide for the Yanmar YSM12: a full rebuild of the single-cylinder marine diesel, from teardown to first start, built from Yanmar's YSM service manual. Many of its values still need checking against a clean copy of the manual, and each one says what."
+      ]
+    }
+  ],
+  "summary": "The Yanmar YSM12 is a single-cylinder, four-stroke, water-cooled marine diesel with its cylinder lying flat. Bore and stroke are 85 x 90 mm, for 510 cc, and it's rated 10 hp at 3000 rpm continuous and 12 hp for an hour. It has Yanmar's swirl precombustion chamber, a Bosch type injection pump worked by a cam on the camshaft, and a Yanmar semi-throttle injector. The cast iron cylinder liner is a wet liner, sealed to the block with two O-rings. The piston has three compression rings and an oil ring. A trochoid pump driven from the end of the camshaft does the oiling, and a rubber impeller pump pushes sea water through the engine. It was sold as the YSM12-R and the YSM12-Y. This guide covers the engine. The reduction and reversing gear on the flywheel is left to the manual.",
+  "engine": {
+    "manufacturer": "Yanmar",
+    "name": "YSM12",
+    "family": "yanmar-ysm12",
+    "displacementCc": 510,
+    "cylinders": 1
+  },
+  "cover": "engine",
+  "conventions": {
+    "torqueUnit": "ft-lb",
+    "lengthUnit": "mm",
+    "cylinderNumbering": "One cylinder, so there's nothing to number.",
+    "firingOrder": "1",
+    "orientation": "The cylinder lies flat, with the head at one side. This guide names the ends of the crank as the manual does: the flywheel end, where the clutch and reduction gear bolt on and power is taken off, and the gear end, where the timing gears, oil pump, injection pump, and water pump are. Seen from the clutch side, the crank turns counterclockwise. {src:yanmar-service-manual|p.1-2} {src:yanmar-service-manual|p.2-34}",
+    "threads": "The manual says to oil the cylinder head nut threads and the connecting rod bolts ({S3}). It says nothing here about the other threads. Yanmar gives each torque in kg-m or kg-cm, with ft-lb beside it. This guide shows Yanmar's own ft-lb figure, and puts the kg figure in the notes.",
+    "rules": [
+      "Do the steps in order. STOP marks a point where you must not go on until the problem is fixed or the named step is done.",
+      "The YSM manual covers the YSM8 and the YSM12 side by side. Never use a YSM8 figure on a YSM12: the YSM8 is a smaller engine, 75 x 75 mm, and most of its values differ.",
+      "Keep the injection pump, the injector, and every fuel part spotless. Work on them on a clean bench and wash them in clean diesel.",
+      "Clean every part before it goes in, and oil every turning and sliding surface as it goes together."
+    ],
+    "setup": [
+      {
+        "label": "Valve clearance",
+        "text": "Intake and exhaust {M28}, engine cold, at top dead center on the compression stroke. See {D3}."
+      },
+      {
+        "label": "Injection timing",
+        "text": "{M34}, set with shims under the injection pump. See {G3}."
+      },
+      {
+        "label": "Injector opening pressure",
+        "text": "{M35}. See {G4}."
+      },
+      {
+        "label": "Cylinder liner projection",
+        "text": "{M4}. See {C1}."
+      },
+      {
+        "label": "Top clearance",
+        "text": "{M26}. See {C8}."
+      },
+      {
+        "label": "Oil",
+        "text": "{M37}. See {L1}."
+      }
+    ]
+  },
+  "sheet": [
+    {
+      "id": "P1",
+      "item": "Engine",
+      "spec": "Yanmar YSM12, R or Y type",
+      "why": "The type decides some of the cooling and fuel parts. See {A1}."
+    },
+    {
+      "id": "P2",
+      "item": "Cylinder liner and O-rings",
+      "spec": "A YSM12 liner and two new O-rings. {confirm:part numbers from the parts catalog for your engine}",
+      "why": "The manual says to use new O-rings every time. {src:yanmar-service-manual|p.2-4}"
+    },
+    {
+      "id": "P3",
+      "item": "Piston, rings, pin, and circlips",
+      "spec": "YSM12 standard size piston with three compression rings, an oil ring with its coil expander, the piston pin, and two circlips. {confirm:part numbers, and whether you need an oversize}"
+    },
+    {
+      "id": "P4",
+      "item": "Piston pin bushing",
+      "spec": "A copper alloy bushing pressed into the rod's small end. {confirm:part number}",
+      "why": "It's finished to fit the pin once it's pressed in ({C2}). {src:yanmar-service-manual|p.2-25}"
+    },
+    {
+      "id": "P5",
+      "item": "Crank pin bushing",
+      "spec": "The two-piece big end bushing. {confirm:part number, and the undersize if the crank pin has been ground}",
+      "why": "It's never shimmed or machined, only replaced. {src:yanmar-service-manual|p.2-23}"
+    },
+    {
+      "id": "P6",
+      "item": "Main bearings and thrust metal",
+      "spec": "The gear end and flywheel end main bearings and the thrust metal. {confirm:part numbers and availability}",
+      "why": "They're pressed in with a special tool ({B1})."
+    },
+    {
+      "id": "P7",
+      "item": "Crankshaft oil seal, flywheel end",
+      "spec": "Yanmar 104511-02220, 52 x 70 x 9 as the manual prints it",
+      "why": "{src:yanmar-service-manual|p.2-29}"
+    },
+    {
+      "id": "P8",
+      "item": "Gasket set",
+      "spec": "Head gasket, rocker cover gasket, gear case side cover gasket, and the other gaskets you'll open. {confirm:what your set includes, against the parts catalog}"
+    },
+    {
+      "id": "P9",
+      "item": "Precombustion chamber packings and heat insulator packing",
+      "spec": "New every time the chamber or injector comes out. {confirm:part numbers}",
+      "why": "The insulator keeps the chamber's heat off the injector. {src:yanmar-service-manual|p.2-13}"
+    },
+    {
+      "id": "P10",
+      "item": "Valve parts",
+      "spec": "As your measurements call for: valves, guides, springs, retainers, cotters, and the adjusting shims that go under a spring after a seat is cut. {confirm:part numbers}"
+    },
+    {
+      "id": "P11",
+      "item": "Injector",
+      "spec": "Yanmar semi-throttle nozzle, type YDN-OSDYD1, or a new nozzle and spring shims for yours. {confirm:part number}",
+      "why": "{src:yanmar-service-manual|p.3-15}"
+    },
+    {
+      "id": "P12",
+      "item": "Injection pump shims",
+      "spec": "Timing shims for under the pump, 0.1 and 0.3 mm, and plunger shims, 0.1 and 0.2 mm. Keep the ones that came out.",
+      "why": "{src:yanmar-service-manual|p.3-11} {src:yanmar-service-manual|p.3-12}"
+    },
+    {
+      "id": "P13",
+      "item": "Fuel filter element",
+      "spec": "Paper element. The copy of the manual used reads its number as 104800-55710. {confirm:the part number, against the parts catalog}",
+      "why": "{src:yanmar-service-manual|p.3-20}"
+    },
+    {
+      "id": "P14",
+      "item": "Sea water pump impeller and cover gasket",
+      "spec": "{confirm:part numbers for your pump}"
+    },
+    {
+      "id": "P15",
+      "item": "Oil filter element",
+      "spec": "Steel plate, full-flow type. {confirm:part number}",
+      "why": "{src:yanmar-service-manual|p.1-3}"
+    },
+    {
+      "id": "P16",
+      "item": "Engine oil",
+      "spec": "{confirm:the grade and amount, from the manual's operating chapter}"
+    },
+    {
+      "id": "P17",
+      "item": "Head gasket sealer",
+      "spec": "Three Bond 50",
+      "why": "{S1}"
+    },
+    {
+      "id": "P18",
+      "item": "Liner coating",
+      "spec": "Waterproof paint or grease",
+      "why": "{S2}"
+    },
+    {
+      "id": "P19",
+      "item": "Oil pump parts",
+      "spec": "Inner and outer rotors, shaft, and O-ring, if they're worn. {confirm:part numbers}"
+    },
+    {
+      "id": "P20",
+      "item": "Thermostat, gasket, and zinc",
+      "spec": "Wax pellet thermostat with a new gasket, and the anticorrosion zinc. {confirm:part numbers, and whether your type has them}",
+      "why": "The manual's cooling diagram shows them on the R type. {src:yanmar-service-manual|p.1-12}"
+    },
+    {
+      "id": "P21",
+      "item": "Exhaust elbow and gaskets",
+      "spec": "Yanmar exhaust elbow 104511-13070, and new gaskets for the elbow and the water mixing elbow. {confirm:the gasket part numbers}",
+      "why": "Palmer Power lists 104511-13070 for the YSE12, YSB12, and YSM12. {src:palmer-power-exhaust-elbow}"
+    },
+    {
+      "id": "P22",
+      "item": "V-belt",
+      "spec": "{confirm:part number and size}"
+    }
+  ],
+  "categories": {
+    "A": {
+      "steps": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "intro": "Know which YSM12 you have, take it all apart, and find out what's worn before you buy parts. Corrosion from sea water is the thing to look for first."
+    },
+    "B": {
+      "steps": [
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "intro": "The crank runs in two pressed-in main bearings: one in the block at the gear end, and one in the bearing housing (the mounting flange) at the flywheel end. A thrust metal takes the end float. {src:yanmar-service-manual|p.2-26} {src:yanmar-service-manual|p.2-28}"
+    },
+    "C": {
+      "steps": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "intro": "The liner goes into the block, then the piston and rod onto the crank. The head is held by four studs, and the precombustion chamber sits in it at an angle. {src:yanmar-service-manual|p.2-6}"
+    },
+    "D": {
+      "steps": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "intro": "The crank gear drives the camshaft gear and the P.T.O. shaft gear in the gear case. The camshaft runs in a ball bearing at the gear end and right in the block at the other. Its end has a slot that drives the oil pump, and the fuel cam that works the injection pump is on it too. {src:yanmar-service-manual|p.2-31} {src:yanmar-service-manual|p.2-34}"
+    },
+    "E": {
+      "steps": [
+        "E1",
+        "E2"
+      ],
+      "doneIn": [
+        "B1",
+        "L1",
+        "L2"
+      ],
+      "intro": "Oil comes up the suction pipe from the pan to a trochoid pump, which sends it through the oil filter to the bearings and up to the rocker arms. A pressure regulator valve holds the pressure, and a sender works the warning lamp. The pump and filter are mounted on the gear case side of the engine. {src:yanmar-service-manual|p.1-13} {src:yanmar-service-manual|p.2-34}"
+    },
+    "F": {
+      "steps": [
+        "F1",
+        "F2"
+      ],
+      "doneIn": [
+        "A3",
+        "A6",
+        "H1"
+      ],
+      "intro": "Sea water comes in through the seacock to a rubber impeller pump, goes through the block and head, and leaves through the mixing elbow with the exhaust. The R type has a thermostat and a zinc on its cooling diagram. {src:yanmar-service-manual|p.1-12} {src:yanmar-service-manual|p.1-3}"
+    },
+    "G": {
+      "steps": [
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "doneIn": [
+        "D1",
+        "L1"
+      ],
+      "intro": "Fuel goes from the tank, through the feed pump if the tank sits lower than the engine, and the filter, to the injection pump. The pump sends it at high pressure to the injector, and fuel that leaks past the injector goes back to the filter. A governor, worked by weights turned by the crank, moves the pump's fuel rack. {src:yanmar-service-manual|p.3-1} {src:yanmar-service-manual|p.4-1}"
+    },
+    "H": {
+      "steps": [
+        "H1"
+      ]
+    },
+    "I": {
+      "steps": [
+        "I1"
+      ]
+    },
+    "J": {
+      "skip": "The YSM12 is a diesel. The fuel lights from the heat of compression, so there's no spark ignition. The injection timing is in {G3}."
+    },
+    "K": {
+      "steps": [
+        "K1"
+      ]
+    },
+    "L": {
+      "steps": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    }
+  },
+  "notes": [
+    {
+      "id": "other-engines",
+      "kind": "look-out-for",
+      "heading": "Other engines",
+      "intro": "This guide is for the YSM12 only. Here's where the engines near it differ.",
+      "groups": [
+        {
+          "heading": "The YSM8",
+          "items": [
+            "It shares the YSM12's manual, but it's a smaller engine: 75 x 75 mm and 331 cc, against the YSM12's 85 x 90 mm and 510 cc. {src:yanmar-service-manual|p.1-2}",
+            "Its torques and clearances differ. For example, its head nuts and rod bolts take much less torque than {T2} and {T3}. Use the YSM8 column of the manual for it, never this guide."
+          ]
+        },
+        {
+          "heading": "The YSB12 and YSE12",
+          "items": [
+            "They're related single-cylinder Yanmars, and some parts are sold for all three, such as the exhaust elbow in {P21}. {src:palmer-power-exhaust-elbow} Check every part number against your own engine, and don't use this guide's values for them."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "kind": "look-out-for",
+      "heading": "Common problems and mistakes",
+      "groups": [
+        {
+          "heading": "Liner",
+          "items": [
+            "Rust left on the ledge under the liner's top lip makes it stand too high ({M4}), which lowers the compression and ruins the head gasket. {src:yanmar-service-manual|p.2-5}",
+            "Never force a liner in. If it won't go in lightly without its O-rings, the block hasn't been cleaned well enough. {src:yanmar-service-manual|p.2-4}",
+            "The manual says the O-ring grooves are cut in the liner. In a forum thread, owners found their new liner had no grooves, and said the grooves are in the block. Look at your block and your new liner before you fit the O-rings. {src:yanmar-service-manual|p.2-3} {src:sailboatowners-liner}"
+          ]
+        },
+        {
+          "heading": "Oil pressure",
+          "items": [
+            "The oil pump shaft runs in a bore in the aluminum gear case cover, with no bushing. Owners in a forum thread found that bore worn oval, so oil leaks back along the shaft and the pressure drops. Machine shops have bushed it or reamed it round and fitted a new shaft, but it has to be done square and in exactly the right place, and the rotors' end clearance has to be right after. {src:sailboatowners-oil-pump}",
+            "Before you blame the pump, owners suggest checking for air leaks above it: O-rings, banjo fittings, gaskets, the pressure switch, and the regulator. {src:sailboatowners-oil-pump}"
+          ]
+        },
+        {
+          "heading": "Fuel",
+          "items": [
+            "The fuel cam goes on the camshaft one way only, with its \"0\" mark on the side away from the camshaft gear. The wrong way round, the timing is far off and the engine won't start. {src:yanmar-service-manual|p.2-33}",
+            "An overtightened delivery valve holder distorts the plunger barrel and makes the fuel rack stick, and the engine can run unevenly or race. A badly fitted barrel packing leaks fuel into the crankcase and thins the oil. {src:yanmar-service-manual|p.3-10}",
+            "The plunger and barrel, and the delivery valve and its seat, are lapped pairs. Replace them only as pairs. {src:yanmar-service-manual|p.3-2}"
+          ]
+        },
+        {
+          "heading": "Bearings",
+          "items": [
+            "Never shim or machine the crank pin bushing. Replace it. {src:yanmar-service-manual|p.2-23}",
+            "The main bearings take one to one and a half tons to press out. Use the special tool, or a shop that has it: a bearing pressed in crooked makes the crank bind. {src:yanmar-service-manual|p.2-29}"
+          ]
+        }
+      ]
+    }
+  ]
+}

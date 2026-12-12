@@ -1,0 +1,42 @@
+{
+  "sources": [
+    {
+      "id": "yanmar-service-manual",
+      "title": "Yanmar Service Manual, Marine Diesel Engine Model YSM: YSM8-R, YSM8-Y, YSM12-R, and YSM12-Y",
+      "type": "manual",
+      "appliesTo": [
+        "yanmar-ysm12"
+      ],
+      "edition": "Printed in Japan, with the codes A0A1001 8311 and F023A9078 on its pages. It covers the YSM8 and the YSM12 side by side, and only the YSM12 figures are used here. Page numbers are the manual's own, chapter and page, such as 2-9. ManualsLib shows its first chapter and the start of the second at https://www.manualslib.com/manual/4341654/Yanmar-Ysm.html. The rest was read from a full copy."
+    },
+    {
+      "id": "sailboatowners-liner",
+      "title": "Sailboat Owners Forums thread: YSM12 Cylinder Liner",
+      "type": "forum",
+      "appliesTo": [
+        "yanmar-ysm12"
+      ],
+      "url": "https://forums.sailboatowners.com/threads/ysm12-cylinder-liner.101845/",
+      "edition": "Started September 28, 2008."
+    },
+    {
+      "id": "sailboatowners-oil-pump",
+      "title": "Sailboat Owners Forums thread: '79 Yanmar YSM-12 oil pump fails to self prime",
+      "type": "forum",
+      "appliesTo": [
+        "yanmar-ysm12"
+      ],
+      "url": "https://forums.sailboatowners.com/threads/79-yanmar-ysm-12-oil-pump-fails-to-self-prime.111817",
+      "edition": "Started September 5, 2009."
+    },
+    {
+      "id": "palmer-power-exhaust-elbow",
+      "title": "Palmer Power: Yanmar 104511-13070 Elbow, Exhaust",
+      "type": "vendor",
+      "appliesTo": [
+        "yanmar-ysm12"
+      ],
+      "url": "https://palmerpower.com/yanmar-104511-13070-elbow-exhaust/"
+    }
+  ]
+}
