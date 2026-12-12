@@ -475,7 +475,7 @@
     {
       "id": "C3",
       "title": "Mock-up cylinders and measure deck (dry, before sealing)",
-      "goal": "Choose base shims for .045\" piston to head gap.",
+      "goal": "Choose base shims that give the compression you want, with the deck height .040\" to .060\" on a street engine.",
       "parts": [
         "{P7}",
         "{P8}"
@@ -486,22 +486,36 @@
         "Clay, for the optional check"
       ],
       "procedure": [
+        "What deck height is: the distance from the top of the piston to the top of the cylinder, with the piston at TDC. The head sits on the cylinder, so it's also how close the piston comes to the head. {src:jbugs-engine-calculator}",
+        "What compression is: compression ratio compares the volume in the cylinder with the piston at BDC with the volume left above it at TDC. More compression gives more power and throttle response from the same fuel. It also makes more heat, and with hot weather, a heavy foot, and low-octane gas, too much makes the engine detonate, which can wreck it. {src:hoover-compression-ratio}",
+        "What compression you want, and why: factory Type 1 engines were about 7.5:1. {src:intereurope-manual|p.26} That runs fine and lasts, but leaves power and throttle response on the table. {src:samba-1776-cr-thread} For a mild street engine on pump gas, most builders aim for {M11}, and that's widely run on 87 octane. {src:washburns-cr-calculator} {src:jbugs-engine-calculator} {src:samba-deck-cr-thread} The most conservative builders stay at 7.5:1 or less. {src:hoover-compression-ratio}",
+        "Your cam changes the answer. A cam holds the intake open past BDC, so a longer cam traps less of the charge and can take more static compression. With a big cam and low compression, you lose power down low and gain nothing up top. Cam makers publish a compression window for each of their cams, and it climbs with the cam's duration. With a stock cam, stay below 8:1. {src:washburns-cr-calculator} Use your cam maker's window.",
+        "How deck height sets it: the deck height and your heads' chamber make the volume left above the piston at TDC. More deck height means more volume, so lower compression. Base shims under the cylinders raise them and add deck height. {src:jbugs-engine-calculator}",
+        "Why the deck height has a lower limit: at speed the rods stretch, the crank flexes, and everything grows with heat, so the gap shrinks while the engine runs. Over the engine's life the cylinders can settle into the case and carbon builds up on the pistons. {src:washburns-cr-calculator} One builder ran .030\" once, and the piston hit the head and came apart at 7,000 rpm. {src:samba-deck-cr-thread}",
+        "Why it has an upper limit: a tight gap squeezes the mixture off the flat edges of the chamber as the piston comes up, so it burns evenly. This is called squish, or quench. Past about .070\" there's none left, and the engine is more likely to detonate. {src:washburns-cr-calculator} {src:samba-deck-cr-thread}",
+        "So on a street engine, keep the deck height at {M2}, and use it to fine-tune the compression. If you can't reach the compression you want inside that window, change the heads' chamber volume, not the deck height. {src:samba-1776-cr-thread}",
+        "Know your heads' chamber volume: measure it (cc the heads), or use the head maker's figure.",
+        "How to work out the compression, per cylinder, in cm and cc: swept volume = 0.7854 × bore × bore × stroke. Deck volume = 0.7854 × bore × bore × deck height. Compression = (swept volume + chamber + deck volume) ÷ (chamber + deck volume). A 90.5mm bore is 9.05 cm, a 69mm stroke is 6.9 cm, and .001\" is .00254 cm. A dish or valve reliefs in the piston add to the volume at TDC. A calculator such as JBugs' does the same sum. {src:jbugs-engine-calculator}",
+        "Example, for a 90.5 × 69mm 1776 with flat-top pistons and 56cc chambers: the swept volume is about 444cc, and each .001\" of deck height adds about .16cc. At .040\" that's about 8.1:1, at .045\" about 8.0:1, at .050\" about 7.9:1, and at .060\" about 7.75:1.",
         "With no base shims, set each cylinder on the case dry (no sealant) with its piston and rod.",
         "Turn the crank to TDC for that cylinder.",
         "Lay a straightedge across the top of the cylinder and measure how far the piston crown sits below the cylinder top with a depth gauge. Do this on all four.",
-        "Gap = depth plus base shim thickness. Choose the shim stack so every cylinder has at least .045\" and as close to .045\" as possible.",
+        "Gap = depth plus base shim thickness. Work out the compression for each shim stack, and choose the stack that gives the compression you want, with every cylinder inside {M2}.",
         "Optional: a clay check at TDC with the heads on confirms the gap."
       ],
       "measurements": {
         "ids": [
-          "M2"
+          "M2",
+          "M11"
         ]
       },
       "checks": [
-        "Work out the compression from your head maker's chamber size and the gap. A bigger gap lowers it. Valve reliefs add a little volume."
+        "Every cylinder is inside {M2} with its shim stack.",
+        "You've worked out the compression from your heads' chamber volume and the gap, and it's inside your cam maker's window."
       ],
       "gotchas": [
-        "Never go below .045\". If one cylinder needs a different shim stack, write the stack down per cylinder. If you use head shims, they count toward the gap too."
+        "Going under .040\" on a street engine leaves little room before the piston hits the head at high rpm. If you have to, know why, and never go under .035\". {src:washburns-cr-calculator}",
+        "Cylinders under one head should be within about .002\" to .003\" of each other in height, or the head may not seal well. If one cylinder needs a different shim stack, write the stack down per cylinder. If you use head shims, they count toward the gap too. {src:samba-1776-cr-thread}"
       ],
       "assets": [
         "deck-depth"
@@ -582,7 +596,8 @@
         "Brush for the sealant"
       ],
       "procedure": [
-        "Install new seals on each end of the tubes. Brush aviation sealant onto the seals. Seat the tube ends in the case. If your tubes are spring loaded, follow the kit sheet for the tube direction. If the stainless style tubes are used, the welded seam goes on top."
+        "Install new seals on each end of the tubes. Brush aviation sealant onto the seals. Seat the tube ends in the case. If your tubes are spring loaded, follow the kit sheet for the tube direction.",
+        "If your tubes have a welded seam, point it up, toward the head. {src:intereurope-manual|p.17} Then all eight match and the seams are out of sight."
       ],
       "checks": [
         "Every tube end is seated in the case."
@@ -637,17 +652,29 @@
         "Lash caps, if your heads need them ({P9})"
       ],
       "tools": [
+        "Adjustable pushrod (a checking tool you set to any length)",
+        "Dial indicator with a magnetic base",
+        "Two small bubble levels, if you use Candelaria's method",
+        "Calipers long enough to measure a pushrod",
         "Sharpie",
         "Torque wrench"
       ],
       "procedure": [
-        "Lube pushrod ends and drop them into the tubes. Put lash caps on the valve tips if your heads need them.",
-        "Set the rocker shaft shims over the rocker studs and install the rocker assemblies.",
+        "What rocker geometry is: each rocker pivots on the rocker shaft. The pushrod pushes up one end, and the adjuster screw on the other end pushes the valve open. The rocker swings in an arc, so the adjuster slides across the valve tip as the valve opens. When the geometry is right, the end of the adjuster screw is parallel with the valve tip at half of total valve lift, so it pushes the valve straight down. {src:candelaria-rocker-geometry|p.2}",
+        "Why it matters: right geometry gets the most from each valve and wears the valve guides the least. The height of the rockers moves their pivot point, so it changes lift and duration too. {src:candelaria-rocker-geometry|p.1 to 2}",
+        "Why you have to check it: base shims raise the heads, and heads, cams, and rockers differ from stock, so stock-length pushrods may be too short or too long. Rocker stand shims, under the rocker shaft's mounting blocks, raise the rockers. Pushrods of the right length finish the job.",
+        "First, the side-to-side position of each rocker. Do it on the bench, without pushrods: bolt the rocker assembly to the head, torque the nuts, and look where each rocker meets its valve tip. Move the shims between the rockers and spacers on the shaft until each one is right, refitting and checking each time. {src:candelaria-rocker-geometry|p.1}",
+        "Check pushrod length before your pushrods go in. Leave them all out except an adjustable pushrod under the rocker you're checking. Fit the rocker assembly with your best guess of stand shims and set the lash. {src:candelaria-rocker-geometry|p.2}",
+        "Turn the engine by hand and measure that valve's total lift with the dial indicator, its tip on the valve spring retainer and in line with the valve stem. Then turn the engine until the valve is at half of total valve lift. {src:candelaria-rocker-geometry|p.3 to 4}",
+        "At half of total valve lift, check that the end of the adjuster screw is parallel with the valve tip ({M8}). Candelaria puts one small bubble level on the adjuster screw and another on a valve tip whose adjuster screw is out, and gets both bubbles centered. If they aren't parallel, change the stand shims, set the lash again to the same gap, and check again. It can take several tries. {src:candelaria-rocker-geometry|p.2 and p.4}",
+        "When it's parallel, take out the adjustable pushrod and measure it. That's the length your pushrods must be. If yours aren't that length, get pushrods that are. Check each new pushrod the same way before you rely on it. {src:candelaria-rocker-geometry|p.4 to 5}",
+        "Lube the ends of your pushrods and drop them into the tubes. Put lash caps on the valve tips if your heads need them.",
+        "Set the rocker stand shims you found over the rocker studs and install the rocker assemblies.",
         "Hand tighten the nuts only.",
         "Paint each valve tip with a Sharpie.",
         "Turn the engine by hand three to four times, watching every valve for coil bind (see Look out for: Valvetrain and cam).",
-        "Inspect the witness mark on each tip. It must be centered.",
-        "If it is not centered, change the rocker shaft shims and recheck.",
+        "Inspect the witness mark on each tip. It's the line the adjuster screw rubs in the Sharpie, and it must be centered.",
+        "If it is not centered, change the rocker stand shims and recheck.",
         "When done, torque the rocker nuts.",
         "Leave the valve covers off for now. They go on in {J4}. With them off you can watch the valves as you turn the engine, check that the rockers hit correctly, set the lash ({C9}) and find #1 for the distributor ({J1}).",
         "Use the valves to picture what's happening inside. When a valve opens, a cam lobe is pushing its lifter and pushrod. When both valves on a cylinder are closed and its piston is at the top, that cylinder is ready to fire. The crank turns twice for each turn of the cam, so the pulley mark alone can't tell you if it's #1 or #3 that's ready to fire. The valves can."
@@ -663,12 +690,15 @@
         ]
       },
       "checks": [
-        "The witness mark is centered on every valve tip.",
-        "Base shims raise the heads, so the pushrods may come up short. Shim the rockers rather than cutting pushrods."
+        "At half of total valve lift, the end of each adjuster screw is parallel with its valve tip ({M8}).",
+        "Your pushrods are the length the adjustable pushrod gave.",
+        "The witness mark is centered on every valve tip."
       ],
       "assets": [
+        "rocker-geometry",
         "rocker-witness"
-      ]
+      ],
+      "goal": "The rockers push the valves straight, and your pushrods are the right length for them."
     },
     {
       "id": "C9",
@@ -681,6 +711,7 @@
         "Hand tools for the rocker adjusters and the pulley bolt"
       ],
       "procedure": [
+        "Valve lash is the small gap between the adjuster screw and the valve tip, or its lash cap, when the valve is closed. The gap changes as the engine heats up, so it's set with the engine cold.",
         "Do this with the engine fully cold and the valve covers off.",
         "Jumping ahead: fit the crank pulley now, so you can turn the engine and use the mark. Either put the breast plate on first ({F3}) and leave the pulley on ({I1}), or fit the pulley for now and take it off again before the tin goes on.",
         "Set #1 at firing point. The TDC notch on the crank pulley lines up with the crankcase split, with both valves closed on #1. The #3 intake valve is just opening and its exhaust valve just closing. The distributor isn't in yet, so go by the valves.",

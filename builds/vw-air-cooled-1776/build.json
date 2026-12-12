@@ -2,6 +2,22 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 7,
+      "changes": [
+        "C8: explains what rocker geometry is and why it matters, and checks pushrod length with an adjustable pushrod and a dial indicator before the pushrods go in. New diagram 28.",
+        "C8: gone is \"Shim the rockers rather than cutting pushrods.\" The stand shims set the geometry, and your pushrods must then be the length the check gives.",
+        "M8: now sourced, from Jimmy Candelaria's procedure on TheSamba: the end of the adjuster screw parallel with the valve tip at half of total valve lift.",
+        "C9: says what valve lash is.",
+        "Look out for, pushrod length: check it with an adjustable pushrod in C8, before the Sharpie check.",
+        "Diagram 17: \"rocker stand shims\", as C8 now calls them.",
+        "C3: explains what deck height and compression are, what compression to aim for and why, how the cam changes it, why the deck height has a lower and an upper limit, and how to work out the compression, with an example. Gone is \"never below .045\"\".",
+        "M2: now sourced, from Washburn's Metal and TheSamba: .040\" to .060\" on a street engine, with .035\" as the published minimum. It was .045\", with no source recorded.",
+        "New value M11: the compression ratio, about 8:1 to 8.5:1 for a mild street engine on pump gas, from Washburn's Metal, JBugs, and TheSamba.",
+        "Diagram 13: the street window for the gap, instead of \".045\" minimum\".",
+        "C6: welded pushrod tube seams point up, toward the head, from the Intereurope manual."
+      ]
+    },
+    {
       "number": 6,
       "date": "2026-12-11",
       "changes": [
@@ -378,7 +394,7 @@
             "Dual springs and flat tappet break-in. Cam makers advise removing the inner springs for break-in on high-load setups. Whether yours come out depends on your cam, rockers, and springs, so ask your cam maker. Details are under Inner valve springs during flat tappet break-in.",
             "Lifters must spin and must be new. Put cam lube on every lobe and the face of every lifter. Always use new lifters on a new flat tappet cam. If lifters do not rotate, the lobe and lifter fail. Forum builders report abnormal wear when a soft lifter meets a hard cam, so check with your cam maker that your lifters suit the cam.",
             "Coil bind and retainer clearance. Coil bind is a valve spring compressed until its coils touch and it cannot compress further; the pushrod, rocker, valve or cam lobe then takes the load. Keep at least .060\" of spring travel beyond full valve lift. How to check: (1) With the valve closed, measure the installed height from the spring seat to the underside of the retainer. (2) Compress the dual spring assembly as installed, with retainer and keepers, until it goes solid and measure that bind height, or use the bind height if EMPI or the spring maker gives it. (3) Installed height minus bind height is the available travel. It must be at least .060\" more than the valve lift, which is the cam's lobe lift times the rocker ratio. (4) Measure the inner and outer springs as a pair, because the inner spring can bind first. (5) Turn the engine by hand through full lift on every valve and check for binding and for retainer to valve guide clearance. A forum build bent a pushrod from too little retainer to guide clearance.",
-            "Pushrod length. Wrong length is a known cause of wiped cams and lifters. Use the Sharpie check before any start: {M8}.",
+            "Pushrod length. Wrong length is a known cause of wiped cams and lifters. Check it with an adjustable pushrod before your pushrods go in ({C8}): {M8}. The Sharpie check comes after.",
             "Do not judge oil pressure with the rockers and pushrods out. The valvetrain provides the flow restriction that builds pressure, so removing it dumps oil straight to the sump."
           ]
         },

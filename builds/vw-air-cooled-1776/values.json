@@ -469,15 +469,27 @@
       "id": "M2",
       "check": "Piston to head gap (deck plus base shim)",
       "target": {
-        "value": ".045",
+        "range": [
+          ".040",
+          ".060"
+        ],
         "unit": "in"
       },
       "limit": {
-        "text": ".045\" minimum"
+        "text": ".035\" is the published minimum, and that's race practice"
       },
-      "action": "Never below .045\". The gap and your heads' chamber size set the compression. See step {C3}.",
-      "status": "confirm",
-      "confirm": "Source not recorded."
+      "action": "On a street engine, keep every cylinder in this window. Within it, choose the base shims for the compression you want ({M11}). See step {C3}.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "washburns-cr-calculator",
+          "says": "0.040–0.060″ is where LN Engineering and the builder consensus both put a street air-cooled engine … .035″ is the published floor"
+        },
+        {
+          "id": "samba-deck-cr-thread",
+          "says": "I use .050\" as a target. … Now I stay away from anything less than .040\" deck."
+        }
+      ]
     },
     {
       "id": "M3",
@@ -589,11 +601,17 @@
       "id": "M8",
       "check": "Pushrod length and rocker geometry",
       "target": {
-        "text": "witness mark centered on the valve tip"
+        "text": "end of the adjuster screw parallel with the valve tip at half of total valve lift"
       },
-      "action": "Sharpie method. Adjust with rocker shaft shims.",
-      "status": "confirm",
-      "confirm": "Source not recorded."
+      "action": "Check with an adjustable pushrod and a dial indicator, and adjust with the rocker stand shims. Then measure the adjustable pushrod: that's the length your pushrods must be. See step {C8}.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "candelaria-rocker-geometry",
+          "at": "p.2 and p.4",
+          "says": "adjust the height of the rocker arm assembly using shims under the mounting blocks so that the push rod length will extend the valve to the point of half of the Total Valve Lift and the plane on the end of the adjuster screw should be parallel to any unaffected valve stem plane"
+        }
+      ]
     },
     {
       "id": "M9",
@@ -617,6 +635,34 @@
           "id": "intereurope-manual",
           "at": "p.9",
           "says": "about 15 mm (0.6\") with a thumb halfway between the two pulleys"
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "check": "Compression ratio",
+      "target": {
+        "text": "about 8:1 to 8.5:1, for a mild street engine on pump gas"
+      },
+      "action": "Work it out from the bore, stroke, your heads' chamber volume, and the deck height, as in step {C3}. Then check it against your cam maker's window.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "washburns-cr-calculator",
+          "says": "the mainstream answer is 8.0–8.7 on 87."
+        },
+        {
+          "id": "jbugs-engine-calculator",
+          "says": "Type 1 engines from the factory typically had 7.5:1 … For more performance oriented engines, we aim for about 8.5 to 1."
+        },
+        {
+          "id": "samba-deck-cr-thread",
+          "says": "You really should target around 8-1 for a ACVW that you want to last for a while and run on pump gas."
+        },
+        {
+          "id": "intereurope-manual",
+          "at": "p.26",
+          "says": "compression ratio, 1600 as from April 1968: 7.5 : 1"
         }
       ]
     }

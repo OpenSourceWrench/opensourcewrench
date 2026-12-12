@@ -197,7 +197,7 @@ export function DeckDepth() {
           <Label x={320} y={350} anchor="middle" size="sm" tone="muted">case</Label>
 
           <Label x={30} y={390} size="sm" weight="bold">Gap = depth plus base shim thickness</Label>
-          <Label x={30} y={410} size="sm">.045" minimum</Label>
+          <Label x={30} y={410} size="sm">.040" to .060" on a street engine</Label>
         </>
       )}
     </Diagram>
@@ -314,8 +314,8 @@ export function HeadNutPattern() {
 export function RockerWitness() {
   const tips = [
     { label: 'centered', dx: 0, note: 'must be centered' },
-    { label: 'inboard', dx: -18, note: 'change the rocker shaft shims' },
-    { label: 'outboard', dx: 18, note: 'change the rocker shaft shims' },
+    { label: 'inboard', dx: -18, note: 'change the rocker stand shims' },
+    { label: 'outboard', dx: 18, note: 'change the rocker stand shims' },
   ];
   return (
     <Diagram title="Rocker tip contact pattern: centered, inboard, outboard" height={250}>

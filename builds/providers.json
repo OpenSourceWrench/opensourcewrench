@@ -12,6 +12,7 @@
     {"id": "kustom1-warehouse", "name": "Kustom1 Warehouse", "url": "https://www.kustom1warehouse.net", "hosts": ["kustom1warehouse.net"]},
     {"id": "ss-aircooled", "name": "S&S Aircooled", "url": "https://www.ssaircooled.com", "hosts": ["ssaircooled.com"]},
     {"id": "zuczek1302", "name": "zuczek1302", "url": "https://zuczek1302.com", "hosts": ["zuczek1302.com"]},
+    {"id": "washburns-metal", "name": "Washburn's Metal", "url": "https://www.washburnsmetal.com", "hosts": ["washburnsmetal.com"]},
     {"id": "bob-hoover", "name": "Bob Hoover", "url": "https://bobhooversblog.blogspot.com", "hosts": ["bobhooversblog.blogspot.com"]},
     {"id": "mid-america-motorworks", "name": "Mid America Motorworks", "url": "https://mamotorworks.com", "hosts": ["mamotorworks.com"]},
     {"id": "oacdp", "name": "Obsolete Air-Cooled Documentation Project", "url": "http://oacdp.org", "hosts": ["oacdp.org"]},
