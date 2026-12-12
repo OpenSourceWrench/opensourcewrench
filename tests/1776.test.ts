@@ -99,13 +99,29 @@ it("has no builder's decisions or skipped checks left in the recipe", () => {
   const statuses = [...b.values.torque, ...b.values.measurements].map((v) => `${v.id} ${v.status}`);
   expect(statuses.filter((s) => / (decision|not-checked)$/.test(s))).toEqual([]);
   expect(b.values.measurements.find((m) => m.id === 'M9')!.status).toBe('from-your-parts');
-  for (const id of ['M3', 'M4', 'M5', 'M7']) expect(b.values.measurements.find((m) => m.id === id)!.status).toBe('from-your-parts');
+  expect(b.values.measurements.find((m) => m.id === 'M5')!.status).toBe('from-your-parts');
+});
+
+it("cites VW's own workshop data, from OACDP, with the page", () => {
+  const src = b.source('vw-workshop-data-1969')!;
+  expect(src).toMatchObject({ type: 'manual', url: 'http://oacdp.org/wog69.html' });
+  const cites = (v: object) => ('sources' in v ? (v.sources as { id: string; at?: string }[] | undefined) : undefined)?.find((s) => s.id === 'vw-workshop-data-1969');
+  expect(b.torque('T7')).toMatchObject({ status: 'sourced', final: { value: '217', unit: 'ft-lb' } });
+  expect(cites(b.torque('T7')!)!.at).toBe('p.42 to 43');
+  for (const id of ['M3', 'M4', 'M7']) {
+    const m = b.measurement(id)!;
+    expect(m.status, id).toBe('sourced');
+    expect(cites(m)!.at, id).toMatch(/^p\.1[46]/);
+  }
+  expect(b.measurement('M3')!.target).toEqual({ range: ['.0008', '.0027'], unit: 'in' });
+  for (const id of ['T1', 'T2', 'T4', 'T8', 'T9', 'T17', 'T18', 'T20']) expect(cites(b.torque(id)!), id).toBeDefined();
+  expect(b.providers().find((g) => g.id === 'oacdp')!.url).toBe('http://oacdp.org');
 });
 
 it("has the maintainer's build, with the products, every part, and the moved values", () => {
   const m = maintainer();
   expect(m.built.label).toBe("The maintainer's build");
-  expect(b.newerRevision(m)).toBeUndefined();
+  expect(m.built.guideRevision).toBe(5);
   expect(JSON.stringify(m.built)).toMatch(/Engle W100/);
   for (const name of ['Engle', 'W100', 'Schadek', '98-1952-B', '98-1334-B']) expect(JSON.stringify(m.built)).toContain(name);
   expect(m.built.parts.map((p) => p.id).filter((id) => id.startsWith('P'))).toEqual(ids('P', 20));
