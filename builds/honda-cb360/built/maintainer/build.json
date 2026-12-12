@@ -1,19 +1,39 @@
 {
   "label": "The maintainer's build",
   "guideRevision": 3,
-  "summary": "A 1976 CB360T engine, engine number CB360E-2222613 or later, rebuilt to this guide. It's stock except for the carburetors.",
+  "summary": "A 1976 CB360T engine, engine number CB360E-2222613 or later, rebuilt to this guide. It's stock except for the carburetors, the electronic ignition, and the AC generator rotor.",
   "parts": [
     {
       "id": "X1",
       "item": "Carburetors",
       "spec": "Dime City Cycles Mikuni VM30 pair, SKU 001-249, sold pre-jetted for the CB/CL360. {src:dcc-mikuni-vm30}",
       "why": "In place of the stock Keihin CV carburetors."
+    },
+    {
+      "id": "X2",
+      "item": "Ignition",
+      "spec": "Charlie's Place electronic ignition for the CB360 with an advancer stamped 312, CPI-360-312. {src:charlies-place-cb360}",
+      "why": "In place of the points and condensers."
+    },
+    {
+      "id": "X3",
+      "item": "AC generator rotor",
+      "spec": "Rick's Motorsport Electrics Hot Shot rotor 41-100H. {src:ricks-hot-shot-rotor}",
+      "why": "In place of the stock rotor, for more charging output."
     }
   ],
   "tweaks": [
     {
+      "step": "B7",
+      "text": "Rick's Motorsport Electrics Hot Shot rotor 41-100H in place of the stock AC generator rotor. {src:ricks-hot-shot-rotor}"
+    },
+    {
       "step": "G1",
       "text": "Fitted a pair of Dime City Cycles Mikuni VM30 carburetors, sold pre-jetted for the CB/CL360, in place of the Keihins. {src:dcc-mikuni-vm30} This step covers the stock Keihins. For the Mikunis, follow Dime City Cycles' instructions."
+    },
+    {
+      "step": "J1",
+      "text": "Charlie's Place electronic ignition in place of the points and condensers. The points steps, J1 to J3, don't apply to it: follow Charlie's Place's instructions for the CB/CL360 with the 312 advancer. {src:charlies-place-cb360-instructions}"
     }
   ],
   "values": [],
@@ -26,6 +46,33 @@
         "honda-cb360"
       ],
       "url": "https://www.dimecitycycles.com/mikuni-30mm-carburetor-complete-kit-cb-cl360.html"
+    },
+    {
+      "id": "charlies-place-cb360",
+      "title": "4into1: Charlie's Place electronic ignition for the Honda CB360 (CPI-360-312)",
+      "type": "vendor",
+      "appliesTo": [
+        "honda-cb360"
+      ],
+      "url": "https://4into1.com/charlies-place-electronic-ignition-honda-cb360"
+    },
+    {
+      "id": "charlies-place-cb360-instructions",
+      "title": "4into1: Charlie's Place electronic ignition instructions, Honda CB/CL360 with the 312 advancer",
+      "type": "vendor",
+      "appliesTo": [
+        "honda-cb360"
+      ],
+      "url": "https://4into1.com/electronic-ignition-instructions-charlies-place-honda-cb-cl360-with-312-advancer/"
+    },
+    {
+      "id": "ricks-hot-shot-rotor",
+      "title": "JJ Motorsports: Rick's Motorsport Electric Hot Shot Series alternator rotor, Honda (41-100H)",
+      "type": "vendor",
+      "appliesTo": [
+        "honda-cb360"
+      ],
+      "url": "https://jj-motorsports.com/ricks-motorsport-electric-alternator-rotor-hot-shot-series-honda-41-100h"
     }
   ]
 }
