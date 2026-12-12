@@ -81,8 +81,14 @@ it("has the maintainer's build, with its Mikuni carburetors, and keeps them out 
   expect(g1.text).toMatch(/Dime City Cycles Mikuni VM30/);
   expect(g1.text).toContain('{src:dcc-mikuni-vm30}');
   expect(m.built.parts.find((p) => p.id === 'X1')!.spec).toMatch(/Mikuni VM30/);
-  expect(m.built.sources.map((s) => s.id)).toEqual(['dcc-mikuni-vm30']);
-  expect(b.full.sources.map((s) => s.id)).not.toContain('dcc-mikuni-vm30');
+  expect(m.built.sources.map((s) => s.id)).toEqual(['dcc-mikuni-vm30', 'charlies-place-cb360', 'charlies-place-cb360-instructions', 'ricks-charging-kit']);
+  for (const id of ['dcc-mikuni-vm30', 'charlies-place-cb360', 'ricks-charging-kit']) expect(b.full.sources.map((s) => s.id)).not.toContain(id);
+  expect(m.built.parts.find((p) => p.id === 'X2')!.spec).toContain("Charlie's Place electronic ignition");
+  expect(m.built.parts.find((p) => p.id === 'X3')!.spec).toContain('charging kit 99-101');
+  expect(m.built.tweaks.find((t) => t.step === 'B8')!.text).toContain('The generator rotor is stock.');
+  expect(m.built.parts.filter((p) => ['X4', 'X5', 'X6'].includes(p.id)).map((p) => ('item' in p ? p.item : ''))).toEqual(['Exhaust', 'Lights', 'Fuse box']);
+  expect(m.built.tweaks.find((t) => t.step === 'J1')!.text).toContain('{src:charlies-place-cb360-instructions}');
+  expect(JSON.stringify(b.full.steps)).not.toMatch(/Charlie's Place|Rick's/);
   expect(b.build.summary).toMatch(/CB360E-2222613 or later/);
   expect(b.build.summary).not.toMatch(/Mikuni/);
   expect('thisBuild' in b.build).toBe(false);

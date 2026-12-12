@@ -1,19 +1,65 @@
 {
   "label": "The maintainer's build",
   "guideRevision": 3,
-  "summary": "A 1976 CB360T engine, engine number CB360E-2222613 or later, rebuilt to this guide. It's stock except for the carburetors.",
+  "summary": "A 1976 CB360T engine, engine number CB360E-2222613 or later, rebuilt to this guide. It's stock except for the carburetors, the electronic ignition, the stator and regulator/rectifier, and the exhaust. On the bike: all-LED lights and a modern fuse box.",
   "parts": [
     {
       "id": "X1",
       "item": "Carburetors",
       "spec": "Dime City Cycles Mikuni VM30 pair, SKU 001-249, sold pre-jetted for the CB/CL360. {src:dcc-mikuni-vm30}",
       "why": "In place of the stock Keihin CV carburetors."
+    },
+    {
+      "id": "X2",
+      "item": "Ignition",
+      "spec": "Charlie's Place electronic ignition for the CB360 with an advancer stamped 312, CPI-360-312. {src:charlies-place-cb360}",
+      "why": "In place of the points and condensers."
+    },
+    {
+      "id": "X3",
+      "item": "Charging kit",
+      "spec": "Rick's Motorsport Electrics high output charging kit 99-101: a stator and a solid-state regulator/rectifier. {src:ricks-charging-kit}",
+      "why": "In place of the stock stator (Honda 31102-286-014) and regulator, for more charging output."
+    },
+    {
+      "id": "X4",
+      "item": "Exhaust",
+      "spec": "Common Motor Collective exhaust pipes",
+      "why": "In place of the stock exhaust ({L1})."
+    },
+    {
+      "id": "X5",
+      "item": "Lights",
+      "spec": "All LED, with diodes, from Common Motor Collective",
+      "why": "On the bike, not the engine, so this guide doesn't cover them."
+    },
+    {
+      "id": "X6",
+      "item": "Fuse box",
+      "spec": "Modern fuse box with ATC blade fuses",
+      "why": "On the bike, not the engine, so this guide doesn't cover it."
     }
   ],
   "tweaks": [
     {
+      "step": "B7",
+      "text": "The AC generator rotor is stock. Rick's 99-101 kit replaces the stator and regulator only."
+    },
+    {
+      "step": "B8",
+      "text": "The stator is the one from Rick's Motorsport Electrics charging kit 99-101, in place of Honda's. Its regulator/rectifier goes on in place of the stock regulator when the engine is in the frame. The generator rotor is stock. {src:ricks-charging-kit}"
+    },
+    {
       "step": "G1",
       "text": "Fitted a pair of Dime City Cycles Mikuni VM30 carburetors, sold pre-jetted for the CB/CL360, in place of the Keihins. {src:dcc-mikuni-vm30} This step covers the stock Keihins. For the Mikunis, follow Dime City Cycles' instructions."
+    },
+    {
+      "step": "J1",
+      "text": "Charlie's Place electronic ignition in place of the points and condensers. The points steps, J1 to J3, don't apply to it: follow Charlie's Place's instructions for the CB/CL360 with the 312 advancer. {src:charlies-place-cb360-instructions}"
+    },
+    {
+      "step": "L1",
+      "text": "Common Motor Collective exhaust pipes, with new port gaskets."
     }
   ],
   "values": [],
@@ -26,6 +72,33 @@
         "honda-cb360"
       ],
       "url": "https://www.dimecitycycles.com/mikuni-30mm-carburetor-complete-kit-cb-cl360.html"
+    },
+    {
+      "id": "charlies-place-cb360",
+      "title": "4into1: Charlie's Place electronic ignition for the Honda CB360 (CPI-360-312)",
+      "type": "vendor",
+      "appliesTo": [
+        "honda-cb360"
+      ],
+      "url": "https://4into1.com/charlies-place-electronic-ignition-honda-cb360"
+    },
+    {
+      "id": "charlies-place-cb360-instructions",
+      "title": "4into1: Charlie's Place electronic ignition instructions, Honda CB/CL360 with the 312 advancer",
+      "type": "vendor",
+      "appliesTo": [
+        "honda-cb360"
+      ],
+      "url": "https://4into1.com/electronic-ignition-instructions-charlies-place-honda-cb-cl360-with-312-advancer/"
+    },
+    {
+      "id": "ricks-charging-kit",
+      "title": "4into1: Rick's high output charging kit, regulator/rectifier and stator, Honda CB350 and CB360 (99-101)",
+      "type": "vendor",
+      "appliesTo": [
+        "honda-cb360"
+      ],
+      "url": "https://4into1.com/ricks-high-output-charging-kit-rectifier-regulator-and-stator-combo-honda-cb350-cb360"
     }
   ]
 }
