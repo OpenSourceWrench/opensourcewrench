@@ -475,7 +475,7 @@
     {
       "id": "C3",
       "title": "Mock-up cylinders and measure deck (dry, before sealing)",
-      "goal": "Choose base shims for .045\" piston to head gap.",
+      "goal": "Choose base shims for the compression you want, with at least .045\" between the piston and the head.",
       "parts": [
         "{P7}",
         "{P8}"
@@ -486,19 +486,25 @@
         "Clay, for the optional check"
       ],
       "procedure": [
+        "What deck height is: the distance from the top of the piston to the top of the cylinder, with the piston at TDC. It can be zero or more, never less, or the piston hits the head. {src:jbugs-engine-calculator}",
+        "Why you set it: the deck height and your heads' combustion chamber make the space left above the piston at TDC. Compression ratio compares the volume in the cylinder at BDC with the volume at TDC. More deck height means more space at TDC, so lower compression. Base shims under the cylinders raise them and add deck height. {src:jbugs-engine-calculator}",
+        "What to aim for: factory Type 1 engines were about 7.5:1, and JBugs aims for about 8.5:1 on performance engines. {src:jbugs-engine-calculator} {src:intereurope-manual|p.26} For a mild street engine, aim for {M11}. Your cam, rockers, and heads decide the real number, so check with their makers.",
+        "Know your heads' chamber volume: measure it (cc the heads), or use the head maker's figure.",
         "With no base shims, set each cylinder on the case dry (no sealant) with its piston and rod.",
         "Turn the crank to TDC for that cylinder.",
         "Lay a straightedge across the top of the cylinder and measure how far the piston crown sits below the cylinder top with a depth gauge. Do this on all four.",
-        "Gap = depth plus base shim thickness. Choose the shim stack so every cylinder has at least .045\" and as close to .045\" as possible.",
+        "Gap = depth plus base shim thickness. Work out the compression for each shim stack from the bore, stroke, chamber volume, and gap, with a calculator such as JBugs'. {src:jbugs-engine-calculator} Choose the stack that gives the compression you want, with every cylinder at {M2} or more.",
         "Optional: a clay check at TDC with the heads on confirms the gap."
       ],
       "measurements": {
         "ids": [
-          "M2"
+          "M2",
+          "M11"
         ]
       },
       "checks": [
-        "Work out the compression from your head maker's chamber size and the gap. A bigger gap lowers it. Valve reliefs add a little volume."
+        "Every cylinder has at least .045\" with its shim stack.",
+        "You've worked out the compression from your heads' chamber volume and the gap. A bigger gap lowers it. Valve reliefs add a little volume."
       ],
       "gotchas": [
         "Never go below .045\". If one cylinder needs a different shim stack, write the stack down per cylinder. If you use head shims, they count toward the gap too."
@@ -582,7 +588,8 @@
         "Brush for the sealant"
       ],
       "procedure": [
-        "Install new seals on each end of the tubes. Brush aviation sealant onto the seals. Seat the tube ends in the case. If your tubes are spring loaded, follow the kit sheet for the tube direction. If the stainless style tubes are used, the welded seam goes on top."
+        "Install new seals on each end of the tubes. Brush aviation sealant onto the seals. Seat the tube ends in the case. If your tubes are spring loaded, follow the kit sheet for the tube direction.",
+        "If your tubes have a welded seam, point it up, toward the head. {src:intereurope-manual|p.17} Then all eight match and the seams are out of sight."
       ],
       "checks": [
         "Every tube end is seated in the case."

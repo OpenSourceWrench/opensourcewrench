@@ -8,7 +8,7 @@ const ids = (letter: string, n: number) => Array.from({ length: n }, (_x, i) => 
 it('has every step, value, part and diagram, in order', () => {
   expect(b.orderedSteps()).toHaveLength(43);
   expect(b.values.torque.map((t) => t.id)).toEqual(ids('T', 20));
-  expect(b.values.measurements.map((m) => m.id)).toEqual(ids('M', 10));
+  expect(b.values.measurements.map((m) => m.id)).toEqual(ids('M', 11));
   expect(b.values.sealant.map((s) => s.id)).toEqual(ids('S', 12));
   expect(b.build.sheet.map((p) => p.id)).toEqual(ids('P', 20));
   expect(b.diagrams().map((d) => d.number)).toEqual(Array.from({ length: 28 }, (_x, i) => i + 1));
@@ -203,3 +203,18 @@ it('explains rocker geometry and checks pushrod length before the pushrods go in
 });
 
 it('says what valve lash is', () => expect(b.plain(b.step('C9')!.procedure[0])).toMatch(/^Valve lash is the small gap between the adjuster screw and the valve tip/));
+
+it('explains what deck height is, why it sets compression, and what to aim for', () => {
+  const c3 = b.step('C3')!;
+  const text = b.plain(c3.procedure.join(' '));
+  for (const s of ['What deck height is', 'Why you set it', 'What to aim for', 'lower compression']) expect(text).toContain(s);
+  expect(c3.procedure.join(' ')).toContain('{src:jbugs-engine-calculator}');
+  expect(c3.procedure.join(' ')).toContain('{src:intereurope-manual|p.26}');
+  expect(c3.measurements!.ids).toEqual(['M2', 'M11']);
+  const m11 = b.values.measurements.find((m) => m.id === 'M11')!;
+  expect(m11).toMatchObject({ check: 'Compression ratio', status: 'from-your-parts', target: { text: '7.8:1 to 8:1, as general guidance' } });
+  expect(c3.goal).toContain('compression');
+});
+
+it('points welded pushrod tube seams up, from the Intereurope manual', () =>
+  expect(b.step('C6')!.procedure.join(' ')).toContain('point it up, toward the head. {src:intereurope-manual|p.17}'));

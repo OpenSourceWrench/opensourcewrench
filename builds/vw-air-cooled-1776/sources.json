@@ -62,6 +62,15 @@
       "url": "https://www.jbugs.com/VW-Tech-Article-Engine-Torque-Specifications.html"
     },
     {
+      "id": "jbugs-engine-calculator",
+      "title": "JBugs engine size and compression calculator",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.jbugs.com/VW-Tech-Article-Engine-Calculator.html"
+    },
+    {
       "id": "dune-buggy-warehouse-torque",
       "title": "Dune Buggy Warehouse VW Type 1 engine torque specs",
       "type": "vendor",

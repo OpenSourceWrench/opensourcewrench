@@ -475,7 +475,7 @@
       "limit": {
         "text": ".045\" minimum"
       },
-      "action": "Never below .045\". The gap and your heads' chamber size set the compression. See step {C3}.",
+      "action": "Never below .045\". Within that, choose the base shims for the compression you want ({M11}). See step {C3}.",
       "status": "confirm",
       "confirm": "Source not recorded."
     },
@@ -623,6 +623,27 @@
           "id": "intereurope-manual",
           "at": "p.9",
           "says": "about 15 mm (0.6\") with a thumb halfway between the two pulleys"
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "check": "Compression ratio",
+      "target": {
+        "text": "7.8:1 to 8:1, as general guidance"
+      },
+      "action": "Work it out from the bore, stroke, your heads' chamber volume, and the deck height, with a calculator such as JBugs'. A bigger deck height lowers it. See step {C3}.",
+      "status": "from-your-parts",
+      "fromYourParts": "Your cam, rockers, and heads decide the real number, so check with their makers. Factory Type 1 engines were about 7.5:1, and JBugs aims for about 8.5:1 on performance engines. This guide's general guidance for a mild street engine is 7.8:1 to 8:1.",
+      "sources": [
+        {
+          "id": "jbugs-engine-calculator",
+          "says": "Type 1 engines from the factory typically had 7.5:1 … For more performance oriented engines, we aim for about 8.5 to 1."
+        },
+        {
+          "id": "intereurope-manual",
+          "at": "p.26",
+          "says": "compression ratio, 1600 as from April 1968: 7.5 : 1"
         }
       ]
     }
