@@ -735,7 +735,7 @@
       ],
       "procedure": [
         "Oil pressure sender and the gauge fitting (T fitting). A manual gauge on the engine is used to verify pressure before the first start. Dipstick.",
-        "The oil filler is part of the alternator stand on this engine, so it goes on in {F4}."
+        "The oil filler is part of the alternator stand on this engine, so it goes on in {F5}."
       ],
       "checks": [
         "The manual gauge is connected, ready for {L1}."
@@ -791,19 +791,56 @@
       ]
     },
     {
+      "id": "F5",
+      "title": "Alternator stand and oil deflector plate",
+      "goal": "The oil deflector plate and alternator stand on the case, with the oil filler.",
+      "parts": [
+        "Alternator stand and oil filler, from the alternator kit ({P20})",
+        "Oil deflector plate (113101221B) and gaskets (113101219)",
+        "Four spring washers and M8 nuts"
+      ],
+      "tools": [
+        "Scraper",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Scrape the old gasket off the case flange and the bottom of the stand. Both faces must be clean and flat. {src:samba-deflector-thread}",
+        "Over the four studs: a gasket, the oil deflector plate, a second gasket if your plate takes one, then the alternator stand. VW's parts list has one gasket and the plate. {src:vw-parts-list-1973|vol. 1, p.19 to 20} Mid America says the paper gaskets above and below its steel plate are optional. {src:mam-deflector-plate}",
+        "Four spring washers and M8 nuts. Nuts {T15}.",
+        "Fit the oil filler to the stand, as the alternator kit says. The oil filler is also the crankcase breather: its hose goes on with the air cleaner, in {G2}."
+      ],
+      "torque": {
+        "ids": [
+          "T15"
+        ]
+      },
+      "checks": [
+        "The oil deflector plate is between the case and the stand, the right way up.",
+        "The stand nuts are at {T15}."
+      ],
+      "gotchas": [
+        "The oil deflector plate goes in the wrong way all the time. Mid America's plate is stamped CCC, and it goes with the stamp facing up, toward the stand. If yours has a different marking, ask whoever sold it. {src:mam-deflector-plate} Without the plate, oil is thrown up into the oil filler. {src:samba-deflector-thread}"
+      ],
+      "assets": [
+        "alternator-stand-stack"
+      ]
+    },
+    {
       "id": "F4",
       "title": "Fan shroud, alternator and fan",
       "parts": [
         "Fan shroud and wire holders ({P14})",
-        "{P20}, with its stand and oil filler, oil deflector plate, backing plate and fan hub",
+        "{P20}: alternator, backing plate, strap and fan hub",
         "Late 36mm fan ({P15}), washer and fan nut"
       ],
       "tools": [
         "Torque wrench"
       ],
       "procedure": [
-        "Fan shroud and wire holders. Alternator stand, oil deflector plate, alternator, backing plate, fan hub, 36mm fan, washer and fan nut at {T17}. Center the shroud between the cylinder shrouds. This guide doesn't use a thermostat rod.",
-        "The oil filler is part of the alternator stand, so it goes on here too."
+        "Put the alternator in its backing plate with the cooling slots facing down. {src:intereurope-manual|p.22, fig. A.59}",
+        "Fan hub, 36mm fan, washer and fan nut at {T17}.",
+        "Fan shroud and wire holders. Lower the shroud with the alternator and fan in it so the alternator sits in the stand from {F5}, and strap it down. The shroud must go into the gap in the engine tin. {src:intereurope-manual|p.9}",
+        "Center the shroud between the cylinder shrouds. This guide doesn't use a thermostat rod."
       ],
       "torque": {
         "ids": [
@@ -811,8 +848,12 @@
         ]
       },
       "checks": [
+        "The alternator's cooling slots face down.",
         "The shroud is centered between the cylinder shrouds.",
         "The fan turns without touching the shroud."
+      ],
+      "assets": [
+        "alternator-fan-stack"
       ]
     },
     {
@@ -839,6 +880,24 @@
       ]
     },
     {
+      "id": "G2",
+      "title": "Air cleaner and breather hose",
+      "parts": [
+        "Air cleaner for your carburetor",
+        "Breather hose"
+      ],
+      "tools": [
+        "Hand tools that fit the air cleaner"
+      ],
+      "procedure": [
+        "Fit the air cleaner your carburetor takes, as its maker says.",
+        "Connect the breather hose from the oil filler ({F5}) to the air cleaner's breather fitting, or to a breather box if you run one, as its maker says."
+      ],
+      "checks": [
+        "The breather hose is on at both ends, with no kinks."
+      ]
+    },
+    {
       "id": "H1",
       "title": "Exhaust",
       "requires": [
@@ -852,7 +911,8 @@
         "Hand tools that fit the exhaust nuts"
       ],
       "procedure": [
-        "Exhaust with new gaskets and lock nuts after the heads are on."
+        "Exhaust with new gaskets and lock nuts after the heads are on.",
+        "If the engine has no cabin heat, J-tubes take the place of the heater boxes."
       ],
       "checks": [
         "Every joint has a new gasket."
@@ -871,7 +931,10 @@
       ],
       "procedure": [
         "If you left the pulley on after {C9}, check the shims, the bolt torque and the belt tension here.",
-        "Stock crank pulley with the shim set from the alternator kit. Bolt at {T18}. Belt tension per the alternator kit."
+        "Stock crank pulley. Bolt at {T18}.",
+        "Belt on. Shims between the alternator pulley halves set the tension. Take shims out from between the pulley halves to tighten the belt, and put them back to loosen it. Spare shims go under the pulley nut, so the stack stays the same. {src:intereurope-manual|p.9}",
+        "To hold the alternator pulley while you turn its nut, put a large screwdriver in a notch in the back half of the pulley and brace it against a screw on the alternator. {src:intereurope-manual|p.9}",
+        "Check {M10}: press the belt with your thumb halfway between the two pulleys."
       ],
       "torque": {
         "ids": [
@@ -879,7 +942,16 @@
         ]
       },
       "checks": [
-        "The belt tension is what the alternator kit calls for."
+        "The belt deflection is {M10}.",
+        "Every shim is on the pulley: between the halves or under the nut."
+      ],
+      "measurements": {
+        "ids": [
+          "M10"
+        ]
+      },
+      "assets": [
+        "belt-shims"
       ]
     },
     {
@@ -900,7 +972,7 @@
         "Set #1 at firing point: the TDC notch on the crank pulley lines up with the crankcase split and both #1 valves are shut (the #3 intake valve is just opening and its exhaust valve just closing). The valve covers are still off, so watch the valves as you turn the engine.",
         "Coat the two washers liberally with grease, slide them down a long screwdriver into the drive shaft bore and nudge them onto their ledge. They cannot go on the drive shaft first because they foul the distributor drive gear on the crank. Do not let them drop into the case.",
         "Insert the drive shaft, turning it slightly so it meshes with the distributor drive gear on the crank. Seen from above, the slot is at right angles to the crankcase split (parallel to the crank pulley) and the smaller segment is toward the crank pulley.",
-        "Drop the small coil spring into the top of the drive shaft. {src:intereurope-manual|p.16}",
+        "Drop the small coil spring into the top of the drive shaft. {src:intereurope-manual|p.17}",
         "Install the distributor with the rotor at the #1 mark. Clamp post and nut, {T13}. Initial timing for the SVDA distributor: 7.5 degrees BTDC with the vacuum hose off and plugged, as a starting point. Then check with a timing light: 28 to 32 degrees BTDC above 3,500 rpm. {src:vw-resource}"
       ],
       "torque": {

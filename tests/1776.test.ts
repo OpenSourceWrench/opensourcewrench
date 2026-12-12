@@ -6,12 +6,12 @@ const b = new BuildLookup(loadBuilds('builds').find((x) => x.slug === 'vw-air-co
 const ids = (letter: string, n: number) => Array.from({ length: n }, (_x, i) => `${letter}${i + 1}`);
 
 it('has every step, value, part and diagram, in order', () => {
-  expect(b.orderedSteps()).toHaveLength(41);
+  expect(b.orderedSteps()).toHaveLength(43);
   expect(b.values.torque.map((t) => t.id)).toEqual(ids('T', 20));
-  expect(b.values.measurements.map((m) => m.id)).toEqual(ids('M', 9));
+  expect(b.values.measurements.map((m) => m.id)).toEqual(ids('M', 10));
   expect(b.values.sealant.map((s) => s.id)).toEqual(ids('S', 12));
   expect(b.build.sheet.map((p) => p.id)).toEqual(ids('P', 20));
-  expect(b.diagrams().map((d) => d.number)).toEqual(Array.from({ length: 24 }, (_x, i) => i + 1));
+  expect(b.diagrams().map((d) => d.number)).toEqual(Array.from({ length: 27 }, (_x, i) => i + 1));
 });
 
 it('says which steps come first', () =>
@@ -133,4 +133,48 @@ it("has the maintainer's build, with the products, every part, and the moved val
   for (const id of ['M3', 'M4', 'M5', 'M7']) expect(v(id).status).toBe('not-checked');
   expect(m.built.sources.map((s) => s.id)).toContain('ss-aircooled-w100');
   expect(b.full.sources.map((s) => s.id)).not.toContain('ss-aircooled-w100');
+});
+
+it('puts the alternator stand and oil deflector plate on before the shroud, and warns about fitting the plate the wrong way', () => {
+  const f = b.build.categories.F.steps!;
+  expect(f.indexOf('F5')).toBeGreaterThan(f.indexOf('F3'));
+  expect(f.indexOf('F5')).toBeLessThan(f.indexOf('F4'));
+  const stand = b.step('F5')!;
+  const text = b.plain(stand.procedure.join(' '));
+  const order = ['gasket', 'oil deflector plate', 'alternator stand', 'spring washers'].map((w) => text.indexOf(w));
+  expect(order.every((i) => i >= 0)).toBe(true);
+  expect(order).toEqual([...order].sort((p, q) => p - q));
+  expect(stand.torque!.ids).toEqual(['T15']);
+  expect(stand.assets).toEqual(['alternator-stand-stack']);
+  expect(stand.gotchas!.join(' ')).toMatch(/wrong way.*CCC.*\{src:mam-deflector-plate\}/s);
+  expect(stand.procedure.join(' ')).toContain('{src:vw-parts-list-1973|vol. 1, p.19 to 20}');
+  expect(b.step('F4')!.procedure.join(' ')).not.toMatch(/deflector plate|alternator stand,/);
+  expect(b.step('E2')!.procedure.join(' ')).toContain('{F5}');
+});
+
+it('fits the alternator with its cooling slots down, from the Intereurope manual', () => {
+  const f4 = b.step('F4')!;
+  expect(f4.procedure.join(' ')).toContain('cooling slots facing down. {src:intereurope-manual|p.22, fig. A.59}');
+  expect(f4.assets).toEqual(['alternator-fan-stack']);
+});
+
+it('sets the belt with the pulley shims and checks it by thumb, from the Intereurope manual', () => {
+  const m = b.values.measurements.find((x) => x.id === 'M10')!;
+  expect(m).toMatchObject({ check: 'Fan belt deflection', target: { value: '.6', about: true, unit: 'in' }, status: 'sourced' });
+  expect('sources' in m && m.sources).toEqual([{ id: 'intereurope-manual', at: 'p.9', says: 'about 15 mm (0.6") with a thumb halfway between the two pulleys' }]);
+  const i1 = b.step('I1')!;
+  expect(i1.measurements!.ids).toEqual(['M10']);
+  expect(i1.assets).toEqual(['belt-shims']);
+  expect(b.plain(i1.procedure.join(' '))).toMatch(/Take shims out from between the pulley halves to tighten the belt.*Spare shims go under the pulley nut/s);
+  expect(b.full.sources.find((s) => s.id === 'intereurope-manual')!.url).toBe('https://www.thesamba.com/vw/archives/manuals/1968_intereurope_manual.php');
+});
+
+it('connects the crankcase breather with the air cleaner, and allows J-tubes in place of heater boxes', () => {
+  expect(b.build.categories.G.steps).toEqual(['G1', 'G2']);
+  expect(b.plain(b.step('G2')!.procedure.join(' '))).toContain('breather hose');
+  expect(b.step('H1')!.procedure.join(' ')).toContain('J-tubes');
+});
+
+it("notes the heater delete on the maintainer's build", () => {
+  expect(maintainer().built.tweaks).toContainEqual({ step: 'H1', text: 'Heater delete: J-tubes, no heater boxes.' });
 });

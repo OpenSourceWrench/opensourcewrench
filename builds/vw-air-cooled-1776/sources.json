@@ -6,7 +6,8 @@
       "type": "manual",
       "appliesTo": [
         "vw-type1"
-      ]
+      ],
+      "url": "https://www.thesamba.com/vw/archives/manuals/1968_intereurope_manual.php"
     },
     {
       "id": "bentley-tolerances",
@@ -33,6 +34,15 @@
       "appliesTo": [
         "vw-type1"
       ]
+    },
+    {
+      "id": "vw-parts-list-1973",
+      "title": "VW 1200/1300/1302/1303 (USA) 1973 parts list, retyped on TheSamba",
+      "type": "parts-list",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/archives/manuals/parts_list_type_1.php"
     },
     {
       "id": "ngk-torque-chart",
@@ -284,6 +294,24 @@
         "vw-type1"
       ],
       "url": "https://www.heritagepartscentre.com/uk/blog/understanding-aircooled-vw-ignition-timing.html"
+    },
+    {
+      "id": "mam-deflector-plate",
+      "title": "Mid America Motorworks, generator or alternator stand baffle (113101221B)",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://mamotorworks.com/vw/product/vw-1956-1979-generator-or-alternator-stand-baffle-for-1200cc-1600cc-378860"
+    },
+    {
+      "id": "samba-deflector-thread",
+      "title": "TheSamba, missing oil deflector in generator stand",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/viewtopic.php?p=10384158"
     }
   ]
 }

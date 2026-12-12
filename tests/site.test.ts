@@ -389,7 +389,7 @@ describe('the 1776', () => {
     expect(cam.querySelector('.elsewhere')!.text).toContain('Valve lash');
   });
   it('lists every step on the overview by name', () => {
-    expect(doc(real, ENGINE).querySelectorAll('.outline ul a')).toHaveLength(41);
+    expect(doc(real, ENGINE).querySelectorAll('.outline ul a')).toHaveLength(43);
   });
   it('fills in torque from the table', () => {
     expect(words(doc(real, `${ENGINE}/bottom-end`).querySelector('#B7 .field-torque')!.text)).toContain('T2 18 to 25 ft-lb');
@@ -401,7 +401,7 @@ describe('the 1776', () => {
     expect(t.querySelector('#T1 .cited')!.text).toBe('B2');
   });
   it('lists every diagram', () => {
-    expect(doc(real, `${ENGINE}/diagrams`).querySelectorAll('.figure').map((f) => f.id)).toEqual(Array.from({ length: 24 }, (_x, i) => `diagram-${i + 1}`));
+    expect(doc(real, `${ENGINE}/diagrams`).querySelectorAll('.figure').map((f) => f.id)).toEqual(Array.from({ length: 27 }, (_x, i) => `diagram-${i + 1}`));
     expect(existsSync(join(real, `${ENGINE}/open-questions.html`))).toBe(false);
   });
   it('gives every step its own page', () => {
@@ -438,7 +438,7 @@ describe('the 1776', () => {
   });
   it('prints whole', () => {
     const p = doc(real, `${ENGINE}/print`);
-    expect(p.querySelectorAll('.step')).toHaveLength(41);
+    expect(p.querySelectorAll('.step')).toHaveLength(43);
     for (const id of ['T20', 'M9', 'S12']) expect(p.querySelector(`#${id}`), id).toBeTruthy();
     expect(p.text).toMatch(/Revision \d+(, [A-Z][a-z]+ \d+, \d{4}| \(draft\))/);
     expect(p.text).toContain('CC BY-SA 4.0');
