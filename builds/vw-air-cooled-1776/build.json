@@ -3,6 +3,7 @@
   "revisions": [
     {
       "number": 7,
+      "date": "2026-12-11",
       "changes": [
         "C8: explains what rocker geometry is and why it matters, and checks pushrod length with an adjustable pushrod and a dial indicator before the pushrods go in. New diagram 28.",
         "C8: gone is \"Shim the rockers rather than cutting pushrods.\" The stand shims set the geometry, and your pushrods must then be the length the check gives.",
