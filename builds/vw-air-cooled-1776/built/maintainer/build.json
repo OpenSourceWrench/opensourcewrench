@@ -122,6 +122,12 @@
       "item": "Exhaust",
       "spec": "JBugs two-tip exhaust 50001-1, J-tubes 3357 for upright engines, muffler installation kit 111298009F, and exhaust lock nuts 9525",
       "why": "This engine has no heater boxes ({H1})."
+    },
+    {
+      "id": "X7",
+      "item": "Breather hose",
+      "spec": "1/2 inch ID fuel hose, clamped at both ends",
+      "why": "From the oil filler to the air cleaner ({G2})."
     }
   ],
   "tweaks": [

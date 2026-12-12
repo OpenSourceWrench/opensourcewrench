@@ -185,4 +185,5 @@ it("lists the maintainer's air cleaner, exhaust, and alternator kit parts", () =
   expect(spec('P20')).toMatch(/9194.*113101221B.*9057.*9058.*11\.3x912.*111903131A.*9191.*111198123A/s);
   expect(parts.find((p) => p.id === 'X5')).toMatchObject({ item: 'Air cleaner', spec: expect.stringContaining('JBugs 9044') });
   expect(parts.find((p) => p.id === 'X6')).toMatchObject({ item: 'Exhaust', spec: expect.stringContaining('J-tubes 3357') });
+  expect(parts.find((p) => p.id === 'X7')).toMatchObject({ item: 'Breather hose', spec: '1/2 inch ID fuel hose, clamped at both ends' });
 });
