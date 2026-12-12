@@ -81,7 +81,7 @@ it("has the maintainer's build, with its Mikuni carburetors, and keeps them out 
   expect(g1.text).toMatch(/Dime City Cycles Mikuni VM30/);
   expect(g1.text).toContain('{src:dcc-mikuni-vm30}');
   expect(m.built.parts.find((p) => p.id === 'X1')!.spec).toMatch(/Mikuni VM30/);
-  expect(m.built.sources.map((s) => s.id)).toEqual(['dcc-mikuni-vm30', 'ricks-charging-kit']);
+  expect(m.built.sources.map((s) => s.id)).toEqual(['dcc-mikuni-vm30', 'ricks-charging-kit', 'charlies-place-cb360', 'charlies-place-cl360', 'ricks-99-101']);
   for (const id of ['dcc-mikuni-vm30', 'ricks-charging-kit']) expect(b.full.sources.map((s) => s.id)).not.toContain(id);
   expect(m.built.parts.find((p) => p.id === 'X2')!.spec).toContain("Charlie's Place electronic ignition");
   expect(m.built.parts.find((p) => p.id === 'X3')!.spec).toContain('charging kit 99-101');

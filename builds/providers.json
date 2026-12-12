@@ -5,6 +5,7 @@
     {"id": "thesamba", "name": "TheSamba", "url": "https://www.thesamba.com", "hosts": ["thesamba.com"], "titles": ["TheSamba"]},
     {"id": "common-motor", "name": "Common Motor Collective", "url": "https://www.common-motor.com", "hosts": ["common-motor.com", "support.common-motor.com"], "titles": ["Common Motor"], "thanks": "I've bought a lot of parts from Common Motor Collective, and their videos are great. Thanks to them for hosting the factory service manuals and Honda's bulletins for these engines, and for their tech articles.", "recommendFor": ["honda-cb360"], "videos": "https://www.youtube.com/@common-motor"},
     {"id": "4into1", "name": "4into1", "url": "https://4into1.com", "hosts": ["4into1.com"]},
+    {"id": "ricks-motorsport-electrics", "name": "Rick's Motorsport Electrics", "url": "https://ricksmotorsportelectrics.com", "hosts": ["ricksmotorsportelectrics.com"]},
     {"id": "dime-city-cycles", "name": "Dime City Cycles", "url": "https://www.dimecitycycles.com", "hosts": ["dimecitycycles.com"]},
     {"id": "dotheton", "name": "DO THE TON", "url": "https://www.dotheton.com", "hosts": ["dotheton.com"]},
     {"id": "heritage-parts-centre", "name": "Heritage Parts Centre", "url": "https://www.heritagepartscentre.com", "hosts": ["heritagepartscentre.com"]},
