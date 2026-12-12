@@ -221,3 +221,11 @@ it('explains what deck height is, why it sets compression, and what to aim for',
 
 it('points welded pushrod tube seams up, from the Intereurope manual', () =>
   expect(b.step('C6')!.procedure.join(' ')).toContain('point it up, toward the head. {src:intereurope-manual|p.17}'));
+
+it('seals the cylinder base with silicone, each shim on both sides', () => {
+  const s4 = b.values.sealant.find((s) => s.id === 'S4')!;
+  expect(s4.product).toBe('Silicone, such as Permatex Ultra Grey');
+  expect(s4.how).toContain('Silicone is commonly used at the cylinder base.');
+  expect(s4.how).toContain('coat each shim on both sides');
+  expect(s4.how).toContain('{src:intereurope-manual|p.19}');
+});

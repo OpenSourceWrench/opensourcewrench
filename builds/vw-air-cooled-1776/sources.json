@@ -359,6 +359,24 @@
       "url": "https://www.thesamba.com/vw/forum/viewtopic.php?p=10384158"
     },
     {
+      "id": "samba-cylinder-sealing",
+      "title": "TheSamba, Questions about sealing cylinders",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/viewtopic.php?p=9685414"
+    },
+    {
+      "id": "samba-base-shim-sealant",
+      "title": "TheSamba, 1500 stock engine dealing barrels",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/viewtopic.php?p=10379584"
+    },
+    {
       "id": "candelaria-rocker-geometry",
       "title": "Jimmy Candelaria, rocker arm geometry and pushrod length procedure (2024), on TheSamba",
       "type": "builder",
