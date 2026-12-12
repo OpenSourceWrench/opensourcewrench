@@ -12,7 +12,7 @@
     {
       "id": "X2",
       "item": "Ignition",
-      "spec": "Charlie's Place electronic ignition for the CB360 with an advancer stamped 312, CPI-360-312. {src:charlies-place-cb360}",
+      "spec": "Charlie's Place electronic ignition, fitted and running. Which of its units it is wasn't recorded.",
       "why": "In place of the points and condensers."
     },
     {
@@ -55,7 +55,7 @@
     },
     {
       "step": "J1",
-      "text": "Charlie's Place electronic ignition in place of the points and condensers. The points steps, J1 to J3, don't apply to it: follow Charlie's Place's instructions for the CB/CL360 with the 312 advancer. {src:charlies-place-cb360-instructions}"
+      "text": "Charlie's Place electronic ignition in place of the points and condensers. The points steps, J1 to J3, don't apply to it: follow the instructions that come with the unit."
     },
     {
       "step": "L1",
@@ -72,24 +72,6 @@
         "honda-cb360"
       ],
       "url": "https://www.dimecitycycles.com/mikuni-30mm-carburetor-complete-kit-cb-cl360.html"
-    },
-    {
-      "id": "charlies-place-cb360",
-      "title": "4into1: Charlie's Place electronic ignition for the Honda CB360 (CPI-360-312)",
-      "type": "vendor",
-      "appliesTo": [
-        "honda-cb360"
-      ],
-      "url": "https://4into1.com/charlies-place-electronic-ignition-honda-cb360"
-    },
-    {
-      "id": "charlies-place-cb360-instructions",
-      "title": "4into1: Charlie's Place electronic ignition instructions, Honda CB/CL360 with the 312 advancer",
-      "type": "vendor",
-      "appliesTo": [
-        "honda-cb360"
-      ],
-      "url": "https://4into1.com/electronic-ignition-instructions-charlies-place-honda-cb-cl360-with-312-advancer/"
     },
     {
       "id": "ricks-charging-kit",
