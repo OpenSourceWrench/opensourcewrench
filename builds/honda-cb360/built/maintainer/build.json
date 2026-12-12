@@ -42,8 +42,12 @@
   ],
   "tweaks": [
     {
+      "step": "B7",
+      "text": "The AC generator rotor is stock. Rick's 99-101 kit replaces the stator and regulator only."
+    },
+    {
       "step": "B8",
-      "text": "The stator is the one from Rick's Motorsport Electrics charging kit 99-101, in place of Honda's. Its regulator/rectifier goes on in place of the stock regulator when the engine is in the frame. {src:ricks-charging-kit}"
+      "text": "The stator is the one from Rick's Motorsport Electrics charging kit 99-101, in place of Honda's. Its regulator/rectifier goes on in place of the stock regulator when the engine is in the frame. The generator rotor is stock. {src:ricks-charging-kit}"
     },
     {
       "step": "G1",
