@@ -19,8 +19,12 @@
     {"id": "mid-america-motorworks", "name": "Mid America Motorworks", "url": "https://mamotorworks.com", "hosts": ["mamotorworks.com"]},
     {"id": "oacdp", "name": "Obsolete Air-Cooled Documentation Project", "url": "http://oacdp.org", "hosts": ["oacdp.org"]},
     {"id": "j-thorn", "name": "j-thorn.se", "url": "https://j-thorn.se", "hosts": ["j-thorn.se"]},
+    {"id": "toad-marine", "name": "Toad Marine Supply", "url": "https://toadmarinesupply.com", "hosts": ["toadmarinesupply.com", "shop.toadmarinesupply.com"]},
+    {"id": "palmer-power", "name": "Palmer Power", "url": "https://palmerpower.com", "hosts": ["palmerpower.com"]},
+    {"id": "sailboatowners", "name": "Sailboat Owners Forums", "url": "https://forums.sailboatowners.com", "hosts": ["forums.sailboatowners.com"]},
     {"id": "honda", "name": "Honda", "titles": ["Honda Shop Manual"]},
     {"id": "volkswagen", "name": "Volkswagen", "titles": ["VW Type 1 parts catalogue"]},
+    {"id": "yanmar", "name": "Yanmar", "titles": ["Yanmar Service Manual"]},
     {"id": "intereurope", "name": "Intereurope", "titles": ["Intereurope"]},
     {"id": "ngk", "name": "NGK", "url": "https://ngksparkplugs.com", "titles": ["NGK"]},
     {"id": "vw-resource", "name": "vw-resource.com", "titles": ["vw-resource.com"]}

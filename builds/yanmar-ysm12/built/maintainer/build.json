@@ -1,0 +1,90 @@
+{
+  "label": "The maintainer's build",
+  "guideRevision": 1,
+  "summary": "A YSM12-R, rebuilt all the way through after it began to run away from wear. The new liner, piston and rings, pin and crank pin bushings, rear precombustion chamber, injector, gaskets, and other hard-to-find parts came from Toad Marine Supply. {src:toad-marine}",
+  "parts": [
+    {
+      "id": "P2",
+      "spec": "Yanmar 704500-01900, cylinder liner with packing, from Toad Marine Supply"
+    },
+    {
+      "id": "P3",
+      "spec": "Yanmar 704571-22720, piston with rings, and two circlips, Yanmar 124250-22400, from Toad Marine Supply"
+    },
+    {
+      "id": "P4",
+      "spec": "Yanmar 103438-23100, piston pin bushing, from Toad Marine Supply"
+    },
+    {
+      "id": "P5",
+      "spec": "Yanmar 103338-23300, crank pin bearing, from Toad Marine Supply"
+    },
+    {
+      "id": "P8",
+      "spec": "Yanmar gaskets from Toad Marine Supply: valve cover gasket 104500-11310, gear case gasket 104571-01410, cover gasket 104200-01490, cap gasket 101104-01760, and gaskets 104500-13200, 104500-44050, and 104511-82040",
+      "why": "Bought one by one, not as a set."
+    },
+    {
+      "id": "P9",
+      "spec": "Two precombustion chamber gaskets, Yanmar 101704-11450, and the injector insulator, Yanmar 103854-11490, from Toad Marine Supply"
+    },
+    {
+      "id": "P11",
+      "spec": "New injector, Yanmar 704571-53100, from Toad Marine Supply",
+      "why": "Bought on its own, apart from the other parts."
+    },
+    {
+      "id": "P21",
+      "spec": "The rebuild notes list Yanmar 104511-13070, which Palmer Power sells as the YSM12's exhaust elbow, and say a new mixing elbow was already on hand. {src:palmer-power-exhaust-elbow}"
+    },
+    {
+      "id": "X1",
+      "item": "Rear precombustion chamber",
+      "spec": "Yanmar 103438-11410, from Toad Marine Supply",
+      "why": "New, in place of the old one ({C9}). The front chamber was not replaced."
+    },
+    {
+      "id": "X2",
+      "item": "Oil strainer",
+      "spec": "Yanmar 104271-35130, lube oil strainer, from Toad Marine Supply"
+    }
+  ],
+  "tweaks": [
+    {
+      "step": "A6",
+      "text": "The rebuild notes plan to free the old liner with dry ice, or knock it out from the crankcase side, then run a wire wheel half an inch oversize through the bore to clear the crud, and make sure the top lip is clean. {src:maintainer-notes}"
+    },
+    {
+      "step": "B1",
+      "text": "The rebuild notes list both main bearings, 103338-02120 and 104500-02100, as not available. Whether they were replaced isn't recorded. {src:maintainer-notes}"
+    },
+    {
+      "step": "C9",
+      "text": "A new rear precombustion chamber and new chamber gaskets. The front chamber, 104271-11420, is in the notes as not bought. {src:maintainer-notes}"
+    },
+    {
+      "step": "G4",
+      "text": "A new injector and a new insulator."
+    }
+  ],
+  "values": [],
+  "sources": [
+    {
+      "id": "toad-marine",
+      "title": "Toad Marine Supply: marine diesel engine parts",
+      "type": "vendor",
+      "appliesTo": [
+        "yanmar-ysm12"
+      ],
+      "url": "https://toadmarinesupply.com"
+    },
+    {
+      "id": "maintainer-notes",
+      "title": "The maintainer's YSM12R rebuild notes",
+      "type": "builder",
+      "appliesTo": [
+        "yanmar-ysm12"
+      ]
+    }
+  ]
+}
