@@ -689,8 +689,8 @@
     {
       "id": "S4",
       "location": "Cylinder base and base shims",
-      "product": "Silicone (RTV) or Permatex Right Stuff",
-      "how": "Brush a thin coat around the cylinder base sealing edge, and coat each shim on both sides, however many are in the stack. {src:samba-cylinder-sealing} {src:samba-base-shim-sealant} Keep the shims in place while sliding the cylinder on. No paper base gasket. Metal shims only. The factory fitted a paper gasket here, with no sealant. {src:intereurope-manual|p.19}"
+      "product": "Silicone, such as Permatex Ultra Grey",
+      "how": "Silicone is commonly used at the cylinder base. Brush a thin coat around the cylinder base sealing edge, and coat each shim on both sides, however many are in the stack. {src:samba-cylinder-sealing} {src:samba-base-shim-sealant} Keep the shims in place while sliding the cylinder on. No paper base gasket. Metal shims only. The factory fitted a paper gasket here, with no sealant. {src:intereurope-manual|p.19}"
     },
     {
       "id": "S5",
