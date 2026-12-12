@@ -12,13 +12,13 @@
     {
       "id": "X2",
       "item": "Ignition",
-      "spec": "Charlie's Place electronic ignition, fitted and running. Which of its units it is wasn't recorded.",
+      "spec": "Charlie's Place electronic ignition, fitted and running. Which of its units it is wasn't recorded: Charlie's Place makes one for 360s with an advancer stamped 312 {src:charlies-place-cb360} and one for those stamped 369 {src:charlies-place-cl360}.",
       "why": "In place of the points and condensers."
     },
     {
       "id": "X3",
       "item": "Charging kit",
-      "spec": "Rick's Motorsport Electrics high output charging kit 99-101: a stator and a solid-state regulator/rectifier. {src:ricks-charging-kit}",
+      "spec": "Rick's Motorsport Electrics high output charging kit 99-101: a stator and a solid-state regulator/rectifier. {src:ricks-99-101} {src:ricks-charging-kit}",
       "why": "In place of the stock stator (Honda 31102-286-014) and regulator, for more charging output."
     },
     {
@@ -81,6 +81,33 @@
         "honda-cb360"
       ],
       "url": "https://4into1.com/ricks-high-output-charging-kit-rectifier-regulator-and-stator-combo-honda-cb350-cb360"
+    },
+    {
+      "id": "charlies-place-cb360",
+      "title": "4into1: Charlie's Place electronic ignition, Honda CB360 (312 advancer)",
+      "type": "vendor",
+      "appliesTo": [
+        "honda-cb360"
+      ],
+      "url": "https://4into1.com/charlies-place-electronic-ignition-honda-cb360"
+    },
+    {
+      "id": "charlies-place-cl360",
+      "title": "4into1: Charlie's Place electronic ignition, Honda CJ360T and CL360K (369 advancer)",
+      "type": "vendor",
+      "appliesTo": [
+        "honda-cb360"
+      ],
+      "url": "https://4into1.com/charlies-place-electronic-ignition-honda-cj360t-cl360k"
+    },
+    {
+      "id": "ricks-99-101",
+      "title": "Rick's Motorsport Electrics: New Honda Charging Kit 99-101",
+      "type": "part-maker",
+      "appliesTo": [
+        "honda-cb360"
+      ],
+      "url": "https://ricksmotorsportelectrics.com/99-101"
     }
   ]
 }
