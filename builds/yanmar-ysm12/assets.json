@@ -5,6 +5,38 @@
       "type": "drawing",
       "file": "engine.png",
       "alt": "Drawing of a single-cylinder marine diesel with the cylinder lying flat, a large flywheel housing, one fuel line to one injector, and a belt across the front."
+    },
+    {
+      "id": "oil-path",
+      "type": "diagram",
+      "file": "diagrams/oil-path.svg",
+      "alt": "A flow chart. Oil goes up from the oil pan through the suction pipe, the oil pump, the oil filter, and the pressure regulator valve, which sends extra oil back to the pan. After the regulator, the oil pressure sender reads it, and it goes three ways: up the external oil pipe to the rocker arm shaft, then the push rods and valves, then the tappets and cam; through the same pipe to the flywheel end main bearing, then the crank pin bearing, then splashing the piston, rings, and cylinder; and through drillings in the side cover to the gear end main bearing, then splashing the P.T.O. shaft bearing, the gears, and the fuel pump. Everything drains back to the oil pan.",
+      "caption": "Where the oil goes, after the manual's chart on p.6-2. Solid lines are oil under pressure; dashed lines drain back to the oil pan.",
+      "number": 1
+    },
+    {
+      "id": "low-oil-pressure",
+      "type": "diagram",
+      "file": "diagrams/low-oil-pressure.svg",
+      "alt": "A flow chart. When the oil pressure lamp is on with the engine running, stop the engine. Then check, in order: 1, the oil level on the dipstick, and if it's low, add oil and find the leak; 2, measure the pressure with a test gauge, and if it's normal, check the oil pressure switch and its wiring; if it's low, go on to 3, the oil itself: grade, fuel in it, or too hot; 4, leaks in the oil pipes and fittings; 5, a clogged oil filter; 6, the pressure regulator valve; 7, oil pump clearances; 8, bearing clearances; 9, gas leaking into the crankcase.",
+      "caption": "Low oil pressure: what to check, cheapest first. The causes are Yanmar's, from the manual's tables on p.11-23 and p.13-14; the order is this guide's.",
+      "number": 2
+    },
+    {
+      "id": "oil-pump-checks",
+      "type": "diagram",
+      "file": "diagrams/oil-pump-checks.svg",
+      "alt": "Three views of the oil pump. Left, the pump with its lid off: the inner rotor inside the outer rotor, inside the pump body, with 1 marking the gap between the outer rotor and the body and 2 the gap where the rotors' teeth meet tip to tip. Middle, the pump body cut through, with a straightedge across its face and a feeler gauge between it and the rotors, marked 3. Right, the rotor shaft in its hole in the side cover, marked 4, with its end in the slot in the end of the camshaft.",
+      "caption": "The oil pump's four clearance checks, numbered as in E1.",
+      "number": 3
+    },
+    {
+      "id": "oil-regulator",
+      "type": "diagram",
+      "file": "diagrams/oil-regulator.svg",
+      "alt": "Two cutaways of the side cover. Oil comes up a passage from the oil filter and goes on to the bearings. Beside the passage is the regulator valve: a plug, a spring, and a steel ball. Below the set pressure, the spring holds the ball on its seat and all the oil goes to the bearings. Above the set pressure, the ball lifts off its seat and some of the oil goes through it to the oil pan.",
+      "caption": "The pressure regulator valve, after the manual's figure on p.6-7.",
+      "number": 4
     }
   ]
 }

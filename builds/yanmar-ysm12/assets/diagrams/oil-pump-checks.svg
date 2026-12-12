@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 720 400" role="img" aria-label="The oil pump&#x27;s four clearance checks (not to scale)" preserveAspectRatio="xMidYMid meet"><title>The oil pump&#x27;s four clearance checks</title><style>.dg { display: block; width: 100%; height: auto; font-family: Jost, sans-serif; }
+.dg-part { fill: #d3d6d0; stroke: #23292d; stroke-width: 1.5; }
+.dg-hl { fill: #d8e4f2; stroke: #1d5fa6; }
+.dg-blue { fill: #1d5fa6; stroke: #154677; }
+.dg-case { fill: #eceee9; }
+.dg-shaft { fill: #c4c9c2; }
+.dg-alu { fill: #dde2e6; }
+.dg-cap { fill: #c8cdc6; }
+.dg-journal { fill: #f6f7f4; }
+.dg-card { fill: #f6f7f4; }
+.dg-gauge { fill: #fff; }
+.dg-gasket { fill: #fbefc8; stroke: #8c6b12; }
+.dg-bronze { fill: #d9c49a; }
+.dg-ghost { fill: none; stroke: #565e64; stroke-dasharray: 4 3; }
+.dg-ring { fill: #23292d; stroke: none; }
+.dg-stamp { fill: #23292d; stroke: none; }
+.dg-idtag { fill: #23292d; stroke: none; }
+.dg-callout { fill: #fbe7e3; stroke: #c3311f; }
+.dg-hole { fill: #fff; stroke: #23292d; stroke-width: 1.2; }
+.dg-axis { stroke: #565e64; stroke-width: 1; stroke-dasharray: 10 4 2 4; fill: none; }
+.dg-split { stroke: #565e64; stroke-dasharray: 6 4; }
+.dg-splitline { stroke: #23292d; stroke-width: 2.5; }
+.dg-slot { fill: #23292d; stroke: #23292d; }
+.dg-hatch { stroke: #565e64; stroke-width: 0.8; }
+.dg-shell { fill: none; stroke: #1d5fa6; stroke-width: 6; }
+.dg-spring { fill: none; stroke: #23292d; stroke-width: 2; stroke-linejoin: round; }
+.dg-dowel { fill: #23292d; }
+.dg-thrust { stroke: #1d5fa6; stroke-width: 5; }
+.dg-wall { fill: none; stroke: #8f978f; stroke-width: 16; stroke-linecap: round; }
+.dg-path { fill: none; stroke: #1d5fa6; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.dg-rod { fill: none; stroke: #565e64; stroke-width: 14; stroke-linecap: round; }
+.dg-teeth { fill: none; stroke: #565e64; stroke-width: 7; stroke-dasharray: 3 3; }
+.dg-punch { stroke: #c3311f; stroke-width: 3; stroke-linecap: round; }
+.dg-mark { fill: #c3311f; }
+.dg-mark-blue { fill: #1d5fa6; }
+.dg-perimeter { fill: #565e64; }
+.dg-plunger { stroke: #23292d; stroke-width: 2; }
+.dg-needle { stroke: #c3311f; stroke-width: 2; stroke-linecap: round; }
+.dg-wire { fill: none; stroke: #23292d; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.dg-wire-green { stroke: #1f8a4c; }
+.dg-wire-red { stroke: #c8321f; stroke-width: 4; }
+.dg-wire-blue { stroke: #1f5fae; }
+.dg-wire-cable { stroke-width: 7; }
+.dg-wire-stripe { stroke-dasharray: 7 11; stroke-linecap: butt; stroke-width: 4; }
+.dg-removed { fill: none; stroke: #565e64; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.dg-redcap { fill: #c8452a; stroke: #7d2615; }
+.dg-arm { fill: none; stroke: #23292d; stroke-width: 4; stroke-linejoin: round; }
+.dg-ringview { fill: none; stroke: #23292d; stroke-width: 2; }
+.dg-ringview-inner { stroke-width: 1; stroke: #565e64; }
+.dg-dim { fill: none; stroke: #565e64; stroke-dasharray: 4 3; }
+.dg-fin { stroke: #23292d; stroke-width: 3; }
+.dg-finring { fill: none; stroke: #565e64; stroke-width: 1.2; }
+.dg-tin { fill: none; stroke: #1d5fa6; stroke-width: 7; stroke-linecap: round; }
+.dg-air { stroke-width: 2; stroke-dasharray: 8 5; }
+.dg-witness { fill: #23292d; opacity: 0.85; }
+.dg-sealant { fill: #a8642c; stroke: none; }
+.dg-sealant-fill { fill: #a8642c; stroke: #23292d; }
+.dg-sealant-ring { fill: none; stroke: #a8642c; stroke-width: 5; }
+.dg-stud { fill: #23292d; }
+.dg-none-line { stroke: #23292d; stroke-width: 2; stroke-dasharray: 2 3; }
+.dg-bracket { fill: none; stroke: #565e64; }
+.dg-flow { fill: none; stroke: #23292d; stroke-width: 1.6; }
+.dg-flow-blue { stroke: #1d5fa6; }
+.dg-arrowhead { fill: #23292d; }
+.dg-arrowhead-blue { fill: #1d5fa6; }
+.dg-leader line { stroke: #565e64; stroke-width: 1; }
+.dg-leader circle { fill: #565e64; }
+.dg-label { fill: #23292d; }
+.dg-sm { font-size: 12px; }
+.dg-md { font-size: 14px; }
+.dg-lg { font-size: 24px; }
+.dg-bold { font-weight: 600; }
+.dg-tone-muted { fill: #565e64; }
+.dg-tone-blue { fill: #1d5fa6; }
+.dg-tone-inverse { fill: #f6f7f4; }
+.dg-num circle { fill: #23292d; }
+.dg-num text { fill: #f6f7f4; font-size: 13px; font-weight: 700; }
+.dg-num-blue circle { fill: #1d5fa6; }
+.dg-num-outline circle { fill: #fff; stroke: #23292d; stroke-width: 2; }
+.dg-num-outline text { fill: #23292d; }
+.dg-tag text { font-size: 11px; font-weight: 700; }
+.dg-tag-confirm rect { fill: #e9b020; }
+.dg-tag-confirm text { fill: #4d3800; }
+.dg-tag-stop rect { fill: #c3311f; }
+.dg-tag-stop text { fill: #fff; }
+.dg-nts-text { font-size: 11px; font-style: italic; fill: #565e64; }</style><defs><marker id="a_oil-pump-checks-R_0_" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"></path></marker><marker id="b_oil-pump-checks-R_0_" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead-blue"></path></marker></defs><circle class="dg-part dg-case" cx="150" cy="190" r="112"></circle><circle class="dg-hole" cx="150" cy="190" r="101"></circle><circle class="dg-part dg-alu" cx="150" cy="190" r="95"></circle><path d="M150.0,133.0 L153.0,132.8 L156.1,132.1 L159.3,131.1 L162.8,129.8 L166.5,128.5 L170.4,127.2 L174.5,126.2 L178.7,125.6 L182.9,125.5 L186.9,126.1 L190.7,127.4 L194.1,129.3 L197.0,132.0 L199.4,135.2 L201.2,138.8 L202.4,142.8 L203.1,147.0 L203.4,151.2 L203.4,155.3 L203.3,159.3 L203.1,162.9 L203.2,166.3 L203.5,169.5 L204.2,172.4 L205.4,175.2 L206.9,177.9 L208.9,180.7 L211.2,183.6 L213.6,186.7 L216.0,190.0 L218.2,193.6 L220.1,197.4 L221.5,201.3 L222.2,205.3 L222.1,209.3 L221.3,213.2 L219.7,216.8 L217.4,220.0 L214.5,222.9 L211.1,225.3 L207.3,227.2 L203.4,228.8 L199.5,230.1 L195.7,231.2 L192.2,232.2 L188.9,233.3 L186.1,234.5 L183.5,236.1 L181.2,238.1 L179.1,240.4 L177.1,243.1 L175.0,246.2 L172.8,249.4 L170.4,252.8 L167.7,256.0 L164.7,259.0 L161.3,261.5 L157.7,263.4 L153.9,264.6 L150.0,265.0 L146.1,264.6 L142.3,263.4 L138.7,261.5 L135.3,259.0 L132.3,256.0 L129.6,252.8 L127.2,249.4 L125.0,246.2 L122.9,243.1 L120.9,240.4 L118.8,238.1 L116.5,236.1 L113.9,234.5 L111.1,233.3 L107.8,232.2 L104.3,231.2 L100.5,230.1 L96.6,228.8 L92.7,227.2 L88.9,225.3 L85.5,222.9 L82.6,220.0 L80.3,216.8 L78.7,213.2 L77.9,209.3 L77.8,205.3 L78.5,201.3 L79.9,197.4 L81.8,193.6 L84.0,190.0 L86.4,186.7 L88.8,183.6 L91.1,180.7 L93.1,177.9 L94.6,175.2 L95.8,172.4 L96.5,169.5 L96.8,166.3 L96.9,162.9 L96.7,159.3 L96.6,155.3 L96.6,151.2 L96.9,147.0 L97.6,142.8 L98.8,138.8 L100.6,135.2 L103.0,132.0 L105.9,129.3 L109.3,127.4 L113.1,126.1 L117.1,125.5 L121.3,125.6 L125.5,126.2 L129.6,127.2 L133.5,128.5 L137.2,129.8 L140.7,131.1 L143.9,132.1 L147.0,132.8 z" class="dg-hole"></path><path d="M150.0,142.0 L153.0,142.3 L155.9,143.1 L158.6,144.4 L161.2,146.2 L163.6,148.3 L165.7,150.7 L167.5,153.3 L169.1,156.0 L170.5,158.7 L171.8,161.3 L172.9,163.8 L173.9,166.1 L175.0,168.1 L176.2,169.9 L177.6,171.4 L179.1,172.8 L180.9,174.0 L182.9,175.1 L185.2,176.1 L187.7,177.3 L190.3,178.5 L193.0,179.9 L195.7,181.5 L198.3,183.3 L200.7,185.4 L202.8,187.8 L204.6,190.4 L205.9,193.1 L206.7,196.0 L207.0,199.0 L206.7,202.0 L205.9,204.9 L204.6,207.6 L202.8,210.2 L200.7,212.6 L198.3,214.7 L195.7,216.5 L193.0,218.1 L190.3,219.5 L187.7,220.8 L185.2,221.9 L182.9,222.9 L180.9,224.0 L179.1,225.2 L177.6,226.6 L176.2,228.1 L175.0,229.9 L173.9,231.9 L172.9,234.2 L171.8,236.7 L170.5,239.3 L169.1,242.0 L167.5,244.7 L165.7,247.3 L163.6,249.7 L161.2,251.8 L158.6,253.6 L155.9,254.9 L153.0,255.7 L150.0,256.0 L147.0,255.7 L144.1,254.9 L141.4,253.6 L138.8,251.8 L136.4,249.7 L134.3,247.3 L132.5,244.7 L130.9,242.0 L129.5,239.3 L128.3,236.7 L127.1,234.2 L126.1,231.9 L125.0,229.9 L123.8,228.1 L122.4,226.6 L120.9,225.2 L119.1,224.0 L117.1,222.9 L114.8,221.9 L112.3,220.8 L109.7,219.5 L107.0,218.1 L104.3,216.5 L101.7,214.7 L99.3,212.6 L97.2,210.2 L95.4,207.6 L94.1,204.9 L93.3,202.0 L93.0,199.0 L93.3,196.0 L94.1,193.1 L95.4,190.4 L97.2,187.8 L99.3,185.4 L101.7,183.3 L104.3,181.5 L107.0,179.9 L109.7,178.5 L112.3,177.3 L114.8,176.1 L117.1,175.1 L119.1,174.0 L120.9,172.8 L122.4,171.4 L123.8,169.9 L125.0,168.1 L126.1,166.1 L127.1,163.8 L128.3,161.3 L129.5,158.7 L130.9,156.0 L132.5,153.3 L134.3,150.7 L136.4,148.3 L138.8,146.2 L141.4,144.4 L144.1,143.1 L147.0,142.3 z" class="dg-part dg-shaft"></path><circle class="dg-hole" cx="150" cy="199" r="9"></circle><g class="dg-leader"><line x1="248" y1="190" x2="278" y2="120"></line><circle cx="248" cy="190" r="2.5"></circle></g><g class="dg-num dg-num-ink"><circle cx="284" cy="108" r="10"></circle><text x="284" y="108" dy="0.35em" text-anchor="middle">1</text></g><g class="dg-leader"><line x1="150" y1="138" x2="210" y2="62"></line><circle cx="150" cy="138" r="2.5"></circle></g><g class="dg-num dg-num-ink"><circle cx="218" cy="52" r="10"></circle><text x="218" y="52" dy="0.35em" text-anchor="middle">2</text></g><g class="dg-leader"><line x1="80" y1="270" x2="30" y2="348"></line><circle cx="80" cy="270" r="2.5"></circle></g><text x="24" y="362" text-anchor="start" class="dg-label dg-sm dg-bold"><tspan x="24" dy="0">pump body</tspan></text><g class="dg-leader"><line x1="210" y1="260" x2="250" y2="340"></line><circle cx="210" cy="260" r="2.5"></circle></g><text x="196" y="354" text-anchor="start" class="dg-label dg-sm dg-bold"><tspan x="196" dy="0">outer rotor</tspan></text><g class="dg-leader"><line x1="168" y1="220" x2="130" y2="370"></line><circle cx="168" cy="220" r="2.5"></circle></g><text x="100" y="386" text-anchor="start" class="dg-label dg-sm dg-bold"><tspan x="100" dy="0">inner rotor</tspan></text><path class="dg-part dg-case" d="M300,170 V290 H460 V170 H444 V274 H316 V170 z"></path><rect class="dg-part dg-alu" x="318" y="190" width="124" height="82" rx="2"></rect><rect class="dg-part dg-blue" x="290" y="162" width="180" height="6" rx="1"></rect><rect class="dg-part dg-gasket" x="372" y="168" width="18" height="20"></rect><g class="dg-num dg-num-ink"><circle cx="420" cy="130" r="10"></circle><text x="420" y="130" dy="0.35em" text-anchor="middle">3</text></g><g class="dg-leader"><line x1="470" y1="165" x2="490" y2="130"></line><circle cx="470" cy="165" r="2.5"></circle></g><text x="494" y="122" text-anchor="start" class="dg-label dg-sm dg-bold"><tspan x="494" dy="0">straightedge</tspan></text><g class="dg-leader"><line x1="374" y1="180" x2="340" y2="150"></line><circle cx="374" cy="180" r="2.5"></circle></g><text x="290" y="144" text-anchor="start" class="dg-label dg-sm dg-bold"><tspan x="290" dy="0">feeler gauge</tspan></text><text x="380" y="236" text-anchor="middle" class="dg-label dg-sm"><tspan x="380" dy="0">rotors</tspan></text><rect class="dg-part dg-case" x="560" y="150" width="40" height="150" rx="3"></rect><rect class="dg-part dg-shaft" x="556" y="208" width="110" height="34" rx="3"></rect><rect class="dg-part dg-blue" x="666" y="216" width="10" height="18" rx="1"></rect><path class="dg-part dg-shaft" d="M680,196 H712 V254 H680 V234 H690 V216 H680 z"></path><g class="dg-num dg-num-ink"><circle cx="580" cy="130" r="10"></circle><text x="580" y="130" dy="0.35em" text-anchor="middle">4</text></g><g class="dg-leader"><line x1="580" y1="300" x2="580" y2="330"></line><circle cx="580" cy="300" r="2.5"></circle></g><text x="540" y="346" text-anchor="start" class="dg-label dg-sm dg-bold"><tspan x="540" dy="0">hole in the</tspan><tspan x="540" dy="14">side cover</tspan></text><g class="dg-leader"><line x1="630" y1="242" x2="650" y2="300"></line><circle cx="630" cy="242" r="2.5"></circle></g><text x="640" y="314" text-anchor="start" class="dg-label dg-sm dg-bold"><tspan x="640" dy="0">rotor shaft</tspan></text><g class="dg-leader"><line x1="700" y1="196" x2="700" y2="170"></line><circle cx="700" cy="196" r="2.5"></circle></g><text x="712" y="150" text-anchor="end" class="dg-label dg-sm"><tspan x="712" dy="0">slot in the end</tspan><tspan x="712" dy="14">of the camshaft</tspan></text><g class="dg-nts" transform="translate(710 390)"><text text-anchor="end" class="dg-nts-text">not to scale</text></g></svg>

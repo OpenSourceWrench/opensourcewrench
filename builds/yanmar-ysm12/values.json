@@ -108,10 +108,24 @@
       "id": "T6",
       "fastener": "Flywheel end nut",
       "final": {
-        "text": "See the manual's torque table"
+        "value": "253",
+        "about": true,
+        "unit": "ft-lb"
       },
-      "status": "confirm",
-      "confirm": "Not found yet. The manual has a tightening torque table on p.14-21, which wasn't readable in the copy used. Find the flywheel nut figure there before you fit the flywheel."
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.14-16",
+          "says": "Tighten the end nut. Tightening torque, kg-m: YSM8 27, YSM12 35"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.14-21",
+          "says": "Main bolt and nut tightening torque: end nut, YSM12, 3,500 kg-cm"
+        }
+      ],
+      "notes": "The manual gives 35 kg-m and no ft-lb figure, so this one is converted: 35 kg-m is about 253 ft-lb. The YSM8's figure, 27 kg-m, is printed beside it."
     },
     {
       "id": "T7",
@@ -120,7 +134,19 @@
         "text": "See the manual's torque table"
       },
       "status": "confirm",
-      "confirm": "Not found yet. Find it in the manual's tightening torque table, p.14-21."
+      "confirm": "The manual's torque table (p.14-21) has no line called the bearing housing. Its reassembly fits the crankshaft, then the flywheel housing, at 2.5 kg-m (about 18 ft-lb) for the bolts with 13 mm heads and 4.7 kg-m (about 34 ft-lb) for those with 17 mm heads (p.14-16). Check that the housing that holds your flywheel end main bearing is that part before you use those figures.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.14-16",
+          "says": "Attach the crankshaft. Attach the flywheel housing. Tightening torque, kg-m: spanner 13, 2.5; spanner 17, 4.7"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.14-21",
+          "says": "Flywheel housing mounting bolt: M8, 13 mm across flats, 250 kg-cm; M10, 17 mm, 470 kg-cm"
+        }
+      ]
     },
     {
       "id": "T8",
@@ -129,7 +155,14 @@
         "text": "See the manual's torque table"
       },
       "status": "confirm",
-      "confirm": "Not found yet. Find it in the manual's tightening torque table, p.14-21."
+      "confirm": "The manual's torque table (p.14-21) lists two rocker arm assembly fasteners: a mounting nut, M10 with 17 mm across the flats, at 360 to 380 kg-cm (3.6 to 3.8 kg-m, about 26 to 27.5 ft-lb), and a mounting bolt, M8 with 13 mm across the flats, at 190 to 210 kg-cm. Check which holds your rocker arm support, by its size.",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.14-21",
+          "says": "Intake/exhaust valve rocker arm assembly mounting nut, M10, 17 mm, 360 to 380 kg-cm; valve rocker arm assembly mounting bolt, M8, 13 mm, 190 to 210 kg-cm"
+        }
+      ]
     },
     {
       "id": "T9",
@@ -372,24 +405,28 @@
       "id": "M11",
       "check": "Crank pin to big end bushing oil clearance",
       "target": {
-        "text": "Read from the manual"
+        "range": [
+          "0.027",
+          "0.090"
+        ],
+        "unit": "mm"
       },
       "limit": {
-        "text": "Read from the manual"
+        "value": "0.17",
+        "unit": "mm"
       },
-      "action": "Plastigage with the rod bolts at {T3}, or measure the bushing and the pin and take the difference. Keep the Plastigage off the oil hole, and don't let the crank turn. Over the limit: new bushing. Never shim or machine it.",
-      "status": "confirm",
-      "confirm": "The copy used reads the YSM12 clearance as 0.027 to 0.090 mm with a limit of 0.17 mm, and the bushing inside diameter as 46.000 to 46.042 mm with a limit of 46.1 mm, but the two tables are blurred and don't quite agree. Check p.2-23 and p.2-27.",
+      "action": "Plastigage with the rod bolts at {T3}, or measure the bushing and the pin and take the difference. Keep the Plastigage off the oil hole, and don't let the crank turn. Over the limit: new bushing. Never shim or machine it. The bushing's 46.000 to 46.042 mm (p.2-23), less the pin's 45.952 to 45.973 mm (p.2-27), gives the same clearance.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
-          "at": "p.2-23",
-          "says": "Crank pin bushing inside diameter 46.000 to 46.042, wear limit 46.1; crank pin and bushing oil clearance, limit 0.17 (columns unclear)"
+          "at": "p.2-27",
+          "says": "YSM12 crank pin and crank pin bushing oil clearance 0.027 to 0.090 (0.0011 to 0.0035), wear limit 0.17 (0.0067); crank pin 45.952 to 45.973"
         },
         {
           "id": "yanmar-service-manual",
-          "at": "p.2-27",
-          "says": "YSM12 crank pin and crank pin bushing oil clearance 0.027 to 0.090 (0.0011 to 0.0035), limit 0.17 (0.0067)"
+          "at": "p.2-23",
+          "says": "Crank pin bushing inside diameter 46.000 to 46.042, wear limit 46.1"
         }
       ]
     },
@@ -417,24 +454,28 @@
       "id": "M13",
       "check": "Main bearing oil clearance, flywheel end",
       "target": {
-        "text": "Read from the manual"
+        "range": [
+          "0.037",
+          "0.088"
+        ],
+        "unit": "mm"
       },
       "limit": {
-        "text": "Read from the manual"
+        "value": "0.18",
+        "unit": "mm"
       },
-      "action": "Measure the bearing inside diameter at the four points in the manual's figure, and the journal. Past the limit at any point: new bearing.",
-      "status": "confirm",
-      "confirm": "The copy used reads, for the YSM12 flywheel end: bearing 52.010 to 52.040 mm (limit 52.14), journal 51.952 to 51.973 mm (limit 51.85), oil clearance 0.037 to 0.088 mm (limit 0.18). The crankshaft page gives 0.037 to 0.092 mm for the same thing. Check p.2-27 and p.2-28.",
+      "action": "Measure the bearing inside diameter at the four points in the manual's figure, and the journal. Past the limit at any point: new bearing. The YSM12 bearing is 52.010 to 52.040 mm (limit 52.14) and the journal 51.952 to 51.973 mm (limit 51.85). The crankshaft page, p.2-27, prints 0.037 to 0.092 mm for this end; the figure here is the one p.2-28's own diameters give. Both pages give the 0.18 mm limit.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.2-28",
-          "says": "YSM12 flywheel side: main bearing inside diameter 52.010 to 52.040, limit 52.14; journal 51.952 to 51.973, limit 51.85; oil clearance 0.037 to 0.088, limit 0.18"
+          "says": "YSM12 flywheel side: main bearing inside diameter 52.010 to 52.040, wear limit 52.14; crankshaft journal 51.952 to 51.973, wear limit 51.85; oil clearance 0.037 to 0.088 (0.0015 to 0.0036), wear limit 0.18 (0.0071)"
         },
         {
           "id": "yanmar-service-manual",
           "at": "p.2-27",
-          "says": "YSM12 journal 51.952 to 51.973, limit 51.85; oil clearances 0.027 to 0.088 and 0.037 to 0.092, limit 0.18"
+          "says": "YSM12 crank journal and bushing oil clearance, flywheel side: 0.037 to 0.092 (0.0015 to 0.0036), wear limit 0.18 (0.0071)"
         }
       ]
     },
@@ -442,19 +483,28 @@
       "id": "M14",
       "check": "Main bearing oil clearance, gear end",
       "target": {
-        "text": "Read from the manual"
+        "range": [
+          "0.027",
+          "0.108"
+        ],
+        "unit": "mm"
       },
       "limit": {
-        "text": "Read from the manual"
+        "value": "0.18",
+        "unit": "mm"
       },
-      "action": "As {M13}.",
-      "status": "confirm",
-      "confirm": "The copy used reads, for the YSM12 gear end: bearing 52.000 to 52.060 mm, journal 51.952 to 51.973 mm, oil clearance 0.027 to 0.108 mm, limit 0.18 mm. The crankshaft page gives 0.027 to 0.088 mm. Check p.2-27 and p.2-28.",
+      "action": "As {M13}. The YSM12 bearing is 52.000 to 52.060 mm and the journal 51.952 to 51.973 mm (limit 51.85). The crankshaft page, p.2-27, prints 0.027 to 0.088 mm for this end; the figure here is the one p.2-28's own diameters give. Both pages give the 0.18 mm limit.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.2-28",
-          "says": "YSM12 opposite side of flywheel: bearing 52.000 to 52.060; journal 51.952 to 51.973; oil clearance 0.027 to 0.108, limit 0.18"
+          "says": "YSM12 opposite side of flywheel: main bearing inside diameter 52.000 to 52.060; crankshaft journal 51.952 to 51.973, wear limit 51.85; oil clearance 0.027 to 0.108 (0.0011 to 0.0043), wear limit 0.18 (0.0071)"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-27",
+          "says": "YSM12 crank journal and bushing oil clearance, gear side: 0.027 to 0.088 (0.0011 to 0.0035), wear limit 0.18 (0.0071)"
         }
       ]
     },
@@ -462,20 +512,28 @@
       "id": "M15",
       "check": "Crankshaft side gap (end play)",
       "target": {
-        "text": "Read from the manual"
+        "range": [
+          "0.114",
+          "0.294"
+        ],
+        "unit": "mm"
       },
       "limit": {
         "value": "0.45",
         "unit": "mm"
       },
       "action": "Push the crank to one end and measure with a dial gauge on its end, or a feeler gauge between the thrust metal and the crank. Past the limit: new thrust metal.",
-      "status": "confirm",
-      "confirm": "The copy used shows 0.155 to 0.315 mm and 0.114 to 0.294 mm as the two engines' new figures and 0.45 mm as both limits, but not clearly which is the YSM12's. Check p.2-28.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
           "at": "p.2-28",
-          "says": "Crankshaft side gap: 0.155 to 0.315 (0.0061 to 0.0124) and 0.114 to 0.294 (0.0045 to 0.0116), wear limit 0.45 (0.0177)"
+          "says": "Crank shaft side gap, YSM12: maintenance standard 0.114 to 0.294 (0.0045 to 0.0116), wear limit 0.45 (0.0177)"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.2-27",
+          "says": "Move the crankshaft to one side and measure with a dial gauge on its tip, or a thickness gauge between the thrust bearing metal and the crankshaft"
         }
       ]
     },
@@ -891,11 +949,21 @@
       "id": "M36",
       "check": "Oil pressure, warm, above idle",
       "target": {
-        "text": "Not settled"
+        "text": "2.5 to 3.5 kg/cm² (35.56 to 49.78 psi)"
       },
-      "status": "confirm",
-      "confirm": "The lubrication chapter of the manual (chapter 6) wasn't readable in the copy used. A forum post says the manual's figure is 35 to 50 psi above idle, with the low pressure alarm working between 1.5 and 4.3 psi. Find the figure in chapter 6 before you judge a pump.",
+      "action": "Read it with a gauge with the engine running. Below it, stop the engine and go through Low oil pressure, on the Look out for page. The manual doesn't say at what speed or temperature to read it. A forum post reads it as the pressure above idle.",
+      "status": "sourced",
       "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.6-3",
+          "says": "Lubricating oil pressure 2.5 kg/cm² to 3.5 kg/cm² (35.56 to 49.78 lb/in.²), YSM8 and YSM12"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.6-7",
+          "says": "Oil pressure regulator valve, standard pressure 2.5 to 3.5 kg/cm² (35.56 to 49.78 lb/in²)"
+        },
         {
           "id": "sailboatowners-oil-pump",
           "at": "post 14",
@@ -907,15 +975,142 @@
       "id": "M37",
       "check": "Engine oil capacity",
       "target": {
-        "text": "Not settled"
+        "text": "Crankcase 3.0 liters total, 1.0 liter effective. Clutch case 0.7 liter total, 0.2 effective."
       },
-      "status": "confirm",
-      "confirm": "The specification table on p.1-2 is blurred in the copy used. It seems to give 3.0 total and 1.0 effective for the crankcase, measured with the engine at 8 degrees, and 0.7 and 0.2 for the clutch, but the units and columns aren't clear. Fill to the mark on the dipstick, and check the capacity in the manual.",
+      "action": "With the engine at its 8° mounting angle. Fill each to the upper mark on its own dipstick: the crankcase isn't connected to the clutch case, but both take the same oil. Wait 2 to 3 minutes before you read the level, and check it again once the boat is afloat.",
+      "status": "sourced",
       "sources": [
         {
           "id": "yanmar-service-manual",
-          "at": "p.1-2",
-          "says": "Lubricating oil capacity (rake angle 8°), crankcase total/effective, clutch total/effective: 1.9/0.8, 3.0/1.0, 0.7/0.2 (columns unclear)"
+          "at": "p.13-7",
+          "says": "Oil capacity at an engine mounting angle (rake) of 8°, liters, YSM12: crankcase total/effective 3.0/1.0; clutch case total/effective 0.7/0.2"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.13-6",
+          "says": "Although the crank chamber is not connected with the clutch case, the same lubricating oil is employed for both"
+        }
+      ]
+    },
+    {
+      "id": "M38",
+      "check": "Oil pump outer rotor to pump body clearance",
+      "target": {
+        "range": [
+          "0.050",
+          "0.105"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.15",
+        "unit": "mm"
+      },
+      "action": "A feeler gauge between the outside of the outer rotor and the pump body. Past the limit: a new outer rotor and pump body, as a set.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.6-4",
+          "says": "Outer rotor and pump body clearance: maintenance standard 0.050 to 0.105 (0.00197 to 0.00413), wear limit 0.15 (0.00591). Replace the outer rotor and pump body as a set"
+        }
+      ]
+    },
+    {
+      "id": "M39",
+      "check": "Oil pump inner rotor to outer rotor clearance, tip to tip",
+      "target": {
+        "range": [
+          "0.050",
+          "0.105"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.15",
+        "unit": "mm"
+      },
+      "action": "Sit a tooth of the inner rotor in a groove of the outer rotor, then measure where the teeth of the two rotors meet tip to tip. Past the limit: a new inner and outer rotor assembly.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.6-4",
+          "says": "Outer rotor and inner rotor clearance: maintenance standard 0.050 to 0.105 (0.00197 to 0.00413), wear limit 0.15 (0.00591). Replace the inner rotor and outer rotor ass'y"
+        }
+      ]
+    },
+    {
+      "id": "M40",
+      "check": "Oil pump rotor side clearance, rotors to the face of the pump body",
+      "target": {
+        "range": [
+          "0.06",
+          "0.10"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.13",
+        "unit": "mm"
+      },
+      "action": "Both rotors in the body. Lay a straightedge across the body's face and put a feeler gauge between it and the rotors. Past the limit: replace them as a set.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.6-5",
+          "says": "Pump body and inner rotor, outer rotor side clearance: maintenance standard 0.06 to 0.10 (0.00236 to 0.00393), wear limit 0.13 (0.00511)"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.6-4",
+          "says": "Check the clearance by placing a ruler against the end of the body and inserting a feeler gauge between the ruler and the end of the rotor. Replace as a set if the wear limit is exceeded"
+        }
+      ]
+    },
+    {
+      "id": "M41",
+      "check": "Oil pump rotor shaft to its hole in the side cover",
+      "target": {
+        "range": [
+          "0.12",
+          "0.161"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.35",
+        "unit": "mm"
+      },
+      "action": "The hole's inside diameter, 29.100 to 29.121 mm, less the shaft's outside diameter, 28.960 to 28.980 mm. Past the limit: the rotor shaft and the body as an assembly.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.6-5",
+          "says": "Rotor shaft outside diameter 29 -0.020/-0.040 (1.14016 to 1.14094); rotor shaft hole inside diameter 29.1 +0.021/0 (1.14566 to 1.14649); clearance when assembled 0.12 to 0.161 (0.0047 to 0.0063); maximum allowable clearance 0.35 (0.0138)"
+        }
+      ]
+    },
+    {
+      "id": "M42",
+      "check": "Oil pressure switch: the pressure below which it lights the lamp",
+      "target": {
+        "text": "0.2 ± 0.1 kg/cm² (1.422 to 4.266 psi)"
+      },
+      "action": "Above it, the oil holds the switch's contacts open and the lamp is out. The lubrication chapter gives 0.1 kg/cm² (1.428 psi) instead, the bottom of this range.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.11-22",
+          "says": "Oil pressure unit, part no. 124060-39451: rated voltage 12 V; operating pressure 0.2 ±0.1 kg/cm² (1.422 to 4.266 lb/in.²); lamp capacity 3 W"
+        },
+        {
+          "id": "yanmar-service-manual",
+          "at": "p.6-2",
+          "says": "When the lubricating oil pressure drops 0.1 kg/cm² (1.428 lb/in.²), the oil pressure switch illuminates the oil pressure lamp"
         }
       ]
     }
