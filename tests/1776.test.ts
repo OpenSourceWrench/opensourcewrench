@@ -178,3 +178,11 @@ it('connects the crankcase breather with the air cleaner, and allows J-tubes in 
 it("notes the heater delete on the maintainer's build", () => {
   expect(maintainer().built.tweaks).toContainEqual({ step: 'H1', text: 'Heater delete: J-tubes, no heater boxes.' });
 });
+
+it("lists the maintainer's air cleaner, exhaust, and alternator kit parts", () => {
+  const parts = maintainer().built.parts;
+  const spec = (id: string) => parts.find((p) => p.id === id)!.spec;
+  expect(spec('P20')).toMatch(/9194.*113101221B.*9057.*9058.*11\.3x912.*111903131A.*9191.*111198123A/s);
+  expect(parts.find((p) => p.id === 'X5')).toMatchObject({ item: 'Air cleaner', spec: expect.stringContaining('JBugs 9044') });
+  expect(parts.find((p) => p.id === 'X6')).toMatchObject({ item: 'Exhaust', spec: expect.stringContaining('J-tubes 3357') });
+});

@@ -87,7 +87,7 @@
     },
     {
       "id": "P20",
-      "spec": "JBugs alternator conversion kit with the AL82NEC alternator, 12V, 55 amp, built-in regulator"
+      "spec": "JBugs alternator conversion kit: AL82NEC alternator (12V, 55 amp, built-in regulator), aluminum stand 9194, oil deflector plate 113101221B, backing plate 9057, strap 9058, 11.3x912 belt, pulley shims 111903131A (10), pulley 9191, and fan hub kit 111198123A"
     },
     {
       "id": "X1",
@@ -110,6 +110,18 @@
       "item": "Break-in oil",
       "spec": "Valvoline VR1 20W-50 with Rislone 4405 zinc additive, dosed for about 2.5 to 3 quarts",
       "why": "For the break-in fill only ({L1})."
+    },
+    {
+      "id": "X5",
+      "item": "Air cleaner",
+      "spec": "JBugs 9044, 5-1/2 inch round, with a gauze element",
+      "why": "It came in the JBugs fuel, spark, and air kit with the carburetor ({G2})."
+    },
+    {
+      "id": "X6",
+      "item": "Exhaust",
+      "spec": "JBugs two-tip exhaust 50001-1, J-tubes 3357 for upright engines, muffler installation kit 111298009F, and exhaust lock nuts 9525",
+      "why": "This engine has no heater boxes ({H1})."
     }
   ],
   "tweaks": [
