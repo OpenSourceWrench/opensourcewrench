@@ -7,7 +7,13 @@
         "New source: VW's Technical Data for Workshop Use (1969), on the Obsolete Air-Cooled Documentation Project.",
         "T7: now VW's 217, sourced. JBugs' 235 is in the notes.",
         "M3, M4, and M7: now VW's figures for the stock crank, rods, and pump, instead of from your parts.",
-        "T1, T2, T4, T8, T9, T17, T18, T20, M1, and M6: VW's figures added to the sources. No other numbers changed."
+        "T1, T2, T4, T8, T9, T17, T18, T20, M1, and M6: VW's figures added to the sources. No other numbers changed.",
+        "New step F5: the alternator stand and oil deflector plate, with a warning about fitting the plate the wrong way. New diagram 25.",
+        "F4: the alternator's cooling slots face down, and the shroud goes on with the alternator and fan in it. New diagram 26.",
+        "I1: how to set the belt with the pulley shims, and new value M10, the belt deflection, from the Intereurope manual. New diagram 27.",
+        "New step G2: the air cleaner and the crankcase breather hose.",
+        "H1: J-tubes can take the place of the heater boxes.",
+        "New sources: the 1973 Type 1 parts list and a TheSamba forum thread, both on TheSamba, and Mid America Motorworks. The Intereurope manual now links to TheSamba, and the distributor drive spring is on its p.17, not p.16."
       ]
     },
     {
@@ -292,6 +298,7 @@
         "F1",
         "F2",
         "F3",
+        "F5",
         "F4"
       ],
       "doneIn": [
@@ -303,7 +310,8 @@
     },
     "G": {
       "steps": [
-        "G1"
+        "G1",
+        "G2"
       ],
       "doneIn": [
         "J2"

@@ -601,6 +601,24 @@
       "action": "Feeler gauge between valve tip (lash cap) and adjuster screw. Check it often.",
       "status": "from-your-parts",
       "fromYourParts": "The cam maker's card, for your rockers and lash caps. Set it with the engine fully cold."
+    },
+    {
+      "id": "M10",
+      "check": "Fan belt deflection",
+      "target": {
+        "value": ".6",
+        "about": true,
+        "unit": "in"
+      },
+      "action": "Press the belt in with your thumb halfway between the crank and alternator pulleys. Set it with the alternator pulley shims. See step {I1}.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "intereurope-manual",
+          "at": "p.9",
+          "says": "about 15 mm (0.6\") with a thumb halfway between the two pulleys"
+        }
+      ]
     }
   ],
   "sealant": [

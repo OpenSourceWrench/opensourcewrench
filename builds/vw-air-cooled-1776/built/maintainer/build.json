@@ -204,6 +204,10 @@
     {
       "step": "L3",
       "text": "The inner valve springs stayed in for break-in. The W100 is a mild cam, the rockers are stock 1.1:1, and pulling the springs and refitting them adds work and one more chance to damage something. The Engle cam card lists lift, duration, timing, and lash, not spring pressure."
+    },
+    {
+      "step": "H1",
+      "text": "Heater delete: J-tubes, no heater boxes."
     }
   ],
   "values": [

@@ -13,6 +13,7 @@
     {"id": "ss-aircooled", "name": "S&S Aircooled", "url": "https://www.ssaircooled.com", "hosts": ["ssaircooled.com"]},
     {"id": "zuczek1302", "name": "zuczek1302", "url": "https://zuczek1302.com", "hosts": ["zuczek1302.com"]},
     {"id": "bob-hoover", "name": "Bob Hoover", "url": "https://bobhooversblog.blogspot.com", "hosts": ["bobhooversblog.blogspot.com"]},
+    {"id": "mid-america-motorworks", "name": "Mid America Motorworks", "url": "https://mamotorworks.com", "hosts": ["mamotorworks.com"]},
     {"id": "oacdp", "name": "Obsolete Air-Cooled Documentation Project", "url": "http://oacdp.org", "hosts": ["oacdp.org"]},
     {"id": "j-thorn", "name": "j-thorn.se", "url": "https://j-thorn.se", "hosts": ["j-thorn.se"]},
     {"id": "honda", "name": "Honda", "titles": ["Honda Shop Manual"]},

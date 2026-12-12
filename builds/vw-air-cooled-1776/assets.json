@@ -197,6 +197,30 @@
       "alt": "Firing order 1-4-3-2: cylinder 1 fires first, cylinder 4 fires second, cylinder 3 fires third and cylinder 2 fires fourth",
       "caption": "Engine and distributor cap, both seen from above. The wires go clockwise from the #1 mark, with the coil wire in the center.",
       "number": 24
+    },
+    {
+      "id": "alternator-stand-stack",
+      "type": "diagram",
+      "file": "diagrams/alternator-stand-stack.svg",
+      "alt": "Alternator stand stack on the case studs: gasket, oil deflector plate with its CCC stamp facing up, a second gasket if the plate takes one, the alternator stand with the oil filler, then spring washers and M8 nuts",
+      "caption": "Alternator stand stack, numbered in the order it goes on. Mid America's plate goes with its CCC stamp facing up, toward the stand. Shown apart. Each part goes down over the studs onto the one below it.",
+      "number": 25
+    },
+    {
+      "id": "alternator-fan-stack",
+      "type": "diagram",
+      "file": "diagrams/alternator-fan-stack.svg",
+      "alt": "Along the alternator shaft from the pulley: alternator with its strap and its cooling slots facing down, backing plate, fan hub, 36mm fan, washer and fan nut",
+      "caption": "Alternator and fan. Shown apart, along the alternator shaft. The shroud is left out.",
+      "number": 26
+    },
+    {
+      "id": "belt-shims",
+      "type": "diagram",
+      "file": "diagrams/belt-shims.svg",
+      "alt": "Shims between the alternator pulley halves and spare shims under the pulley nut, and the belt pressed in halfway between the alternator pulley and the crank pulley",
+      "caption": "Belt tension. Fewer shims between the halves make the belt tighter. Check the belt deflection halfway between the two pulleys.",
+      "number": 27
     }
   ]
 }
