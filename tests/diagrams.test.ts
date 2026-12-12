@@ -18,7 +18,7 @@ const drawnText = (s: string) =>
 
 it('the files match the drawing code (run npm run gen:diagrams)', async () => {
   const drawn = await renderDiagrams(BUILD);
-  expect(Object.keys(drawn)).toHaveLength(27);
+  expect(Object.keys(drawn)).toHaveLength(28);
   expect([...ids].sort()).toEqual(Object.keys(drawn).sort());
   for (const id of ids) expect(svg(id) === drawn[id], id).toBe(true);
 });

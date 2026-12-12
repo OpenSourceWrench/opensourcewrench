@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import { SealantMap, TinOrder } from './overview';
 import { CrankExploded, CrankFront, CrankLabeled, RodOrientation } from './phaseA';
+import { RockerGeometry } from './geometry';
 import { AlternatorFanStack, AlternatorStandStack, BeltShims } from './phaseFI';
 import { CamTiming, CaseBottomRelief, CaseNutSequence, CaseTopLeft, RodClearance } from './phaseB';
 import { ChargingStartingWiring, DeckDepth, DeflectorTin, DistDrive, FiringOrder, FlywheelEndPlay, HeadNutPattern, IgnitionWiring, InstallOrder, OilPumpExploded, PistonRings, RockerWitness, ValveOrder } from './phaseCD';
@@ -34,4 +35,5 @@ export const diagrams: Record<string, FC> = {
   'alternator-stand-stack': AlternatorStandStack,
   'alternator-fan-stack': AlternatorFanStack,
   'belt-shims': BeltShims,
+  'rocker-geometry': RockerGeometry,
 };

@@ -589,11 +589,17 @@
       "id": "M8",
       "check": "Pushrod length and rocker geometry",
       "target": {
-        "text": "witness mark centered on the valve tip"
+        "text": "end of the adjuster screw parallel with the valve tip at half of total valve lift"
       },
-      "action": "Sharpie method. Adjust with rocker shaft shims.",
-      "status": "confirm",
-      "confirm": "Source not recorded."
+      "action": "Check with an adjustable pushrod and a dial indicator, and adjust with the rocker stand shims. Then measure the adjustable pushrod: that's the length your pushrods must be. See step {C8}.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "candelaria-rocker-geometry",
+          "at": "p.2 and p.4",
+          "says": "adjust the height of the rocker arm assembly using shims under the mounting blocks so that the push rod length will extend the valve to the point of half of the Total Valve Lift and the plane on the end of the adjuster screw should be parallel to any unaffected valve stem plane"
+        }
+      ]
     },
     {
       "id": "M9",

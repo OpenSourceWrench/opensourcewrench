@@ -401,7 +401,7 @@ describe('the 1776', () => {
     expect(t.querySelector('#T1 .cited')!.text).toBe('B2');
   });
   it('lists every diagram', () => {
-    expect(doc(real, `${ENGINE}/diagrams`).querySelectorAll('.figure').map((f) => f.id)).toEqual(Array.from({ length: 27 }, (_x, i) => `diagram-${i + 1}`));
+    expect(doc(real, `${ENGINE}/diagrams`).querySelectorAll('.figure').map((f) => f.id)).toEqual(Array.from({ length: 28 }, (_x, i) => `diagram-${i + 1}`));
     expect(existsSync(join(real, `${ENGINE}/open-questions.html`))).toBe(false);
   });
   it('gives every step its own page', () => {

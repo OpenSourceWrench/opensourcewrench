@@ -11,7 +11,7 @@ it('has every step, value, part and diagram, in order', () => {
   expect(b.values.measurements.map((m) => m.id)).toEqual(ids('M', 10));
   expect(b.values.sealant.map((s) => s.id)).toEqual(ids('S', 12));
   expect(b.build.sheet.map((p) => p.id)).toEqual(ids('P', 20));
-  expect(b.diagrams().map((d) => d.number)).toEqual(Array.from({ length: 27 }, (_x, i) => i + 1));
+  expect(b.diagrams().map((d) => d.number)).toEqual(Array.from({ length: 28 }, (_x, i) => i + 1));
 });
 
 it('says which steps come first', () =>
@@ -187,3 +187,19 @@ it("lists the maintainer's air cleaner, exhaust, and alternator kit parts", () =
   expect(parts.find((p) => p.id === 'X6')).toMatchObject({ item: 'Exhaust', spec: expect.stringContaining('J-tubes 3357') });
   expect(parts.find((p) => p.id === 'X7')).toMatchObject({ item: 'Breather hose', spec: '1/2 inch ID fuel hose, clamped at both ends' });
 });
+
+it('explains rocker geometry and checks pushrod length before the pushrods go in', () => {
+  const c8 = b.step('C8')!;
+  const text = b.plain(c8.procedure.join(' '));
+  for (const s of ['What rocker geometry is', 'Why it matters', 'parallel with the valve tip', 'half of total valve lift']) expect(text).toContain(s);
+  expect(text.indexOf('adjustable pushrod')).toBeGreaterThan(-1);
+  expect(text.indexOf('adjustable pushrod')).toBeLessThan(text.indexOf('Lube the ends of your pushrods'));
+  expect(c8.procedure.join(' ')).toContain('{src:candelaria-rocker-geometry|p.2}');
+  expect(c8.tools.join(' ')).toMatch(/Adjustable pushrod.*Dial indicator/s);
+  expect(c8.assets).toEqual(['rocker-geometry', 'rocker-witness']);
+  const m8 = b.values.measurements.find((m) => m.id === 'M8')!;
+  expect(m8.status).toBe('sourced');
+  expect(m8.target).toEqual({ text: 'end of the adjuster screw parallel with the valve tip at half of total valve lift' });
+});
+
+it('says what valve lash is', () => expect(b.plain(b.step('C9')!.procedure[0])).toMatch(/^Valve lash is the small gap between the adjuster screw and the valve tip/));

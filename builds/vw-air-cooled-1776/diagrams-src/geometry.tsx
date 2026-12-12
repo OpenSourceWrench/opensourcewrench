@@ -1,0 +1,48 @@
+import { Arrow, C, Diagram, Label, Leader, P, R } from './kit';
+
+/** C8: rocker geometry at half of total valve lift, and the stand shims that raise the rocker shaft. */
+export function RockerGeometry() {
+  const pivot = { x: 320, y: 190 };
+  const tipY = 246;
+  return (
+    <Diagram title="Rocker geometry: the end of the adjuster screw parallel with the valve tip at half of total valve lift" width={720} height={400}>
+      {({ arrow }) => (
+        <>
+          {/* head */}
+          <R x={40} y={300} width={560} height={40} rx={4} className="dg-part dg-case" />
+          <Label x={50} y={326} tone="muted">head</Label>
+          {/* rocker stand on its shims */}
+          {[0, 1].map((i) => (
+            <R key={i} x={292} y={288 + i * 6} width={56} height={5} rx={1} className="dg-part dg-blue" />
+          ))}
+          <R x={298} y={200} width={44} height={88} rx={4} />
+          <Leader x1={348} y1={292} x2={392} y2={360} />
+          <Label x={398} y={366} weight="bold" tone="blue">rocker stand shims</Label>
+          <Arrow d="M276,280 V214" id={arrow} />
+          <Label x={270} y={240} anchor="end" size="sm" lines={['raise the', 'rockers']} />
+          {/* rocker arm on the shaft */}
+          <P d={`M170,182 H470 V204 H170 z`} />
+          <C cx={pivot.x} cy={pivot.y + 3} r={13} className="dg-part dg-shaft" />
+          <Leader x1={pivot.x + 6} y1={pivot.y - 8} x2={pivot.x + 40} y2={130} />
+          <Label x={pivot.x + 46} y={128}>rocker shaft</Label>
+          {/* pushrod under the left end */}
+          <line x1={186} y1={206} x2={150} y2={300} className="dg-rod" />
+          <Label x={96} y={262} anchor="end" size="sm">pushrod</Label>
+          <Leader x1={166} y1={252} x2={100} y2={258} />
+          {/* adjuster screw and valve on the right end */}
+          <R x={452} y={204} width={16} height={tipY - 204} rx={2} className="dg-part dg-alu" />
+          <R x={450} y={tipY + 2} width={20} height={52} rx={2} />
+          <Leader x1={468} y1={214} x2={500} y2={170} />
+          <Label x={506} y={168}>adjuster screw</Label>
+          <Leader x1={470} y1={tipY + 30} x2={500} y2={tipY + 40} />
+          <Label x={506} y={tipY + 44}>valve tip</Label>
+          {/* the two planes, parallel */}
+          <line x1={430} y1={tipY} x2={496} y2={tipY} className="dg-split" />
+          <line x1={430} y1={tipY + 2} x2={496} y2={tipY + 2} className="dg-split" />
+          <Label x={506} y={tipY - 2} weight="bold" tone="blue">parallel with the valve tip</Label>
+          <Label x={506} y={tipY + 14} size="sm">at half of total valve lift</Label>
+        </>
+      )}
+    </Diagram>
+  );
+}

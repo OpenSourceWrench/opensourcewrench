@@ -314,8 +314,8 @@ export function HeadNutPattern() {
 export function RockerWitness() {
   const tips = [
     { label: 'centered', dx: 0, note: 'must be centered' },
-    { label: 'inboard', dx: -18, note: 'change the rocker shaft shims' },
-    { label: 'outboard', dx: 18, note: 'change the rocker shaft shims' },
+    { label: 'inboard', dx: -18, note: 'change the rocker stand shims' },
+    { label: 'outboard', dx: 18, note: 'change the rocker stand shims' },
   ];
   return (
     <Diagram title="Rocker tip contact pattern: centered, inboard, outboard" height={250}>

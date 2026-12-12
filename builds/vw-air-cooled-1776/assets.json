@@ -221,6 +221,14 @@
       "alt": "Shims between the alternator pulley halves and spare shims under the pulley nut, and the belt pressed in halfway between the alternator pulley and the crank pulley",
       "caption": "Belt tension. Fewer shims between the halves make the belt tighter. Check the belt deflection halfway between the two pulleys.",
       "number": 27
+    },
+    {
+      "id": "rocker-geometry",
+      "type": "diagram",
+      "file": "diagrams/rocker-geometry.svg",
+      "alt": "Rocker on the rocker shaft, with the pushrod under one end and the adjuster screw on the valve tip at the other. At half of total valve lift the end of the adjuster screw is parallel with the valve tip. Rocker stand shims under the mounting block raise the rocker shaft.",
+      "caption": "Rocker geometry at half of total valve lift. Rocker stand shims raise the rocker shaft. Shown with the valve at half lift.",
+      "number": 28
     }
   ]
 }
