@@ -86,7 +86,7 @@ it("has the maintainer's build, with its Mikuni carburetors, and keeps them out 
   expect(m.built.parts.find((p) => p.id === 'X2')!.spec).toContain("Charlie's Place electronic ignition");
   expect(m.built.parts.find((p) => p.id === 'X3')!.spec).toContain('charging kit 99-101');
   expect(m.built.tweaks.find((t) => t.step === 'B8')!.text).toContain('{src:ricks-charging-kit}');
-  expect(m.built.parts.filter((p) => ['X4', 'X5', 'X6'].includes(p.id)).map((p) => p.item)).toEqual(['Exhaust', 'Lights', 'Fuse box']);
+  expect(m.built.parts.filter((p) => ['X4', 'X5', 'X6'].includes(p.id)).map((p) => ('item' in p ? p.item : ''))).toEqual(['Exhaust', 'Lights', 'Fuse box']);
   expect(m.built.tweaks.find((t) => t.step === 'J1')!.text).toContain('{src:charlies-place-cb360-instructions}');
   expect(JSON.stringify(b.full.steps)).not.toMatch(/Charlie's Place|Rick's/);
   expect(b.build.summary).toMatch(/CB360E-2222613 or later/);
