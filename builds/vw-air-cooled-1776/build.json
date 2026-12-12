@@ -2,6 +2,15 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 6,
+      "changes": [
+        "New source: VW's Technical Data for Workshop Use (1969), on the Obsolete Air-Cooled Documentation Project.",
+        "T7: now VW's 217, sourced. JBugs' 235 is in the notes.",
+        "M3, M4, and M7: now VW's figures for the stock crank, rods, and pump, instead of from your parts.",
+        "T1, T2, T4, T8, T9, T17, T18, T20, M1, and M6: VW's figures added to the sources. No other numbers changed."
+      ]
+    },
+    {
       "number": 5,
       "date": "2026-12-11",
       "changes": [

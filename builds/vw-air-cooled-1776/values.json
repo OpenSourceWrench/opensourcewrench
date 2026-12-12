@@ -28,9 +28,14 @@
         {
           "id": "dune-buggy-warehouse-torque",
           "says": "22 to 25"
+        },
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.42 to 43",
+          "says": "22-25 lb ft for the M9 x 1 connecting rod bolts and nuts, contact surfaces oiled"
         }
       ],
-      "notes": "Final 24 is inside both."
+      "notes": "Final 24 is inside all three."
     },
     {
       "id": "T2",
@@ -52,6 +57,11 @@
         {
           "id": "jbugs-torque-table",
           "says": "18"
+        },
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.42 to 43",
+          "says": "25 lb ft for the M12 x 1.5 nuts for the crankcase halves; 2.5 mkg for cap nuts"
         }
       ],
       "notes": "Tighten in stages, turning the crank after each one. The JBugs short block video tightens the mains in stages."
@@ -88,6 +98,11 @@
         {
           "id": "jbugs-torque-table",
           "says": "14"
+        },
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.42 to 43",
+          "says": "14 lb ft for the M8 screws and nuts for the crankcase halves"
         }
       ]
     },
@@ -129,19 +144,24 @@
     {
       "id": "T7",
       "fastener": "Flywheel gland nut",
+      "thread": "M28 x 1.5",
       "final": {
-        "value": "235",
+        "value": "217",
         "unit": "ft-lb"
       },
-      "status": "confirm",
-      "confirm": "Only JBugs is recorded here. Check the factory figure in a workshop manual.",
+      "status": "sourced",
       "sources": [
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.42 to 43",
+          "says": "217 lb ft for the M28 x 1.5 flywheel gland nut"
+        },
         {
           "id": "jbugs-torque-table",
           "says": "235"
         }
       ],
-      "notes": "Use a torque multiplier and the flywheel lock tool."
+      "notes": "JBugs quotes 235. Use a torque multiplier and the flywheel lock tool."
     },
     {
       "id": "T8",
@@ -167,6 +187,11 @@
         {
           "id": "jbugs-torque-table",
           "says": "18 for 8mm studs, 23 for 10mm"
+        },
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.42 to 43",
+          "says": "23 lb ft for M10 cylinder head nuts"
         }
       ],
       "notes": "10mm studs would be 23. These are 8mm. Oil threads and washers lightly. If one nut is over-torqued, loosen all and restart."
@@ -190,6 +215,11 @@
         {
           "id": "jbugs-torque-table",
           "says": "14 to 18"
+        },
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.42 to 43",
+          "says": "14-18 lb ft for the M8 rocker shaft nuts"
         }
       ],
       "notes": "Hand-tight only until geometry is checked."
@@ -331,11 +361,16 @@
         "unit": "ft-lb"
       },
       "status": "confirm",
-      "confirm": "The source for exactly 43 is not recorded. It is inside the range JBugs gives.",
+      "confirm": "The source for exactly 43 is not recorded. It is inside the range VW and JBugs give.",
       "sources": [
         {
           "id": "jbugs-torque-table",
           "says": "40 to 47"
+        },
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.42 to 43",
+          "says": "40-47 lb ft for the M12 x 1.5 special nut for the fan"
         }
       ]
     },
@@ -347,11 +382,16 @@
         "unit": "ft-lb"
       },
       "status": "confirm",
-      "confirm": "The source for exactly 33 is not recorded. It is inside the range JBugs gives.",
+      "confirm": "The source for exactly 33 is not recorded. It is inside the range VW and JBugs give.",
       "sources": [
         {
           "id": "jbugs-torque-table",
           "says": "29 to 36"
+        },
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.42 to 43",
+          "says": "29-36 lb ft for the crankshaft pulley bolt"
         }
       ]
     },
@@ -383,6 +423,11 @@
         {
           "id": "jbugs-torque-table",
           "says": "25"
+        },
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.42 to 43",
+          "says": "25 lb ft for the M14 x 1.5 oil drain plug"
         }
       ]
     }
@@ -412,6 +457,11 @@
         },
         {
           "id": "jbugs-oil-pump-video"
+        },
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.14",
+          "says": "crankshaft/main journal 1 axial clearance, up to engine no. 3491699: 0.07-0.13 mm (.0027-.005 in), wear limit 0.15 mm (.006 in); main journal 2: 0.06-0.13 mm (.0024-.005 in), wear limit 0.15 mm (.006 in)"
         }
       ]
     },
@@ -432,14 +482,50 @@
     {
       "id": "M3",
       "check": "Rod bearing oil clearance",
-      "status": "from-your-parts",
-      "fromYourParts": "The workshop manual's figure for the crank, or the bearing maker's."
+      "target": {
+        "range": [
+          ".0008",
+          ".0027"
+        ],
+        "unit": "in"
+      },
+      "limit": {
+        "value": ".006",
+        "unit": "in"
+      },
+      "action": "VW's figure for the stock 69mm crank and rods. With other rods or bearings, use their maker's figure.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.14 to 15",
+          "says": "connecting rod journal radial clearance 0.02-0.07 mm (.0008-.0027 in) for all 1.5 and 1.6 liter engines, wear limit 0.15 mm (.006 in)"
+        }
+      ]
     },
     {
       "id": "M4",
       "check": "Rod side clearance",
-      "status": "from-your-parts",
-      "fromYourParts": "The workshop manual's figure for stock rods, or the rod maker's for others."
+      "target": {
+        "range": [
+          ".004",
+          ".016"
+        ],
+        "unit": "in"
+      },
+      "limit": {
+        "value": ".028",
+        "unit": "in"
+      },
+      "action": "VW's figure for stock rods on the stock crank. With other rods, use their maker's figure.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.14",
+          "says": "connecting rod axial clearance 0.10-0.40 mm (.004-.016 in), wear limit 0.70 mm (.028 in)"
+        }
+      ]
     },
     {
       "id": "M5",
@@ -467,14 +553,37 @@
         {
           "id": "bentley-tolerances",
           "says": ".0016 to .005\", wear limit .0063\""
+        },
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.16",
+          "says": "camshaft thrust bearing axial clearance 0.04-0.13 mm (.0016-.0051 in), wear limit 0.16 mm (.0062 in)"
         }
       ]
     },
     {
       "id": "M7",
       "check": "Oil pump gear end clearance",
-      "status": "from-your-parts",
-      "fromYourParts": "The oil pump maker's figure."
+      "target": {
+        "range": [
+          ".0027",
+          ".007"
+        ],
+        "unit": "in"
+      },
+      "limit": {
+        "value": ".008",
+        "unit": "in"
+      },
+      "action": "Gears to housing, with the gasket, measured without preload. Without the gasket the wear limit is 0.10 mm (.004\"). VW's figure for the stock pump. For another pump, use its maker's figure.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "vw-workshop-data-1969",
+          "at": "p.16",
+          "says": "oil pump gears/housing axial clearance with gasket, measured without preload: 0.07-0.18 mm (.0027-.007 in), wear limit 0.20 mm (.008 in); without gasket, wear limit 0.10 mm (.004 in)"
+        }
+      ]
     },
     {
       "id": "M8",

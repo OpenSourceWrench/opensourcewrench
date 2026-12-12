@@ -18,6 +18,15 @@
       "url": "https://j-thorn.se/vw/index.php?%2Fpage%2F41="
     },
     {
+      "id": "vw-workshop-data-1969",
+      "title": "Volkswagen, Technical Data for Workshop Use, Type 1, 2 and 3 (1969), on OACDP",
+      "type": "manual",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "http://oacdp.org/wog69.html"
+    },
+    {
       "id": "vw-parts-list",
       "title": "VW Type 1 parts catalogue, USA, 1973 onward",
       "type": "parts-list",

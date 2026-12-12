@@ -396,7 +396,7 @@ describe('the 1776', () => {
     const t = doc(real, `${ENGINE}/torque`);
     expect(t.querySelectorAll('tbody tr')).toHaveLength(20);
     expect(words(t.querySelector('#T16')!.text)).toMatch(/about 12 ft-lb.*10\.8 to 14\.5 ft-lb/);
-    expect(words(t.querySelector('#T7')!.text)).toContain('CONFIRM');
+    expect(words(t.querySelector('#T7')!.text)).toMatch(/217 ft-lb.*Volkswagen, Technical Data for Workshop Use.*p\.42 to 43 says 217 lb ft/);
     expect(t.text).not.toContain("Builder's choice");
     expect(t.querySelector('#T1 .cited')!.text).toBe('B2');
   });
