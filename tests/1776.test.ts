@@ -207,13 +207,16 @@ it('says what valve lash is', () => expect(b.plain(b.step('C9')!.procedure[0])).
 it('explains what deck height is, why it sets compression, and what to aim for', () => {
   const c3 = b.step('C3')!;
   const text = b.plain(c3.procedure.join(' '));
-  for (const s of ['What deck height is', 'Why you set it', 'What to aim for', 'lower compression']) expect(text).toContain(s);
+  for (const s of ['What deck height is', 'What compression you want, and why', 'Your cam changes the answer', 'lower limit', 'upper limit', 'How to work out the compression', 'lower compression']) expect(text).toContain(s);
   expect(c3.procedure.join(' ')).toContain('{src:jbugs-engine-calculator}');
   expect(c3.procedure.join(' ')).toContain('{src:intereurope-manual|p.26}');
   expect(c3.measurements!.ids).toEqual(['M2', 'M11']);
   const m11 = b.values.measurements.find((m) => m.id === 'M11')!;
-  expect(m11).toMatchObject({ check: 'Compression ratio', status: 'from-your-parts', target: { text: '7.8:1 to 8:1, as general guidance' } });
+  expect(m11).toMatchObject({ check: 'Compression ratio', status: 'sourced', target: { text: 'about 8:1 to 8.5:1, for a mild street engine on pump gas' } });
+  expect(c3.procedure.join(' ')).not.toMatch(/7\.8/);
+  expect(JSON.stringify(c3)).not.toContain('Never go below .045');
   expect(c3.goal).toContain('compression');
+  expect(b.values.measurements.find((m) => m.id === 'M2')).toMatchObject({ status: 'sourced', target: { range: ['.040', '.060'], unit: 'in' } });
 });
 
 it('points welded pushrod tube seams up, from the Intereurope manual', () =>

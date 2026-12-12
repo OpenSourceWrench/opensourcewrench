@@ -10,7 +10,10 @@
         "C9: says what valve lash is.",
         "Look out for, pushrod length: check it with an adjustable pushrod in C8, before the Sharpie check.",
         "Diagram 17: \"rocker stand shims\", as C8 now calls them.",
-        "C3: explains what deck height is, why it sets the compression, and what to aim for, and chooses the base shims for the compression you want, never below .045\". New value M11, the compression ratio, from your parts, with general guidance of 7.8:1 to 8:1.",
+        "C3: explains what deck height and compression are, what compression to aim for and why, how the cam changes it, why the deck height has a lower and an upper limit, and how to work out the compression, with an example. Gone is \"never below .045\"\".",
+        "M2: now sourced, from Washburn's Metal and TheSamba: .040\" to .060\" on a street engine, with .035\" as the published minimum. It was .045\", with no source recorded.",
+        "New value M11: the compression ratio, about 8:1 to 8.5:1 for a mild street engine on pump gas, from Washburn's Metal, JBugs, and TheSamba.",
+        "Diagram 13: the street window for the gap, instead of \".045\" minimum\".",
         "C6: welded pushrod tube seams point up, toward the head, from the Intereurope manual."
       ]
     },

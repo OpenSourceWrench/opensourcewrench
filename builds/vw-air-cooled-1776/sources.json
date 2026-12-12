@@ -71,6 +71,42 @@
       "url": "https://www.jbugs.com/VW-Tech-Article-Engine-Calculator.html"
     },
     {
+      "id": "washburns-cr-calculator",
+      "title": "Washburn's Metal VW compression ratio and deck height calculator",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.washburnsmetal.com/pages/vw-compression-ratio-calculator"
+    },
+    {
+      "id": "hoover-compression-ratio",
+      "title": "Bob Hoover, VW Compression Ratio",
+      "type": "builder",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://bobhooversblog.blogspot.com/2006/11/vw-compression-ratio.html"
+    },
+    {
+      "id": "samba-deck-cr-thread",
+      "title": "TheSamba, Deck Height / Compression ratio",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/archive/index.php/o-t--t-282716--start-20--index.html"
+    },
+    {
+      "id": "samba-1776-cr-thread",
+      "title": "TheSamba, 1776cc compression ratio question",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/viewtopic.php?t=700097"
+    },
+    {
       "id": "dune-buggy-warehouse-torque",
       "title": "Dune Buggy Warehouse VW Type 1 engine torque specs",
       "type": "vendor",

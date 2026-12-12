@@ -475,7 +475,7 @@
     {
       "id": "C3",
       "title": "Mock-up cylinders and measure deck (dry, before sealing)",
-      "goal": "Choose base shims for the compression you want, with at least .045\" between the piston and the head.",
+      "goal": "Choose base shims that give the compression you want, with the deck height .040\" to .060\" on a street engine.",
       "parts": [
         "{P7}",
         "{P8}"
@@ -486,14 +486,21 @@
         "Clay, for the optional check"
       ],
       "procedure": [
-        "What deck height is: the distance from the top of the piston to the top of the cylinder, with the piston at TDC. It can be zero or more, never less, or the piston hits the head. {src:jbugs-engine-calculator}",
-        "Why you set it: the deck height and your heads' combustion chamber make the space left above the piston at TDC. Compression ratio compares the volume in the cylinder at BDC with the volume at TDC. More deck height means more space at TDC, so lower compression. Base shims under the cylinders raise them and add deck height. {src:jbugs-engine-calculator}",
-        "What to aim for: factory Type 1 engines were about 7.5:1, and JBugs aims for about 8.5:1 on performance engines. {src:jbugs-engine-calculator} {src:intereurope-manual|p.26} For a mild street engine, aim for {M11}. Your cam, rockers, and heads decide the real number, so check with their makers.",
+        "What deck height is: the distance from the top of the piston to the top of the cylinder, with the piston at TDC. The head sits on the cylinder, so it's also how close the piston comes to the head. {src:jbugs-engine-calculator}",
+        "What compression is: compression ratio compares the volume in the cylinder with the piston at BDC with the volume left above it at TDC. More compression gives more power and throttle response from the same fuel. It also makes more heat, and with hot weather, a heavy foot, and low-octane gas, too much makes the engine detonate, which can wreck it. {src:hoover-compression-ratio}",
+        "What compression you want, and why: factory Type 1 engines were about 7.5:1. {src:intereurope-manual|p.26} That runs fine and lasts, but leaves power and throttle response on the table. {src:samba-1776-cr-thread} For a mild street engine on pump gas, most builders aim for {M11}, and that's widely run on 87 octane. {src:washburns-cr-calculator} {src:jbugs-engine-calculator} {src:samba-deck-cr-thread} The most conservative builders stay at 7.5:1 or less. {src:hoover-compression-ratio}",
+        "Your cam changes the answer. A cam holds the intake open past BDC, so a longer cam traps less of the charge and can take more static compression. With a big cam and low compression, you lose power down low and gain nothing up top. Cam makers publish a compression window for each of their cams, and it climbs with the cam's duration. With a stock cam, stay below 8:1. {src:washburns-cr-calculator} Use your cam maker's window.",
+        "How deck height sets it: the deck height and your heads' chamber make the volume left above the piston at TDC. More deck height means more volume, so lower compression. Base shims under the cylinders raise them and add deck height. {src:jbugs-engine-calculator}",
+        "Why the deck height has a lower limit: at speed the rods stretch, the crank flexes, and everything grows with heat, so the gap shrinks while the engine runs. Over the engine's life the cylinders can settle into the case and carbon builds up on the pistons. {src:washburns-cr-calculator} One builder ran .030\" once, and the piston hit the head and came apart at 7,000 rpm. {src:samba-deck-cr-thread}",
+        "Why it has an upper limit: a tight gap squeezes the mixture off the flat edges of the chamber as the piston comes up, so it burns evenly. This is called squish, or quench. Past about .070\" there's none left, and the engine is more likely to detonate. {src:washburns-cr-calculator} {src:samba-deck-cr-thread}",
+        "So on a street engine, keep the deck height at {M2}, and use it to fine-tune the compression. If you can't reach the compression you want inside that window, change the heads' chamber volume, not the deck height. {src:samba-1776-cr-thread}",
         "Know your heads' chamber volume: measure it (cc the heads), or use the head maker's figure.",
+        "How to work out the compression, per cylinder, in cm and cc: swept volume = 0.7854 × bore × bore × stroke. Deck volume = 0.7854 × bore × bore × deck height. Compression = (swept volume + chamber + deck volume) ÷ (chamber + deck volume). A 90.5mm bore is 9.05 cm, a 69mm stroke is 6.9 cm, and .001\" is .00254 cm. A dish or valve reliefs in the piston add to the volume at TDC. A calculator such as JBugs' does the same sum. {src:jbugs-engine-calculator}",
+        "Example, for a 90.5 × 69mm 1776 with flat-top pistons and 56cc chambers: the swept volume is about 444cc, and each .001\" of deck height adds about .16cc. At .040\" that's about 8.1:1, at .045\" about 8.0:1, at .050\" about 7.9:1, and at .060\" about 7.75:1.",
         "With no base shims, set each cylinder on the case dry (no sealant) with its piston and rod.",
         "Turn the crank to TDC for that cylinder.",
         "Lay a straightedge across the top of the cylinder and measure how far the piston crown sits below the cylinder top with a depth gauge. Do this on all four.",
-        "Gap = depth plus base shim thickness. Work out the compression for each shim stack from the bore, stroke, chamber volume, and gap, with a calculator such as JBugs'. {src:jbugs-engine-calculator} Choose the stack that gives the compression you want, with every cylinder at {M2} or more.",
+        "Gap = depth plus base shim thickness. Work out the compression for each shim stack, and choose the stack that gives the compression you want, with every cylinder inside {M2}.",
         "Optional: a clay check at TDC with the heads on confirms the gap."
       ],
       "measurements": {
@@ -503,11 +510,12 @@
         ]
       },
       "checks": [
-        "Every cylinder has at least .045\" with its shim stack.",
-        "You've worked out the compression from your heads' chamber volume and the gap. A bigger gap lowers it. Valve reliefs add a little volume."
+        "Every cylinder is inside {M2} with its shim stack.",
+        "You've worked out the compression from your heads' chamber volume and the gap, and it's inside your cam maker's window."
       ],
       "gotchas": [
-        "Never go below .045\". If one cylinder needs a different shim stack, write the stack down per cylinder. If you use head shims, they count toward the gap too."
+        "Going under .040\" on a street engine leaves little room before the piston hits the head at high rpm. If you have to, know why, and never go under .035\". {src:washburns-cr-calculator}",
+        "Cylinders under one head should be within about .002\" to .003\" of each other in height, or the head may not seal well. If one cylinder needs a different shim stack, write the stack down per cylinder. If you use head shims, they count toward the gap too. {src:samba-1776-cr-thread}"
       ],
       "assets": [
         "deck-depth"

@@ -469,15 +469,27 @@
       "id": "M2",
       "check": "Piston to head gap (deck plus base shim)",
       "target": {
-        "value": ".045",
+        "range": [
+          ".040",
+          ".060"
+        ],
         "unit": "in"
       },
       "limit": {
-        "text": ".045\" minimum"
+        "text": ".035\" is the published minimum, and that's race practice"
       },
-      "action": "Never below .045\". Within that, choose the base shims for the compression you want ({M11}). See step {C3}.",
-      "status": "confirm",
-      "confirm": "Source not recorded."
+      "action": "On a street engine, keep every cylinder in this window. Within it, choose the base shims for the compression you want ({M11}). See step {C3}.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "washburns-cr-calculator",
+          "says": "0.040–0.060″ is where LN Engineering and the builder consensus both put a street air-cooled engine … .035″ is the published floor"
+        },
+        {
+          "id": "samba-deck-cr-thread",
+          "says": "I use .050\" as a target. … Now I stay away from anything less than .040\" deck."
+        }
+      ]
     },
     {
       "id": "M3",
@@ -630,15 +642,22 @@
       "id": "M11",
       "check": "Compression ratio",
       "target": {
-        "text": "7.8:1 to 8:1, as general guidance"
+        "text": "about 8:1 to 8.5:1, for a mild street engine on pump gas"
       },
-      "action": "Work it out from the bore, stroke, your heads' chamber volume, and the deck height, with a calculator such as JBugs'. A bigger deck height lowers it. See step {C3}.",
-      "status": "from-your-parts",
-      "fromYourParts": "Your cam, rockers, and heads decide the real number, so check with their makers. Factory Type 1 engines were about 7.5:1, and JBugs aims for about 8.5:1 on performance engines. This guide's general guidance for a mild street engine is 7.8:1 to 8:1.",
+      "action": "Work it out from the bore, stroke, your heads' chamber volume, and the deck height, as in step {C3}. Then check it against your cam maker's window.",
+      "status": "sourced",
       "sources": [
+        {
+          "id": "washburns-cr-calculator",
+          "says": "the mainstream answer is 8.0–8.7 on 87."
+        },
         {
           "id": "jbugs-engine-calculator",
           "says": "Type 1 engines from the factory typically had 7.5:1 … For more performance oriented engines, we aim for about 8.5 to 1."
+        },
+        {
+          "id": "samba-deck-cr-thread",
+          "says": "You really should target around 8-1 for a ACVW that you want to last for a while and run on pump gas."
         },
         {
           "id": "intereurope-manual",
