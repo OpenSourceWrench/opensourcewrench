@@ -4,7 +4,8 @@
     {
       "number": 1,
       "changes": [
-        "The first guide for the Yanmar YSM12: a full rebuild of the single-cylinder marine diesel, from teardown to first start, built from Yanmar's YSM service manual. Many of its values still need checking against a clean copy of the manual, and each one says what."
+        "The first guide for the Yanmar YSM12: a full rebuild of the single-cylinder marine diesel, from teardown to first start, built from Yanmar's YSM service manual. Many of its values still need checking against a clean copy of the manual, and each one says what.",
+        "Its oil system comes from the manual's lubrication chapter: the oil pressure, the oil pump's clearances, the pressure regulator valve, the warning switch, the oil capacity, and what to check when the pressure is low, with four diagrams. The rest of its clearances, the flywheel nut, and the injector's two nuts are from the manual too, and four torques are still marked for checking."
       ]
     }
   ],
@@ -23,7 +24,7 @@
     "cylinderNumbering": "One cylinder, so there's nothing to number.",
     "firingOrder": "1",
     "orientation": "The cylinder lies flat, with the head at one side. This guide names the ends of the crank as the manual does: the flywheel end, where the clutch and reduction gear bolt on and power is taken off, and the gear end, where the timing gears, oil pump, injection pump, and water pump are. Seen from the clutch side, the crank turns counterclockwise. {src:yanmar-service-manual|p.1-2} {src:yanmar-service-manual|p.2-34}",
-    "threads": "The manual says to oil the cylinder head nut threads and the connecting rod bolts ({S3}). It says nothing here about the other threads. Yanmar gives each torque in kg-m or kg-cm, with ft-lb beside it. This guide shows Yanmar's own ft-lb figure, and puts the kg figure in the notes.",
+    "threads": "The manual says to oil the cylinder head nut threads and the connecting rod bolts ({S3}). It says nothing here about the other threads. Yanmar gives each torque in kg-m or kg-cm, with ft-lb beside it. This guide shows Yanmar's own ft-lb figure, and puts the kg figure in the notes. Where Yanmar gives only a kg figure, the guide converts it (1 kg-m is 7.233 ft-lb) and says so.",
     "rules": [
       "Do the steps in order. STOP marks a point where you must not go on until the problem is fixed or the named step is done.",
       "The YSM manual covers the YSM8 and the YSM12 side by side. Never use a YSM8 figure on a YSM12: the YSM8 is a smaller engine, 75 x 75 mm, and most of its values differ.",
@@ -141,13 +142,14 @@
     {
       "id": "P15",
       "item": "Oil filter element",
-      "spec": "Steel plate, full-flow type. {confirm:part number}",
-      "why": "{src:yanmar-service-manual|p.1-3}"
+      "spec": "Auto-clean type, 150 mesh. It's cleaned, not changed, unless it's clogged or damaged. {confirm:part number}",
+      "why": "{src:yanmar-service-manual|p.6-6} {src:yanmar-service-manual|p.13-14}"
     },
     {
       "id": "P16",
       "item": "Engine oil",
-      "spec": "{confirm:the grade and amount, from the manual's operating chapter}"
+      "spec": "Enough for {M37}. Use the SAE grade the manual's table gives for the temperature where the boat runs: for example, SAE 30 or 40 from 20 to 35 °C. Its oil change schedule is for CB grade oil.",
+      "why": "{src:yanmar-service-manual|p.13-6}"
     },
     {
       "id": "P17",
@@ -164,7 +166,7 @@
     {
       "id": "P19",
       "item": "Oil pump parts",
-      "spec": "Inner and outer rotors, shaft, and O-ring, if they're worn. {confirm:part numbers}"
+      "spec": "Inner and outer rotors, rotor shaft, lid, and O-ring, if they're past {M38} to {M41}. {confirm:part numbers}"
     },
     {
       "id": "P20",
@@ -237,7 +239,11 @@
         "L1",
         "L2"
       ],
-      "intro": "Oil comes up the suction pipe from the pan to a trochoid pump, which sends it through the oil filter to the bearings and up to the rocker arms. A pressure regulator valve holds the pressure, and a sender works the warning lamp. The pump and filter are mounted on the gear case side of the engine. {src:yanmar-service-manual|p.1-13} {src:yanmar-service-manual|p.2-34}"
+      "intro": "Oil comes up the suction pipe from the oil pan to a trochoid pump, which sends it through the oil filter and past the pressure regulator valve. The extra oil goes back to the pan. Part of the rest goes through drillings in the side cover and the block to the gear end main bearing, then splashes the P.T.O. shaft bearing, the gears, and the fuel pump. The rest goes up the external oil pipe: to the flywheel end main bearing, then through the crankshaft to the crank pin bearing, and splashes the piston, rings, and cylinder; and to the rocker arm shaft, then the push rods and valves, and down to the tappets and cam. All of it drains back to the oil pan. An oil pressure sender on the same oil works the warning lamp. {src:yanmar-service-manual|p.6-1} {src:yanmar-service-manual|p.6-2}",
+      "assets": [
+        "oil-path",
+        "low-oil-pressure"
+      ]
     },
     "F": {
       "steps": [
@@ -326,13 +332,6 @@
           ]
         },
         {
-          "heading": "Oil pressure",
-          "items": [
-            "The oil pump shaft runs in a bore in the aluminum gear case cover, with no bushing. Owners in a forum thread found that bore worn oval, so oil leaks back along the shaft and the pressure drops. Machine shops have bushed it or reamed it round and fitted a new shaft, but it has to be done square and in exactly the right place, and the rotors' end clearance has to be right after. {src:sailboatowners-oil-pump}",
-            "Before you blame the pump, owners suggest checking for air leaks above it: O-rings, banjo fittings, gaskets, the pressure switch, and the regulator. {src:sailboatowners-oil-pump}"
-          ]
-        },
-        {
           "heading": "Fuel",
           "items": [
             "The fuel cam goes on the camshaft one way only, with its \"0\" mark on the side away from the camshaft gear. The wrong way round, the timing is far off and the engine won't start. {src:yanmar-service-manual|p.2-33}",
@@ -345,6 +344,35 @@
           "items": [
             "Never shim or machine the crank pin bushing. Replace it. {src:yanmar-service-manual|p.2-23}",
             "The main bearings take one to one and a half tons to press out. Use the special tool, or a shop that has it: a bearing pressed in crooked makes the crank bind. {src:yanmar-service-manual|p.2-29}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "low-oil-pressure",
+      "kind": "look-out-for",
+      "heading": "Low oil pressure",
+      "intro": "Whenever the oil pressure lamp is on with the engine running, or a gauge reads below {M36}, stop the engine, or run it at low speed, until you've found the cause. Yanmar's own causes are below, in the order that costs least to check. {src:yanmar-service-manual|p.13-12} {src:yanmar-service-manual|p.13-14}",
+      "groups": [
+        {
+          "heading": "What to check, cheapest first",
+          "items": [
+            "Check the oil level on the dipstick. If it's low, add oil and find the leak. {src:yanmar-service-manual|p.11-23}",
+            "Measure the pressure with a test gauge and compare it with {M36}. The oil pressure sender reads the same oil, after the regulator, so its port is one place to fit a gauge. If it's normal, check the oil pressure switch and its wiring. If the lamp lights when you ground the switch's wire with the key on, the lamp and wiring are good. A switch that keeps the lamp on with good pressure is faulty. To test the wiring, run a separate wire from the lamp to the switch. {src:yanmar-service-manual|p.6-1} {src:yanmar-service-manual|p.11-23}",
+            "The oil itself: grade, fuel in it, or too hot. Oil too thin for the temperature lowers the pressure: use the grade in {P16}. Fuel from a leaking injection pump barrel packing thins the oil. Oil runs hot when the cooling water flow is short, so check the water pump. {src:yanmar-service-manual|p.13-14} {src:yanmar-service-manual|p.3-10}",
+            "Leaks in the oil pipes and fittings: check the oil piping inside and outside the engine, including the coupling bolts of the external oil pipe. {src:yanmar-service-manual|p.13-14} {src:yanmar-service-manual|p.14-19}",
+            "A clogged oil filter: clean it ({E2}), or fit a new element. {src:yanmar-service-manual|p.13-14}",
+            "The pressure regulator valve: a steel ball held off its seat sends oil back to the pan. The manual's fix for low pressure includes adjusting the regulator valve. {src:yanmar-service-manual|p.6-7} {src:yanmar-service-manual|p.11-23}",
+            "Oil pump clearances: {M38}, {M39}, {M40}, and {M41}, as in {E1}. {src:yanmar-service-manual|p.13-14}",
+            "Bearing clearances: the crank pin, {M11}, and the main bearings, {M13} and {M14}. {src:yanmar-service-manual|p.13-14}",
+            "Gas leaking into the crankcase: check the pistons, the piston rings, and the cylinder liner. {src:yanmar-service-manual|p.13-14}"
+          ]
+        },
+        {
+          "heading": "What owners have found",
+          "items": [
+            "The oil pump shaft runs in a bore in the aluminum gear case cover, with no bushing. Owners in a forum thread found that bore worn oval, so oil leaks back along the shaft and the pressure drops. Machine shops have bushed it or reamed it round and fitted a new shaft, but it has to be done square and in exactly the right place, and the rotors' end clearance has to be right after. {src:sailboatowners-oil-pump}",
+            "Before you blame the pump, owners suggest checking for air leaks above it: O-rings, banjo fittings, gaskets, the pressure switch, and the regulator. {src:sailboatowners-oil-pump}"
           ]
         }
       ]

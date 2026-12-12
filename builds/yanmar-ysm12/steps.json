@@ -721,7 +721,7 @@
       "requires": [
         "A2"
       ],
-      "goal": "The oil pump will hold pressure: its shaft is a close fit in its bore and the rotors are within their clearances.",
+      "goal": "The oil pump will make its pressure: its rotors and shaft are within their clearances and its lid is flat.",
       "parts": [
         "{P19}"
       ],
@@ -730,17 +730,33 @@
         "Straightedge"
       ],
       "procedure": [
-        "The pump is a trochoid pump with an inner and an outer rotor, driven by the slot in the end of the camshaft. {src:yanmar-service-manual|p.1-3} {src:yanmar-service-manual|p.2-31}",
-        "Check the rotors' clearances. {confirm:the oil pump clearances, from the manual's lubrication chapter, chapter 6}",
-        "Check the pump shaft in its bore in the aluminum cover. Any side play there lets oil escape back along the shaft. Owners have had the bore bushed in bronze, or reamed round with a new shaft, by a machine shop. {src:sailboatowners-oil-pump}",
-        "Fit the rotors, oiled, with a new O-ring."
+        "The pump is a trochoid pump: an inner rotor turned by a rotor shaft, inside an outer rotor. The shaft is driven by the slot in the end of the camshaft. The pump body is part of the side cover. {src:yanmar-service-manual|p.6-3} {src:yanmar-service-manual|p.6-4}",
+        "The manual says to inspect it whenever the pressure is very low with the oil level right. In a rebuild, check it anyway. {src:yanmar-service-manual|p.6-4}",
+        "Take off the pump's lid. Measure between the outer rotor and the pump body with a feeler gauge (1 in the diagram, {M38}). {src:yanmar-service-manual|p.6-4}",
+        "Sit a tooth of the inner rotor in a groove of the outer rotor, and measure where the rotors' teeth meet tip to tip (2, {M39}). {src:yanmar-service-manual|p.6-4}",
+        "With both rotors in the body, lay a straightedge across the body's face and measure from it to the rotors (3, {M40}). {src:yanmar-service-manual|p.6-4} {src:yanmar-service-manual|p.6-5}",
+        "Check the lid is flat. If it's bent, fit a new lid. {src:yanmar-service-manual|p.6-5}",
+        "Measure the rotor shaft and its hole in the side cover (4, {M41}). Any play there lets oil escape back along the shaft. Owners have had the hole bushed in bronze, or reamed round with a new shaft, by a machine shop. {src:yanmar-service-manual|p.6-5} {src:sailboatowners-oil-pump}",
+        "Fit the rotors, oiled, and the lid with a new O-ring. {src:yanmar-service-manual|p.6-3}"
       ],
+      "measurements": {
+        "ids": [
+          "M38",
+          "M39",
+          "M40",
+          "M41"
+        ]
+      },
       "checks": [
-        "No side play of the shaft in its bore.",
-        "The rotors turn freely."
+        "Each clearance is in range, and none is past its limit: {M38}, {M39}, {M40}, and {M41}.",
+        "The lid is flat, and the rotors turn freely."
       ],
       "gotchas": [
-        "If the bore has been bushed or the cover machined, have the rotors' end clearance checked after. It's what lets the pump make pressure. {src:sailboatowners-oil-pump}"
+        "The pump body is part of the side cover, and the manual pairs the body with the outer rotor, and with the rotor shaft, as sets. Past either limit, that can mean a new side cover. {src:yanmar-service-manual|p.6-4} {src:yanmar-service-manual|p.6-5}",
+        "If the hole has been bushed or the cover machined, check the rotors' side clearance ({M40}) after. It's what lets the pump make pressure. {src:sailboatowners-oil-pump}"
+      ],
+      "assets": [
+        "oil-pump-checks"
       ]
     },
     {
@@ -750,22 +766,28 @@
         "D2",
         "E1"
       ],
-      "goal": "The gear case is closed, with the oil pump engaged on the camshaft and the filter and regulator in place.",
+      "goal": "The gear case is closed, with the oil pump engaged on the camshaft, the filter clean, and the pressure regulator valve free.",
       "parts": [
         "{P15}",
-        "Side cover gasket from {P8}"
+        "Side cover gasket from {P8}",
+        "O-rings for the oil filter and the pump lid"
       ],
       "tools": [
         "Hand tools"
       ],
       "procedure": [
-        "Clean the oil suction pipe and the oil pressure regulator valve, and check the valve moves freely. {src:yanmar-service-manual|p.1-13}",
-        "Fit a new oil filter element. {src:yanmar-service-manual|p.1-3}",
-        "Fit the side cover with a new gasket, lining up the oil pump drive with the slot in the camshaft. Tighten its bolts evenly. {src:yanmar-service-manual|p.2-31} {confirm:the side cover bolt torque, from the manual's torque table, p.14-21}",
+        "Oil comes from the oil filter, past the pressure regulator valve, to the bearings. The valve is a steel ball and a spring in the side cover. Below the set pressure, the ball is held on its seat by the spring, and all the oil goes to the bearings. Above the set pressure, the ball lifts off its seat, and the extra oil goes back to the oil pan. {src:yanmar-service-manual|p.6-7}",
+        "Clean the oil suction pipe and the pressure regulator valve, and check the steel ball moves freely and sits on its seat. Anything that holds the ball off its seat, such as dirt, sends oil back to the pan instead of to the bearings. {src:yanmar-service-manual|p.1-13} {src:yanmar-service-manual|p.6-7}",
+        "The oil filter is the auto-clean type: oil goes in through a 150-mesh element from the outside and leaves from the middle. Turn its handle, then rinse the element in clean washing oil while you turn the handle, and fit it with a new O-ring. {src:yanmar-service-manual|p.6-6}",
+        "Fit the side cover with a new gasket, along with the oil dipstick, lining up the oil pump drive with the slot in the camshaft. Tighten its bolts evenly. {src:yanmar-service-manual|p.2-31} {src:yanmar-service-manual|p.14-19} {confirm:the side cover bolt torque. The manual's reassembly step gives none, and its torque table gives only general figures by thread size and bolt grade, p.14-21}",
         "Fit the oil pressure sender. {src:yanmar-service-manual|p.1-13}"
       ],
       "checks": [
-        "The crank still turns freely by hand, with the oil pump turning."
+        "The crank still turns freely by hand, with the oil pump turning.",
+        "The steel ball moves freely in the regulator."
+      ],
+      "assets": [
+        "oil-regulator"
       ]
     },
     {
@@ -937,7 +959,7 @@
         "Torque wrench"
       ],
       "procedure": [
-        "If the injector comes apart, wash the parts in clean diesel and get every bit of carbon off the nozzle end and where the nozzle meets its nut. Put it together with the nozzle spring loose, then tighten the nuts ({T10}). {src:yanmar-service-manual|p.3-17}",
+        "If the injector comes apart, wash the parts in clean diesel and get every bit of carbon off the nozzle end and where the nozzle meets its nut. Put it together with the nozzle spring loose, then tighten the nozzle nut ({T10}) and, after it, the nozzle spring nut ({T11}). {src:yanmar-service-manual|p.3-17}",
         "A new nozzle comes in rust-preventive oil. Wash that off inside and out in diesel. {src:yanmar-service-manual|p.3-17}",
         "Hold the nozzle body upright and lift the needle about a third of its length. It should drop back smoothly under its own weight. {src:yanmar-service-manual|p.3-17}",
         "On the tester, check the opening pressure ({M35}), that it doesn't drip just below that pressure, and that the spray is even at four to six strokes a second. {src:yanmar-service-manual|p.3-18}",
@@ -947,7 +969,8 @@
       "torque": {
         "ids": [
           "T4",
-          "T10"
+          "T10",
+          "T11"
         ]
       },
       "measurements": {
@@ -1023,11 +1046,16 @@
       "procedure": [
         "The manual's wiring diagram names the alternator LR135-31 and the starter S114-194. {src:yanmar-service-manual|p.1-15}",
         "Fit the starter and the alternator, and connect the wiring harness. {src:yanmar-service-manual|p.1-15}",
-        "Connect the oil pressure sender and, if fitted, the water temperature sender. They light the warning lamps on the panel when oil pressure drops or the water gets hot. {src:yanmar-service-manual|p.1-6} {src:yanmar-service-manual|p.1-15}"
+        "Connect the oil pressure sender and, if fitted, the water temperature sender. They light the warning lamps on the panel when oil pressure drops or the water gets hot. The manual's oil pressure switch is part 124060-39451, and it lights the lamp below {M42}. {src:yanmar-service-manual|p.1-6} {src:yanmar-service-manual|p.1-15} {src:yanmar-service-manual|p.11-22}"
       ],
       "checks": [
         "With the key on, the charge lamp and the oil pressure lamp light."
-      ]
+      ],
+      "measurements": {
+        "ids": [
+          "M42"
+        ]
+      }
     },
     {
       "id": "L1",
@@ -1048,7 +1076,7 @@
         "Hand tools"
       ],
       "procedure": [
-        "Fill the oil to the mark on the dipstick ({M37}).",
+        "Fill the crankcase and the clutch case with oil ({M37}). They aren't connected, but both take the same oil, each with its own dipstick. Read the crankcase level with the dipstick pushed all the way in, and the clutch case level without screwing its cap in. {src:yanmar-service-manual|p.13-6} {src:yanmar-service-manual|p.13-7}",
         "Open the seacock.",
         "Bleed the air from the fuel system in order: the filter's air bleeding bolt first, then the injection pump, then the high pressure pipe at the injector. Use the feed pump's lever if it has one. {src:yanmar-service-manual|p.3-20} {src:yanmar-service-manual|p.3-11} {confirm:the full bleeding steps, from the manual's operating chapter}",
         "Crank it over with the decompression lever until fuel reaches the injector. The lever opens a valve so the engine turns over easily. {src:yanmar-service-manual|p.2-16}"
@@ -1075,7 +1103,7 @@
       ],
       "procedure": [
         "Start the engine. If the battery is weak or it's cold, the decompression lever lets it spin up before you let the compression come in. {src:yanmar-service-manual|p.2-16}",
-        "Check the oil pressure lamp goes out at once, and the oil pressure ({M36}). STOP the engine if it doesn't.",
+        "With the key on and the engine stopped, the oil pressure lamp and the charge lamp are lit and the buzzer sounds. Once it's running, both go out and the buzzer stops. Check the oil pressure lamp goes out at once, and the oil pressure ({M36}). STOP the engine if it doesn't. {src:yanmar-service-manual|p.11-24}",
         "Check water comes out with the exhaust within a few seconds. STOP the engine if it doesn't.",
         "Look for fuel, oil, and water leaks, and listen for knocks.",
         "One owner changed the oil after 30 minutes at a low idle and again after two more hours at a higher idle, to flush out assembly grease and dirt. {src:sailboatowners-liner}"
@@ -1089,7 +1117,7 @@
         "The oil pressure lamp is out and water flows from the exhaust."
       ],
       "gotchas": [
-        "STOP. No oil pressure or no water flow: shut it down right away and find out why."
+        "STOP. No oil pressure or no water flow: shut it down right away and find out why. For oil pressure, see Low oil pressure on the Look out for page."
       ]
     },
     {
@@ -1109,7 +1137,7 @@
       "procedure": [
         "With the engine cold, check the valve clearance again ({M28}). The manual says to check it after every reassembly, and every 300 hours. {src:yanmar-service-manual|p.2-15}",
         "Check whether the head nuts need tightening again after the first run. {confirm:whether the manual calls for a retorque of the head nuts, and when}",
-        "Change the oil and clean or change the oil filter element.",
+        "Change the oil and clean the oil filter. On a new engine, the manual changes the oil after about 20 hours, again after about 30 more, then every 100 hours, drained while it's warm. Never mix brands of oil. {src:yanmar-service-manual|p.13-6}",
         "Change the fuel filter element every 100 hours, or sooner if it's dirty. {src:yanmar-service-manual|p.3-20}"
       ],
       "measurements": {
