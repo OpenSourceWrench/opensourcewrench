@@ -1,6 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
+import { HEAD_BOLT_EDGE, HEAD_BOLT_ROWS, MAIN_CAP_BOLTS, VALVES } from '../builds/isuzu-c240/diagrams-src/c240';
+import { NOT_TO_SCALE } from '../builds/isuzu-c240/diagrams-src/kit';
+import { renderDiagrams } from '../scripts/gen-diagrams';
 import { loadBuilds } from '../src/builds/load';
 import { BuildLookup } from '../src/builds/lookup';
 
@@ -20,7 +23,7 @@ it('has every step, value, and part, in order', () => {
   expect(b.values.torque.map((x) => x.id)).toEqual(ids('T', 29));
   expect(b.values.measurements.map((x) => x.id)).toEqual(ids('M', 67));
   expect(b.values.sealant.map((x) => x.id)).toEqual(ids('S', 3));
-  expect(b.build.sheet.map((p) => p.id)).toEqual(ids('P', 24));
+  expect(b.build.sheet.map((p) => p.id)).toEqual(ids('P', 24).filter((p) => p !== 'P18'));
 });
 
 it('is a draft guide for the four-cylinder C240, with ignition skipped', () => {
@@ -43,18 +46,30 @@ it('cites only sources for this engine, and backs every sourced value with a pag
   }
 });
 
-it('takes the fuel, oil, and cooling figures from the Pisces 60, not the generator engine', () => {
-  expect(m('M65').target).toEqual({ text: '14 degrees, at 1000 rpm' });
-  expect(m('M59').target).toEqual({ text: '5.8 US quarts (5.5 liters)' });
-  expect(m('M67').target).toEqual({ text: '1.8 ohms each' });
-  for (const id of ['M59', 'M61', 'M62', 'M65', 'M67']) {
+it('leaves the figures that depend on the installation to its own book, giving both books\' figures', () => {
+  for (const id of ['M58', 'M59', 'M60', 'M61', 'M62', 'M63', 'M64', 'M65', 'M67']) {
     const v = m(id);
-    expect(v.status === 'sourced' && v.sources.every((s) => s.id === 'pisces-manual'), id).toBe(true);
+    expect(v.status, id).toBe('from-your-parts');
+    if (v.status !== 'from-your-parts') continue;
+    expect([...new Set(v.sources!.map((s) => s.id))].sort(), id).toEqual(['army-tm', 'pisces-manual']);
+    expect(v.fromYourParts, id).toMatch(/Pisces/);
   }
   expect(m('M22').target).toEqual({ value: '0.45', unit: 'mm' });
   expect(t('T2').final).toEqual({ value: '123', unit: 'ft-lb' });
   expect(t('T1').stages!.map((s) => ('value' in s ? s.value : s.angle))).toEqual(['47', '58']);
-  expect(JSON.stringify(b.full.steps)).not.toMatch(/18 degrees/);
+});
+
+it('is about the engine, not one installation: the marine parts are in the maintainer\'s build', () => {
+  expect(b.build.summary).toMatch(/generator sets, forklifts, jeepneys, and boats/);
+  const guide = JSON.stringify([b.full.steps, b.build.sheet]);
+  for (const word of [/raw water/i, /stop cable/i, /control resistance/i, /port side/i, /expansion tank/i, /\b14 degrees\b/]) expect(guide).not.toMatch(word);
+  const mb = b.builds().find((x) => x.id === 'maintainer')!;
+  const tweaks = JSON.stringify(mb.built.tweaks);
+  for (const word of [/raw water/i, /stop cable/i, /control resistance/i, /port side/i]) expect(tweaks).toMatch(word);
+  const decided = Object.fromEntries(mb.built.values.map((v) => [v.id, v]));
+  expect(decided.M65).toMatchObject({ status: 'decision', value: { text: '14 degrees, at 1000 rpm' } });
+  expect(decided.M59).toMatchObject({ status: 'decision', value: { text: '5.8 US quarts (5.5 liters), with the filter' } });
+  expect(Object.keys(decided).sort()).toEqual(['M58', 'M59', 'M60', 'M61', 'M62', 'M63', 'M64', 'M65', 'M67']);
 });
 
 it('says what to check for every value it could not settle', () => {
@@ -95,7 +110,7 @@ it("has the maintainer's build, keeps its parts out of the recipe, and never nam
   const spec = (id: string) => mb.built.parts.find((p) => p.id === id)!.spec;
   expect(spec('P19')).toContain('Racor 2010');
   expect(spec('P15')).toContain('Baldwin P174');
-  expect(mb.built.parts.map((p) => p.id)).toContain('X1');
+  expect(mb.built.parts.map((p) => p.id)).toEqual(['P15', 'P17', 'P19', 'P20', 'P22', 'X1', 'X2', 'X3', 'X4']);
   expect(mb.built.sources.map((s) => s.id)).toEqual(['maintainer-notes']);
   expect(JSON.stringify([b.full.steps, b.values, b.build])).not.toMatch(/Racor|Baldwin|515600|8941145150|Delco/);
   for (const f of files(BUILD)) {
@@ -106,4 +121,51 @@ it("has the maintainer's build, keeps its parts out of the recipe, and never nam
 
 it('has no prices anywhere in the guide or its build', () => {
   for (const f of files(BUILD)) expect(readFileSync(f, 'utf8'), f).not.toMatch(/\$\s?\d|\bUSD\b|£\d|€\d/);
+});
+
+const DIR = join(BUILD, 'assets/diagrams');
+const diagramFiles = readdirSync(DIR).map((f) => f.replace('.svg', ''));
+const svg = (id: string) => readFileSync(join(DIR, `${id}.svg`), 'utf8');
+const decode = (x: string) => x.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const drawnText = (x: string) =>
+  [...x.replace(/<title>.*?<\/title>/s, '').matchAll(/<(?:text|tspan)[^>]*>([^<]+)</g)].map((r) => decode(r[1]).trim()).filter(Boolean);
+
+it('the diagram files match the drawing code (run npm run gen:diagrams)', async () => {
+  const drawn = await renderDiagrams(BUILD);
+  expect(Object.keys(drawn)).toEqual(['engine-layout', 'main-caps', 'head-bolts', 'timing-marks', 'valve-adjust']);
+  expect([...diagramFiles].sort()).toEqual(Object.keys(drawn).sort());
+  for (const id of diagramFiles) expect(svg(id) === drawn[id], id).toBe(true);
+  expect(b.diagrams().map((d) => d.id)).toEqual(Object.keys(drawn));
+});
+
+it.each(diagramFiles)('%s stands on its own', (id) => {
+  const x = svg(id);
+  expect(drawnText(x)).toContain(NOT_TO_SCALE);
+  expect(x).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" [^>]*role="img"/);
+  expect(x).toMatch(/<title>[^<]+<\/title>/);
+  expect(x).toContain('<style>');
+});
+
+it("every diagram label is in the guide's own text", () => {
+  const norm = (x: string) => x.toLowerCase().replace(/\s+/g, ' ');
+  const flat = (v: unknown): string => (typeof v === 'string' ? b.plain(v) : v && typeof v === 'object' ? Object.values(v).map(flat).join(' ') : '');
+  const text = norm(flat([b.build, b.full.steps, b.values, b.full.assets]));
+  const missing = diagramFiles.flatMap((id) => drawnText(svg(id)).filter((x) => x !== NOT_TO_SCALE && !text.includes(norm(x))).map((x) => `${id}: ${x}`));
+  expect(missing).toEqual([]);
+});
+
+it('shows each diagram in one place, because the printable version holds every step', () => {
+  const shown = [...b.categories().flatMap((c) => c.assets), ...b.orderedSteps().flatMap((st) => st.assets ?? [])];
+  expect(shown.filter((x, i) => shown.indexOf(x) !== i)).toEqual([]);
+  expect([...shown].sort()).toEqual([...diagramFiles].sort());
+});
+
+it('draws the head bolts and main caps in the TM\'s order, starting in the middle', () => {
+  const head = [...HEAD_BOLT_ROWS.flat(), ...HEAD_BOLT_EDGE];
+  expect([...head].sort((x, y) => x! - y!)).toEqual(Array.from({ length: 19 }, (_x, i) => i + 1));
+  expect(HEAD_BOLT_ROWS.map((r) => r[2])).toEqual([3, 1, 2]);
+  expect(HEAD_BOLT_ROWS.map((r) => r[0])).toEqual([17, 18, 19]);
+  expect(MAIN_CAP_BOLTS[2]).toEqual([1, 2]);
+  expect(MAIN_CAP_BOLTS.flat().sort((x, y) => x - y)).toEqual(Array.from({ length: 10 }, (_x, i) => i + 1));
+  expect(VALVES.join('')).toBe('EIIEEIIE');
 });
