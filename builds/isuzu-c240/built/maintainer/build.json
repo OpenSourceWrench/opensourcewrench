@@ -1,0 +1,79 @@
+{
+  "label": "The maintainer's build",
+  "guideRevision": 1,
+  "summary": "A Pisces 60, the marine C240, kept running rather than rebuilt from the bottom up. The head came off and went to a machine shop, which resurfaced it and ground the valves. The injection pump and injectors were rebuilt by a diesel specialty shop in 2024. The raw water pump, heat exchanger, belts, and hoses are new, and the original alternator was replaced. {src:maintainer-notes}",
+  "parts": [
+    {
+      "id": "P15",
+      "spec": "Baldwin P174, probably: check it against the filter on the engine",
+      "why": "The notes aren't sure of it. {src:maintainer-notes}"
+    },
+    {
+      "id": "P19",
+      "spec": "Racor 2010 element, 2 micron, in the water separating filter. The engine's own filter is X13240 015, with Baldwin BF7648 listed as a replacement."
+    },
+    {
+      "id": "P20",
+      "spec": "The original injectors, rebuilt by a diesel specialty shop in 2024. Their number is probably 8941145150."
+    },
+    {
+      "id": "P22",
+      "spec": "New belts"
+    },
+    {
+      "id": "X1",
+      "item": "Injection pump",
+      "spec": "The original pump, plate number 515600-7480, rebuilt by a diesel specialty shop in 2024"
+    },
+    {
+      "id": "X2",
+      "item": "Alternator",
+      "spec": "Delco 10SI",
+      "why": "In place of the original alternator."
+    },
+    {
+      "id": "X3",
+      "item": "Raw water pump",
+      "spec": "New"
+    },
+    {
+      "id": "X4",
+      "item": "Heat exchanger",
+      "spec": "New"
+    },
+    {
+      "id": "X5",
+      "item": "Hoses",
+      "spec": "New"
+    }
+  ],
+  "tweaks": [
+    {
+      "step": "C1",
+      "text": "The head went to a machine shop, which resurfaced it and ground the valves. {src:maintainer-notes}"
+    },
+    {
+      "step": "D3",
+      "text": "The valves were adjusted after the head went back on. {src:maintainer-notes}"
+    },
+    {
+      "step": "G2",
+      "text": "The injection pump and injectors were rebuilt by a diesel specialty shop in 2024, rather than tested at home. {src:maintainer-notes}"
+    },
+    {
+      "step": "K1",
+      "text": "The glow plugs have their own switch, and new wiring with a breaker. {src:maintainer-notes}"
+    }
+  ],
+  "values": [],
+  "sources": [
+    {
+      "id": "maintainer-notes",
+      "title": "The maintainer's own notes on this engine",
+      "type": "builder",
+      "appliesTo": [
+        "isuzu-c240"
+      ]
+    }
+  ]
+}

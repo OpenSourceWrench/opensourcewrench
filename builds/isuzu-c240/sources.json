@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "id": "army-tm",
+      "title": "US Army TM 9-2815-254-24 (Air Force TO 38G1-94-2): Unit, Direct Support and General Support Maintenance Instructions, Diesel Engine Model C-240PW-28, 4 Cylinder 2.4 Liter",
+      "type": "manual",
+      "appliesTo": [
+        "isuzu-c240"
+      ],
+      "edition": "Dated September 1, 1993, with Change 1 (December 15, 1993) and Change 2 (October 30, 1996). Approved for public release. It's for the C-240PW-28, a C240 built for generator sets: 32 hp at 1800 rpm, 24 volts, with a Diesel Kiki pump and a separate governor. This guide uses its block, crank, piston, head, valve, and timing gear figures, and not its fuel pump, timing, governor, electrical, or cooling figures. Page numbers are the manual's own, such as 3-126. Some of its figures are misprinted; those values are marked confirm."
+    },
+    {
+      "id": "pisces-manual",
+      "title": "Pisces Operating Instructions for the Pisces 27, 40, and 60 (Fiskar, Inc., Costa Mesa, California)",
+      "type": "manual",
+      "appliesTo": [
+        "isuzu-c240"
+      ],
+      "edition": "Undated. It covers three marine engines side by side; the four-cylinder Pisces 60 is the C240, and only its figures are used here. The 27 and 40 have two and three cylinders. Page numbers are the book's own."
+    }
+  ]
+}

@@ -1,0 +1,1964 @@
+{
+  "torque": [
+    {
+      "id": "T1",
+      "fastener": "Cylinder head bolts, all 19, threads oiled",
+      "stages": [
+        {
+          "value": "47",
+          "note": "every bolt, in sequence"
+        },
+        {
+          "value": "58",
+          "note": "every bolt, in sequence"
+        }
+      ],
+      "final": {
+        "value": "58",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives 65 for used bolts in the second step. The Pisces book gives 58 for every bolt, in one step.",
+      "status": "confirm",
+      "confirm": "The TM, written for the 1990s generator engine, says 65 for used head bolts; the Pisces book says 58 for all of them. Find out which applies to the bolts in your engine, and whether new bolts are a better choice, before you tighten them.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-126",
+          "says": "Tighten in two steps, in sequence (Figure 3-76). Step 1, new or used bolts: 47.0 ft-lbs (63.7 Nm). Step 2: new bolts 58 ft-lbs (78 Nm), used bolts 65.0 ft-lbs (88.3 Nm)."
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.27",
+          "says": "Cylinder head bolts: 58 (8) ft-lb (kg-m)"
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.18",
+          "says": "Tighten all head bolts evenly to 58 ft-lb (8 kg-m) in sequence; retorque after the first 25 hours."
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "fastener": "Main bearing cap bolts, threads oiled",
+      "final": {
+        "value": "123",
+        "unit": "ft-lb"
+      },
+      "notes": "The Pisces book gives a range, 115 to 130 ft-lb; the TM figure is inside it. Tighten a little at a time, in the sequence.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-145",
+          "says": "Tighten bearing cap bolts to 123.0 ft-lbs (166.6 Nm), a little at a time, in sequence (Figure 3-95)."
+        },
+        {
+          "id": "army-tm",
+          "at": "p.3-137",
+          "says": "123 ft-lbs (166.8 Nm)"
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.27",
+          "says": "Main bearing cap bolts: 115-130 (16-18)"
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "fastener": "Connecting rod cap nuts, threads and seats oiled",
+      "final": {
+        "value": "61.5",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM figure is above the Pisces range.",
+      "status": "confirm",
+      "confirm": "The TM says 61.5 ft-lb; the Pisces book says 56 to 59 ft-lb. Check which is right for your rods and bolts, with Isuzu or a C240 parts supplier, before you torque them.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-147",
+          "says": "Tighten nuts to 61.5 ft-lbs (83.3 Nm)."
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.27",
+          "says": "Connecting rod bolts: 56-59 ft-lb (the kg-m figure is hard to read in the copy used)"
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "fastener": "Flywheel bolts, six, threads oiled",
+      "final": {
+        "value": "79.5",
+        "unit": "ft-lb"
+      },
+      "status": "confirm",
+      "confirm": "The TM says 79.5 ft-lb; the Pisces book says 56 to 59 ft-lb. The generator engine may have a different flywheel. Check which figure fits your flywheel and bolts.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-162",
+          "says": "Tighten bolts to 79.5 ft-lbs (107.9 Nm) in sequence (Figure 3-110)."
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.27",
+          "says": "Flywheel bolts: 56-59 (7.8-8.2)"
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "fastener": "Rocker shaft retaining plate bolts, eight",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives inch-pounds; this is that figure divided by 12, which is exact.",
+      "status": "confirm",
+      "confirm": "The TM says 168 in-lb (14 ft-lb); the Pisces book says 21 to 22 ft-lb. That is a big difference on small bolts into the head. Check which is right for your engine.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-108",
+          "says": "Tighten bolts to 168 in-lbs (19.0 Nm) in sequence (Figure 3-58)."
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.27",
+          "says": "Rocker shaft bolts: 21-22 (2.9-3.1)"
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "fastener": "Rocker cover bolts",
+      "final": {
+        "value": "9.5",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives inch-pounds; this is that figure divided by 12, which is exact.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-109",
+          "says": "Tighten bolts to 114 in-lbs (13.0 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "fastener": "Crankcase (lower block) fasteners, all of them",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives inch-pounds; this is that figure divided by 12, which is exact.",
+      "status": "confirm",
+      "confirm": "The TM gives 168 in-lb (14 ft-lb), the Pisces book 15 ft-lb. They are close, but not the same. Check which to use.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-149",
+          "says": "Tighten all fasteners a little at a time, in sequence (Figure 3-99), to 168 in-lbs (19.0 Nm)."
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.27",
+          "says": "Crankcase bolts: 15 (2.1)"
+        }
+      ]
+    },
+    {
+      "id": "T8",
+      "fastener": "Oil pan screws, thirty",
+      "final": {
+        "value": "6",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives 72 in-lb, which is 6 ft-lb, the Pisces figure.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-74",
+          "says": "Tighten screws to 72 in-lbs (8.1 Nm), starting at points A and B and working counterclockwise from each."
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.27",
+          "says": "Oil pan bolts: 6 (.8)"
+        }
+      ]
+    },
+    {
+      "id": "T9",
+      "fastener": "Camshaft gear bolt, threads oiled",
+      "final": {
+        "value": "79.5",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-157",
+          "says": "Tighten bolt to 79.5 ft-lbs (107.8 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "fastener": "Camshaft thrust plate screws",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives inch-pounds; this is that figure divided by 12, which is exact.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-157",
+          "says": "Tighten screws to 168 in-lbs (19.0 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "fastener": "Idler gear thrust collar screws",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives inch-pounds; this is that figure divided by 12, which is exact.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-158",
+          "says": "Tighten screws to 168 in-lbs (19.0 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "fastener": "Front plate screws",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives inch-pounds; this is that figure divided by 12, which is exact.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-146",
+          "says": "Tighten screws to 168 in-lbs (19.0 Nm)."
+        },
+        {
+          "id": "army-tm",
+          "at": "p.3-171",
+          "says": "168 pounds-inch (19 Nm)"
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "fastener": "Front gear cover screws, thirteen",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "status": "confirm",
+      "confirm": "The TM prints \"168 ftlbs (19.9 Nm)\". 168 ft-lb would strip these screws, and 19.9 Nm is about 14.7 ft-lb, so it almost certainly means 168 in-lb (14 ft-lb), like the other small screws on the front of the engine. Check before you tighten them.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-101",
+          "says": "Tighten each bolt to 168 ftlbs (19.9 Nm) in the sequence shown in Figure 3-51."
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "fastener": "Crankshaft pulley bolt or nut",
+      "final": {
+        "text": "The TM says 137 ft-lb; the Pisces book says 108 ft-lb"
+      },
+      "status": "confirm",
+      "confirm": "The TM's two figures disagree with each other: 166 Nm is about 122 ft-lb, not 137. The Pisces book gives 108 ft-lb (15 kg-m), but prints it only under the three-cylinder Pisces 40. Find the right figure for your pulley before you tighten it.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-101",
+          "says": "Tighten bolt to 137 ft-lbs (166.0 Nm)."
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.28",
+          "says": "Crank shaft nut: 108 (15), printed in the Pisces 40 column only"
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "fastener": "Flywheel housing bolts, the three large ones",
+      "final": {
+        "value": "61",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM calls these bolts (12) in its Figure 3-107. Check which are which on your engine: the Pisces housing may differ.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-161",
+          "says": "Tighten flywheel housing fasteners a little at a time, in sequence (Figure 3-109), to 61 ft-lbs (82.7 Nm) for bolts (12)."
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "fastener": "Flywheel housing bolts, the three small ones",
+      "final": {
+        "value": "30",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM calls these bolts (11) in its Figure 3-107.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-161",
+          "says": "30 ft-lbs (40.7 Nm) for bolts (11)."
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "fastener": "Water pump (fresh water) screws, six",
+      "final": {
+        "value": "30",
+        "unit": "ft-lb"
+      },
+      "notes": "Two of the screws are longer: note where they go when you take the pump off.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-19",
+          "says": "Tighten screws to 30 ft-lbs (40.6 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "fastener": "Thermostat housing and outlet screws",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives inch-pounds; this is that figure divided by 12, which is exact.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-17",
+          "says": "Tighten all four screws to 168 in-lbs (19 Nm)."
+        },
+        {
+          "id": "army-tm",
+          "at": "p.3-18",
+          "says": "Tighten screws to 168 in-lbs (19 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "fastener": "Oil filter head screws, four",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives inch-pounds; this is that figure divided by 12, which is exact.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-69",
+          "says": "Tighten screws to 168 in-lbs (19.0 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "fastener": "Oil pressure relief valve, and the plug beside it",
+      "final": {
+        "range": [
+          "18.1",
+          "25.3"
+        ],
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-71",
+          "says": "Torque plug between 18.1 to 25.3 ft-lbs (24.5 to 34.3 Nm). Torque relief valve between 18.1 to 25.3 ft-lbs."
+        }
+      ]
+    },
+    {
+      "id": "T21",
+      "fastener": "Oil pump mounting screws, two",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives inch-pounds; this is that figure divided by 12, which is exact.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-76",
+          "says": "Tighten screws to 168 in-lbs (19.0 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T22",
+      "fastener": "Oil pipe banjo bolts: the rocker oil feed and the injection pump oil pipe",
+      "final": {
+        "value": "7",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives 84 in-lb; this is that divided by 12, which is exact.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-73",
+          "says": "Tighten bolts (4) to 84 in-lbs (9.5 Nm). Tighten bolt (1) to 84 in-lbs (9.5 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T23",
+      "fastener": "Exhaust manifold nuts and bolts",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives inch-pounds; this is that figure divided by 12, which is exact.",
+      "status": "confirm",
+      "confirm": "The TM figure is for the generator engine's manifolds. The Pisces has a water-jacketed exhaust manifold with drain plugs and a zinc, which is its own part. Check the figure for your manifold.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-84",
+          "says": "Tighten all nuts and bolts to 168 in-lbs (19.0 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T24",
+      "fastener": "Glow plugs",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives 168 in-lb, with a Nm figure that doesn't quite match it (19.9 Nm). 14 ft-lb is 168 divided by 12. The TM's plugs are 24-volt; the Pisces uses 12-volt plugs.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-85",
+          "says": "Tighten to 168 in-lbs (19.9 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T25",
+      "fastener": "Injectors, into the head",
+      "final": {
+        "value": "54",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-31",
+          "says": "Tighten fuel injector screw (22) to 54 ft-lbs (73.2 Nm)."
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.27",
+          "says": "Injector sleeve: 54 (7.5)"
+        }
+      ]
+    },
+    {
+      "id": "T26",
+      "fastener": "Injection pipe sleeve nuts, both ends",
+      "final": {
+        "value": "27",
+        "unit": "ft-lb"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-31",
+          "says": "Tighten sleeve nuts on each end evenly, a little at a time, to 27 ft-lbs (36.6 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "fastener": "Injection pump mounting bolts",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives inch-pounds; this is that figure divided by 12, which is exact.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-63",
+          "says": "Secure pump with six bolts; tighten bolts 168 in-lbs (18.9 Nm)."
+        },
+        {
+          "id": "army-tm",
+          "at": "p.3-68",
+          "says": "Tighten four nuts securing pump to 168 in-lbs (19.0 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T28",
+      "fastener": "Fuel banjo bolts: the leak-off pipe, the filter pipes, and the pump's oil feed",
+      "final": {
+        "value": "11",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives 132 in-lb; this is that divided by 12, which is exact.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-31",
+          "says": "Tighten each fluid passage bolt to 132 in-lbs (14.9 Nm)."
+        },
+        {
+          "id": "army-tm",
+          "at": "p.3-64",
+          "says": "Tighten bolt to 132 in-lbs (14.9 Nm)."
+        }
+      ]
+    },
+    {
+      "id": "T29",
+      "fastener": "Tappet (side) cover screws",
+      "final": {
+        "value": "14",
+        "unit": "ft-lb"
+      },
+      "notes": "The TM gives inch-pounds; this is that figure divided by 12, which is exact.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-81",
+          "says": "Starting with the top center screws and working alternately top to bottom toward both ends, tighten screws evenly to 168 in-lbs (19.0 Nm)."
+        }
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": "M1",
+      "check": "Cylinder head face flatness, four sides and both diagonals",
+      "target": {
+        "value": "0.05",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.2",
+        "unit": "mm"
+      },
+      "action": "Over the limit, have the face ground, but no more than 0.30 mm in all. Past that, the head is scrap. After grinding, check the head height and the valve depression.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-115",
+          "says": "Standard warpage 0.002 in. (0.05 mm) or less. Regrind if greater than the warpage limit of 0.008 in. (0.2 mm) but less than the maximum grinding limit of 0.012 in. (0.30 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "check": "Cylinder head height, measured on the injector side",
+      "target": {
+        "range": [
+          "91.95",
+          "92.05"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "91.75",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-115",
+          "says": "Standard 3.620 to 3.624 in. (91.95 to 92.05 mm), limit 3.612 in. (91.75 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "check": "Hot plug depression, along all four plugs",
+      "target": {
+        "text": "Flush with the head face"
+      },
+      "limit": {
+        "value": "0.02",
+        "unit": "mm"
+      },
+      "action": "Lay a straight edge across the four hot plugs and feel under it. More than the limit means new hot plugs.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-115",
+          "says": "If measured value exceeds 0.0008 in. (0.02 mm), replace hot plugs."
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "check": "Intake valve stem to guide clearance",
+      "target": {
+        "range": [
+          "0.039",
+          "0.069"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.20",
+        "unit": "mm"
+      },
+      "action": "Rock the valve head side to side with a dial indicator on it. Over the limit, replace the valve and guide together.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-117",
+          "says": "Intake: 0.0015 to 0.0027 in. (0.039 to 0.069 mm), limit 0.008 in. (0.20 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "check": "Exhaust valve stem to guide clearance",
+      "target": {
+        "text": "The TM prints two figures that disagree; see the note"
+      },
+      "limit": {
+        "value": "0.25",
+        "unit": "mm"
+      },
+      "status": "confirm",
+      "confirm": "The inch figures convert to about 0.064 to 0.094 mm, not 0.084 to 0.093 mm, so one of them is misprinted. The 0.25 mm limit agrees in both units. Find the right standard figure before you judge a guide by it.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-117",
+          "says": "Exhaust: 0.0025 to 0.0037 in. (0.084 to 0.093 mm), limit 0.0098 in. (0.25 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "check": "Intake valve stem diameter",
+      "target": {
+        "range": [
+          "7.949",
+          "7.961"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "7.88",
+        "unit": "mm"
+      },
+      "action": "Measure at three points along the stem. Under the limit, replace the valve and guide together.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-118",
+          "says": "Intake standard 0.3129 to 0.3134 in. (7.949 to 7.961 mm), limit 0.3102 in. (7.88 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "check": "Exhaust valve stem diameter",
+      "target": {
+        "range": [
+          "7.921",
+          "7.936"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "7.85",
+        "unit": "mm"
+      },
+      "action": "Measure at three points along the stem. Under the limit, replace the valve and guide together.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-118",
+          "says": "Exhaust standard 0.3118 to 0.3124 in. (7.921 to 7.936 mm), limit 0.3090 in. (7.85 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "check": "Valve head thickness (margin)",
+      "target": {
+        "value": "1.3",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "1.0",
+        "unit": "mm"
+      },
+      "action": "Under the limit, replace the valve and guide together.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-118",
+          "says": "Standard 0.05 in. (1.3 mm), limit 0.04 in. (1.0 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M9",
+      "check": "Valve depression below the head face",
+      "target": {
+        "value": "0.7",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "2.7",
+        "unit": "mm"
+      },
+      "action": "Over the limit, replace the valve seat insert.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-119",
+          "says": "Standard depression 0.028 in. (0.7 mm), limit 0.11 in. (2.7 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "check": "Valve seat contact width",
+      "target": {
+        "range": [
+          "1.2",
+          "1.5"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "2.0",
+        "unit": "mm"
+      },
+      "action": "Check with blue on the seat. Over the limit, replace the seat insert.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-119",
+          "says": "Standard 0.05 to 0.06 in. (1.2 to 1.5 mm), limit 0.08 in. (2.0 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "check": "Inner valve spring free length",
+      "target": {
+        "value": "47.9",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "46.5",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-119",
+          "says": "Inner spring 1.89 in. (47.9 mm), limit 1.83 in. (46.5 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "check": "Outer valve spring free length",
+      "target": {
+        "value": "47.3",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "45.8",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-119",
+          "says": "Outer spring 1.86 in. (47.3 mm), limit 1.80 in. (45.8 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "check": "Valve spring squareness",
+      "target": {
+        "text": "Square to the plate"
+      },
+      "limit": {
+        "value": "1.0",
+        "unit": "mm"
+      },
+      "action": "Stand the spring on a surface plate against a square.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-119",
+          "says": "If inclination exceeds 0.04 in. (1.0 mm), replace spring."
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "check": "Inner valve spring load, compressed to 37.0 mm",
+      "target": {
+        "text": "5.55 to 6.25 kg (12.21 to 13.78 lb)"
+      },
+      "limit": {
+        "text": "5.0 kg (11.03 lb)"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-120",
+          "says": "Compress inner spring to 1.46 in. (37.0 mm): 12.21 to 13.78 lbs (5.55 to 6.25 kg), limit 11.03 lbs (5.0 kg)."
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "check": "Outer valve spring load, compressed to 39.0 mm",
+      "target": {
+        "text": "19.65 to 22.15 kg (43.33 to 48.84 lb)"
+      },
+      "limit": {
+        "text": "18.0 kg (39.69 lb)"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-120",
+          "says": "Compress outer spring to 1.54 in. (39.0 mm): 43.33 to 48.84 lbs (19.65 to 22.15 kg), limit 39.69 lbs (18.0 kg)."
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "check": "Pushrod bend",
+      "target": {
+        "text": "Straight"
+      },
+      "limit": {
+        "value": "0.3",
+        "unit": "mm"
+      },
+      "action": "Roll it on a flat plate and check the gap with a feeler gauge. Check both ends for wear too.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-121",
+          "says": "If measured value exceeds 0.012 in. (0.3 mm), replace pushrod."
+        }
+      ]
+    },
+    {
+      "id": "M17",
+      "check": "New valve guide height above the head's top face",
+      "target": {
+        "value": "12.0",
+        "unit": "mm",
+        "about": true
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-124",
+          "says": "Distance should be approximately 0.47 in. (12.0 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M18",
+      "check": "Rocker shaft diameter",
+      "target": {
+        "range": [
+          "18.98",
+          "19.00"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "18.90",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-105",
+          "says": "Standard 0.747 to 0.748 in. (18.98 to 19.0 mm), limit 0.744 in. (18.90 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M19",
+      "check": "Rocker arm bushing bore",
+      "target": {
+        "range": [
+          "19.036",
+          "19.060"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "19.10",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-105",
+          "says": "Standard 0.749 to 0.750 in. (19.036 to 19.060 mm), limit 0.752 in. (19.10 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M20",
+      "check": "Rocker shaft to bushing clearance",
+      "target": {
+        "value": "0.04",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.20",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-105",
+          "says": "Standard 0.0016 in. (0.04 mm). If clearance exceeds 0.008 in. (0.20 mm), replace the shaft or the rocker arm."
+        }
+      ]
+    },
+    {
+      "id": "M21",
+      "check": "Rocker shaft runout, at the middle",
+      "target": {
+        "text": "Straight"
+      },
+      "limit": {
+        "value": "0.6",
+        "unit": "mm"
+      },
+      "action": "A slight bend can be pressed out cold in an arbor press. Past the limit, replace the shaft.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-105",
+          "says": "Limit on run-out is 0.024 in. (0.6 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M22",
+      "check": "Valve clearance, intake and exhaust, engine cold",
+      "target": {
+        "value": "0.45",
+        "unit": "mm"
+      },
+      "action": "The TM's table says 0.017 in. and its procedure 0.018 in.; both say 0.45 mm, and so does the Pisces book. Use a 0.45 mm gauge.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-110",
+          "says": "Insert a 0.018 in. (0.45 mm) feeler gage."
+        },
+        {
+          "id": "army-tm",
+          "at": "p.1-5",
+          "says": "Valve clearance (cold): 0.017 in. (0.45 mm)"
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.27",
+          "says": "Valve clearance, cold, intake and exhaust: .018 (0.45)"
+        }
+      ]
+    },
+    {
+      "id": "M23",
+      "check": "Compression, warm engine, cranking at 200 rpm, at sea level",
+      "target": {
+        "text": "441 psi (3038 kPa)"
+      },
+      "limit": {
+        "text": "327 psi (2254 kPa)"
+      },
+      "action": "Test one cylinder at a time through its glow plug hole. Under the limit, find out why before you go further.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-127",
+          "says": "Standard 441 psi (3038 kPa), limit 327 psi (2254 kPa), at 200 rpm and sea level, coolant above 176 F (80 C)."
+        },
+        {
+          "id": "army-tm",
+          "at": "p.1-5",
+          "says": "Cylinder compression pressure (warm): 441 psi"
+        }
+      ]
+    },
+    {
+      "id": "M24",
+      "check": "Crankshaft end play, at the center main",
+      "target": {
+        "value": "0.10",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.30",
+        "unit": "mm"
+      },
+      "action": "Over the limit, replace the thrust bearings.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-128",
+          "says": "Standard 0.004 in. (0.10 mm), limit 0.012 in. (0.30 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M25",
+      "check": "Piston ring side clearance in the groove",
+      "target": {
+        "text": "Compression rings 0.045 to 0.070 mm; oil ring 0.020 to 0.055 mm"
+      },
+      "limit": {
+        "value": "0.15",
+        "unit": "mm"
+      },
+      "action": "Over the limit, new rings.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-131",
+          "says": "Compression rings 0.0017 to 0.0027 in. (0.045 to 0.070 mm); oil ring 0.0008 to 0.0021 in. (0.020 to 0.055 mm); limit 0.0059 in. (0.15 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M26",
+      "check": "Piston ring end gap, 10 mm down the bore",
+      "target": {
+        "text": "Compression rings 0.2 to 0.4 mm; oil ring 0.1 to 0.3 mm"
+      },
+      "limit": {
+        "value": "1.5",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-133",
+          "says": "Compression rings 0.0079 to 0.0158 in. (0.2 to 0.4 mm); oil ring 0.0039 to 0.0118 in. (0.1 to 0.3 mm); limit 0.0591 in. (1.5 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M27",
+      "check": "Piston pin diameter",
+      "target": {
+        "value": "27.0",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "26.97",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-133",
+          "says": "Standard 1.063 in. (27.0 mm), limit 1.062 in. (26.97 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M28",
+      "check": "Piston pin bore and small end bushing bore",
+      "target": {
+        "text": "Misprinted in the TM; see the note"
+      },
+      "status": "confirm",
+      "confirm": "The TM's inch and metric figures for the pin bore and the small end bushing don't agree with each other, or with a 27 mm pin. Get the real figures from another C240 source before you judge pistons or bushings by them.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-133",
+          "says": "Pin hole 1.0525 to 1.0628 in. (26.938 to 25.997 mm); clearance limit 0.0 to 0.0002 in. (0.0 to 0.095 mm). Small end bushing 1.0633 to 1.0635 in. (27.998 to 27.015 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M29",
+      "check": "Connecting rod side clearance on the crankpin",
+      "target": {
+        "value": "0.23",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.35",
+        "unit": "mm"
+      },
+      "action": "Over the limit, replace the rod.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-134",
+          "says": "Standard 0.009 in. (0.23 mm), limit 0.014 in. (0.35 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M30",
+      "check": "Crankshaft runout",
+      "target": {
+        "text": "Misprinted in the TM; see the note"
+      },
+      "limit": {
+        "value": "0.06",
+        "unit": "mm"
+      },
+      "status": "confirm",
+      "confirm": "0.012 in. is about 0.3 mm, not 0.03 mm, and it is bigger than the limit printed after it. The metric figures, 0.03 standard and 0.06 limit, make sense together, but check them.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-136",
+          "says": "Standard run-out 0.012 in. (0.03 mm) or less, limit 0.0024 in. (0.06 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M31",
+      "check": "Main journal diameter",
+      "target": {
+        "text": "Misprinted in the TM; see the note"
+      },
+      "status": "confirm",
+      "confirm": "The limit is larger than the standard size, and the metric range runs backward, so these are misprinted. Get the standard journal size and the undersizes from another C240 source.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-137",
+          "says": "Standard 2.7548 to 2.7533 in. (69.920 to 69.632 mm), limit 2.7560 in. (69.95 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M32",
+      "check": "Crankpin diameter",
+      "target": {
+        "range": [
+          "52.918",
+          "52.930"
+        ],
+        "unit": "mm"
+      },
+      "status": "confirm",
+      "confirm": "The standard range agrees in both units, but the printed limit is larger than the standard size, so it can't be a wear limit. Find the real limit.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-137",
+          "says": "Standard 2.0849 to 2.0854 in. (52.918 to 52.930 mm), limit 2.0862 in. (52.95 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M33",
+      "check": "Journal and crankpin uneven wear (out of round or taper)",
+      "target": {
+        "value": "0.001",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.05",
+        "unit": "mm"
+      },
+      "action": "Measure each journal across two directions 180 degrees apart, at two points along it. Over the limit, regrind or replace the crank.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-137",
+          "says": "Uneven wear standard 0.00004 in. (0.001 mm), limit 0.002 in. (0.05 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M34",
+      "check": "Main bearing oil clearance",
+      "target": {
+        "range": [
+          "0.018",
+          "0.065"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.12",
+        "unit": "mm"
+      },
+      "action": "Measure with the caps at {T2}, by micrometer or with Plastigage. Over the limit, new bearings, undersize if the crank is reground.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-138",
+          "says": "Standard 0.0007 to 0.0025 in. (0.018 to 0.065 mm), limit 0.0047 in. (0.12 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M35",
+      "check": "Connecting rod bearing oil clearance",
+      "target": {
+        "range": [
+          "0.018",
+          "0.065"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.12",
+        "unit": "mm"
+      },
+      "action": "Measure with the nuts at {T3}. Over the limit, new bearings, undersize if the crank is reground.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-139",
+          "says": "Standard 0.0007 to 0.0025 in. (0.018 to 0.065 mm), limit 0.0047 in. (0.12 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M36",
+      "check": "Bearing shell spread",
+      "target": {
+        "text": "At least 74.5 mm for main shells and 56.5 mm for rod shells"
+      },
+      "action": "Measure across the open ends of a free shell with a caliper. A shell that has closed up won't hold in its bore.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-136",
+          "says": "The limit for bearing spread is 2.93 in. (74.5 mm) for crankshaft bearings and 2.22 in. (56.5 mm) for connecting rod bearings."
+        }
+      ]
+    },
+    {
+      "id": "M37",
+      "check": "Arch gasket projection, No. 1 and No. 5 main caps",
+      "target": {
+        "range": [
+          "0",
+          "0.005"
+        ],
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-144",
+          "says": "Check that arch gasket projection is 0.0 to 0.0002 in. (0. to 0.005 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M38",
+      "check": "Timing gear backlash, each pair",
+      "target": {
+        "range": [
+          "0.10",
+          "0.17"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.30",
+        "unit": "mm"
+      },
+      "action": "Hold one gear, rock the other with a dial indicator on a tooth. Over the limit, replace the gear.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-151",
+          "says": "Standard 0.004-0.007 in. (0.10 to 0.17 mm), limit 0.012 in. (0.30 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M39",
+      "check": "Idler gear end play",
+      "target": {
+        "value": "0.07",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.2",
+        "unit": "mm"
+      },
+      "action": "Feeler gauge between the gear and its thrust collar. Over the limit, replace the collar.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-151",
+          "says": "Standard 0.003 in. (0.07 mm), limit 0.008 in. (0.2 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M40",
+      "check": "Idler gear to shaft clearance",
+      "target": {
+        "range": [
+          "0.025",
+          "0.085"
+        ],
+        "unit": "mm"
+      },
+      "status": "confirm",
+      "confirm": "The clearance limit is misprinted (\"0.608 in. (02 mm)\"), and so is the shaft's wear limit, which comes out larger than the standard shaft. The gear bore limit, 45.10 mm, reads correctly. Find the real limits.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-154",
+          "says": "Shaft 1.769 to 1.770 in. (44.95 to 44.98 mm); gear bore 1.7717 to 1.7718 in. (45.0 to 45.03 mm), limit 1.7756 in. (45.10 mm). Clearance 0.0010 to 0.0033 in. (0.025 to 0.085 mm); replace if it exceeds 0.608 in. (02 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M41",
+      "check": "Camshaft journal diameter",
+      "target": {
+        "range": [
+          "47.94",
+          "47.97"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "47.6",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-154",
+          "says": "Standard 1.88 to 1.89 in. (47.94 to 47.97 mm); replace if less than 1.87 in. (47.6 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M42",
+      "check": "Cam lobe height",
+      "target": {
+        "value": "40.57",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "40.2",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-155",
+          "says": "Standard 1.60 in. (40.57 mm), limit 1.58 in. (40.2 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M43",
+      "check": "Camshaft runout",
+      "target": {
+        "value": "0.05",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.10",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-155",
+          "says": "Standard 0.002 in. (0.05 mm), limit 0.004 in. (0.10 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M44",
+      "check": "Camshaft bearing bore",
+      "target": {
+        "range": [
+          "48.00",
+          "48.03"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "48.08",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-156",
+          "says": "Standard 1.8897 to 1.8909 in. (48.0 to 48.03 mm), limit 1.8929 in. (48.08 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M45",
+      "check": "Camshaft journal to bearing clearance",
+      "target": {
+        "value": "0.05",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.12",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-156",
+          "says": "Standard 0.002 in. (0.05 mm); replace bearings if it exceeds 0.005 in. (0.12 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M46",
+      "check": "Camshaft end play, thrust plate to journal",
+      "target": {
+        "range": [
+          "0.080",
+          "0.114"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.2",
+        "unit": "mm"
+      },
+      "status": "confirm",
+      "confirm": "The inch figures are misprinted (\"0.082 to 0.0044 in.\"). The metric range and the 0.2 mm limit make sense, but check them.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-156",
+          "says": "Standard 0.082 to 0.0044 in. (0.080 to 0.114 mm); replace thrust plate if over 0.008 in. (0.2 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M47",
+      "check": "Block top face flatness, four sides and both diagonals",
+      "target": {
+        "value": "0.05",
+        "unit": "mm"
+      },
+      "status": "confirm",
+      "confirm": "The TM says to grind the block between 0.2 and 0.4 mm, then to scrap it over 0.14 mm. Those can't both be right. Find out how much the block may be ground before you send it to a machine shop.",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-165",
+          "says": "Standard 0.002 in. (0.05 mm) or less. If over 0.008 in. (0.2 mm) but less than 0.016 in. (0.4 mm), regrind. If greater than 0.006 in. (0.14 mm), replace the block."
+        }
+      ]
+    },
+    {
+      "id": "M48",
+      "check": "Block height",
+      "target": {
+        "value": "273",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "272.6",
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-166",
+          "says": "Standard 10.748 in. (273 mm), limit 10.732 in. (272.6 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M49",
+      "check": "Worn cylinder liner bore, 15 to 19 mm below the top",
+      "target": {
+        "value": "86.0",
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "86.2",
+        "unit": "mm"
+      },
+      "action": "Over the limit, replace the liner. The liners are chrome-plated inside and can't be bored.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-167",
+          "says": "Standard 3.386 in. (86.0 mm), limit 3.394 in. (86.2 mm). Measure 0.59 to 0.75 in. (15 to 19 mm) from the top, along and across the crank."
+        }
+      ]
+    },
+    {
+      "id": "M50",
+      "check": "Cylinder liner projection above the block",
+      "target": {
+        "range": [
+          "0",
+          "0.10"
+        ],
+        "unit": "mm"
+      },
+      "action": "Also check that neighbouring liners are within 0.03 mm of each other.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-167",
+          "says": "Standard projection 0.0 to 0.004 in. (0.0 to 0.10 mm); the difference between adjacent cylinders must not exceed 0.0012 in. (0.03 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M51",
+      "check": "Piston diameter by grade, 52 mm down from the top",
+      "target": {
+        "text": "Grade A 85.864 to 85.883 mm; grade C 85.884 to 85.903 mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-167",
+          "says": "Grade A 3.3804 to 3.3812 in. (85.864 to 85.883 mm); grade C 3.3813 to 3.3820 in. (85.884 to 85.903 mm), measured 2.05 in. (52 mm) from the top."
+        }
+      ]
+    },
+    {
+      "id": "M52",
+      "check": "Piston to liner clearance",
+      "target": {
+        "range": [
+          "0.146",
+          "0.196"
+        ],
+        "unit": "mm"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-167",
+          "says": "Cylinder liner bore and piston clearance 0.0057 to 0.0077 in. (0.146 to 0.196 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M53",
+      "check": "New cylinder liner bore, average of eight readings",
+      "target": {
+        "range": [
+          "86.021",
+          "86.060"
+        ],
+        "unit": "mm"
+      },
+      "action": "Measure at two depths in four directions after the liner is pressed in, and use the average to choose the piston grade.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-168",
+          "says": "Standard bore 3.387 to 3.388 in. (86.021 to 86.060 mm), the average of eight measurements."
+        }
+      ]
+    },
+    {
+      "id": "M54",
+      "check": "Oil pump: vanes and rotor to cover",
+      "target": {
+        "range": [
+          "0.02",
+          "0.07"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.15",
+        "unit": "mm"
+      },
+      "action": "Over the limit, replace the pump rotor.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-76",
+          "says": "Standard 0.0008 to 0.0028 in. (0.02 to 0.07 mm), limit 0.0059 in. (0.15 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M55",
+      "check": "Oil pump: rotor to vane",
+      "target": {
+        "text": "0.14 mm or less"
+      },
+      "limit": {
+        "value": "0.20",
+        "unit": "mm"
+      },
+      "action": "Over the limit, replace the pump rotor.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-76",
+          "says": "Standard 0.0055 in. (0.14 mm) or less, limit 0.0079 in. (0.20 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M56",
+      "check": "Oil pump: vane to pump body",
+      "target": {
+        "range": [
+          "0.20",
+          "0.27"
+        ],
+        "unit": "mm"
+      },
+      "limit": {
+        "value": "0.40",
+        "unit": "mm"
+      },
+      "action": "Over the limit, replace the pump rotor.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-76",
+          "says": "Standard 0.0079 to 0.0106 in. (0.20 to 0.27 mm), limit 0.016 in. (0.40 mm)."
+        }
+      ]
+    },
+    {
+      "id": "M57",
+      "check": "Oil pressure relief valve opening pressure",
+      "target": {
+        "text": "82.5 to 88.2 psi (568 to 608 kPa)"
+      },
+      "action": "Test with a 0-150 psi gauge in the sender's hole. If it doesn't open in that range, replace the valve.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-71",
+          "says": "Valve should open between 82.5 to 88.2 psi (568 to 608 kPa)."
+        }
+      ]
+    },
+    {
+      "id": "M58",
+      "check": "Oil pressure, warm engine",
+      "target": {
+        "text": "Idle 25 to 50 psi (1.75 to 3.51 kg/cm2); full speed 40 to 60 psi (2.81 to 4.21 kg/cm2)"
+      },
+      "action": "If it doesn't reach this, or wanders, stop the engine and find out why. The TM gives different figures for the generator engine.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "pisces-manual",
+          "at": "p.26",
+          "says": "Pressure, warm engine: idle 25-50 (1.75-3.51), full speed 40-60 (2.81-4.21)"
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.6",
+          "says": "Oil pressure should read 25-50 psi while idling; if it doesn't come up with speed, or is erratic, stop and check."
+        }
+      ]
+    },
+    {
+      "id": "M59",
+      "check": "Oil capacity, Pisces 60, with the filter",
+      "target": {
+        "text": "5.8 US quarts (5.5 liters)"
+      },
+      "action": "The TM gives 6.1 liters for the generator engine, which has its own oil pan. Fill to the dipstick's full mark, not by the number.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "pisces-manual",
+          "at": "p.26",
+          "says": "Lubrication system capacity, including filter: 5.8 qts (5.5 liters)"
+        }
+      ]
+    },
+    {
+      "id": "M60",
+      "check": "Oil grade",
+      "target": {
+        "text": "API service CD, SAE 40 above 80 F (26.7 C), SAE 30 below"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "pisces-manual",
+          "at": "p.26",
+          "says": "Quality: Series 3, API spec CD. Viscosity: SAE 40 above 80 F (26.7 C), SAE 30 below."
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.10",
+          "says": "Heavy duty, high detergent oil, API service CD."
+        }
+      ]
+    },
+    {
+      "id": "M61",
+      "check": "Coolant capacity, Pisces 60",
+      "target": {
+        "text": "8 US quarts (7.6 liters), with 4 quarts (3.8 liters) of permanent antifreeze"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "pisces-manual",
+          "at": "p.26",
+          "says": "Cooling system capacity 8 (7.6); antifreeze required 4.0 (3.8)"
+        },
+        {
+          "id": "pisces-manual",
+          "at": "p.13",
+          "says": "System capacity 8 qts, 7.6 liters; antifreeze required 4.0 qts, 3.8 liters"
+        }
+      ]
+    },
+    {
+      "id": "M62",
+      "check": "Thermostat",
+      "target": {
+        "text": "Starts to open at 176 F (80 C), fully open at 190 F (88 C)"
+      },
+      "action": "The TM's generator thermostat opens at different temperatures. Test a thermostat in hot water with a thermometer.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "pisces-manual",
+          "at": "p.26",
+          "says": "Thermostat begins to open 176 F (80 C), is fully open 190 F (88 C)"
+        }
+      ]
+    },
+    {
+      "id": "M63",
+      "check": "Coolant temperature, running",
+      "target": {
+        "text": "160 to 190 F (71 to 88 C)"
+      },
+      "action": "Hotter or cooler than this, check the thermostat first.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "pisces-manual",
+          "at": "p.6",
+          "says": "Normal if the gauge falls between 160-190 F (71-88 C)."
+        }
+      ]
+    },
+    {
+      "id": "M64",
+      "check": "Belt deflection, raw water pump belt and alternator belt",
+      "target": {
+        "text": "About 1/4 in. (5 mm), pushed firmly between the two pulleys"
+      },
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "pisces-manual",
+          "at": "p.12",
+          "says": "About 1/4\" (5 mm) lateral deflection when good pressure is applied between the pulleys."
+        }
+      ]
+    },
+    {
+      "id": "M65",
+      "check": "Injection timing, Pisces 60",
+      "target": {
+        "text": "14 degrees, at 1000 rpm"
+      },
+      "action": "The TM's 18 degree mark is for the generator engine. The Pisces book gives 14 degrees for the 60.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "pisces-manual",
+          "at": "p.25",
+          "says": "Fuel injection timing @ 1000 rpm: 27: 18; 40: 18; 60: 14"
+        }
+      ]
+    },
+    {
+      "id": "M66",
+      "check": "Injector opening pressure",
+      "target": {
+        "text": "1,706 psi (120 kg/cm2)"
+      },
+      "action": "Set with shims or the adjusting screw on a nozzle tester. Held just under the opening pressure, it must not drip.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "pisces-manual",
+          "at": "p.25",
+          "says": "Fuel injection nozzle opening pressure 1706 (120)"
+        },
+        {
+          "id": "army-tm",
+          "at": "p.3-30",
+          "says": "Spray should start at 1706 psi (120 kg/cm2). Hold 290 psi below that: no drops within 10 seconds."
+        }
+      ]
+    },
+    {
+      "id": "M67",
+      "check": "Glow plug resistance, Pisces 60 (12 volt)",
+      "target": {
+        "text": "1.8 ohms each"
+      },
+      "action": "The TM's 24-volt plugs read 4.4 to 4.8 ohms; don't use that figure on a 12-volt engine. Replace glow plugs as a set.",
+      "status": "sourced",
+      "sources": [
+        {
+          "id": "pisces-manual",
+          "at": "p.18",
+          "says": "Proper resistance is 1.8 ohms each."
+        }
+      ]
+    }
+  ],
+  "sealant": [
+    {
+      "id": "S1",
+      "location": "Thermostat housing and outlet gaskets, crankcase (lower block) to block, No. 1 and No. 5 main cap arch gaskets, flywheel housing, oil pan flange",
+      "product": "The sealing compound the TM calls FORMAGASKET2",
+      "how": "Clean off every trace of the old sealant first. A thin, even coat on the faces the TM shows. {src:army-tm|p.3-17} {src:army-tm|p.3-74} {src:army-tm|p.3-144} {src:army-tm|p.3-149} {src:army-tm|p.3-161}"
+    },
+    {
+      "id": "S2",
+      "location": "Block faces for the No. 1 and No. 5 main caps, and the outside of the rear crankshaft seal",
+      "product": "Silicone adhesive, as the TM calls for",
+      "how": "A coat on the block where the end caps sit, and around the rear seal's outside edge, never on its lip. {src:army-tm|p.3-145}"
+    },
+    {
+      "id": "S3",
+      "location": "Freeze plugs and the coolant duct in the block",
+      "product": "Loctite 242",
+      "how": "On the plug and on the lip of the duct, then tap them in. {src:army-tm|p.3-171} {src:army-tm|p.C-2}"
+    }
+  ]
+}

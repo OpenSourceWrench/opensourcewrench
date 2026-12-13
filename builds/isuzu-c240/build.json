@@ -1,0 +1,374 @@
+{
+  "formatVersion": 3,
+  "revisions": [
+    {
+      "number": 1,
+      "changes": [
+        "The first guide for the Isuzu C240: a full rebuild of the four-cylinder diesel, from teardown to first start and its 25-hour check, built from the US Army TM for the C-240PW-28 and the Pisces book for the Pisces 60. Sixteen of its values, where the two books disagree or the TM is misprinted, still need checking, and each one says what."
+      ]
+    }
+  ],
+  "summary": "The Isuzu C240 is a four-cylinder, four-stroke, water-cooled diesel. Bore and stroke are 86 x 102 mm, for 2369 cc, with a 20:1 compression ratio. {src:pisces-manual|p.25} It has glow plugs, dry chrome-plated cylinder liners, a camshaft in the block driven through an idler gear, and an in-line injection pump. {src:army-tm|p.1-3} Pisces (Fiskar, Inc.) sold it as the Pisces 60 marine engine, rated 60 hp at 3000 rpm, and the US Army used it in generator sets as the C-240PW-28. This guide covers the engine. The marine gearbox is left to its own manual.",
+  "engine": {
+    "manufacturer": "Isuzu",
+    "name": "C240",
+    "family": "isuzu-c240",
+    "displacementCc": 2369,
+    "cylinders": 4
+  },
+  "cover": "engine",
+  "conventions": {
+    "torqueUnit": "ft-lb",
+    "lengthUnit": "mm",
+    "cylinderNumbering": "No. 1 is at the front, the pulley end, which the TM calls the fan end, and No. 4 is at the flywheel. {src:army-tm|p.1-3}",
+    "firingOrder": "1-3-4-2",
+    "orientation": "The front is the end with the crankshaft pulley and the timing gears, and the back is the flywheel end. Seen from the front, the crank turns clockwise. {src:pisces-manual|p.25} {src:army-tm|p.1-3}",
+    "threads": "Each step says which threads to oil, as the TM does: the head bolts, the main cap bolts, the rod nuts, the flywheel bolts, and the camshaft gear bolt. Keep oil out of blind holes. The TM gives many small torques in inch-pounds; this guide shows them in ft-lb, divided by 12, which is exact. Replace any bolt or nut with damaged threads: the TM says not to chase them with a tap or die. {src:army-tm|p.3-12}",
+    "rules": [
+      "Do the steps in order. STOP marks a point where you must not go on until the problem is fixed or the named step is done.",
+      "The Pisces book covers the Pisces 27, 40, and 60 side by side. Use only the Pisces 60 figures: the 27 and 40 are smaller engines.",
+      "The TM is written for the C-240PW-28, a C240 built for generator sets, with 24 volt electrics, a different injection pump, and a separate governor. Use its figures only where this guide does.",
+      "Keep the injection pump, the injectors, and every fuel part spotless, and cap every fuel opening as soon as it's open.",
+      "Fit new seals once old ones come out, with the lip facing the oil, and oil every moving part as it goes together. {src:army-tm|p.3-12}"
+    ],
+    "setup": [
+      {
+        "label": "Valve clearance",
+        "text": "Intake and exhaust {M22}, engine cold. See {D3}."
+      },
+      {
+        "label": "Injection timing",
+        "text": "{M65}. See {G1}."
+      },
+      {
+        "label": "Injector opening pressure",
+        "text": "{M66}. See {G2}."
+      },
+      {
+        "label": "Head bolts",
+        "text": "{T1}, threads oiled, in two steps and in sequence. See {C4}."
+      },
+      {
+        "label": "Cylinder liner projection",
+        "text": "{M50}. See {B1}."
+      },
+      {
+        "label": "Oil",
+        "text": "{M59}, of the grade in {M60}. See {L1}."
+      }
+    ]
+  },
+  "sheet": [
+    {
+      "id": "P1",
+      "item": "Engine",
+      "spec": "Isuzu C240, four cylinders, such as a Pisces 60",
+      "why": "See {A1}."
+    },
+    {
+      "id": "P2",
+      "item": "Gasket set",
+      "spec": "Head gasket, rocker cover, front cover, tappet cover, manifold, water pump, and thermostat gaskets, and the copper washers for the banjo bolts and injectors. {confirm:what your set includes, against the parts catalog for your engine}"
+    },
+    {
+      "id": "P3",
+      "item": "Cylinder head bolts",
+      "spec": "All 19. {confirm:part number, and whether to fit new ones}",
+      "why": "The TM advises new head bolts and rod nuts when an engine is rebuilt. {src:army-tm|p.3-12} It also gives a separate figure for used head bolts: see {T1}."
+    },
+    {
+      "id": "P4",
+      "item": "Main bearings",
+      "spec": "Standard, or the undersize to match a ground crank. {confirm:part numbers}"
+    },
+    {
+      "id": "P5",
+      "item": "Rod bearings and rod nuts",
+      "spec": "Standard, or the undersize to match a ground crank, and new rod nuts. {confirm:part numbers}"
+    },
+    {
+      "id": "P6",
+      "item": "Crankshaft thrust bearings",
+      "spec": "The pair for the center main. {confirm:part numbers, and whether oversize ones exist}",
+      "why": "They set the crank end play ({M24})."
+    },
+    {
+      "id": "P7",
+      "item": "Crankshaft oil seals, front and rear",
+      "spec": "The rear seal comes with its spacer. {confirm:part numbers}",
+      "why": "The TM says to fit new seals once old ones come out. {src:army-tm|p.3-12}"
+    },
+    {
+      "id": "P8",
+      "item": "Pistons, rings, and pins",
+      "spec": "Grade A or C to suit each bore ({B6}), with rings, pins, and circlips. {confirm:part numbers by grade}"
+    },
+    {
+      "id": "P9",
+      "item": "Cylinder liners",
+      "spec": "Only if a liner is worn past its limit ({M49}). Service liners are grade 2 or 3. {confirm:part number}",
+      "why": "They are dry and chrome-plated, and are pressed in, never bored. {src:army-tm|p.3-165}"
+    },
+    {
+      "id": "P10",
+      "item": "Camshaft bearings",
+      "spec": "Only if worn past the limit ({M44}). {confirm:part numbers}"
+    },
+    {
+      "id": "P11",
+      "item": "Freeze plugs",
+      "spec": "Every plug in the block and head. {confirm:sizes and part numbers}"
+    },
+    {
+      "id": "P12",
+      "item": "Arch gaskets",
+      "spec": "Two, for the No. 1 and No. 5 main caps. {confirm:part number}",
+      "why": "They seal the ends of the main caps to the block. {src:army-tm|p.3-144}"
+    },
+    {
+      "id": "P13",
+      "item": "Valves and guides",
+      "spec": "Only where worn past the limit. A guide and its valve are replaced together. {confirm:part numbers}",
+      "why": "{src:army-tm|p.3-124}"
+    },
+    {
+      "id": "P14",
+      "item": "Valve springs",
+      "spec": "Only where out of limits ({C3}). Each valve has an inner and an outer spring. {confirm:part numbers}"
+    },
+    {
+      "id": "P15",
+      "item": "Oil filter",
+      "spec": "Spin-on, for the Pisces 60. {confirm:part number, against your filter head}"
+    },
+    {
+      "id": "P16",
+      "item": "Thermostat and gasket",
+      "spec": "For the Pisces 60: opens at the temperatures in {M62}. {confirm:part number}",
+      "why": "The generator engine in the TM has a different thermostat."
+    },
+    {
+      "id": "P17",
+      "item": "Raw water pump impeller and cover gasket",
+      "spec": "Neoprene impeller for the Pisces 60 raw water pump. {confirm:part number, against your pump}",
+      "why": "{src:pisces-manual|p.14} {src:pisces-manual|p.26}"
+    },
+    {
+      "id": "P18",
+      "item": "Zincs",
+      "spec": "One for the heat exchanger and one for the exhaust manifold end cover. {confirm:sizes and part numbers}",
+      "why": "{src:pisces-manual|p.13}"
+    },
+    {
+      "id": "P19",
+      "item": "Fuel filter elements",
+      "spec": "The engine's own filter element, and the element for a water separating filter ahead of it if you have one. {confirm:part numbers}",
+      "why": "{src:pisces-manual|p.15}"
+    },
+    {
+      "id": "P20",
+      "item": "Injector nozzles and washers",
+      "spec": "New nozzles if the old ones fail the test ({G2}), and new washers for every injector. The Pisces book lists the nozzle as NP-DN0SD211. {confirm:nozzle part number, as the book's print is hard to read}",
+      "why": "{src:pisces-manual|p.25}"
+    },
+    {
+      "id": "P21",
+      "item": "Glow plugs",
+      "spec": "Four 12 volt plugs for the Pisces 60. {confirm:part number}",
+      "why": "The TM's plugs are for 24 volts, and won't do."
+    },
+    {
+      "id": "P22",
+      "item": "Belts",
+      "spec": "The raw water pump belt and the alternator belt. {confirm:sizes, against your pulleys}"
+    },
+    {
+      "id": "P23",
+      "item": "Engine oil",
+      "spec": "API service CD or better, SAE 30 or 40 by temperature ({M60}).",
+      "why": "{src:pisces-manual|p.10}"
+    },
+    {
+      "id": "P24",
+      "item": "Antifreeze",
+      "spec": "Permanent antifreeze, mixed with water ({M61}).",
+      "why": "{src:pisces-manual|p.9} {src:pisces-manual|p.13}"
+    }
+  ],
+  "categories": {
+    "A": {
+      "steps": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8"
+      ],
+      "intro": "Know what you have, test it while it still runs, and take it all apart in the TM's order. Measure the gears and end play before they come apart: those readings tell you what to buy."
+    },
+    "B": {
+      "steps": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12",
+        "B13"
+      ],
+      "intro": "The block has dry, chrome-plated liners pressed in, which are never bored. The crank runs in five mains, with thrust bearings at the center main, and the bottom of the block is closed by a separate crankcase and then the oil pan. {src:army-tm|p.3-165} {src:army-tm|p.3-144}"
+    },
+    "C": {
+      "steps": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "intro": "Two valves per cylinder, worked by pushrods and a shaft of rockers. The head has a hot plug for each cylinder and is held down by 19 bolts. {src:army-tm|p.3-115} {src:army-tm|p.3-126}"
+    },
+    "D": {
+      "steps": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "doneIn": [
+        "B2",
+        "B9"
+      ],
+      "intro": "The crank gear drives the camshaft gear through an idler gear, and the camshaft gear drives the injection pump. The idler's X and Y marks meet X-X on the crank gear and Y-Y on the camshaft gear, and the pump gear's Z meets Z-Z on the camshaft gear. {src:army-tm|p.3-158} {src:army-tm|p.3-63}"
+    },
+    "E": {
+      "steps": [
+        "E1"
+      ],
+      "doneIn": [
+        "B10",
+        "B13"
+      ],
+      "intro": "The oil pump sits inside the bottom of the block, covered by the crankcase. It has a strainer and feeds a spin-on filter, with a relief valve to limit the pressure. Two outside pipes carry oil, one to the rocker shaft and one to the injection pump. {src:army-tm|p.1-3} {src:army-tm|p.3-71} {src:army-tm|p.3-75}"
+    },
+    "F": {
+      "steps": [
+        "F1",
+        "F2"
+      ],
+      "doneIn": [
+        "A3",
+        "L1"
+      ],
+      "intro": "On the Pisces 60, coolant goes round the engine through a heat exchanger, pushed by a centrifugal pump and held back by a thermostat until it is warm. A rubber impeller pump pushes raw water through the heat exchanger. {src:pisces-manual|p.26}"
+    },
+    "G": {
+      "steps": [
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "doneIn": [
+        "A4",
+        "D1"
+      ],
+      "intro": "An in-line injection pump, with a mechanical governor and a feed pump with a hand primer, feeds four injectors. The Pisces book lists the pump as NP-PES 4A 65B. {src:pisces-manual|p.25}"
+    },
+    "H": {
+      "steps": [
+        "H1"
+      ]
+    },
+    "I": {
+      "steps": [
+        "I1"
+      ]
+    },
+    "J": {
+      "skip": "The C240 is a diesel, so it has no ignition system. Its glow plugs are under Electrical ({K1})."
+    },
+    "K": {
+      "steps": [
+        "K1",
+        "K2"
+      ],
+      "intro": "The Pisces 60 is 12 volts, negative ground, with glow plugs for starting. {src:pisces-manual|p.26}"
+    },
+    "L": {
+      "steps": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    }
+  },
+  "notes": [
+    {
+      "id": "books-disagree",
+      "kind": "look-out-for",
+      "heading": "Where the two books disagree",
+      "intro": "The TM was written in the 1990s for a C240 in a generator set. The Pisces book was written for the marine Pisces 60. Where they differ, this guide marks the value for checking. Decide each one before you tighten anything.",
+      "groups": [
+        {
+          "heading": "Torques",
+          "items": [
+            "Head bolts: the TM gives a higher second step for used bolts than for new ones. The Pisces book gives one figure for all of them ({T1}).",
+            "Rod nuts ({T3}), flywheel bolts ({T4}), rocker shaft plate bolts ({T5}), and crankcase fasteners ({T7}): the two books print different figures.",
+            "Crankshaft pulley: the TM's two figures disagree with each other, and the Pisces book prints a third ({T14})."
+          ]
+        },
+        {
+          "heading": "Everything else",
+          "items": [
+            "Oil filter: the two books give different turns after the seal touches ({E1}).",
+            "Thermostat, glow plugs, oil pressure, and injection timing: the TM's figures are for the generator engine. This guide uses the Pisces 60 figures ({M62}, {M67}, {M58}, {M65})."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tm-misprints",
+      "kind": "look-out-for",
+      "heading": "Misprints in the TM",
+      "intro": "Some of the TM's figures are misprinted: the inch and metric figures disagree, a limit is on the wrong side of the standard, or the unit is wrong. Each of these values is marked for checking, and says what.",
+      "groups": [
+        {
+          "items": [
+            "The front cover screws are printed in ft-lb where the figure only makes sense in inch-pounds ({T13}).",
+            "The exhaust valve stem clearance ({M5}), the piston pin bore and small end bushing ({M28}), the crankshaft runout ({M30}), the main journal ({M31}), the crankpin ({M32}), the idler gear clearance ({M40}), the camshaft end play ({M46}), and the block deck limits ({M47})."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-engines",
+      "kind": "look-out-for",
+      "heading": "Other engines",
+      "intro": "This guide is for the four-cylinder C240. Here's where the engines near it differ.",
+      "groups": [
+        {
+          "heading": "The Pisces 27 and 40",
+          "items": [
+            "They share the Pisces book, but have two and three cylinders, and many of their figures differ, such as their injection timing. {src:pisces-manual|p.25}"
+          ]
+        },
+        {
+          "heading": "The C-240PW-28",
+          "items": [
+            "The generator engine the TM covers: 32 hp at 1800 rpm, 24 volts, with a Diesel Kiki pump and a separate governor. Its block, crank, and head figures are used here; its fuel, timing, cooling, and electrical figures are not."
+          ]
+        }
+      ]
+    }
+  ]
+}
