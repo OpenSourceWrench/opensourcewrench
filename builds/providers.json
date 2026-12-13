@@ -27,6 +27,8 @@
     {"id": "yanmar", "name": "Yanmar", "titles": ["Yanmar Service Manual"]},
     {"id": "intereurope", "name": "Intereurope", "titles": ["Intereurope"]},
     {"id": "ngk", "name": "NGK", "url": "https://ngksparkplugs.com", "titles": ["NGK"]},
-    {"id": "vw-resource", "name": "vw-resource.com", "titles": ["vw-resource.com"]}
+    {"id": "vw-resource", "name": "vw-resource.com", "titles": ["vw-resource.com"]},
+    {"id": "us-army", "name": "US Army", "titles": ["US Army TM"]},
+    {"id": "pisces", "name": "Pisces (Fiskar, Inc.)", "titles": ["Pisces"]}
   ]
 }

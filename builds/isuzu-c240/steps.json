@@ -1,0 +1,1387 @@
+{
+  "steps": [
+    {
+      "id": "A1",
+      "title": "Identify the engine",
+      "goal": "You know you have a four-cylinder C240, which version it is, and which book to trust for each figure.",
+      "parts": [
+        "{P1}"
+      ],
+      "tools": [
+        "Flashlight",
+        "Notebook"
+      ],
+      "procedure": [
+        "On a Pisces engine, the engine model and serial number are stamped on the flywheel housing, on the port side. Write them down. {src:pisces-manual|p.3}",
+        "The block is stamped C240 too. On the generator version the TM covers, the serial number is on the left side of the block at the No. 1 cylinder. {src:army-tm|p.1-3}",
+        "Check it has four cylinders. The Pisces book covers the Pisces 27, 40, and 60 side by side, and only the 60 is a C240. The 27 and 40 have two and three cylinders and different figures. {src:pisces-manual|p.25}",
+        "This guide takes the block, crank, piston, head, valve, and gear figures from the US Army TM, which was written for a C240 built for generator sets, and the fuel, timing, oil, cooling, and electrical figures from the Pisces book. Where the two disagree, the value is marked for checking. Read Look out for: Where the two books disagree before you buy parts."
+      ],
+      "checks": [
+        "You have the model and serial number, and it is a four-cylinder C240."
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Test it before you take it apart",
+      "requires": [
+        "A1"
+      ],
+      "goal": "You know the compression of each cylinder and the oil pressure, so you know what the rebuild has to fix.",
+      "parts": [],
+      "tools": [
+        "Compression gauge with a glow plug hole adapter",
+        "Oil pressure test gauge",
+        "Notebook"
+      ],
+      "procedure": [
+        "If the engine runs, warm it up. Write down the oil pressure at idle and at full speed against {M58}. {src:pisces-manual|p.6}",
+        "Stop it. Take out all four glow plugs ({K1} shows how they come out) so the engine spins evenly, and screw the gauge into the No. 1 glow plug hole. {src:army-tm|p.3-127}",
+        "Hold the fuel control at stop so no fuel is injected, crank the engine, and read the gauge. Do each cylinder the same way and write the four readings down against {M23}.",
+        "A low cylinder with good neighbors points to rings or valves in that cylinder. Two low cylinders side by side point to the head gasket between them."
+      ],
+      "measurements": {
+        "ids": [
+          "M23",
+          "M58"
+        ]
+      },
+      "checks": [
+        "You have four compression readings and the oil pressure written down, or a note that the engine would not run."
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Drain it and take off the outside",
+      "requires": [
+        "A2"
+      ],
+      "goal": "The coolant, raw water, and oil are out, and the parts that hang on the outside of the engine are off and labeled.",
+      "parts": [],
+      "tools": [
+        "Metric hand tools",
+        "Drain pans",
+        "Masking tape and a marker",
+        "Bags for small parts"
+      ],
+      "procedure": [
+        "Close the seacock. Drain the oil.",
+        "Drain the coolant from every point the Pisces book lists: take off the expansion tank cap, then open the block drain on the lower port side, the two drain plugs on the exhaust manifold, the 1/8 in. plug on the heat exchanger, and the zinc in the exhaust manifold end cover. {src:pisces-manual|p.12}",
+        "Label each hose and wire with tape before you take it off. Take off the belts, the alternator, the starter, the raw water pump, the heat exchanger, and the exhaust and intake manifolds. The TM lists the order for the rest. {src:army-tm|p.3-13}",
+        "Look over each part as it comes off. Raw water parts and zincs show you how hard the cooling system has been working."
+      ],
+      "checks": [
+        "The engine is drained, and the outside parts are off and labeled."
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Take off the fuel system and mark the injection pump",
+      "requires": [
+        "A3"
+      ],
+      "goal": "The injectors, pipes, filters, and injection pump are off and capped, with the pump's timing marks noted.",
+      "parts": [],
+      "tools": [
+        "Metric hand tools",
+        "Line wrenches",
+        "Plastic caps for fuel openings",
+        "Paint marker"
+      ],
+      "procedure": [
+        "Clean the outside of the fuel parts first. Dirt in an injection pump or injector ruins it.",
+        "Take off the injection pipes, the leak-off pipe, and the filters, and cap every opening at once. {src:army-tm|p.3-24}",
+        "Take out the injectors. Keep each needle with its own nozzle body: they are a matched pair. {src:army-tm|p.3-27}",
+        "Before the pump comes off, find the notched line on the pump's flange and the one on its mounting flange, and see how they line up. Mark them with paint if they are hard to see. {src:army-tm|p.3-65}",
+        "With the front cover off later ({A6}), you will see a Z on the pump drive gear and Z-Z on the camshaft gear. That is how the pump goes back on. {src:army-tm|p.3-63}"
+      ],
+      "checks": [
+        "The fuel system is off, every opening is capped, and you know how the pump flange lined up."
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Take off the rockers and the head",
+      "requires": [
+        "A4"
+      ],
+      "goal": "The rocker assembly, pushrods, and head are off, and the pushrods are checked for bends.",
+      "parts": [],
+      "tools": [
+        "Metric sockets and a breaker bar",
+        "Board or rack to keep the pushrods in order"
+      ],
+      "procedure": [
+        "Take off the rocker cover and the rocker oil feed pipe, then loosen the rocker shaft retaining plate bolts a little at a time and lift off the rocker assembly. {src:army-tm|p.3-102}",
+        "Take out the pushrods and keep them in order. Check each for a bend as you go: a bent one points to a valve that hit something.",
+        "Loosen the 19 head bolts in the sequence the TM shows in Figure 3-61, a little at a time, and lift the head off. Throw the gasket away. {src:army-tm|p.3-112}"
+      ],
+      "checks": [
+        "The head is off and on the bench, face up, and the pushrods are in order."
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Measure the gears and end play, then take off the front and back",
+      "requires": [
+        "A5"
+      ],
+      "goal": "You have the gear backlash and end play readings from the old engine, and the front cover, gears, flywheel, and flywheel housing are off.",
+      "parts": [],
+      "tools": [
+        "Dial indicator with a magnetic base",
+        "Feeler gauges",
+        "Metric hand tools",
+        "Puller for the crankshaft pulley"
+      ],
+      "procedure": [
+        "Turn the crank until the TDC line on the pulley meets the pointer. {src:army-tm|p.3-99}",
+        "Take off the crankshaft pulley and the front gear cover.",
+        "With the gears showing, measure the backlash of each pair of gears ({M38}), the idler gear end play ({M39}), and the camshaft end play ({M46}). Measure the crankshaft end play too ({M24}). Write them all down: they tell you what to replace. {src:army-tm|p.3-151}",
+        "Find the marks on the gears: the idler has an X that meets X-X on the crank gear and a Y that meets Y-Y on the camshaft gear, and the pump gear has its Z. {src:army-tm|p.3-158}",
+        "Take off the oil pan, then the flywheel and flywheel housing, then the crankcase (the lower half of the block), then the oil pump and the idler gear, in the TM's order. {src:army-tm|p.3-13}"
+      ],
+      "measurements": {
+        "ids": [
+          "M38",
+          "M39",
+          "M46",
+          "M24"
+        ]
+      },
+      "checks": [
+        "You have written down the backlash and end play readings, and the front and back of the engine are off."
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "Take out the pistons, crank, and camshaft",
+      "requires": [
+        "A6"
+      ],
+      "goal": "The pistons, rods, crankshaft, tappets, and camshaft are out, each marked so it goes back where it came from.",
+      "parts": [],
+      "tools": [
+        "Metric sockets",
+        "Ridge reamer",
+        "Wooden handle to push pistons",
+        "Paint marker"
+      ],
+      "procedure": [
+        "Check each rod and cap carries a cylinder number. The marks face the exhaust manifold side. {src:army-tm|p.3-147}",
+        "Measure the side clearance of each rod on its crankpin with a feeler gauge and write it down ({M29}). {src:army-tm|p.3-134}",
+        "Take off each rod cap and push the piston and rod out the top. Keep each cap with its own rod, and each bearing shell with its own place.",
+        "Take off the main caps. Note the arrow on each points to the front, and the cap with a letter is at No. 2. Lift the crankshaft out. {src:army-tm|p.3-145}",
+        "Take out the camshaft, then the tappets. Keep the tappets in order. {src:army-tm|p.3-150}"
+      ],
+      "measurements": {
+        "ids": [
+          "M29"
+        ]
+      },
+      "checks": [
+        "The block is bare, and every part is marked and in order."
+      ]
+    },
+    {
+      "id": "A8",
+      "title": "Clean the block and measure it",
+      "requires": [
+        "A7"
+      ],
+      "goal": "The block is clean, and you know whether the deck, the liners, and the block height are in limits.",
+      "parts": [],
+      "tools": [
+        "Parts washer or hot tank",
+        "Machinist straightedge",
+        "Feeler gauges",
+        "Bore gauge or inside micrometer",
+        "Shop that can grind a block deck"
+      ],
+      "procedure": [
+        "Clean the block all the way through, including the oil galleries and water jackets.",
+        "Lay the straightedge across the top face along all four sides and both diagonals, and check the gap with feelers ({M47}). Measure the block height ({M48}). {src:army-tm|p.3-165}",
+        "The liners are dry and chrome-plated, so they are never bored. Measure each bore 15 to 19 mm below the top ({M49}). Past the limit, the liner is replaced. {src:army-tm|p.3-166}",
+        "Measure how far each liner stands above the block ({M50}). Next to each bore the block is stamped with a letter, A or C, for the grade of piston fitted at the factory, and a number, 1 to 4, for the grade of liner. Write them down. {src:army-tm|p.3-165}"
+      ],
+      "measurements": {
+        "ids": [
+          "M47",
+          "M48",
+          "M49",
+          "M50"
+        ]
+      },
+      "checks": [
+        "The block is clean, measured, and the grade marks at each bore are written down."
+      ],
+      "ifItFails": "If the deck is warped past the limit, take the block to a machine shop, then check the block height again. If a liner is worn past its limit, have new liners pressed in ({B1})."
+    },
+    {
+      "id": "B1",
+      "title": "Get the block ready",
+      "requires": [
+        "A8"
+      ],
+      "goal": "The block has new freeze plugs, its coolant duct, good camshaft bearings, sound liners, and the front plate.",
+      "parts": [
+        "{P9}",
+        "{P10}",
+        "{P11}"
+      ],
+      "tools": [
+        "Bore gauge or inside micrometer",
+        "Machine shop with a liner press",
+        "Torque wrench",
+        "Drift for the freeze plugs"
+      ],
+      "procedure": [
+        "Put in new freeze plugs and the coolant duct with {S3} on them. {src:army-tm|p.3-171}",
+        "Measure the camshaft bearing bores ({M44}). Past the limit, have new bearings pressed in. {src:army-tm|p.3-156}",
+        "If a liner needs replacing, take the block to a machine shop. Service liners come in grades 2 and 3, and either can replace any grade. {src:army-tm|p.3-165} The TM has them pressed in at 500 kg, then 2500 kg to seat them. {src:army-tm|p.3-170} Pressing can close the bore a little, so measure each new liner after it is in: two depths, four directions, and the average of the eight readings must be {M53}. {src:army-tm|p.3-168} It must stand above the block by {M50}.",
+        "Put the front plate on with its gasket ({T12}). {src:army-tm|p.3-171}"
+      ],
+      "torque": {
+        "ids": [
+          "T12"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M44",
+          "M53",
+          "M50"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S3"
+        ]
+      },
+      "checks": [
+        "Every freeze plug is in, the camshaft bearings and liners are good, and the front plate is on."
+      ]
+    },
+    {
+      "id": "B2",
+      "title": "Put in the tappets and the camshaft",
+      "requires": [
+        "B1"
+      ],
+      "goal": "The tappets and camshaft are in, with the gear and thrust plate on, and the end play is right.",
+      "parts": [],
+      "tools": [
+        "Outside micrometers, 0 to 100 mm",
+        "Dial indicator with a magnetic base",
+        "V-blocks",
+        "Feeler gauges",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Jumping ahead: the camshaft goes in before the crank, because the TM fits it from the front while the block is bare. It belongs to Cam and timing.",
+        "Measure the camshaft journals ({M41}), the lobe height ({M42}), and the runout on V-blocks ({M43}). Work out the journal to bearing clearance ({M45}). {src:army-tm|p.3-154}",
+        "Oil the tappets and put them back in their own holes. Fit the tappet side cover with a new gasket ({T29}). {src:army-tm|p.3-81}",
+        "Oil the journals and slide the camshaft in. Bolt on the thrust plate ({T10}) and the gear ({T9}), with the bolt's threads oiled. {src:army-tm|p.3-157}",
+        "Check the end play between the thrust plate and the journal ({M46})."
+      ],
+      "torque": {
+        "ids": [
+          "T9",
+          "T10",
+          "T29"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M41",
+          "M42",
+          "M43",
+          "M45",
+          "M46"
+        ]
+      },
+      "checks": [
+        "The camshaft turns smoothly by hand and its end play is in limits."
+      ]
+    },
+    {
+      "id": "B3",
+      "title": "Measure the crankshaft",
+      "requires": [
+        "B2"
+      ],
+      "goal": "You know whether the crank can be used as it is, needs grinding, or is scrap.",
+      "parts": [],
+      "tools": [
+        "Outside micrometers, 0 to 100 mm",
+        "V-blocks",
+        "Dial indicator with a magnetic base"
+      ],
+      "procedure": [
+        "Clean the crank and its oil holes. Look for cracks and scoring.",
+        "Set it on V-blocks on its end journals and measure the runout at the center main ({M30}). {src:army-tm|p.3-136}",
+        "Measure every main journal ({M31}) and crankpin ({M32}) in two directions and at both ends, and work out the out of round and taper ({M33}). {src:army-tm|p.3-137}"
+      ],
+      "measurements": {
+        "ids": [
+          "M30",
+          "M31",
+          "M32",
+          "M33"
+        ]
+      },
+      "checks": [
+        "Every journal and pin is measured and written down."
+      ],
+      "ifItFails": "If a journal or pin is out of limits, have the crank ground and buy undersize bearings to match ({P4}, {P5})."
+    },
+    {
+      "id": "B4",
+      "title": "Check the bearing clearances",
+      "requires": [
+        "B3"
+      ],
+      "goal": "You know the main and rod bearings will give the right oil clearance.",
+      "parts": [
+        "{P4}",
+        "{P5}"
+      ],
+      "tools": [
+        "Bore gauge or inside micrometer",
+        "Outside micrometers, 0 to 100 mm",
+        "Plastigage",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Check that each shell still has its spread: across its open ends it must measure more than its housing ({M36}). A shell without spread won't stay put. {src:army-tm|p.3-136}",
+        "Put the shells in the block and caps, torque the caps ({T2}) and rod nuts ({T3}), and measure the bores, or use Plastigage on the journals. Work out the oil clearance for the mains ({M34}) and the rods ({M35}). {src:army-tm|p.3-138}"
+      ],
+      "torque": {
+        "ids": [
+          "T2",
+          "T3"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M36",
+          "M34",
+          "M35"
+        ]
+      },
+      "checks": [
+        "Every main and rod bearing clearance is in limits."
+      ]
+    },
+    {
+      "id": "B5",
+      "title": "Put in the crankshaft",
+      "requires": [
+        "B4"
+      ],
+      "goal": "The crank is in, the caps are tight, the end play is right, and the rear seal is in.",
+      "parts": [
+        "{P4}",
+        "{P6}",
+        "{P12}",
+        "{P7}"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Dial indicator with a magnetic base",
+        "Feeler gauges",
+        "Seal driver"
+      ],
+      "procedure": [
+        "Oil the upper shells and lay the crank in. Fit the thrust washers at the center journal, with their oil grooves facing the crank webs. {src:army-tm|p.3-144}",
+        "Oil the lower shells and fit the caps with their arrows to the front, the lettered cap at No. 2, each in its own place. {src:army-tm|p.3-145}",
+        "The No. 1 and No. 5 caps take arch gaskets. Put {S1} on the arch gaskets and {S2} on the block faces for those caps. After the caps are on, the arch gaskets must stand out by {M37}. {src:army-tm|p.3-144}",
+        "Tighten the cap bolts, threads oiled, in the sequence the TM shows in Figure 3-95 ({T2}). Check the crank turns by hand.",
+        "Measure the end play at the center main ({M24}).",
+        "Put oil on the new rear seal's lip and {S2} around its outside, set the spacer on it, and drive it in with the seal installer. There must be no gap between the spacer and the seal. {src:army-tm|p.3-145}"
+      ],
+      "torque": {
+        "ids": [
+          "T2"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M37",
+          "M24"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S1",
+          "S2"
+        ]
+      },
+      "checks": [
+        "The crank turns smoothly by hand, the end play is in limits, and the rear seal is in."
+      ]
+    },
+    {
+      "id": "B6",
+      "title": "Measure the pistons, pins, and rings",
+      "requires": [
+        "B5"
+      ],
+      "goal": "Every piston fits its bore, every pin fits, and the rings have the right gap and side clearance.",
+      "parts": [
+        "{P8}"
+      ],
+      "tools": [
+        "Outside micrometers, 0 to 100 mm",
+        "Bore gauge or inside micrometer",
+        "Feeler gauges"
+      ],
+      "procedure": [
+        "Measure each bore, and each piston's skirt 52 mm down from the top ({M51}). Choose the piston grade, A or C, that gives the right clearance in that bore ({M52}). The letter stamped by the bore ({A8}) is only what the factory fitted, and a new liner can change it. The TM warns that the wrong grade will ruin the engine. {src:army-tm|p.3-167} {src:army-tm|p.3-169}",
+        "Push each ring 10 mm down its bore, square, and measure the end gap ({M26}). {src:army-tm|p.3-133}",
+        "Roll each ring around its groove and measure the side clearance ({M25}). {src:army-tm|p.3-131}",
+        "Measure the pins ({M27}), and the pin bores and small end bushings ({M28})."
+      ],
+      "measurements": {
+        "ids": [
+          "M51",
+          "M52",
+          "M26",
+          "M25",
+          "M27",
+          "M28"
+        ]
+      },
+      "checks": [
+        "Every piston, ring, and pin is in limits, and each piston is matched to its bore."
+      ]
+    },
+    {
+      "id": "B7",
+      "title": "Put the pistons on the rods",
+      "requires": [
+        "B6"
+      ],
+      "goal": "Each piston is on its rod the right way around, with its rings on.",
+      "parts": [
+        "{P8}"
+      ],
+      "tools": [
+        "Oven or hot water to heat pistons",
+        "Ring expander",
+        "Circlip pliers"
+      ],
+      "procedure": [
+        "Heat each piston to about 80 C so the pin slides in. {src:army-tm|p.3-142}",
+        "Fit the rod so the notch on the piston crown and the ISUZU mark on the rod are on the same side. Put in the pin and the circlips.",
+        "Fit the rings with the stamped side up, and space the gaps as the TM shows in Figure 3-97. {src:army-tm|p.3-142} {src:army-tm|p.3-146}"
+      ],
+      "checks": [
+        "Each piston swings on its pin, and the rings turn in their grooves."
+      ]
+    },
+    {
+      "id": "B8",
+      "title": "Put in the pistons",
+      "requires": [
+        "B7"
+      ],
+      "goal": "All four pistons are in, with the rod caps tight and the side clearance right.",
+      "parts": [
+        "{P5}"
+      ],
+      "tools": [
+        "Ring compressor",
+        "Torque wrench",
+        "Feeler gauges",
+        "Molybdenum assembly paste"
+      ],
+      "procedure": [
+        "Put molybdenum paste on the skirts and oil on the rings and bore. {src:army-tm|p.3-146}",
+        "Fit each piston with its front mark to the front of the engine and its rod number marks toward the exhaust manifold side. {src:army-tm|p.3-147}",
+        "Oil the shells, fit the caps to their own rods, and tighten the nuts with threads and seats oiled ({T3}).",
+        "Check each rod's side clearance ({M29}), and that the crank turns by hand after each piston goes in."
+      ],
+      "torque": {
+        "ids": [
+          "T3"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M29"
+        ]
+      },
+      "checks": [
+        "The crank turns by hand with all four pistons in, and each rod has its side clearance."
+      ]
+    },
+    {
+      "id": "B9",
+      "title": "Put on the idler gear and line up the timing marks",
+      "requires": [
+        "B8"
+      ],
+      "goal": "The idler gear is on, with its marks lined up on the crank and camshaft gears, and the backlash is right.",
+      "parts": [],
+      "tools": [
+        "Outside micrometers, 0 to 100 mm",
+        "Bore gauge or inside micrometer",
+        "Dial indicator with a magnetic base",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Jumping ahead: the idler gear goes on now because the TM fits it before the oil pump and crankcase. It belongs to Cam and timing.",
+        "Measure the idler bushing and shaft and work out the clearance ({M40}). {src:army-tm|p.3-154}",
+        "The crank gear goes on with its X-X mark facing out. {src:army-tm|p.3-141} Turn the crank and camshaft so the idler's X meets X-X on the crank gear and its Y meets Y-Y on the camshaft gear, and slide the idler on. {src:army-tm|p.3-158}",
+        "Bolt on the thrust collar ({T11}). Check the end play ({M39}) and the backlash of each pair ({M38})."
+      ],
+      "torque": {
+        "ids": [
+          "T11"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M40",
+          "M39",
+          "M38"
+        ]
+      },
+      "checks": [
+        "The X and Y marks line up, and the end play and backlash are in limits."
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "Put on the oil pump",
+      "requires": [
+        "B9"
+      ],
+      "goal": "The oil pump is checked and bolted on.",
+      "parts": [],
+      "tools": [
+        "Feeler gauges",
+        "Machinist straightedge",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Jumping ahead: the oil pump goes on now, before the crankcase, as the TM does it. It belongs to Lubrication.",
+        "Take the pump apart and measure the vanes and rotor to the cover ({M54}), the rotor to the vane ({M55}), and the vane to the body ({M56}). {src:army-tm|p.3-76}",
+        "Oil it, put it back together, and bolt it on ({T21})."
+      ],
+      "torque": {
+        "ids": [
+          "T21"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M54",
+          "M55",
+          "M56"
+        ]
+      },
+      "checks": [
+        "The pump turns smoothly and every clearance is in limits."
+      ]
+    },
+    {
+      "id": "B11",
+      "title": "Put on the crankcase",
+      "requires": [
+        "B10"
+      ],
+      "goal": "The crankcase, the lower half of the block, is sealed and bolted on.",
+      "parts": [],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Put {S1} on the face, and fit the crankcase. It takes 20 fasteners into the block and two into the flywheel housing, with shims. {src:army-tm|p.3-149}",
+        "Tighten them in the sequence the TM shows in Figure 3-99 ({T7})."
+      ],
+      "torque": {
+        "ids": [
+          "T7"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S1"
+        ]
+      },
+      "checks": [
+        "The crankcase is on and the crank still turns by hand."
+      ]
+    },
+    {
+      "id": "B12",
+      "title": "Put on the flywheel housing and flywheel",
+      "requires": [
+        "B11"
+      ],
+      "goal": "The flywheel housing and flywheel are on and tight.",
+      "parts": [],
+      "tools": [
+        "Torque wrench",
+        "Heat source for the ring gear, with temperature crayons"
+      ],
+      "procedure": [
+        "If the ring gear is worn, heat the new one to no more than 200 C and fit it with its chamfer to the rear. {src:army-tm|p.3-161}",
+        "Put {S1} on the flywheel housing face and bolt it on: the three large bolts ({T15}) and the three small ones ({T16}), as the TM shows in Figure 3-109. {src:army-tm|p.3-161}",
+        "Bolt on the flywheel with its six bolts, threads oiled ({T4}), as the TM shows in Figure 3-110. {src:army-tm|p.3-162}"
+      ],
+      "torque": {
+        "ids": [
+          "T15",
+          "T16",
+          "T4"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S1"
+        ]
+      },
+      "checks": [
+        "The flywheel housing and flywheel are tight, and the crank still turns."
+      ]
+    },
+    {
+      "id": "B13",
+      "title": "Put on the oil pan",
+      "requires": [
+        "B12"
+      ],
+      "goal": "The oil pan is sealed and on.",
+      "parts": [],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Jumping ahead: the oil pan goes on now, so the engine can sit upright for the head. It belongs to Lubrication.",
+        "Put {S1} on the flange and fit the pan. Tighten its 30 screws, starting from the two points the TM marks A and B and working around ({T8}). {src:army-tm|p.3-74}"
+      ],
+      "torque": {
+        "ids": [
+          "T8"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S1"
+        ]
+      },
+      "checks": [
+        "The pan is on, with no screw missed."
+      ]
+    },
+    {
+      "id": "C1",
+      "title": "Clean and measure the head",
+      "requires": [
+        "B13"
+      ],
+      "goal": "You know whether the head face is flat, the head is tall enough, and the hot plugs are sound.",
+      "parts": [],
+      "tools": [
+        "Machinist straightedge",
+        "Feeler gauges",
+        "Outside micrometers, 0 to 100 mm",
+        "Depth gauge"
+      ],
+      "procedure": [
+        "Take the valves out, keeping each with its own springs and its own guide.",
+        "Clean the head and check the face along all four sides and both diagonals ({M1}). {src:army-tm|p.3-115}",
+        "Measure the head height on the injector side ({M2}), and how far each hot plug sits below the face ({M3})."
+      ],
+      "measurements": {
+        "ids": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      },
+      "checks": [
+        "The head face, height, and hot plugs are in limits."
+      ],
+      "ifItFails": "If the face is warped past the limit, have it ground, but no more than the TM allows in all ({M1}), then check the height and the valve depression again."
+    },
+    {
+      "id": "C2",
+      "title": "Check the valves, guides, and seats",
+      "requires": [
+        "C1"
+      ],
+      "goal": "Every valve fits its guide and seats with the right width and depth.",
+      "parts": [
+        "{P13}"
+      ],
+      "tools": [
+        "Outside micrometers, 0 to 100 mm",
+        "Dial indicator with a magnetic base",
+        "Valve seat cutters, 15, 45, and 75 degrees",
+        "Lapping compound"
+      ],
+      "procedure": [
+        "Measure the valve stems ({M6} intake, {M7} exhaust) and the stem to guide clearance ({M4} intake, {M5} exhaust). {src:army-tm|p.3-117}",
+        "If a guide is worn, replace the guide and the valve together. A new guide stands above the head's top face by {M17}. {src:army-tm|p.3-124}",
+        "Check each valve head's margin ({M8}). Cut the seats to width ({M10}) and check how far each valve sits below the face ({M9}). {src:army-tm|p.3-119}"
+      ],
+      "measurements": {
+        "ids": [
+          "M6",
+          "M7",
+          "M4",
+          "M5",
+          "M17",
+          "M8",
+          "M10",
+          "M9"
+        ]
+      },
+      "checks": [
+        "Every valve and guide is in limits, and each valve seats evenly."
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Check the springs and pushrods, and put the head together",
+      "requires": [
+        "C2"
+      ],
+      "goal": "The springs and pushrods are good and the valves are back in the head.",
+      "parts": [
+        "{P14}"
+      ],
+      "tools": [
+        "Spring tester",
+        "Square",
+        "Valve spring compressor",
+        "Surface plate"
+      ],
+      "procedure": [
+        "Measure each spring's free length ({M11} inner, {M12} outer), its squareness ({M13}), and its load ({M14} inner, {M15} outer). {src:army-tm|p.3-119}",
+        "Roll each pushrod on a flat plate and check the bend ({M16}). {src:army-tm|p.3-121}",
+        "Oil the stems and put the valves back in their own places. Fit the springs with the painted, closely wound end down. {src:army-tm|p.3-125}"
+      ],
+      "measurements": {
+        "ids": [
+          "M11",
+          "M12",
+          "M13",
+          "M14",
+          "M15",
+          "M16"
+        ]
+      },
+      "checks": [
+        "Every spring and pushrod is in limits, and each valve is back in its place."
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "Put the head on",
+      "requires": [
+        "C3"
+      ],
+      "goal": "The head is on with a new gasket, and the bolts are tight in sequence.",
+      "parts": [
+        "{P2}",
+        "{P3}"
+      ],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Clean the block deck and head face. Lay the new gasket with TOP facing up. {src:army-tm|p.3-126}",
+        "Set the head on and oil the threads of the 19 bolts.",
+        "Tighten them in two steps, in sequence: every bolt to {T1.stage1}, then every bolt to {T1.stage2}. The TM's sequence is Figure 3-76 and the Pisces book's is Figure 25. They number the bolts differently, but both start in the middle and work out to the ends. {src:pisces-manual|p.20}",
+        "Put the pushrods back in their own places."
+      ],
+      "torque": {
+        "ids": [
+          "T1"
+        ],
+        "note": "Read the note on {T1} before you start: the two books differ on used bolts."
+      },
+      "checks": [
+        "Every head bolt is tight in sequence, and the pushrods sit in their tappets."
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "Put on the rocker assembly",
+      "requires": [
+        "C4"
+      ],
+      "goal": "The rocker shaft and arms are checked and bolted down, with oil reaching them.",
+      "parts": [],
+      "tools": [
+        "Outside micrometers, 0 to 100 mm",
+        "Bore gauge or inside micrometer",
+        "Dial indicator with a magnetic base",
+        "V-blocks",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "Measure the shaft ({M18}), the arm bushings ({M19}), the clearance ({M20}), and the runout ({M21}). {src:army-tm|p.3-105}",
+        "Assemble the shaft with its cutaway toward the bolts and the oil hole at the back end. The arms are each a different shape, so put each back where it came from. The retaining plates are marked F: that side faces the front. {src:army-tm|p.3-107}",
+        "Set the assembly on, with the pushrods in their cups, and tighten the plate bolts in the sequence the TM shows in Figure 3-58 ({T5}). {src:army-tm|p.3-108}",
+        "Connect the rocker oil feed pipe with new washers ({T22}). {src:army-tm|p.3-73}"
+      ],
+      "torque": {
+        "ids": [
+          "T5",
+          "T22"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M18",
+          "M19",
+          "M20",
+          "M21"
+        ]
+      },
+      "checks": [
+        "The rocker assembly is tight and every arm sits on its valve and pushrod."
+      ]
+    },
+    {
+      "id": "D1",
+      "title": "Put on the injection pump",
+      "requires": [
+        "C5"
+      ],
+      "goal": "The injection pump is on, with its drive gear meshed at the marks.",
+      "parts": [],
+      "tools": [
+        "Torque wrench",
+        "Metric hand tools"
+      ],
+      "procedure": [
+        "Jumping ahead: the pump goes on before the front cover, as the TM does it, because you need to see its gear marks. It belongs to Fuel and intake.",
+        "Turn the crank to TDC on No. 1. Fit the pump to the front plate with a new packing, so the Z on its drive gear meets Z-Z on the camshaft gear. {src:army-tm|p.3-63}",
+        "Line up the notched lines on the pump flange and its mounting flange as you found them ({A4}), and tighten the mounting bolts ({T27}).",
+        "Connect the pump's oil feed ({T28}) and its oil pipe ({T22}). {src:army-tm|p.3-64}"
+      ],
+      "torque": {
+        "ids": [
+          "T27",
+          "T28",
+          "T22"
+        ]
+      },
+      "checks": [
+        "The pump is tight, the Z marks are meshed, and the flange lines are where they were."
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Put on the front cover and the crankshaft pulley",
+      "requires": [
+        "D1"
+      ],
+      "goal": "The front cover is on with a new seal, and the pulley is tight with its mark on the pointer.",
+      "parts": [
+        "{P7}"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Seal driver"
+      ],
+      "procedure": [
+        "Press a new front seal into the cover, lip toward the oil. {src:army-tm|p.3-12}",
+        "Put the timing pointer on, and the cover with its gasket and packings. Tighten its 13 screws in the sequence the TM shows in Figure 3-51 ({T13}). {src:army-tm|p.3-101}",
+        "Fit the pulley with its mark on the pointer, and tighten the bolt or nut ({T14})."
+      ],
+      "torque": {
+        "ids": [
+          "T13",
+          "T14"
+        ]
+      },
+      "checks": [
+        "The cover is on, the seal is in, and the pulley's TDC line meets the pointer at No. 1 TDC."
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "Set the valve clearance and put on the rocker cover",
+      "requires": [
+        "D2"
+      ],
+      "goal": "Every valve has its clearance, and the rocker cover is on.",
+      "parts": [],
+      "tools": [
+        "Feeler gauges",
+        "Socket to turn the crank",
+        "Torque wrench"
+      ],
+      "procedure": [
+        "With the engine cold, turn the crank until the TDC line on the pulley meets the pointer. If both No. 1 pushrods are loose, No. 1 is on its compression stroke. If they're tight, turn one more full turn. {src:army-tm|p.3-109}",
+        "Set the clearance to {M22} on both valves of No. 1, the intake of No. 2, and the exhaust of No. 3. {src:pisces-manual|p.20}",
+        "Turn the crank one full turn so the line meets the pointer again, No. 4 on its compression stroke. Set both valves of No. 4, the exhaust of No. 2, and the intake of No. 3.",
+        "From the front, the Pisces 60's valves run exhaust, intake, intake, exhaust, exhaust, intake, intake, exhaust. {src:pisces-manual|p.22}",
+        "Fit the rocker cover with a new gasket ({T6}). {src:army-tm|p.3-109}"
+      ],
+      "torque": {
+        "ids": [
+          "T6"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M22"
+        ]
+      },
+      "checks": [
+        "Every valve has its clearance, and the rocker cover is on."
+      ]
+    },
+    {
+      "id": "E1",
+      "title": "Put on the oil filter, the relief valve, and the oil pipes",
+      "requires": [
+        "D3"
+      ],
+      "goal": "The oil filter head, the relief valve, the pipes, and a new filter are on.",
+      "parts": [
+        "{P15}"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Oil filter wrench"
+      ],
+      "procedure": [
+        "Check the relief valve opens at {M57}, and put it and the plug beside it in ({T20}). {src:army-tm|p.3-71}",
+        "Bolt on the oil filter head with a new gasket ({T19}). {src:army-tm|p.3-69}",
+        "Put a thin film of oil on the new filter's seal and screw it on by hand until the seal touches. The Pisces book then says 1/3 to 1/2 turn more, and the TM says 1 to 1-1/4 turns. {confirm:Which turn to use for your filter: the filter's own maker usually prints it on the can.} {src:pisces-manual|p.11}"
+      ],
+      "torque": {
+        "ids": [
+          "T20",
+          "T19"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M57"
+        ]
+      },
+      "checks": [
+        "The filter is on, and every pipe is connected."
+      ]
+    },
+    {
+      "id": "F1",
+      "title": "Put on the water pump and the thermostat",
+      "requires": [
+        "E1"
+      ],
+      "goal": "The fresh water pump, thermostat, and thermostat housing are on.",
+      "parts": [
+        "{P16}"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Pan of water and a thermometer"
+      ],
+      "procedure": [
+        "Bolt on the fresh water pump with its gasket ({T17}). Two of its six screws are longer: note where they go before they come out. {src:army-tm|p.3-18} {src:army-tm|p.3-19}",
+        "Check the thermostat in hot water: it must start to open and open fully at {M62}. The TM's generator engine has a different thermostat, so use the Pisces figure. {src:pisces-manual|p.26}",
+        "Fit it with a new gasket and {S1}, and tighten the housing and outlet screws ({T18}). {src:army-tm|p.3-17}"
+      ],
+      "torque": {
+        "ids": [
+          "T17",
+          "T18"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M62"
+        ]
+      },
+      "sealant": {
+        "ids": [
+          "S1"
+        ]
+      },
+      "checks": [
+        "The pump turns, and the thermostat opened at the right temperature."
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Put on the heat exchanger, the raw water pump, and new zincs",
+      "requires": [
+        "F1"
+      ],
+      "goal": "The raw water side is back together with a good impeller and new zincs.",
+      "parts": [
+        "{P17}",
+        "{P18}"
+      ],
+      "tools": [
+        "Metric hand tools",
+        "Two screwdrivers",
+        "Waterproof grease"
+      ],
+      "procedure": [
+        "Clean the heat exchanger, or fit a new one. Flush it with a neutral cleaner, never an alkaline or acid one. {src:pisces-manual|p.13}",
+        "Fit new zincs in the heat exchanger and in the exhaust manifold end cover. {src:pisces-manual|p.13}",
+        "Open the raw water pump: take out the six cover screws and pry the impeller out with two screwdrivers. Put waterproof grease on the new impeller, push it in, and fit a new cover gasket with a light coat of sealer. {src:pisces-manual|p.14}",
+        "Bolt the pump on and connect the raw water hoses."
+      ],
+      "checks": [
+        "The impeller is new or sound, the zincs are new, and every hose is on."
+      ]
+    },
+    {
+      "id": "G1",
+      "title": "Check the injection timing",
+      "requires": [
+        "F2"
+      ],
+      "goal": "The injection pump is timed to the Pisces 60 figure.",
+      "parts": [],
+      "tools": [
+        "Metric hand tools",
+        "Injection timing tools or a diesel shop"
+      ],
+      "procedure": [
+        "The Pisces 60 is timed to {M65}. The TM's generator engine uses a different figure, and its pulley marks are made for that engine: find out what the marks on your pulley mean before you use them. {confirm:Which notch on the Pisces 60 crankshaft pulley marks 14 degrees.} {src:pisces-manual|p.25}",
+        "If the pump came off without being opened and you kept the flange lines lined up ({D1}), the timing is where it was.",
+        "To check it, the TM uses the spill method at the No. 1 delivery valve: fuel stops flowing at the moment injection starts. It means opening the pump's delivery valve, so follow the TM step by step or have a diesel shop do it. {src:army-tm|p.3-65}",
+        "To change it, loosen the pump and pivot it: out from the engine to advance, in to retard. About 1 mm at the flange is 2 degrees. Tighten the pump again ({T27}). {src:army-tm|p.3-67}"
+      ],
+      "torque": {
+        "ids": [
+          "T27"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M65"
+        ]
+      },
+      "checks": [
+        "The timing is set to {M65}, and the pump is tight."
+      ]
+    },
+    {
+      "id": "G2",
+      "title": "Put in the injectors and the injection pipes",
+      "requires": [
+        "G1"
+      ],
+      "goal": "Clean, tested injectors are in with new washers, and the pipes are on without strain.",
+      "parts": [
+        "{P20}"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Injector tester, or a diesel shop",
+        "Line wrenches"
+      ],
+      "procedure": [
+        "Have the injectors tested: each must open at {M66} and hold just below it without dripping. Clean nozzles with hard wood or a soft cloth, never with an abrasive. {src:army-tm|p.3-28} {src:army-tm|p.3-30}",
+        "Put each injector in with a new washer ({T25}). {src:army-tm|p.3-31}",
+        "Fit the injection pipes and tighten both ends of each evenly ({T26}). Put the clamps back where they were, or the pipes pulse and crack.",
+        "Connect the leak-off pipe with new washers ({T28})."
+      ],
+      "torque": {
+        "ids": [
+          "T25",
+          "T26",
+          "T28"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M66"
+        ]
+      },
+      "checks": [
+        "Every injector and pipe is tight, and the clamps are back in their places."
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "Fit new fuel filters and bleed the fuel system",
+      "requires": [
+        "G2"
+      ],
+      "goal": "The filters are new and the fuel system has no air in it.",
+      "parts": [
+        "{P19}"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Rags and a container for fuel"
+      ],
+      "procedure": [
+        "Fit new filter elements, and connect the filter pipes with new washers ({T28}). A water separating filter ahead of the engine's own filter is a good idea. {src:pisces-manual|p.15}",
+        "Bleed it in the Pisces book's order: open the front bleed screw on the injection pump, unscrew the hand primer, and pump until fuel comes out with no air, then close the screw. Do the same at the rear bleed screw, then at the filter's bleed screw. Screw the primer back in. {src:pisces-manual|p.15}",
+        "Never run the engine with the primer unscrewed: it ruins the primer. {src:army-tm|p.3-66}"
+      ],
+      "torque": {
+        "ids": [
+          "T28"
+        ]
+      },
+      "checks": [
+        "Fuel comes out of each bleed screw with no air, and the primer is screwed back in."
+      ]
+    },
+    {
+      "id": "G4",
+      "title": "Fill the injection pump and governor oil, and clean the air breather",
+      "requires": [
+        "G3"
+      ],
+      "goal": "The pump's cam chamber and the governor have fresh oil, and the air breather is clean.",
+      "parts": [
+        "{P23}"
+      ],
+      "tools": [
+        "Solvent",
+        "Small funnel"
+      ],
+      "procedure": [
+        "Drain the oil from the injection pump's cam chamber and the mechanical governor, and refill both with engine oil. {src:pisces-manual|p.11}",
+        "Clean the air breather in solvent, then soak it in oil and let it drain before you put it back. {src:pisces-manual|p.14}"
+      ],
+      "checks": [
+        "The pump and governor are full, and the breather is clean and back on."
+      ]
+    },
+    {
+      "id": "H1",
+      "title": "Put on the exhaust manifold",
+      "requires": [
+        "G4"
+      ],
+      "goal": "The exhaust manifold is on with new gaskets, its drain plugs and zinc in.",
+      "parts": [
+        "{P2}"
+      ],
+      "tools": [
+        "Torque wrench"
+      ],
+      "procedure": [
+        "The TM puts the intake and exhaust manifolds on together. Fit new gaskets and tighten the nuts and bolts ({T23}). {src:army-tm|p.3-84}",
+        "Put the manifold's two drain plugs and the end cover zinc back in. {src:pisces-manual|p.12}"
+      ],
+      "torque": {
+        "ids": [
+          "T23"
+        ]
+      },
+      "checks": [
+        "The manifold is tight, and its drain plugs and zinc are in."
+      ]
+    },
+    {
+      "id": "I1",
+      "title": "Fit the belts",
+      "requires": [
+        "H1"
+      ],
+      "goal": "The raw water pump belt and the alternator belt are on with the right tension.",
+      "parts": [
+        "{P22}"
+      ],
+      "tools": [
+        "Metric hand tools",
+        "Ruler"
+      ],
+      "procedure": [
+        "Fit the belts and set each to {M64}. {src:pisces-manual|p.12}",
+        "Check them again after the first 25 hours ({L3})."
+      ],
+      "measurements": {
+        "ids": [
+          "M64"
+        ]
+      },
+      "checks": [
+        "Each belt has its deflection."
+      ]
+    },
+    {
+      "id": "K1",
+      "title": "Put in the glow plugs",
+      "requires": [
+        "I1"
+      ],
+      "goal": "Four good glow plugs are in and wired.",
+      "parts": [
+        "{P21}"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Ohmmeter"
+      ],
+      "procedure": [
+        "Measure each plug's resistance ({M67}). The TM's figure is for 24 volt plugs, so use the Pisces figure on a 12 volt engine. {src:pisces-manual|p.18}",
+        "Put them in ({T24}) and connect them. {src:army-tm|p.3-85}",
+        "On the Pisces 60 the plugs are wired in series with the control resistance on the panel: a plug that has burned out leaves it dark, and a short makes it glow red at once. {src:pisces-manual|p.17} {src:pisces-manual|p.18}"
+      ],
+      "torque": {
+        "ids": [
+          "T24"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M67"
+        ]
+      },
+      "checks": [
+        "All four plugs read right and are tight."
+      ]
+    },
+    {
+      "id": "K2",
+      "title": "Put on the starter and the alternator, and wire the engine",
+      "requires": [
+        "K1"
+      ],
+      "goal": "The starter, alternator, and wiring are on, and the engine has a good ground.",
+      "parts": [],
+      "tools": [
+        "Metric hand tools",
+        "Multimeter"
+      ],
+      "procedure": [
+        "Bolt on the starter and the alternator, and connect them as you labeled them ({A3}).",
+        "The Pisces 60 is 12 volts, negative ground. The Pisces book has wiring diagrams for its standard and deluxe panels. {src:pisces-manual|p.23}",
+        "Never run the engine with the alternator's output terminal disconnected, never ground its output or regulator terminals, and never turn off the battery switch while the engine is running. {src:pisces-manual|p.18}"
+      ],
+      "checks": [
+        "Every wire is back where it was, and the battery is charged."
+      ]
+    },
+    {
+      "id": "L1",
+      "title": "Fill it with oil and coolant",
+      "requires": [
+        "K2"
+      ],
+      "goal": "The engine is full of the right oil and coolant.",
+      "parts": [
+        "{P23}",
+        "{P24}"
+      ],
+      "tools": [
+        "Funnel"
+      ],
+      "procedure": [
+        "Fill it with {M59} of oil, of the grade in {M60}. {src:pisces-manual|p.26}",
+        "Close every coolant drain ({A3}) and fill it with {M61}. {src:pisces-manual|p.13}",
+        "Open the seacock."
+      ],
+      "measurements": {
+        "ids": [
+          "M59",
+          "M60",
+          "M61"
+        ]
+      },
+      "checks": [
+        "The oil is between the marks on the dipstick, and the coolant is at the overflow."
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Start it and break it in",
+      "requires": [
+        "L1"
+      ],
+      "goal": "The engine starts, holds its oil pressure, and runs at the right temperature.",
+      "parts": [],
+      "tools": [
+        "Oil pressure test gauge"
+      ],
+      "procedure": [
+        "Check the oil, the gearbox oil, the fuel, and the coolant, and put the gear in neutral. {src:pisces-manual|p.4}",
+        "Turn the key fully left and hold it about 30 seconds, until the control resistance glows red. Then crank, no more than 10 seconds at a time. {src:pisces-manual|p.5}",
+        "Watch the oil pressure at once ({M58}). If it doesn't come up, or doesn't rise with speed, stop the engine. STOP {src:pisces-manual|p.6}",
+        "Warm it up at a fast idle and check for leaks of fuel, oil, coolant, and raw water. Watch the temperature ({M63}).",
+        "For the first hours, don't overload it, don't run it long at full speed, and don't race it cold. Stop it with the stop cable, not the key. {src:pisces-manual|p.7}"
+      ],
+      "measurements": {
+        "ids": [
+          "M58",
+          "M63"
+        ]
+      },
+      "checks": [
+        "It holds its oil pressure and temperature, and nothing leaks."
+      ],
+      "ifItFails": "If the oil pressure is low, stop and find out why before you run it again. If it won't start, bleed the fuel again ({G3}) and check the glow plugs ({K1})."
+    },
+    {
+      "id": "L3",
+      "title": "Do the 25-hour check",
+      "requires": [
+        "L2"
+      ],
+      "goal": "The head bolts, valves, oil, filters, and belts are checked after the first 25 hours.",
+      "parts": [
+        "{P15}",
+        "{P19}",
+        "{P23}"
+      ],
+      "tools": [
+        "Torque wrench",
+        "Feeler gauges"
+      ],
+      "procedure": [
+        "With the engine cold, take off the rocker assembly and check each head bolt in sequence ({T1}). The TM checks a torque by loosening a bolt a quarter turn and tightening it again. Put the rockers back ({T5}). {src:pisces-manual|p.18} {src:army-tm|p.3-12}",
+        "Set the valve clearance again ({M22}), as in {D3}. {src:pisces-manual|p.18}",
+        "Change the oil and the oil filter, and the fuel filters. Check the belts. {src:pisces-manual|p.38}"
+      ],
+      "torque": {
+        "ids": [
+          "T1",
+          "T5"
+        ]
+      },
+      "measurements": {
+        "ids": [
+          "M22"
+        ]
+      },
+      "checks": [
+        "The head bolts are checked, the valves are set, and the oil and filters are new."
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Keep up the maintenance",
+      "requires": [
+        "L3"
+      ],
+      "goal": "You know what to do and when.",
+      "parts": [],
+      "tools": [
+        "Notebook or log"
+      ],
+      "procedure": [
+        "Every 100 hours or once a season: change the oil and filter, and the fuel filter. {src:pisces-manual|p.11} {src:pisces-manual|p.15}",
+        "Every 100 hours or six months: replace the zincs. {src:pisces-manual|p.13}",
+        "Every 300 hours: check the raw water impeller, have the injectors tested, clean the air breather, and change the injection pump and governor oil. {src:pisces-manual|p.13} {src:pisces-manual|p.16}",
+        "Every 1,200 hours: clean the feed pump's inlet strainer at its banjo bolt. {src:pisces-manual|p.15}",
+        "The Pisces book's maintenance table is hard to read in places. Where it and the text pages disagree, follow the text. {src:pisces-manual|p.32}"
+      ],
+      "checks": [
+        "You have a log with the hours for each job."
+      ]
+    }
+  ]
+}
