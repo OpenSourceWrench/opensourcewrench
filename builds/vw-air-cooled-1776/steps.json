@@ -157,7 +157,8 @@
         "From the parts list: {P1}, {P3}, {P4}."
       ],
       "tools": [
-        "Engine stand, marker."
+        "Engine stand, marker.",
+        "Fine flat file, only if a cam bearing tang has to come off."
       ],
       "procedure": [
         "Mount the left half on the stand with the studs facing up.",
@@ -169,7 +170,11 @@
         "Rotate the full-circle bearings (#1, #3 and #4; only #2 is split) until they align with the case dowel pins. Spin the crank by hand and confirm the bearings are seated.",
         "Set the center half-circle bearing at the number 2 journal and push it side to side. Any movement means a gap and misalignment.",
         "Mark the bearings at the case side for alignment later.",
-        "Test fit cam bearings in both halves."
+        "Test fit the cam bearings in both halves. Most shells have a tang on the back that drops into a notch in the case saddle, to keep the shell from turning. {src:samba-cam-bearing-tang}",
+        "Look hard at the gear-end saddle, the one nearest the oil pump bore. Some cases are notched in only one half there, but some bearing sets have a tang on both shells. A tang with no notch under it holds the shell up off the saddle, so it can't seat. {src:samba-double-thrust-cam-bearings}",
+        "If only one half has a notch there, the shell for that half keeps its tang, as in {diagram:cam-bearing-tangs}. If the bearing maker's sheet says which half takes the thrust shell, the one with the side lips, go by it. {confirm:which half takes the thrust shell. The threads read don't give a rule.}",
+        "File the tang off the other shell, flush with its back, with a fine file. This is what most builders do. Bearing sets often come with two tanged shells, so it's expected. {src:samba-double-thrust-cam-bearings} {src:samba-cam-bearing-tang}",
+        "Don't cut the case to make a notch for the tang. A slip there damages the saddle, and the case costs far more than a bearing. Modify the bearing, not the case. {src:samba-double-thrust-cam-bearings} {src:samba-cam-bearing-tang}"
       ],
       "sealant": {
         "ids": [
@@ -178,13 +183,15 @@
         "note": "Assembly lube on bearings. No sealant yet."
       },
       "checks": [
-        "Crank spins with no drag. Bearing tabs seated. Cam bearing parting lines aligned."
+        "Crank spins with no drag. Bearing tabs seated. Cam bearing parting lines aligned. Every cam bearing tang sits in a notch, or has been filed off."
       ],
       "gotchas": [
-        "The main bearing set is marked for the case line bore. Do not mix bearings between positions. {src:jbugs-crank-rods-video}"
+        "The main bearing set is marked for the case line bore. Do not mix bearings between positions. {src:jbugs-crank-rods-video}",
+        "Builders disagree about filing a tang off. Some never do, because a shell that turns even a little wears fast, and filing can leave it thin there. Others say the shell's crush in the case holds it. {src:samba-cam-bearing-tang}"
       ],
       "assets": [
-        "case-top-left"
+        "case-top-left",
+        "cam-bearing-tangs"
       ]
     },
     {
@@ -225,7 +232,7 @@
         "Lifter retaining clips 5759 (pair)."
       ],
       "procedure": [
-        "Install the cam bearings.",
+        "Install the cam bearings the way they test fit in {B4}, each tang in its notch.",
         "Bolt the aluminum gear on the cam with blue thread locker. Check the bolt heads clear the oil pump body later.",
         "Lube the lobes and journals with the cam lube.",
         "Lube the lifters and put them in their bores in both case halves. Fit the lifter retaining clips (5759) to the lifters in the right half, so they do not fall out when that half is turned over onto the left half.",

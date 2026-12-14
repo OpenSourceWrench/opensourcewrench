@@ -248,3 +248,46 @@ export function CaseNutSequence() {
     </Diagram>
   );
 }
+
+/** B4: the gear-end cam saddle when only one case half has a notch for the bearing tang. */
+export function CamBearingTangs() {
+  const half = (x0: number, notch: boolean) => {
+    const cx = x0 + 130;
+    const top = 150;
+    const r = 70;
+    return (
+      <>
+        <P d={`M${x0},${top} H${cx - r} A${r},${r} 0 0 0 ${cx + r},${top} H${x0 + 260} V${top + 120} H${x0} z`} className="dg-part dg-case" />
+        <path d={`M${cx - r + 4},${top} A${r - 4},${r - 4} 0 0 0 ${cx + r - 4},${top}`} className="dg-shell" />
+        {notch ? (
+          <>
+            <R x={cx - r - 26} y={top} width={26} height={22} className="dg-hole" />
+            <R x={cx - r - 22} y={top} width={24} height={11} rx={2} className="dg-part dg-blue" />
+            <Leader x1={cx - r - 14} y1={top + 17} x2={x0 + 20} y2={top + 70} />
+            <Label x={x0 + 14} y={top + 88}>notch</Label>
+            <Leader x1={cx - r - 10} y1={top + 5} x2={cx - r - 30} y2={top - 34} />
+            <Label x={cx - r - 30} y={top - 40} anchor="middle" weight="bold" tone="blue">tang</Label>
+          </>
+        ) : (
+          <>
+            <R x={cx - r - 22} y={top} width={24} height={11} rx={2} className="dg-ghost" />
+            <Leader x1={cx - r - 10} y1={top + 5} x2={cx - r - 30} y2={top - 34} />
+            <Label x={cx - r - 30} y={top - 40} anchor="middle" weight="bold" tone="blue">flush with its back</Label>
+          </>
+        )}
+        <Label x={cx} y={top + 150} anchor="middle" weight="bold" lines={notch ? ['the shell for that half', 'keeps its tang'] : ['file the tang off', 'the other shell']} />
+      </>
+    );
+  };
+  return (
+    <Diagram title="Gear-end cam saddle when only one half has a notch for the tang" width={640} height={360}>
+      {() => (
+        <>
+          <Label x={320} y={34} anchor="middle" size="lg">gear-end saddle</Label>
+          {half(30, true)}
+          {half(350, false)}
+        </>
+      )}
+    </Diagram>
+  );
+}
