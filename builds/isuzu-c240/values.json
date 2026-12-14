@@ -1766,12 +1766,15 @@
     {
       "id": "M58",
       "check": "Oil pressure, warm engine",
-      "target": {
-        "text": "Idle 25 to 50 psi (1.75 to 3.51 kg/cm2); full speed 40 to 60 psi (2.81 to 4.21 kg/cm2)"
-      },
-      "action": "If it doesn't reach this, or wanders, stop the engine and find out why. The TM gives different figures for the generator engine.",
-      "status": "sourced",
+      "action": "If it doesn't reach your figure, or wanders, stop the engine and find out why.",
+      "status": "from-your-parts",
+      "fromYourParts": "Use the figure in your installation's book, at the speed and temperature it gives. The TM's generator engine: at least 14 psi at 850 rpm with the oil at 200 F (93 C), and 40 to 70 psi at 1800 to 2500 rpm with the oil at 220 F (105 C). The Pisces 60: 25 to 50 psi at idle and 40 to 60 psi at full speed.",
       "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-78",
+          "says": "At 850 rpm engine speed and 200 F (93 C), a minimum pressure of 14 psi (100 kPa). At rated speed (1800 to 2500 rpm) and 220 F (105 C), between 40 and 70 psi (277 to 483 kPa)."
+        },
         {
           "id": "pisces-manual",
           "at": "p.26",
@@ -1786,13 +1789,16 @@
     },
     {
       "id": "M59",
-      "check": "Oil capacity, Pisces 60, with the filter",
-      "target": {
-        "text": "5.8 US quarts (5.5 liters)"
-      },
-      "action": "The TM gives 6.1 liters for the generator engine, which has its own oil pan. Fill to the dipstick's full mark, not by the number.",
-      "status": "sourced",
+      "check": "Oil capacity, with the filter",
+      "action": "Fill to the dipstick's full mark, not by the number.",
+      "status": "from-your-parts",
+      "fromYourParts": "It depends on the oil pan your installation has. The TM's generator engine holds 6.1 liters; the Pisces 60 holds 5.5 liters (5.8 US quarts).",
       "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.1-5",
+          "says": "Lubrication system capacity 1.6 gal (6.1 liters)"
+        },
         {
           "id": "pisces-manual",
           "at": "p.26",
@@ -1803,11 +1809,14 @@
     {
       "id": "M60",
       "check": "Oil grade",
-      "target": {
-        "text": "API service CD, SAE 40 above 80 F (26.7 C), SAE 30 below"
-      },
-      "status": "sourced",
+      "status": "from-your-parts",
+      "fromYourParts": "Use the oil your installation's book calls for: the TM leaves it to that book. The Pisces book calls for API service CD, SAE 40 above 80 F (26.7 C) and SAE 30 below.",
       "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.1-6",
+          "says": "Refer to end item maintenance manual and lubrication order (LO)."
+        },
         {
           "id": "pisces-manual",
           "at": "p.26",
@@ -1822,12 +1831,15 @@
     },
     {
       "id": "M61",
-      "check": "Coolant capacity, Pisces 60",
-      "target": {
-        "text": "8 US quarts (7.6 liters), with 4 quarts (3.8 liters) of permanent antifreeze"
-      },
-      "status": "sourced",
+      "check": "Coolant capacity",
+      "status": "from-your-parts",
+      "fromYourParts": "It depends on the radiator or heat exchanger your installation has. The TM gives 5.2 liters for the engine alone. The Pisces 60, with its heat exchanger, holds 7.6 liters (8 US quarts), 3.8 liters of it antifreeze.",
       "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.1-5",
+          "says": "Coolant system capacity (engine only) 1.37 gal (5.2 liters)"
+        },
         {
           "id": "pisces-manual",
           "at": "p.26",
@@ -1842,13 +1854,16 @@
     },
     {
       "id": "M62",
-      "check": "Thermostat",
-      "target": {
-        "text": "Starts to open at 176 F (80 C), fully open at 190 F (88 C)"
-      },
-      "action": "The TM's generator thermostat opens at different temperatures. Test a thermostat in hot water with a thermometer.",
-      "status": "sourced",
+      "check": "Thermostat opening temperatures",
+      "action": "Test a thermostat in hot water with a thermometer.",
+      "status": "from-your-parts",
+      "fromYourParts": "Use the thermostat your installation calls for. The TM's generator engine: starts to open at 180 F (82 C), fully open at 203 F (95 C). The Pisces 60: starts to open at 176 F (80 C), fully open at 190 F (88 C).",
       "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.2-1",
+          "says": "At 180 F (82 C), the thermostat starts to open. At 203 F (95 C), the thermostat is fully opened."
+        },
         {
           "id": "pisces-manual",
           "at": "p.26",
@@ -1859,12 +1874,15 @@
     {
       "id": "M63",
       "check": "Coolant temperature, running",
-      "target": {
-        "text": "160 to 190 F (71 to 88 C)"
-      },
-      "action": "Hotter or cooler than this, check the thermostat first.",
-      "status": "sourced",
+      "action": "Hotter or cooler than your figure, check the thermostat first.",
+      "status": "from-your-parts",
+      "fromYourParts": "It follows the thermostat. The TM's generator engine runs at 180 to 203 F (82 to 95 C); the Pisces 60 at 160 to 190 F (71 to 88 C).",
       "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.1-3",
+          "says": "Maintain a specific operating temperature of 180 to 203 F (82 to 95 C) for the engine."
+        },
         {
           "id": "pisces-manual",
           "at": "p.6",
@@ -1874,12 +1892,16 @@
     },
     {
       "id": "M64",
-      "check": "Belt deflection, raw water pump belt and alternator belt",
-      "target": {
-        "text": "About 1/4 in. (5 mm), pushed firmly between the two pulleys"
-      },
-      "status": "sourced",
+      "check": "Belt tension",
+      "action": "Check a new belt again after its first 20 hours, as the TM says.",
+      "status": "from-your-parts",
+      "fromYourParts": "Use your installation's book: the TM leaves it to that book. The Pisces 60's raw water pump belt and alternator belt each take about 1/4 in. (5 mm), pushed firmly between the two pulleys.",
       "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-12",
+          "says": "When a new fan drive belt has been installed, check belt tension after first 20 hours of operation."
+        },
         {
           "id": "pisces-manual",
           "at": "p.12",
@@ -1889,13 +1911,16 @@
     },
     {
       "id": "M65",
-      "check": "Injection timing, Pisces 60",
-      "target": {
-        "text": "14 degrees, at 1000 rpm"
-      },
-      "action": "The TM's 18 degree mark is for the generator engine. The Pisces book gives 14 degrees for the 60.",
-      "status": "sourced",
+      "check": "Injection timing",
+      "action": "Find your figure, and which pulley mark shows it, before you set the pump.",
+      "status": "from-your-parts",
+      "fromYourParts": "Set by your installation's book, at the speed it gives. The Pisces 60 is timed to 14 degrees at 1000 rpm. The TM's generator engine is timed to the middle notch on its crankshaft pulley, which it calls 18 degrees.",
       "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-66",
+          "says": "Observe and ensure that crankshaft pulley middle timing mark (18 degrees) is aligned."
+        },
         {
           "id": "pisces-manual",
           "at": "p.25",
@@ -1926,13 +1951,16 @@
     },
     {
       "id": "M67",
-      "check": "Glow plug resistance, Pisces 60 (12 volt)",
-      "target": {
-        "text": "1.8 ohms each"
-      },
-      "action": "The TM's 24-volt plugs read 4.4 to 4.8 ohms; don't use that figure on a 12-volt engine. Replace glow plugs as a set.",
-      "status": "sourced",
+      "check": "Glow plug resistance",
+      "action": "Zero means a plug is shorted, and a high reading means it's open. Replace glow plugs as a set.",
+      "status": "from-your-parts",
+      "fromYourParts": "It depends on the voltage. The Pisces 60's 12 volt plugs read 1.8 ohms each. The TM's plugs, on its 24 volt engine, read 4.4 to 4.8 ohms.",
       "sources": [
+        {
+          "id": "army-tm",
+          "at": "p.3-85",
+          "says": "Normal resistance of glow plug is 4.4 to 4.8 ohms. If reading is zero, glow plug is shorted. If reading is high, glow plug is open."
+        },
         {
           "id": "pisces-manual",
           "at": "p.18",

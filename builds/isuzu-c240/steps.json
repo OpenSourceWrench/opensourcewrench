@@ -2,8 +2,8 @@
   "steps": [
     {
       "id": "A1",
-      "title": "Identify the engine",
-      "goal": "You know you have a four-cylinder C240, which version it is, and which book to trust for each figure.",
+      "title": "Identify the engine and its installation",
+      "goal": "You know you have a four-cylinder C240, what it's installed in, and which book gives the figures that depend on that.",
       "parts": [
         "{P1}"
       ],
@@ -12,13 +12,13 @@
         "Notebook"
       ],
       "procedure": [
-        "On a Pisces engine, the engine model and serial number are stamped on the flywheel housing, on the port side. Write them down. {src:pisces-manual|p.3}",
-        "The block is stamped C240 too. On the generator version the TM covers, the serial number is on the left side of the block at the No. 1 cylinder. {src:army-tm|p.1-3}",
-        "Check it has four cylinders. The Pisces book covers the Pisces 27, 40, and 60 side by side, and only the 60 is a C240. The 27 and 40 have two and three cylinders and different figures. {src:pisces-manual|p.25}",
-        "This guide takes the block, crank, piston, head, valve, and gear figures from the US Army TM, which was written for a C240 built for generator sets, and the fuel, timing, oil, cooling, and electrical figures from the Pisces book. Where the two disagree, the value is marked for checking. Read Look out for: Where the two books disagree before you buy parts."
+        "Find the engine number and write it down: parts sellers ask for it. On the C-240PW-28 the TM covers, the serial number is on the left side of the block at the No. 1 cylinder. {src:army-tm|p.1-3}",
+        "Check it has four cylinders, 86 x 102 mm. {src:army-tm|p.1-5}",
+        "Find out what it's installed in, and get that installation's own book. The C240 went into generator sets, forklifts, jeepneys, and boats. This guide covers the engine. The cooling, the oil pan, the filters, the electrics, and the injection timing can differ from one installation to the next, and the values that depend on them give the figures both books print and say so.",
+        "This guide takes the engine's figures from the US Army TM, written for a C240 built for generator sets, and checks them against the Pisces book, written for a marine C240, the Pisces 60. Where the two disagree, the value is marked for checking. Read Look out for: Where the two books disagree before you buy parts."
       ],
       "checks": [
-        "You have the model and serial number, and it is a four-cylinder C240."
+        "You have the engine number, it is a four-cylinder C240, and you have your installation's book."
       ]
     },
     {
@@ -56,7 +56,7 @@
       "requires": [
         "A2"
       ],
-      "goal": "The coolant, raw water, and oil are out, and the parts that hang on the outside of the engine are off and labeled.",
+      "goal": "The coolant and oil are out, and the parts that hang on the outside of the engine are off and labeled.",
       "parts": [],
       "tools": [
         "Metric hand tools",
@@ -65,10 +65,9 @@
         "Bags for small parts"
       ],
       "procedure": [
-        "Close the seacock. Drain the oil.",
-        "Drain the coolant from every point the Pisces book lists: take off the expansion tank cap, then open the block drain on the lower port side, the two drain plugs on the exhaust manifold, the 1/8 in. plug on the heat exchanger, and the zinc in the exhaust manifold end cover. {src:pisces-manual|p.12}",
-        "Label each hose and wire with tape before you take it off. Take off the belts, the alternator, the starter, the raw water pump, the heat exchanger, and the exhaust and intake manifolds. The TM lists the order for the rest. {src:army-tm|p.3-13}",
-        "Look over each part as it comes off. Raw water parts and zincs show you how hard the cooling system has been working."
+        "Drain the oil.",
+        "Drain the coolant from every drain your installation has: the radiator or heat exchanger, the block, and any on the exhaust manifold. On a boat, close the seacock first.",
+        "Label each hose and wire with tape before you take it off. Take off the belts, the alternator, the starter, the cooling parts on the outside of the engine, and the intake and exhaust manifolds. The TM lists the order for the rest. {src:army-tm|p.3-13}"
       ],
       "checks": [
         "The engine is drained, and the outside parts are off and labeled."
@@ -394,9 +393,9 @@
       ],
       "procedure": [
         "Oil the upper shells and lay the crank in. Fit the thrust washers at the center journal, with their oil grooves facing the crank webs. {src:army-tm|p.3-144}",
-        "Oil the lower shells and fit the caps with their arrows to the front, the lettered cap at No. 2, each in its own place. {src:army-tm|p.3-145}",
+        "Oil the lower shells and fit the caps with their arrows to the front, the lettered cap at No. 2, each in its own place, as {diagram:main-caps} shows. {src:army-tm|p.3-145}",
         "The No. 1 and No. 5 caps take arch gaskets. Put {S1} on the arch gaskets and {S2} on the block faces for those caps. After the caps are on, the arch gaskets must stand out by {M37}. {src:army-tm|p.3-144}",
-        "Tighten the cap bolts, threads oiled, in the sequence the TM shows in Figure 3-95 ({T2}). Check the crank turns by hand.",
+        "Tighten the cap bolts, threads oiled, a little at a time, in the sequence in {diagram:main-caps} ({T2}). Check the crank turns by hand. {src:army-tm|p.3-145}",
         "Measure the end play at the center main ({M24}).",
         "Put oil on the new rear seal's lip and {S2} around its outside, set the spacer on it, and drive it in with the seal installer. There must be no gap between the spacer and the seal. {src:army-tm|p.3-145}"
       ],
@@ -419,6 +418,9 @@
       },
       "checks": [
         "The crank turns smoothly by hand, the end play is in limits, and the rear seal is in."
+      ],
+      "assets": [
+        "main-caps"
       ]
     },
     {
@@ -533,7 +535,7 @@
       "procedure": [
         "Jumping ahead: the idler gear goes on now because the TM fits it before the oil pump and crankcase. It belongs to Cam and timing.",
         "Measure the idler bushing and shaft and work out the clearance ({M40}). {src:army-tm|p.3-154}",
-        "The crank gear goes on with its X-X mark facing out. {src:army-tm|p.3-141} Turn the crank and camshaft so the idler's X meets X-X on the crank gear and its Y meets Y-Y on the camshaft gear, and slide the idler on. {src:army-tm|p.3-158}",
+        "The crank gear goes on with its X-X mark facing out. {src:army-tm|p.3-141} Turn the crank and camshaft so the idler's X meets X-X on the crank gear and its Y meets Y-Y on the camshaft gear, as {diagram:timing-marks} shows, and slide the idler on. {src:army-tm|p.3-158}",
         "Bolt on the thrust collar ({T11}). Check the end play ({M39}) and the backlash of each pair ({M38})."
       ],
       "torque": {
@@ -797,7 +799,7 @@
       "procedure": [
         "Clean the block deck and head face. Lay the new gasket with TOP facing up. {src:army-tm|p.3-126}",
         "Set the head on and oil the threads of the 19 bolts.",
-        "Tighten them in two steps, in sequence: every bolt to {T1.stage1}, then every bolt to {T1.stage2}. The TM's sequence is Figure 3-76 and the Pisces book's is Figure 25. They number the bolts differently, but both start in the middle and work out to the ends. {src:pisces-manual|p.20}",
+        "Tighten them in two steps, in the sequence in {diagram:head-bolts}: every bolt to {T1.stage1}, then every bolt to {T1.stage2}. {src:army-tm|p.3-126} The Pisces book numbers the bolts differently, but also starts in the middle and works out to the ends. {src:pisces-manual|p.20}",
         "Put the pushrods back in their own places."
       ],
       "torque": {
@@ -808,6 +810,9 @@
       },
       "checks": [
         "Every head bolt is tight in sequence, and the pushrods sit in their tappets."
+      ],
+      "assets": [
+        "head-bolts"
       ]
     },
     {
@@ -924,7 +929,7 @@
         "With the engine cold, turn the crank until the TDC line on the pulley meets the pointer. If both No. 1 pushrods are loose, No. 1 is on its compression stroke. If they're tight, turn one more full turn. {src:army-tm|p.3-109}",
         "Set the clearance to {M22} on both valves of No. 1, the intake of No. 2, and the exhaust of No. 3. {src:pisces-manual|p.20}",
         "Turn the crank one full turn so the line meets the pointer again, No. 4 on its compression stroke. Set both valves of No. 4, the exhaust of No. 2, and the intake of No. 3.",
-        "From the front, the Pisces 60's valves run exhaust, intake, intake, exhaust, exhaust, intake, intake, exhaust. {src:pisces-manual|p.22}",
+        "From the front, the valves run exhaust, intake, intake, exhaust, exhaust, intake, intake, exhaust. {diagram:valve-adjust} shows both positions. {src:pisces-manual|p.22}",
         "Fit the rocker cover with a new gasket ({T6}). {src:army-tm|p.3-109}"
       ],
       "torque": {
@@ -939,6 +944,9 @@
       },
       "checks": [
         "Every valve has its clearance, and the rocker cover is on."
+      ],
+      "assets": [
+        "valve-adjust"
       ]
     },
     {
@@ -981,7 +989,7 @@
       "requires": [
         "E1"
       ],
-      "goal": "The fresh water pump, thermostat, and thermostat housing are on.",
+      "goal": "The water pump, thermostat, and thermostat housing are on.",
       "parts": [
         "{P16}"
       ],
@@ -990,8 +998,8 @@
         "Pan of water and a thermometer"
       ],
       "procedure": [
-        "Bolt on the fresh water pump with its gasket ({T17}). Two of its six screws are longer: note where they go before they come out. {src:army-tm|p.3-18} {src:army-tm|p.3-19}",
-        "Check the thermostat in hot water: it must start to open and open fully at {M62}. The TM's generator engine has a different thermostat, so use the Pisces figure. {src:pisces-manual|p.26}",
+        "Bolt on the water pump with its gasket ({T17}). Two of its six screws are longer: note where they go before they come out. {src:army-tm|p.3-18} {src:army-tm|p.3-19}",
+        "Check the thermostat in hot water against the figures your installation calls for ({M62}).",
         "Fit it with a new gasket and {S1}, and tighten the housing and outlet screws ({T18}). {src:army-tm|p.3-17}"
       ],
       "torque": {
@@ -1016,28 +1024,25 @@
     },
     {
       "id": "F2",
-      "title": "Put on the heat exchanger, the raw water pump, and new zincs",
+      "title": "Put the rest of the cooling system back together",
       "requires": [
         "F1"
       ],
-      "goal": "The raw water side is back together with a good impeller and new zincs.",
+      "goal": "The radiator or heat exchanger, the hoses, and whatever else your installation's cooling has are clean, sound, and connected.",
       "parts": [
-        "{P17}",
-        "{P18}"
+        "{P17}"
       ],
       "tools": [
         "Metric hand tools",
-        "Two screwdrivers",
-        "Waterproof grease"
+        "Hose clamps"
       ],
       "procedure": [
-        "Clean the heat exchanger, or fit a new one. Flush it with a neutral cleaner, never an alkaline or acid one. {src:pisces-manual|p.13}",
-        "Fit new zincs in the heat exchanger and in the exhaust manifold end cover. {src:pisces-manual|p.13}",
-        "Open the raw water pump: take out the six cover screws and pry the impeller out with two screwdrivers. Put waterproof grease on the new impeller, push it in, and fit a new cover gasket with a light coat of sealer. {src:pisces-manual|p.14}",
-        "Bolt the pump on and connect the raw water hoses."
+        "What cools the engine depends on where it's installed. The TM's generator engine has a radiator, with the fan on the water pump shaft, both driven by a belt from the crankshaft pulley. {src:army-tm|p.1-3} A marine engine such as the Pisces 60 has a heat exchanger, with sea water pumped through it. {src:pisces-manual|p.26}",
+        "Clean the radiator or heat exchanger, or fit a new one. Flush the system with a neutral cleaner, not an alkaline or acid one. {src:pisces-manual|p.13}",
+        "Fit new hoses, and service anything else your installation's book lists, such as a sea water pump and zincs on a boat."
       ],
       "checks": [
-        "The impeller is new or sound, the zincs are new, and every hose is on."
+        "Every hose is on and clamped, and nothing in the cooling system is blocked."
       ]
     },
     {
@@ -1046,14 +1051,14 @@
       "requires": [
         "F2"
       ],
-      "goal": "The injection pump is timed to the Pisces 60 figure.",
+      "goal": "The injection pump is timed to the figure your installation calls for.",
       "parts": [],
       "tools": [
         "Metric hand tools",
         "Injection timing tools or a diesel shop"
       ],
       "procedure": [
-        "The Pisces 60 is timed to {M65}. The TM's generator engine uses a different figure, and its pulley marks are made for that engine: find out what the marks on your pulley mean before you use them. {confirm:Which notch on the Pisces 60 crankshaft pulley marks 14 degrees.} {src:pisces-manual|p.25}",
+        "Find the timing for your installation ({M65}). It isn't the same for every C240. {confirm:Which notch on your crankshaft pulley marks the timing your installation calls for. On the TM's engine, the middle of three notches is its own figure, and another installation's pulley may be marked differently.} {src:army-tm|p.3-66}",
         "If the pump came off without being opened and you kept the flange lines lined up ({D1}), the timing is where it was.",
         "To check it, the TM uses the spill method at the No. 1 delivery valve: fuel stops flowing at the moment injection starts. It means opening the pump's delivery valve, so follow the TM step by step or have a diesel shop do it. {src:army-tm|p.3-65}",
         "To change it, loosen the pump and pivot it: out from the engine to advance, in to retard. About 1 mm at the flange is 2 degrees. Tighten the pump again ({T27}). {src:army-tm|p.3-67}"
@@ -1069,7 +1074,7 @@
         ]
       },
       "checks": [
-        "The timing is set to {M65}, and the pump is tight."
+        "The timing is set to your installation's figure, and the pump is tight."
       ]
     },
     {
@@ -1125,8 +1130,8 @@
       ],
       "procedure": [
         "Fit new filter elements, and connect the filter pipes with new washers ({T28}). A water separating filter ahead of the engine's own filter is a good idea. {src:pisces-manual|p.15}",
-        "Bleed it in the Pisces book's order: open the front bleed screw on the injection pump, unscrew the hand primer, and pump until fuel comes out with no air, then close the screw. Do the same at the rear bleed screw, then at the filter's bleed screw. Screw the primer back in. {src:pisces-manual|p.15}",
-        "Never run the engine with the primer unscrewed: it ruins the primer. {src:army-tm|p.3-66}"
+        "Loosen the priming pump cap on the injection pump and pump it a few times. Loosen the bleed screws on the pump and keep pumping until the fuel coming out has no bubbles. Tighten the bleed screws and the priming pump cap. {src:army-tm|p.3-65}",
+        "Never run the engine with the priming pump cap loose: it ruins the priming pump. {src:army-tm|p.3-66}"
       ],
       "torque": {
         "ids": [
@@ -1134,16 +1139,16 @@
         ]
       },
       "checks": [
-        "Fuel comes out of each bleed screw with no air, and the primer is screwed back in."
+        "Fuel comes out of each bleed screw with no air, and the priming pump cap is tight."
       ]
     },
     {
       "id": "G4",
-      "title": "Fill the injection pump and governor oil, and clean the air breather",
+      "title": "Check the injection pump's oil and clean the air cleaner",
       "requires": [
         "G3"
       ],
-      "goal": "The pump's cam chamber and the governor have fresh oil, and the air breather is clean.",
+      "goal": "The injection pump has its oil, and the air cleaner is clean.",
       "parts": [
         "{P23}"
       ],
@@ -1152,20 +1157,20 @@
         "Small funnel"
       ],
       "procedure": [
-        "Drain the oil from the injection pump's cam chamber and the mechanical governor, and refill both with engine oil. {src:pisces-manual|p.11}",
-        "Clean the air breather in solvent, then soak it in oil and let it drain before you put it back. {src:pisces-manual|p.14}"
+        "Some C240 pumps are oiled by the engine and some hold their own oil. The TM's engine feeds its pump through an outside oil pipe ({D1}). {src:army-tm|p.1-3} The Pisces 60's pump has its own cam chamber oil, changed with engine oil. {src:pisces-manual|p.11} Check which yours is, and fill it if it holds its own.",
+        "Clean the air cleaner, or fit a new element, as your installation's book says."
       ],
       "checks": [
-        "The pump and governor are full, and the breather is clean and back on."
+        "The pump has its oil, and the air cleaner is clean and back on."
       ]
     },
     {
       "id": "H1",
-      "title": "Put on the exhaust manifold",
+      "title": "Put on the manifolds",
       "requires": [
         "G4"
       ],
-      "goal": "The exhaust manifold is on with new gaskets, its drain plugs and zinc in.",
+      "goal": "The intake and exhaust manifolds are on with new gaskets.",
       "parts": [
         "{P2}"
       ],
@@ -1174,7 +1179,7 @@
       ],
       "procedure": [
         "The TM puts the intake and exhaust manifolds on together. Fit new gaskets and tighten the nuts and bolts ({T23}). {src:army-tm|p.3-84}",
-        "Put the manifold's two drain plugs and the end cover zinc back in. {src:pisces-manual|p.12}"
+        "Some installations have their own exhaust manifold, such as a water-cooled one on a boat. Use its own book for it."
       ],
       "torque": {
         "ids": [
@@ -1182,7 +1187,7 @@
         ]
       },
       "checks": [
-        "The manifold is tight, and its drain plugs and zinc are in."
+        "The manifolds are tight."
       ]
     },
     {
@@ -1191,7 +1196,7 @@
       "requires": [
         "H1"
       ],
-      "goal": "The raw water pump belt and the alternator belt are on with the right tension.",
+      "goal": "The belts are on with the right tension.",
       "parts": [
         "{P22}"
       ],
@@ -1200,8 +1205,8 @@
         "Ruler"
       ],
       "procedure": [
-        "Fit the belts and set each to {M64}. {src:pisces-manual|p.12}",
-        "Check them again after the first 25 hours ({L3})."
+        "Fit the belts and set their tension ({M64}).",
+        "Check a new belt again after its first 20 hours ({L3}). {src:army-tm|p.3-12}"
       ],
       "measurements": {
         "ids": [
@@ -1209,7 +1214,7 @@
         ]
       },
       "checks": [
-        "Each belt has its deflection."
+        "Each belt has its tension."
       ]
     },
     {
@@ -1227,9 +1232,8 @@
         "Ohmmeter"
       ],
       "procedure": [
-        "Measure each plug's resistance ({M67}). The TM's figure is for 24 volt plugs, so use the Pisces figure on a 12 volt engine. {src:pisces-manual|p.18}",
-        "Put them in ({T24}) and connect them. {src:army-tm|p.3-85}",
-        "On the Pisces 60 the plugs are wired in series with the control resistance on the panel: a plug that has burned out leaves it dark, and a short makes it glow red at once. {src:pisces-manual|p.17} {src:pisces-manual|p.18}"
+        "Glow plugs are made for 12 or 24 volts: fit the ones for your engine. Measure each plug's resistance ({M67}). {src:army-tm|p.3-85}",
+        "Put them in ({T24}) and connect them as your installation's wiring diagram shows."
       ],
       "torque": {
         "ids": [
@@ -1259,7 +1263,7 @@
       ],
       "procedure": [
         "Bolt on the starter and the alternator, and connect them as you labeled them ({A3}).",
-        "The Pisces 60 is 12 volts, negative ground. The Pisces book has wiring diagrams for its standard and deluxe panels. {src:pisces-manual|p.23}",
+        "Check the voltage: the TM's engine is 24 volts, and the Pisces 60 is 12 volts. {src:army-tm|p.1-5} {src:pisces-manual|p.26}",
         "Never run the engine with the alternator's output terminal disconnected, never ground its output or regulator terminals, and never turn off the battery switch while the engine is running. {src:pisces-manual|p.18}"
       ],
       "checks": [
@@ -1281,9 +1285,8 @@
         "Funnel"
       ],
       "procedure": [
-        "Fill it with {M59} of oil, of the grade in {M60}. {src:pisces-manual|p.26}",
-        "Close every coolant drain ({A3}) and fill it with {M61}. {src:pisces-manual|p.13}",
-        "Open the seacock."
+        "Fill it with oil ({M59}) of the grade your installation calls for ({M60}).",
+        "Close every coolant drain ({A3}) and fill it with coolant and antifreeze ({M61})."
       ],
       "measurements": {
         "ids": [
@@ -1293,7 +1296,7 @@
         ]
       },
       "checks": [
-        "The oil is between the marks on the dipstick, and the coolant is at the overflow."
+        "The oil is between the marks on the dipstick, and the coolant is full."
       ]
     },
     {
@@ -1308,11 +1311,11 @@
         "Oil pressure test gauge"
       ],
       "procedure": [
-        "Check the oil, the gearbox oil, the fuel, and the coolant, and put the gear in neutral. {src:pisces-manual|p.4}",
-        "Turn the key fully left and hold it about 30 seconds, until the control resistance glows red. Then crank, no more than 10 seconds at a time. {src:pisces-manual|p.5}",
+        "Check the oil, the fuel, and the coolant.",
+        "Heat the glow plugs, then crank in short bursts, as your installation's book says.",
         "Watch the oil pressure at once ({M58}). If it doesn't come up, or doesn't rise with speed, stop the engine. STOP {src:pisces-manual|p.6}",
-        "Warm it up at a fast idle and check for leaks of fuel, oil, coolant, and raw water. Watch the temperature ({M63}).",
-        "For the first hours, don't overload it, don't run it long at full speed, and don't race it cold. Stop it with the stop cable, not the key. {src:pisces-manual|p.7}"
+        "Warm it up at a fast idle and check for leaks of fuel, oil, and coolant. Watch the temperature ({M63}).",
+        "For the first hours, don't overload it, don't run it long at full speed, and don't race it cold. {src:pisces-manual|p.7}"
       ],
       "measurements": {
         "ids": [
@@ -1344,7 +1347,7 @@
       "procedure": [
         "With the engine cold, take off the rocker assembly and check each head bolt in sequence ({T1}). The TM checks a torque by loosening a bolt a quarter turn and tightening it again. Put the rockers back ({T5}). {src:pisces-manual|p.18} {src:army-tm|p.3-12}",
         "Set the valve clearance again ({M22}), as in {D3}. {src:pisces-manual|p.18}",
-        "Change the oil and the oil filter, and the fuel filters. Check the belts. {src:pisces-manual|p.38}"
+        "Change the oil and the oil filter, and the fuel filters. Check the belts ({M64}). {src:pisces-manual|p.38}"
       ],
       "torque": {
         "ids": [
@@ -1354,7 +1357,8 @@
       },
       "measurements": {
         "ids": [
-          "M22"
+          "M22",
+          "M64"
         ]
       },
       "checks": [
@@ -1373,11 +1377,8 @@
         "Notebook or log"
       ],
       "procedure": [
-        "Every 100 hours or once a season: change the oil and filter, and the fuel filter. {src:pisces-manual|p.11} {src:pisces-manual|p.15}",
-        "Every 100 hours or six months: replace the zincs. {src:pisces-manual|p.13}",
-        "Every 300 hours: check the raw water impeller, have the injectors tested, clean the air breather, and change the injection pump and governor oil. {src:pisces-manual|p.13} {src:pisces-manual|p.16}",
-        "Every 1,200 hours: clean the feed pump's inlet strainer at its banjo bolt. {src:pisces-manual|p.15}",
-        "The Pisces book's maintenance table is hard to read in places. Where it and the text pages disagree, follow the text. {src:pisces-manual|p.32}"
+        "Follow the maintenance schedule in your installation's book: a generator set, a forklift, a jeepney, and a boat each have their own hours and their own jobs.",
+        "Whatever the installation, keep a log of the oil and filter changes, the valve clearance, the belts, and when the injectors were last tested."
       ],
       "checks": [
         "You have a log with the hours for each job."

@@ -4,11 +4,12 @@
     {
       "number": 1,
       "changes": [
-        "The first guide for the Isuzu C240: a full rebuild of the four-cylinder diesel, from teardown to first start and its 25-hour check, built from the US Army TM for the C-240PW-28 and the Pisces book for the Pisces 60. Sixteen of its values, where the two books disagree or the TM is misprinted, still need checking, and each one says what."
+        "The first guide for the Isuzu C240: a full rebuild of the four-cylinder diesel, from teardown to first start and its 25-hour check, built from the US Army TM for the C-240PW-28 and the Pisces book for the Pisces 60. Sixteen of its values, where the two books disagree or the TM is misprinted, still need checking, and each one says what.",
+        "It now covers the C240 wherever it's installed, in generator sets, forklifts, jeepneys, and boats. The values that depend on the installation, such as the oil and coolant capacities, the thermostat, the belt tension, the injection timing, and the glow plugs, give both books' figures, and the marine parts moved to the maintainer's build. Five diagrams show the engine's layout, the main caps, the head bolt order, the timing gear marks, and the valve clearance positions."
       ]
     }
   ],
-  "summary": "The Isuzu C240 is a four-cylinder, four-stroke, water-cooled diesel. Bore and stroke are 86 x 102 mm, for 2369 cc, with a 20:1 compression ratio. {src:pisces-manual|p.25} It has glow plugs, dry chrome-plated cylinder liners, a camshaft in the block driven through an idler gear, and an in-line injection pump. {src:army-tm|p.1-3} Pisces (Fiskar, Inc.) sold it as the Pisces 60 marine engine, rated 60 hp at 3000 rpm, and the US Army used it in generator sets as the C-240PW-28. This guide covers the engine. The marine gearbox is left to its own manual.",
+  "summary": "The Isuzu C240 is a four-cylinder, four-stroke, water-cooled diesel. Bore and stroke are 86 x 102 mm, for 2369 cc, with a 20:1 compression ratio. {src:army-tm|p.1-5} It has glow plugs, dry chrome-plated cylinder liners, a camshaft in the block driven through an idler gear, and an in-line injection pump. {src:army-tm|p.1-3} It went into generator sets, forklifts, jeepneys, and boats. This guide covers the engine itself. Where a figure depends on the installation, such as the cooling, the oil pan, the electrics, or the injection timing, the guide gives what the two books print and sends you to your installation's own book.",
   "engine": {
     "manufacturer": "Isuzu",
     "name": "C240",
@@ -26,8 +27,8 @@
     "threads": "Each step says which threads to oil, as the TM does: the head bolts, the main cap bolts, the rod nuts, the flywheel bolts, and the camshaft gear bolt. Keep oil out of blind holes. The TM gives many small torques in inch-pounds; this guide shows them in ft-lb, divided by 12, which is exact. Replace any bolt or nut with damaged threads: the TM says not to chase them with a tap or die. {src:army-tm|p.3-12}",
     "rules": [
       "Do the steps in order. STOP marks a point where you must not go on until the problem is fixed or the named step is done.",
-      "The Pisces book covers the Pisces 27, 40, and 60 side by side. Use only the Pisces 60 figures: the 27 and 40 are smaller engines.",
-      "The TM is written for the C-240PW-28, a C240 built for generator sets, with 24 volt electrics, a different injection pump, and a separate governor. Use its figures only where this guide does.",
+      "Get the book for your installation, whether that's a generator set, a forklift, a jeepney, or a boat. The values that depend on it say so.",
+      "This guide uses two books: the US Army TM, for a C240 in a generator set, and the Pisces book, for a C240 in a boat. Where they disagree on the engine itself, the value is marked for checking.",
       "Keep the injection pump, the injectors, and every fuel part spotless, and cap every fuel opening as soon as it's open.",
       "Fit new seals once old ones come out, with the lip facing the oil, and oil every moving part as it goes together. {src:army-tm|p.3-12}"
     ],
@@ -54,7 +55,7 @@
       },
       {
         "label": "Oil",
-        "text": "{M59}, of the grade in {M60}. See {L1}."
+        "text": "The amount ({M59}) and grade ({M60}) come from your installation's book. See {L1}."
       }
     ]
   },
@@ -62,7 +63,7 @@
     {
       "id": "P1",
       "item": "Engine",
-      "spec": "Isuzu C240, four cylinders, such as a Pisces 60",
+      "spec": "Isuzu C240, four cylinders",
       "why": "See {A1}."
     },
     {
@@ -139,60 +140,48 @@
     {
       "id": "P15",
       "item": "Oil filter",
-      "spec": "Spin-on, for the Pisces 60. {confirm:part number, against your filter head}"
+      "spec": "Spin-on, the one your installation calls for. {confirm:part number, against your filter head}"
     },
     {
       "id": "P16",
       "item": "Thermostat and gasket",
-      "spec": "For the Pisces 60: opens at the temperatures in {M62}. {confirm:part number}",
-      "why": "The generator engine in the TM has a different thermostat."
+      "spec": "The one your installation calls for ({M62}). {confirm:part number}"
     },
     {
       "id": "P17",
-      "item": "Raw water pump impeller and cover gasket",
-      "spec": "Neoprene impeller for the Pisces 60 raw water pump. {confirm:part number, against your pump}",
-      "why": "{src:pisces-manual|p.14} {src:pisces-manual|p.26}"
-    },
-    {
-      "id": "P18",
-      "item": "Zincs",
-      "spec": "One for the heat exchanger and one for the exhaust manifold end cover. {confirm:sizes and part numbers}",
-      "why": "{src:pisces-manual|p.13}"
+      "item": "Cooling system parts",
+      "spec": "New hoses, and whatever else your installation's cooling needs, such as a radiator cap, or a sea water pump impeller and zincs on a boat. {confirm:part numbers, from your installation's book}"
     },
     {
       "id": "P19",
       "item": "Fuel filter elements",
-      "spec": "The engine's own filter element, and the element for a water separating filter ahead of it if you have one. {confirm:part numbers}",
+      "spec": "The engine's own filter element, and the element for a water separating filter ahead of it if you have one. {confirm:part numbers, from your installation's book}",
       "why": "{src:pisces-manual|p.15}"
     },
     {
       "id": "P20",
       "item": "Injector nozzles and washers",
-      "spec": "New nozzles if the old ones fail the test ({G2}), and new washers for every injector. The Pisces book lists the nozzle as NP-DN0SD211. {confirm:nozzle part number, as the book's print is hard to read}",
-      "why": "{src:pisces-manual|p.25}"
+      "spec": "New nozzles if the old ones fail the test ({G2}), and new washers for every injector. {confirm:nozzle part number, for your injection pump}"
     },
     {
       "id": "P21",
       "item": "Glow plugs",
-      "spec": "Four 12 volt plugs for the Pisces 60. {confirm:part number}",
-      "why": "The TM's plugs are for 24 volts, and won't do."
+      "spec": "Four, for your engine's voltage, 12 or 24 ({M67}). {confirm:part number}"
     },
     {
       "id": "P22",
       "item": "Belts",
-      "spec": "The raw water pump belt and the alternator belt. {confirm:sizes, against your pulleys}"
+      "spec": "The belts your installation has, such as the fan belt or the alternator belt. {confirm:sizes, against your pulleys}"
     },
     {
       "id": "P23",
       "item": "Engine oil",
-      "spec": "API service CD or better, SAE 30 or 40 by temperature ({M60}).",
-      "why": "{src:pisces-manual|p.10}"
+      "spec": "The grade your installation calls for ({M60})."
     },
     {
       "id": "P24",
       "item": "Antifreeze",
-      "spec": "Permanent antifreeze, mixed with water ({M61}).",
-      "why": "{src:pisces-manual|p.9} {src:pisces-manual|p.13}"
+      "spec": "Permanent antifreeze, mixed with water as your installation calls for ({M61})."
     }
   ],
   "categories": {
@@ -207,7 +196,10 @@
         "A7",
         "A8"
       ],
-      "intro": "Know what you have, test it while it still runs, and take it all apart in the TM's order. Measure the gears and end play before they come apart: those readings tell you what to buy."
+      "intro": "Know what you have and what it's installed in, test it while it still runs, and take it all apart in the TM's order. Measure the gears and end play before they come apart: those readings tell you what to buy. {diagram:engine-layout} shows the engine from above: No. 1 at the front, the pulley end, then No. 2, No. 3, and No. 4 toward the flywheel end, with the firing order 1-3-4-2. {src:army-tm|p.1-3}",
+      "assets": [
+        "engine-layout"
+      ]
     },
     "B": {
       "steps": [
@@ -247,7 +239,10 @@
         "B2",
         "B9"
       ],
-      "intro": "The crank gear drives the camshaft gear through an idler gear, and the camshaft gear drives the injection pump. The idler's X and Y marks meet X-X on the crank gear and Y-Y on the camshaft gear, and the pump gear's Z meets Z-Z on the camshaft gear. {src:army-tm|p.3-158} {src:army-tm|p.3-63}"
+      "intro": "The crank gear drives the camshaft gear through an idler gear, and the camshaft gear drives the injection pump through the pump gear. X meets X-X, Y meets Y-Y, and Z meets Z-Z: the idler's X meets X-X on the crank gear, its Y meets Y-Y on the camshaft gear, and the pump gear's Z meets Z-Z on the camshaft gear. See {diagram:timing-marks}. {src:army-tm|p.3-158} {src:army-tm|p.3-63}",
+      "assets": [
+        "timing-marks"
+      ]
     },
     "E": {
       "steps": [
@@ -268,7 +263,7 @@
         "A3",
         "L1"
       ],
-      "intro": "On the Pisces 60, coolant goes round the engine through a heat exchanger, pushed by a centrifugal pump and held back by a thermostat until it is warm. A rubber impeller pump pushes raw water through the heat exchanger. {src:pisces-manual|p.26}"
+      "intro": "A water pump on the front of the engine pushes coolant round the block and head, and a thermostat holds it back until it's warm. What takes the heat away depends on the installation: a radiator and fan on the TM's generator engine, a heat exchanger with sea water on a boat. {src:army-tm|p.1-3} {src:pisces-manual|p.26}"
     },
     "G": {
       "steps": [
@@ -281,7 +276,7 @@
         "A4",
         "D1"
       ],
-      "intro": "An in-line injection pump, with a mechanical governor and a feed pump with a hand primer, feeds four injectors. The Pisces book lists the pump as NP-PES 4A 65B. {src:pisces-manual|p.25}"
+      "intro": "An in-line injection pump, driven from the camshaft gear, with a priming pump for bleeding, feeds four injectors. Which pump is fitted depends on the installation: the TM's engine has a Diesel Kiki PES4A, and the Pisces book lists an NP-PES 4A 65B. {src:army-tm|p.1-5} {src:pisces-manual|p.25}"
     },
     "H": {
       "steps": [
@@ -301,7 +296,7 @@
         "K1",
         "K2"
       ],
-      "intro": "The Pisces 60 is 12 volts, negative ground, with glow plugs for starting. {src:pisces-manual|p.26}"
+      "intro": "Glow plugs heat the cylinders for starting. The electrics depend on the installation: the TM's engine is 24 volts, and the Pisces 60 is 12 volts. {src:army-tm|p.1-5} {src:pisces-manual|p.26}"
     },
     "L": {
       "steps": [
@@ -317,7 +312,7 @@
       "id": "books-disagree",
       "kind": "look-out-for",
       "heading": "Where the two books disagree",
-      "intro": "The TM was written in the 1990s for a C240 in a generator set. The Pisces book was written for the marine Pisces 60. Where they differ, this guide marks the value for checking. Decide each one before you tighten anything.",
+      "intro": "The TM was written in the 1990s for a C240 in a generator set, and the Pisces book for a C240 in a boat. Where they differ on the engine itself, this guide marks the value for checking. Decide each one before you tighten anything.",
       "groups": [
         {
           "heading": "Torques",
@@ -331,7 +326,7 @@
           "heading": "Everything else",
           "items": [
             "Oil filter: the two books give different turns after the seal touches ({E1}).",
-            "Thermostat, glow plugs, oil pressure, and injection timing: the TM's figures are for the generator engine. This guide uses the Pisces 60 figures ({M62}, {M67}, {M58}, {M65})."
+            "The thermostat, coolant temperature, oil pressure, capacities, belt tension, injection timing, and glow plugs differ because the installations differ. Those values give both books' figures, and you use your installation's ({M62}, {M63}, {M58}, {M59}, {M61}, {M64}, {M65}, {M67})."
           ]
         }
       ]
@@ -353,19 +348,19 @@
     {
       "id": "other-engines",
       "kind": "look-out-for",
-      "heading": "Other engines",
-      "intro": "This guide is for the four-cylinder C240. Here's where the engines near it differ.",
+      "heading": "Other engines and installations",
+      "intro": "This guide is for the four-cylinder C240, wherever it's installed.",
       "groups": [
-        {
-          "heading": "The Pisces 27 and 40",
-          "items": [
-            "They share the Pisces book, but have two and three cylinders, and many of their figures differ, such as their injection timing. {src:pisces-manual|p.25}"
-          ]
-        },
         {
           "heading": "The C-240PW-28",
           "items": [
-            "The generator engine the TM covers: 32 hp at 1800 rpm, 24 volts, with a Diesel Kiki pump and a separate governor. Its block, crank, and head figures are used here; its fuel, timing, cooling, and electrical figures are not."
+            "The generator engine the TM covers: 32 hp at 1800 rpm, 24 volts, with a Diesel Kiki pump and a separate governor. {src:army-tm|p.1-5}"
+          ]
+        },
+        {
+          "heading": "The Pisces 60",
+          "items": [
+            "A C240 made into a boat engine by Fiskar, Inc., with a heat exchanger, a sea water pump, and 12 volt electrics. The Pisces book also covers the Pisces 27 and 40, which have two and three cylinders and are not C240s: use only its Pisces 60 figures. {src:pisces-manual|p.25}"
           ]
         }
       ]

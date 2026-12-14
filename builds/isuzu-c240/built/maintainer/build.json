@@ -9,6 +9,10 @@
       "why": "The notes aren't sure of it. {src:maintainer-notes}"
     },
     {
+      "id": "P17",
+      "spec": "New hoses, with a new heat exchanger and raw water pump (X3 and X4)"
+    },
+    {
       "id": "P19",
       "spec": "Racor 2010 element, 2 micron, in the water separating filter. The engine's own filter is X13240 015, with Baldwin BF7648 listed as a replacement."
     },
@@ -40,14 +44,17 @@
       "id": "X4",
       "item": "Heat exchanger",
       "spec": "New"
-    },
-    {
-      "id": "X5",
-      "item": "Hoses",
-      "spec": "New"
     }
   ],
   "tweaks": [
+    {
+      "step": "A1",
+      "text": "It's a Pisces 60: Fiskar, Inc.'s marine C240. The Pisces book says the engine model and serial number are stamped on the flywheel housing, on the port side. {src:pisces-manual|p.3}"
+    },
+    {
+      "step": "A3",
+      "text": "Close the seacock first. The Pisces book lists the coolant drains: take off the expansion tank cap, then open the block drain on the lower port side, the two drain plugs on the exhaust manifold, the 1/8 in. plug on the heat exchanger, and the zinc in the exhaust manifold end cover. {src:pisces-manual|p.12}"
+    },
     {
       "step": "C1",
       "text": "The head went to a machine shop, which resurfaced it and ground the valves. {src:maintainer-notes}"
@@ -57,15 +64,116 @@
       "text": "The valves were adjusted after the head went back on. {src:maintainer-notes}"
     },
     {
+      "step": "F2",
+      "text": "The heat exchanger and the raw water pump are new. {src:maintainer-notes} To change the raw water pump's impeller, the Pisces book takes the belt and pump off, takes out the six cover screws, and pries the impeller out with two screwdrivers. The new one gets waterproof grease, and the cover a new gasket with a light coat of sealer. {src:pisces-manual|p.14} Zincs go in the heat exchanger and the exhaust manifold end cover. {src:pisces-manual|p.13}"
+    },
+    {
       "step": "G2",
       "text": "The injection pump and injectors were rebuilt by a diesel specialty shop in 2024, rather than tested at home. {src:maintainer-notes}"
     },
     {
+      "step": "G3",
+      "text": "The Pisces book bleeds in this order: the front bleed screw on the injection pump, with the hand primer unscrewed and pumped, then the rear bleed screw, then the filter's bleed screw, and the primer screwed back in. {src:pisces-manual|p.15}"
+    },
+    {
+      "step": "G4",
+      "text": "The Pisces 60's injection pump cam chamber and its mechanical governor hold their own oil: drain and refill both with engine oil every 300 hours or once a season. Its air breather is cleaned in solvent and soaked in oil. {src:pisces-manual|p.11} {src:pisces-manual|p.14}"
+    },
+    {
+      "step": "H1",
+      "text": "The Pisces 60's exhaust manifold carries coolant: it has two drain plugs and a zinc in its end cover. {src:pisces-manual|p.12}"
+    },
+    {
       "step": "K1",
-      "text": "The glow plugs have their own switch, and new wiring with a breaker. {src:maintainer-notes}"
+      "text": "On the Pisces 60 the glow plugs are wired in series with a control resistance on the panel: a burned-out plug leaves it dark, and a short makes it glow red at once. {src:pisces-manual|p.17} {src:pisces-manual|p.18} This one also has its own glow plug switch, and new wiring with a breaker. {src:maintainer-notes}"
+    },
+    {
+      "step": "K2",
+      "text": "12 volts, negative ground. The Pisces book has wiring diagrams for its standard and deluxe panels. {src:pisces-manual|p.23} The original alternator was replaced with a Delco 10SI. {src:maintainer-notes}"
+    },
+    {
+      "step": "L2",
+      "text": "The Pisces way to start: key fully left for about 30 seconds, until the control resistance glows red, then crank no more than 10 seconds at a time. {src:pisces-manual|p.5} Stop it with the stop cable, not the key. {src:pisces-manual|p.7}"
+    },
+    {
+      "step": "L4",
+      "text": "The Pisces book's schedule: oil and filter, and the fuel filter, every 100 hours or once a season; zincs every 100 hours or six months; the raw water impeller, the injectors' test, the air breather, and the pump and governor oil every 300 hours; and the feed pump's inlet strainer every 1,200 hours. {src:pisces-manual|p.11} {src:pisces-manual|p.13} {src:pisces-manual|p.15} {src:pisces-manual|p.16}"
     }
   ],
-  "values": [],
+  "values": [
+    {
+      "id": "M58",
+      "status": "decision",
+      "value": {
+        "text": "Idle 25 to 50 psi; full speed 40 to 60 psi"
+      },
+      "reason": "As a Pisces 60, this engine uses the Pisces book's figure. {src:pisces-manual|p.26}"
+    },
+    {
+      "id": "M59",
+      "status": "decision",
+      "value": {
+        "text": "5.8 US quarts (5.5 liters), with the filter"
+      },
+      "reason": "As a Pisces 60, this engine uses the Pisces book's figure. {src:pisces-manual|p.26}"
+    },
+    {
+      "id": "M60",
+      "status": "decision",
+      "value": {
+        "text": "API service CD, SAE 40 above 80 F (26.7 C), SAE 30 below"
+      },
+      "reason": "As a Pisces 60, this engine uses the Pisces book's figure. {src:pisces-manual|p.26}"
+    },
+    {
+      "id": "M61",
+      "status": "decision",
+      "value": {
+        "text": "8 US quarts (7.6 liters), 4 quarts (3.8 liters) of it antifreeze"
+      },
+      "reason": "As a Pisces 60, this engine uses the Pisces book's figure. {src:pisces-manual|p.26}"
+    },
+    {
+      "id": "M62",
+      "status": "decision",
+      "value": {
+        "text": "Starts to open at 176 F (80 C), fully open at 190 F (88 C)"
+      },
+      "reason": "As a Pisces 60, this engine uses the Pisces book's figure. {src:pisces-manual|p.26}"
+    },
+    {
+      "id": "M63",
+      "status": "decision",
+      "value": {
+        "text": "160 to 190 F (71 to 88 C)"
+      },
+      "reason": "As a Pisces 60, this engine uses the Pisces book's figure. {src:pisces-manual|p.6}"
+    },
+    {
+      "id": "M64",
+      "status": "decision",
+      "value": {
+        "text": "About 1/4 in. (5 mm) on the raw water pump belt and the alternator belt"
+      },
+      "reason": "As a Pisces 60, this engine uses the Pisces book's figure. {src:pisces-manual|p.12}"
+    },
+    {
+      "id": "M65",
+      "status": "decision",
+      "value": {
+        "text": "14 degrees, at 1000 rpm"
+      },
+      "reason": "As a Pisces 60, this engine uses the Pisces book's figure. {src:pisces-manual|p.25}"
+    },
+    {
+      "id": "M67",
+      "status": "decision",
+      "value": {
+        "text": "1.8 ohms each, 12 volt plugs"
+      },
+      "reason": "As a Pisces 60, this engine uses the Pisces book's figure. {src:pisces-manual|p.18}"
+    }
+  ],
   "sources": [
     {
       "id": "maintainer-notes",
