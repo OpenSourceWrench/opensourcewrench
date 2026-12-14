@@ -174,7 +174,7 @@
         "Look hard at the gear-end saddle, the one nearest the oil pump bore. Some cases are notched in only one half there, but some bearing sets have a tang on both shells. A tang with no notch under it holds the shell up off the saddle, so it can't seat. {src:samba-double-thrust-cam-bearings}",
         "If only one half has a notch there, the shell for that half keeps its tang, as in {diagram:cam-bearing-tangs}. If the bearing maker's sheet says which half takes the thrust shell, the one with the side lips, go by it. {confirm:which half takes the thrust shell. The threads read don't give a rule.}",
         "File the tang off the other shell, flush with its back, with a fine file. This is what most builders do. Bearing sets often come with two tanged shells, so it's expected. {src:samba-double-thrust-cam-bearings} {src:samba-cam-bearing-tang}",
-        "Some builders cut a small notch in the case for the tang instead, so the shell keeps it. A slip there damages the saddle, and the case costs far more than a bearing. {src:samba-cam-bearing-tang} {src:samba-double-thrust-cam-bearings}"
+        "Don't cut the case to make a notch for the tang. A slip there damages the saddle, and the case costs far more than a bearing. Modify the bearing, not the case. {src:samba-double-thrust-cam-bearings} {src:samba-cam-bearing-tang}"
       ],
       "sealant": {
         "ids": [
