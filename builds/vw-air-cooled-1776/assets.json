@@ -229,6 +229,14 @@
       "alt": "Rocker on the rocker shaft, with the pushrod under one end and the adjuster screw on the valve tip at the other. At half of total valve lift the end of the adjuster screw is parallel with the valve tip. Rocker stand shims under the mounting block raise the rocker shaft.",
       "caption": "Rocker geometry at half of total valve lift. Rocker stand shims raise the rocker shaft. Shown with the valve at half lift.",
       "number": 28
+    },
+    {
+      "id": "cam-bearing-tangs",
+      "type": "diagram",
+      "file": "diagrams/cam-bearing-tangs.svg",
+      "alt": "End view of the gear-end saddle in both case halves, seen along the cam. In the half with a notch, the shell for that half keeps its tang, and the tang sits in the notch. The other half has no notch, so you file the tang off the other shell, flush with its back.",
+      "caption": "Gear-end cam saddle when only one half has a notch for the tang.",
+      "number": 29
     }
   ]
 }

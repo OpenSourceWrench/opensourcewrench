@@ -384,6 +384,24 @@
         "vw-type1"
       ],
       "url": "https://www.thesamba.com/vw/archives/manuals/rocker_arm_geometry/Rocker%20Arm%20Geometry%20and%20Push%20Rod%20Length%20Procedure.pdf"
+    },
+    {
+      "id": "samba-cam-bearing-tang",
+      "title": "TheSamba, Cam bearing tang",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/archive/index.php/o-t--t-205528--.html"
+    },
+    {
+      "id": "samba-double-thrust-cam-bearings",
+      "title": "TheSamba, Silverline double thrust cam bearing issue",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/archive/index.php/o-t--t-745536--.html"
     }
   ]
 }

@@ -2,6 +2,13 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 8,
+      "changes": [
+        "B4: what to do when a cam bearing shell has a tang but its case half has no notch for it, most often at the gear-end saddle. New diagram 29.",
+        "B6: the cam bearings go in as they test fit in B4, each tang in its notch."
+      ]
+    },
+    {
       "number": 7,
       "date": "2026-12-11",
       "changes": [

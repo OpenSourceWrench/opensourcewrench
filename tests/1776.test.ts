@@ -11,7 +11,7 @@ it('has every step, value, part and diagram, in order', () => {
   expect(b.values.measurements.map((m) => m.id)).toEqual(ids('M', 11));
   expect(b.values.sealant.map((s) => s.id)).toEqual(ids('S', 12));
   expect(b.build.sheet.map((p) => p.id)).toEqual(ids('P', 20));
-  expect(b.diagrams().map((d) => d.number)).toEqual(Array.from({ length: 28 }, (_x, i) => i + 1));
+  expect(b.diagrams().map((d) => d.number)).toEqual(Array.from({ length: 29 }, (_x, i) => i + 1));
 });
 
 it('says which steps come first', () =>
