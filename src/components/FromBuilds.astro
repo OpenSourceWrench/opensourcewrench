@@ -15,7 +15,7 @@ const found = lookup.fromBuilds(stepId);
         {tweaks.map((t) => <p><RichText text={t.text} lookup={lookup} /></p>)}
         {photos.map((p) => (
           <figure class="figure">
-            <img src={lookup.photoUrl(build, p)} alt={p.alt} loading="lazy" />
+            <a class="zoom" href={lookup.photoUrl(build, p)}><img src={lookup.photoUrl(build, p)} alt={p.alt} loading="lazy" /></a>
             {(p.caption || p.type === 'render') && <figcaption>{p.type === 'render' && 'Rendering. '}{p.caption && <RichText text={p.caption} lookup={lookup} />}</figcaption>}
           </figure>
         ))}
