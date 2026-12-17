@@ -146,7 +146,7 @@ it("puts the car at the top of the maintainer's build, with its renderings and n
   const car = m.built.installedIn!;
   expect(car.name).toMatch(/1969 Beetle/);
   const about = car.about.join(' ');
-  for (const words of ['inside the tunnel', 'every bolt', 'Every bearing is new', 'disc brakes', 'patina']) expect(about).toContain(words);
+  for (const words of ['stripped down to the tunnel', 'full restoration', 'floor pans were welded in', 'steering box was rebuilt', 'inside the tunnel', 'every bolt', 'Every bearing is new', 'disc brakes', 'patina']) expect(about).toContain(words);
   // It says what was done, not whose products: no brands, part numbers, or prices.
   expect(about).not.toMatch(/Eastwood|EMPI|urethane|\d{2}-\d{4}|\$/);
   expect(car.pictures).toEqual(['car-black-render', 'car-black-drawing', 'car-chrome-render', 'car-chrome-drawing']);
