@@ -1,3 +1,32 @@
 {
-  "photos": []
+  "photos": [
+    {
+      "id": "car-black-render",
+      "file": "car-black-render.jpg",
+      "type": "render",
+      "alt": "Rendering of a 1969 Beetle with a weathered blue patina body, black bumpers, black trim, and black wheels.",
+      "caption": "With black trim."
+    },
+    {
+      "id": "car-black-drawing",
+      "file": "car-black-drawing.jpg",
+      "type": "render",
+      "alt": "Drawing of the same Beetle with black trim, its blue paint worn through to orange rust.",
+      "caption": "With black trim, drawn."
+    },
+    {
+      "id": "car-chrome-render",
+      "file": "car-chrome-render.jpg",
+      "type": "render",
+      "alt": "Rendering of the same Beetle with chrome bumpers, chrome trim, and chrome hubcaps.",
+      "caption": "With chrome trim."
+    },
+    {
+      "id": "car-chrome-drawing",
+      "file": "car-chrome-drawing.jpg",
+      "type": "render",
+      "alt": "Drawing of the same Beetle with chrome trim, its blue paint worn through to orange rust.",
+      "caption": "With chrome trim, drawn."
+    }
+  ]
 }

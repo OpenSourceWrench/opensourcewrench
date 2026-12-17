@@ -516,6 +516,22 @@ describe('builds made from a guide', () => {
     expect(img.getAttribute('alt')).toBe('A made-up photo of an oil pump');
     expect(existsSync(join(fixture, G, 'built/tester/photos/oil-pump.jpg'))).toBe(true);
   });
+  it('puts what the engine is installed in at the top, with its pictures, and renderings say so', () => {
+    const d = page();
+    const top = d.querySelector('.built-installed')!;
+    expect(top.querySelector('h2')!.text).toBe('The van');
+    expect(top.querySelectorAll('p').map((p) => words(p.text))).toEqual(['A made-up van for testing. Every bolt is made up.', 'It has made-up brakes.']);
+    const fig = top.querySelector('figure')!;
+    expect(fig.querySelector('img')!.getAttribute('src')).toBe(`/${G}/built/tester/photos/van.jpg`);
+    expect(fig.querySelector('img')!.getAttribute('alt')).toBe('A made-up rendering of a van');
+    expect(words(fig.querySelector('figcaption')!.text)).toBe('Rendering. With made-up trim.');
+    expect(existsSync(join(fixture, G, 'built/tester/photos/van.jpg'))).toBe(true);
+    // It comes before the engine, which gets its own heading, and its pictures aren't shown again.
+    const html = d.toString();
+    expect(html.indexOf('built-installed')).toBeLessThan(html.indexOf('A made-up build for testing'));
+    expect(d.querySelectorAll('h2').map((h) => h.text)).toContain('The engine');
+    expect(d.querySelectorAll('.built-photos img').map((i) => i.getAttribute('src'))).toEqual([`/${G}/built/tester/photos/oil-pump.jpg`]);
+  });
   it('says so when the guide has a newer revision than the build followed', () => {
     expect(page().querySelector('.built-newer')).toBeNull();
   });

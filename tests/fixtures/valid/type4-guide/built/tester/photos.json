@@ -1,5 +1,6 @@
 {
   "photos": [
-    { "id": "oil-pump", "file": "oil-pump.jpg", "alt": "A made-up photo of an oil pump", "caption": "Made up for testing.", "step": "C2" }
+    { "id": "oil-pump", "file": "oil-pump.jpg", "alt": "A made-up photo of an oil pump", "caption": "Made up for testing.", "step": "C2" },
+    { "id": "van", "file": "van.jpg", "type": "render", "alt": "A made-up rendering of a van", "caption": "With made-up trim." }
   ]
 }

@@ -222,11 +222,12 @@ export function checkBuild(raw: RawBuild): Problem[] {
       for (const v of built.values) if (rows && !rows.some((x) => x.id === v.id)) add(B, v.id, 'is not a value in the guide');
       for (const id of duplicates(built.values.map((v) => v.id))) add(B, String(id), 'is listed more than once');
       if (built.cover && photos && !photos.some((p) => p.id === built.cover)) add(B, undefined, `cover ${built.cover} is not in photos.json`);
+      for (const id of built.installedIn?.pictures ?? []) if (photos && !photos.some((p) => p.id === id)) add(B, undefined, `picture ${id} is not in photos.json`);
       for (const s of built.sources) if (sources?.some((x) => x.id === s.id)) add(B, s.id, 'the guide has a source with this id');
       for (const id of duplicates(built.sources.map((s) => s.id))) add(B, String(id), 'ID is used more than once');
       const { sources: own, ...rest } = built;
       checkText(B, undefined, rest, own);
-      checkTyped(B, undefined, [rest.summary, rest.parts, rest.tweaks, rest.values.map((v) => ('reason' in v ? v.reason : v.note))]);
+      checkTyped(B, undefined, [rest.summary, rest.installedIn?.about ?? [], rest.parts, rest.tweaks, rest.values.map((v) => ('reason' in v ? v.reason : v.note))]);
     }
     if (photos) {
       for (const p of photos) {

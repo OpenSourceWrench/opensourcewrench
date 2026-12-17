@@ -58,6 +58,18 @@ describe("a build's build.json", () => {
     p.photos[0].file = 'oil-pump.png';
     expect(PhotosFileSchema.safeParse(p).success).toBe(false);
   });
+  it('marks a rendering as a render, and takes no other kind', () => {
+    const p = JSON.parse(readFileSync('tests/fixtures/valid/type4-guide/built/tester/photos.json', 'utf8'));
+    expect(p.photos.find((x: { id: string }) => x.id === 'van').type).toBe('render');
+    p.photos[1].type = 'video';
+    expect(PhotosFileSchema.safeParse(p).success).toBe(false);
+  });
+  it('can say what the engine is installed in, in at least one paragraph', () => {
+    const b = fixture();
+    expect(b.installedIn.name).toBe('The van');
+    b.installedIn.about = [];
+    expect(BuiltSchema.safeParse(b).success).toBe(false);
+  });
 });
 
 it('lets a value come from the reader\'s own parts', () => {

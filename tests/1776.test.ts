@@ -135,6 +135,17 @@ it("has the maintainer's build, with the products, every part, and the moved val
   expect(b.full.sources.map((s) => s.id)).not.toContain('ss-aircooled-w100');
 });
 
+it("puts the car at the top of the maintainer's build, with its renderings and no prices", () => {
+  const m = maintainer();
+  const car = m.built.installedIn!;
+  expect(car.name).toMatch(/1969 Beetle/);
+  const about = car.about.join(' ');
+  for (const words of ['Eastwood', 'inside the tunnel', 'every bolt', 'Every bearing is new', 'disc brakes', 'patina']) expect(about).toContain(words);
+  expect(about).not.toMatch(/\$/);
+  expect(car.pictures).toEqual(['car-black-render', 'car-black-drawing', 'car-chrome-render', 'car-chrome-drawing']);
+  for (const id of car.pictures!) expect(m.photos.find((p) => p.id === id)!.type).toBe('render');
+});
+
 it('puts the alternator stand and oil deflector plate on before the shroud, and warns about fitting the plate the wrong way', () => {
   const f = b.build.categories.F.steps!;
   expect(f.indexOf('F5')).toBeGreaterThan(f.indexOf('F3'));
