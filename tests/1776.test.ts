@@ -135,6 +135,12 @@ it("has the maintainer's build, with the products, every part, and the moved val
   expect(b.full.sources.map((s) => s.id)).not.toContain('ss-aircooled-w100');
 });
 
+it('says which cam bearing shell the maintainer filed the tang off', () => {
+  const b4 = maintainer().built.tweaks.find((t) => t.step === 'B4')!.text;
+  expect(b4).toContain('The tang was filed off the plain shell');
+  expect(b4).toContain('the thrust shell kept its tang in the notched half');
+});
+
 it("puts the car at the top of the maintainer's build, with its renderings and no prices", () => {
   const m = maintainer();
   const car = m.built.installedIn!;
