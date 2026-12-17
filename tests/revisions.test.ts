@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { revisionLabel } from '../src/builds/labels';
-import { changedProblems, type Snapshot } from '../src/builds/revisions';
+import { changedProblems, draftsToRelease, type Snapshot } from '../src/builds/revisions';
 import { inGuide } from '../scripts/guides';
 
 const first = { number: 1, date: '2026-01-02', changes: ['First.'] };
@@ -14,6 +14,24 @@ const draft = (...changes: string[]) => [{ number: 2, changes }, first];
 it('labels a revision, and says when it is a draft', () => {
   expect(revisionLabel(first)).toBe('Revision 1, January 2, 2026');
   expect(revisionLabel({ number: 2, changes: ['x'] })).toBe('Revision 2 (draft)');
+});
+
+describe('picking the drafts to release', () => {
+  const guides = [
+    { slug: 'one', now: snap({ revisions: draft('A1: x.') }) },
+    { slug: 'two', now: snap({ revisions: draft('B1: y.') }) },
+    { slug: 'done', now: snap() },
+  ];
+  it('takes every draft when no guide is named', () => {
+    expect(draftsToRelease(guides, []).map((g) => g.slug)).toEqual(['one', 'two']);
+  });
+  it('takes only the guides named', () => {
+    expect(draftsToRelease(guides, ['two']).map((g) => g.slug)).toEqual(['two']);
+  });
+  it('stops on a guide that does not exist, or has no draft', () => {
+    expect(() => draftsToRelease(guides, ['nope'])).toThrow('There is no guide called nope.');
+    expect(() => draftsToRelease(guides, ['done'])).toThrow('done has no draft to release.');
+  });
 });
 
 describe('a guide compared with its published revisions', () => {

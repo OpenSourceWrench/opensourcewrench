@@ -37,3 +37,15 @@ export function changedProblems(now: Snapshot, published: Snapshot[]): string[] 
   }
   return out;
 }
+
+/** The guides `npm run release` publishes: the ones named, or with none named, every guide with a draft. */
+export function draftsToRelease<G extends { slug: string; now: Pick<Snapshot, 'revisions'> }>(guides: G[], only: string[]): G[] {
+  const isDraft = (g: G) => !g.now.revisions[0].date;
+  if (!only.length) return guides.filter(isDraft);
+  return only.map((slug) => {
+    const g = guides.find((x) => x.slug === slug);
+    if (!g) throw new Error(`There is no guide called ${slug}.`);
+    if (!isDraft(g)) throw new Error(`${slug} has no draft to release.`);
+    return g;
+  });
+}
