@@ -42,7 +42,7 @@ const ordered = photos.filter((p) => !pictures.includes(p)).sort((x, y) => (x.st
         <div class="built-pictures">
           {pictures.map((p) => (
             <figure class="figure" id={`photo-${p.id}`}>
-              <img src={lookup.photoUrl(b, p)} alt={p.alt} loading="lazy" />
+              <a class="zoom" href={lookup.photoUrl(b, p)}><img src={lookup.photoUrl(b, p)} alt={p.alt} loading="lazy" /></a>
               <figcaption>{p.type === 'render' && 'Rendering. '}{p.caption && <RichText text={p.caption} lookup={lookup} />}</figcaption>
             </figure>
           ))}
@@ -108,7 +108,7 @@ const ordered = photos.filter((p) => !pictures.includes(p)).sort((x, y) => (x.st
       <div class="built-photos">
         {ordered.map((p) => (
           <figure class="figure" id={`photo-${p.id}`}>
-            <img src={lookup.photoUrl(b, p)} alt={p.alt} loading="lazy" />
+            <a class="zoom" href={lookup.photoUrl(b, p)}><img src={lookup.photoUrl(b, p)} alt={p.alt} loading="lazy" /></a>
             <figcaption>{p.type === 'render' && 'Rendering. '}{p.step && <a href={lookup.url(`step/${p.step}`)}>{p.step}. {step(p.step).title}</a>}{p.step && p.caption && ': '}{p.caption && <RichText text={p.caption} lookup={lookup} />}</figcaption>
           </figure>
         ))}

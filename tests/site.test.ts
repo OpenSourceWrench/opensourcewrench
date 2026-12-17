@@ -526,6 +526,10 @@ describe('builds made from a guide', () => {
     expect(fig.querySelector('img')!.getAttribute('alt')).toBe('A made-up rendering of a van');
     expect(words(fig.querySelector('figcaption')!.text)).toBe('Rendering. With made-up trim.');
     expect(existsSync(join(fixture, G, 'built/tester/photos/van.jpg'))).toBe(true);
+    // Click a picture to see it full size.
+    expect(fig.querySelector('a.zoom')!.getAttribute('href')).toBe(`/${G}/built/tester/photos/van.jpg`);
+    expect(d.querySelector('.built-photos a.zoom')!.getAttribute('href')).toBe(`/${G}/built/tester/photos/oil-pump.jpg`);
+    expect(doc(fixture, `${G}/step/C2`).querySelector('.from-builds a.zoom')!.getAttribute('href')).toBe(`/${G}/built/tester/photos/oil-pump.jpg`);
     // It comes before the engine, which gets its own heading, and its pictures aren't shown again.
     const html = d.toString();
     expect(html.indexOf('built-installed')).toBeLessThan(html.indexOf('A made-up build for testing'));
