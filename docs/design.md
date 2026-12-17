@@ -429,13 +429,18 @@ chose, what they did differently at a step, their own calls, and photos. Each bu
 
 ```
 builds/<slug>/built/<build-id>/
-  build.json     label, guideRevision, summary, cover, parts, tweaks, values, sources
-  photos.json    each photo: id, file, alt, caption, and the step it shows
+  build.json     label, guideRevision, summary, installedIn, cover, parts, tweaks, values, sources
+  photos.json    each photo: id, file, type, alt, caption, and the step it shows
   photos/        .jpg or .webp, with no metadata
 ```
 
 - `label` is a handle the builder picks, such as "The maintainer's build". Never a legal name.
 - `guideRevision` is the guide revision the build followed.
+- `installedIn` is optional: what the engine went in, such as a car or a boat. It has a name, a few paragraphs,
+  and photos to show with them. It goes at the top of the build's page, and those photos aren't shown again
+  under Photos. Never name a boat or give anything that identifies one, such as its hull number.
+- A photo's `type` is `photo` unless it says `render`: a render or drawing made on a computer. The page labels
+  each one "Rendering", so nobody takes it for the real thing.
 - `parts` fills the guide's parts (`P1`) with what this build used, and can add parts of its own (`X1`).
 - `tweaks` says what the build did differently at a step.
 - `values` holds the build's own calls on the guide's values: `decision` with a reason, `measured` with the

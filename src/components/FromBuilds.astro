@@ -16,7 +16,7 @@ const found = lookup.fromBuilds(stepId);
         {photos.map((p) => (
           <figure class="figure">
             <img src={lookup.photoUrl(build, p)} alt={p.alt} loading="lazy" />
-            {p.caption && <figcaption><RichText text={p.caption} lookup={lookup} /></figcaption>}
+            {(p.caption || p.type === 'render') && <figcaption>{p.type === 'render' && 'Rendering. '}{p.caption && <RichText text={p.caption} lookup={lookup} />}</figcaption>}
           </figure>
         ))}
       </div>

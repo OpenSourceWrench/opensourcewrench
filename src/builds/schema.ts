@@ -223,6 +223,11 @@ export const BuiltSchema = obj({
   /** The guide revision this build followed. */
   guideRevision: z.number().int().positive(),
   summary: Text,
+  /**
+   * What this engine went in, such as a car or a boat, shown at the top of the build's page: a name for it,
+   * a few paragraphs about it, and photo ids to show with them. Those photos aren't shown again under Photos.
+   */
+  installedIn: obj({ name: Str, about: z.array(Text).min(1), pictures: z.array(kebab).optional() }).optional(),
   /** A photo id. */
   cover: kebab.optional(),
   /** A guide part (P1) and what this build used for it, or a part of its own (X1) that the guide doesn't list. */
@@ -239,6 +244,8 @@ export const PhotosFileSchema = obj({
   photos: z.array(obj({
     id: kebab,
     file: z.string().regex(/^[\w-]+\.(jpg|webp)$/, 'must be a .jpg or .webp file in photos/'),
+    /** A render or drawing made on a computer, not a photo of the real thing. The page labels it as one. */
+    type: z.enum(['photo', 'render']).optional(),
     alt: Str,
     caption: Text.optional(),
     step: StepId.optional(),

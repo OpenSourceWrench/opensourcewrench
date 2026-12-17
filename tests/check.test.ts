@@ -129,7 +129,7 @@ describe('builds made from a guide', () => {
   it('reads the made-up build', () => {
     const raw = read(G);
     expect(raw.built.map((b) => b.id)).toEqual(['tester']);
-    expect(raw.built[0].photoFiles).toEqual(['oil-pump.jpg']);
+    expect(raw.built[0].photoFiles).toEqual(['oil-pump.jpg', 'van.jpg']);
   });
   it.each<[string, (b: any, photos: any, raw: RawBuild) => void, string]>([
     ['a tweak on a step the guide does not have', (b) => (b.tweaks[0].step = 'K9'), `${B}: tweak on K9, which is not a step in the guide`],
@@ -138,6 +138,7 @@ describe('builds made from a guide', () => {
     ['a value listed twice', (b) => b.values.push(b.values[0]), `${B} T2: is listed more than once`],
     ['a guide revision that does not exist yet', (b) => (b.guideRevision = 9), `${B}: guideRevision 9 is newer than the guide's newest revision, 1`],
     ['a cover that is not one of its photos', (b) => (b.cover = 'nope'), `${B}: cover nope is not in photos.json`],
+    ['a picture of what it is installed in that is not one of its photos', (b) => (b.installedIn.pictures = ['nope']), `${B}: picture nope is not in photos.json`],
     ['a source id the guide already uses', (b) => (b.sources[0].id = 'fake-manual'), `${B} fake-manual: the guide has a source with this id`],
     ['an unknown source in a tweak', (b) => (b.tweaks[0].text += ' {src:nope}'), `${B}: {src:nope} is not in sources.json`],
     ['a typed torque in a tweak', (b) => (b.tweaks[0].text = 'Tightened to 24 ft-lb.'), `${B}: has a typed torque. Use a reference such as {T1}: "Tightened to 24 ft-lb."`],

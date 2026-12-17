@@ -24,7 +24,9 @@ const value = (id: string) => {
 };
 const STATUS = { decision: 'Decision', measured: 'Measured', 'not-checked': 'Not checked' } as const;
 const steps = lookup.orderedSteps().map((s) => s.id);
-const ordered = [...photos].sort((x, y) => (x.step ? steps.indexOf(x.step) : 999) - (y.step ? steps.indexOf(y.step) : 999));
+const installed = built.installedIn;
+const pictures = (installed?.pictures ?? []).map((id) => photos.find((p) => p.id === id)!);
+const ordered = photos.filter((p) => !pictures.includes(p)).sort((x, y) => (x.step ? steps.indexOf(x.step) : 999) - (y.step ? steps.indexOf(y.step) : 999));
 ---
 <Build lookup={lookup} title={built.label} description={`${built.label}: one ${searchName(lookup.build)} built from this guide, with its parts, what it did differently, and photos.`}>
   <header class="page-head">
@@ -32,6 +34,23 @@ const ordered = [...photos].sort((x, y) => (x.step ? steps.indexOf(x.step) : 999
     <h1>{built.label}</h1>
     <p class="built-revision">Followed revision {built.guideRevision} of this guide.{newer && <span class="built-newer"> The guide is now at revision {newer}: <a href={lookup.url('revisions')}>see what changed</a>.</span>}</p>
   </header>
+  {installed && (
+    <section class="section built-installed" aria-labelledby="built-installed-h">
+      <h2 id="built-installed-h">{installed.name}</h2>
+      {installed.about.map((text) => <p><RichText text={text} lookup={lookup} /></p>)}
+      {pictures.length > 0 && (
+        <div class="built-pictures">
+          {pictures.map((p) => (
+            <figure class="figure" id={`photo-${p.id}`}>
+              <img src={lookup.photoUrl(b, p)} alt={p.alt} loading="lazy" />
+              <figcaption>{p.type === 'render' && 'Rendering. '}{p.caption && <RichText text={p.caption} lookup={lookup} />}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
+  )}
+  {installed && <h2>The engine</h2>}
   <p class="lead"><RichText text={built.summary} lookup={lookup} /></p>
   <p class="built-note">This is one builder's engine. Follow the guide for how to do each step, and your own parts' instructions for their specs.</p>
 
@@ -90,7 +109,7 @@ const ordered = [...photos].sort((x, y) => (x.step ? steps.indexOf(x.step) : 999
         {ordered.map((p) => (
           <figure class="figure" id={`photo-${p.id}`}>
             <img src={lookup.photoUrl(b, p)} alt={p.alt} loading="lazy" />
-            <figcaption>{p.step && <a href={lookup.url(`step/${p.step}`)}>{p.step}. {step(p.step).title}</a>}{p.step && p.caption && ': '}{p.caption && <RichText text={p.caption} lookup={lookup} />}</figcaption>
+            <figcaption>{p.type === 'render' && 'Rendering. '}{p.step && <a href={lookup.url(`step/${p.step}`)}>{p.step}. {step(p.step).title}</a>}{p.step && p.caption && ': '}{p.caption && <RichText text={p.caption} lookup={lookup} />}</figcaption>
           </figure>
         ))}
       </div>
