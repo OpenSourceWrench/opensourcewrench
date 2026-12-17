@@ -1,8 +1,9 @@
 // npm run release publishes every draft revision: it adds today's date, commits that, and tags it.
+// npm run release -- <slug> ... publishes only the guides named.
 // It doesn't push.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { changedProblems, tagName } from '../src/builds/revisions';
+import { changedProblems, draftsToRelease, tagName } from '../src/builds/revisions';
 import type { Build } from '../src/builds/schema';
 import { git, guides } from './guides';
 
@@ -12,7 +13,12 @@ const problems = all.flatMap((g) => changedProblems(g.now, g.published).map((p) 
 if (problems.length) stop(problems.join('\n'));
 if (git('status', '--porcelain').trim()) stop('Commit your changes first.');
 
-const drafts = all.filter((g) => !g.now.revisions[0].date);
+let drafts: typeof all = [];
+try {
+  drafts = draftsToRelease(all, process.argv.slice(2));
+} catch (e) {
+  stop((e as Error).message);
+}
 if (!drafts.length) stop('There are no drafts to release.');
 const now = new Date();
 const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
