@@ -135,12 +135,18 @@ it("has the maintainer's build, with the products, every part, and the moved val
   expect(b.full.sources.map((s) => s.id)).not.toContain('ss-aircooled-w100');
 });
 
+it('says which cam bearing shell the maintainer filed the tang off', () => {
+  const b4 = maintainer().built.tweaks.find((t) => t.step === 'B4')!.text;
+  expect(b4).toContain('The tang was filed off the plain shell');
+  expect(b4).toContain('the thrust shell kept its tang in the notched half');
+});
+
 it("puts the car at the top of the maintainer's build, with its renderings and no prices", () => {
   const m = maintainer();
   const car = m.built.installedIn!;
   expect(car.name).toMatch(/1969 Beetle/);
   const about = car.about.join(' ');
-  for (const words of ['inside the tunnel', 'every bolt', 'Every bearing is new', 'disc brakes', 'patina']) expect(about).toContain(words);
+  for (const words of ['stripped down to the tunnel', 'full restoration', 'floor pans were welded in', 'steering box was rebuilt', 'inside the tunnel', 'every bolt', 'Every bearing is new', 'disc brakes', 'patina']) expect(about).toContain(words);
   // It says what was done, not whose products: no brands, part numbers, or prices.
   expect(about).not.toMatch(/Eastwood|EMPI|urethane|\d{2}-\d{4}|\$/);
   expect(car.pictures).toEqual(['car-black-render', 'car-black-drawing', 'car-chrome-render', 'car-chrome-drawing']);
