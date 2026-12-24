@@ -53,7 +53,7 @@
     {
       "id": "P8",
       "spec": "EMPI 4559-20 (.020\") and 4559-40 (.040\"), sets of 4 each",
-      "why": "Stacked for .060\"."
+      "why": "The .040\" set went in on its own, for a .045\" deck height."
     },
     {
       "id": "P9",
@@ -154,7 +154,7 @@
     },
     {
       "step": "B3",
-      "text": "The case is tapped for full flow, but this build runs the stock strainer and no oil filter, so the full-flow return port is plugged and the pump outlet port is open."
+      "text": "The case is tapped for full flow, but this build runs the stock strainer and no oil filter, so the full-flow return port is plugged and the pump outlet port is open. Both relief pistons went in closed end first, with the springs on their rims."
     },
     {
       "step": "B4",
@@ -190,7 +190,7 @@
     },
     {
       "step": "C3",
-      "text": "Base shims .020\" and .040\", stacked to .060\". No head shims, so only the base shims count toward the gap. The deck isn't measured yet. With the 56cc chambers and flat tops: .040\" is about 8.1:1, .045\" about 8.0:1, .050\" about 7.9:1, and .060\" about 7.75:1. Engle's window for the W100 is 7.5:1 to 8:1, so a gap of .045\" or more keeps it inside."
+      "text": "One .040\" base shim under each cylinder, and no head shims. The deck height came out at .045\" on all four cylinders. With the 56cc chambers and flat tops that's about 8.0:1, at the top of Engle's window for the W100, 7.5:1 to 8:1."
     },
     {
       "step": "C4",
@@ -210,7 +210,7 @@
     },
     {
       "step": "C8",
-      "text": "EMPI 4006-0 lash caps, stock German 1.1:1 rockers on solid shafts, and Scat 11.050\" pushrods. Tried both the Scat rods and the old stock rods. With the base shims, the Scat rods may be short by .02\" to .04\". With the W100 on 1.1:1 rockers, valve lift is about .420\", so the springs need about .480\" of travel before coil bind."
+      "text": "EMPI 4006-0 lash caps, stock German 1.1:1 rockers on solid shafts, and Scat 11.050\" pushrods. With the lash caps on and no rocker stand shims, there was no lash on either side, even with the adjusters backed all the way out. It took .060\" of rocker stand shims on both. With the W100 on 1.1:1 rockers, valve lift is about .420\", so the springs need about .480\" of travel before coil bind."
     },
     {
       "step": "F1",
@@ -269,6 +269,15 @@
       "reason": "Factory is 217 and JBugs quotes 235."
     },
     {
+      "id": "M2",
+      "status": "measured",
+      "result": {
+        "value": ".045",
+        "unit": "in"
+      },
+      "note": "The same on all four cylinders, with .040\" base shims."
+    },
+    {
       "id": "M3",
       "status": "not-checked",
       "reason": "New bearings on the original crank."
@@ -292,10 +301,10 @@
       "id": "M9",
       "status": "decision",
       "value": {
-        "value": ".004",
+        "value": ".002",
         "unit": "in"
       },
-      "reason": "The builder's decision for the W100, and it matches the Engle cam card. Zero lash is too tight and .006\" is noisier. S&S Aircooled says .006\" with aluminum pushrods and .000\" with lash caps. {src:ss-aircooled-w100}"
+      "reason": "The builder's decision, for steel pushrods with lash caps. It's between the .000\" S&S Aircooled gives for chromoly pushrods or lash caps and the .004\" on the Engle cam card. {src:ss-aircooled-w100}"
     }
   ],
   "sources": [

@@ -125,11 +125,16 @@ it("has the maintainer's build, with the products, every part, and the moved val
   expect(JSON.stringify(m.built)).toMatch(/Engle W100/);
   for (const name of ['Engle', 'W100', 'Schadek', '98-1952-B', '98-1334-B']) expect(JSON.stringify(m.built)).toContain(name);
   expect(m.built.parts.map((p) => p.id).filter((id) => id.startsWith('P'))).toEqual(ids('P', 20));
-  expect(m.built.values.map((v) => v.id).sort()).toEqual(['M3', 'M4', 'M5', 'M7', 'M9', 'T2', 'T7'].sort());
+  expect(m.built.values.map((v) => v.id).sort()).toEqual(['M2', 'M3', 'M4', 'M5', 'M7', 'M9', 'T2', 'T7'].sort());
   const v = (id: string) => m.built.values.find((x) => x.id === id)!;
   expect(v('T2')).toMatchObject({ status: 'decision', value: { value: '25', unit: 'ft-lb' } });
   expect(v('T7')).toMatchObject({ status: 'decision', value: { value: '220', unit: 'ft-lb' } });
-  expect(v('M9')).toMatchObject({ status: 'decision', value: { value: '.004', unit: 'in' } });
+  expect(v('M9')).toMatchObject({ status: 'decision', value: { value: '.002', unit: 'in' } });
+  expect(v('M2')).toMatchObject({ status: 'measured', result: { value: '.045', unit: 'in' } });
+  const tweak = (id: string) => m.built.tweaks.find((x) => x.step === id)!.text;
+  expect(tweak('C3')).toMatch(/\.045" on all four cylinders/);
+  expect(tweak('C8')).toMatch(/\.060" of rocker stand shims/);
+  expect(JSON.stringify(m.built)).not.toMatch(/deck isn't measured yet|may be short/);
   for (const id of ['M3', 'M4', 'M5', 'M7']) expect(v(id).status).toBe('not-checked');
   expect(m.built.sources.map((s) => s.id)).toContain('ss-aircooled-w100');
   expect(b.full.sources.map((s) => s.id)).not.toContain('ss-aircooled-w100');
@@ -154,6 +159,7 @@ it('warns about solid rocker shaft shimming, stand shims, and the shorter fuel p
   const c8 = b.step('C8')!;
   expect(c8.procedure.join(' ')).toContain('no side-to-side play, with each rocker still lined up');
   expect(c8.parts.join(' ')).toContain('Rocker stand shims');
+  expect(c8.procedure.join(' ')).toContain('Lash caps sit on top of the valve tips, so they take up lash.');
   expect(b.step('J2')!.gotchas!.join(' ')).toContain('take a shorter drive rod');
 });
 

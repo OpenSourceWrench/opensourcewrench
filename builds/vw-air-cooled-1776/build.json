@@ -2,6 +2,12 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 13,
+      "changes": [
+        "C8: lash caps take up lash, and what to do if there's none left."
+      ]
+    },
+    {
       "number": 12,
       "date": "2026-12-24",
       "changes": [
