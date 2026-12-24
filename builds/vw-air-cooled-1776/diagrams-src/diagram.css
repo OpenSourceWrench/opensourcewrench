@@ -53,7 +53,12 @@
 .dg-tin { fill: none; stroke: #1d5fa6; stroke-width: 7; stroke-linecap: round; }
 .dg-air { stroke-width: 2; stroke-dasharray: 8 5; }
 .dg-witness { fill: #23292d; opacity: 0.85; }
+.dg-rubbed { fill: #e9edf0; stroke: #8b949b; }
+.dg-belt { fill: none; stroke: #23292d; stroke-width: 9; stroke-linejoin: round; }
+.dg-plane { fill: none; stroke: #1d5fa6; stroke-width: 2; stroke-dasharray: 7 4; }
+.dg-washer { fill: none; stroke: #1d5fa6; stroke-width: 3.5; }
 .dg-sealant { fill: #a8642c; stroke: none; }
+.dg-silicone { fill: #4d5a63; stroke: #23292d; }
 .dg-sealant-fill { fill: #a8642c; stroke: #23292d; }
 .dg-sealant-ring { fill: none; stroke: #a8642c; stroke-width: 5; }
 .dg-stud { fill: #23292d; }
@@ -65,9 +70,10 @@
 .dg-arrowhead-blue { fill: #1d5fa6; }
 .dg-leader line { stroke: #565e64; stroke-width: 1; }
 .dg-leader circle { fill: #565e64; }
+.dg-leaderline { stroke: #565e64; stroke-width: 1; }
 .dg-label { fill: #23292d; }
-.dg-sm { font-size: 12px; }
-.dg-md { font-size: 14px; }
+.dg-sm { font-size: 14px; }
+.dg-md { font-size: 16px; }
 .dg-lg { font-size: 24px; }
 .dg-bold { font-weight: 600; }
 .dg-tone-muted { fill: #565e64; }
@@ -82,4 +88,4 @@
 .dg-tag-confirm text { fill: #4d3800; }
 .dg-tag-stop rect { fill: #c3311f; }
 .dg-tag-stop text { fill: #fff; }
-.dg-nts-text { font-size: 11px; font-style: italic; fill: #565e64; }
+.dg-nts-text { font-size: 12px; font-style: italic; fill: #565e64; }

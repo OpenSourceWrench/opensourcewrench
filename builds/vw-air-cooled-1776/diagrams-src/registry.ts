@@ -1,5 +1,9 @@
 import type { FC } from 'react';
+import { CamBearingTangsBase, CaseBottomReliefBase, CaseTopLeftBase, DistDriveBase, FlywheelEndPlayBase, OilPumpExplodedBase } from './art-case';
+import { AlternatorFanStackBase, AlternatorStandStackBase, BeltShimsBase } from './art-cooling';
+import { CamTimingBase, CrankExplodedBase, CrankLabeledBase, RodClearanceBase, RodOrientationBase } from './art-crank';
 import { CrankFrontBase } from './art-front';
+import { CrankKeyTdcBase, DeckDepthBase, DeflectorTinBase, HeadDeflectorBase, PistonRingsBase, RockerGeometryBase, RockerWitnessBase } from './art-top';
 import { SealantMap, TinOrder } from './overview';
 import { CrankExploded, CrankFront, CrankLabeled, RodOrientation } from './phaseA';
 import { CrankKeyTdc, HeadDeflector, RockerGeometry } from './geometry';
@@ -45,5 +49,26 @@ export const diagrams: Record<string, FC> = {
 
 /** Base drawings for the diagrams with art, by asset ID. They have no words. */
 export const bases: Record<string, FC> = {
+  'crank-exploded': CrankExplodedBase,
+  'crank-labeled': CrankLabeledBase,
   'crank-front': CrankFrontBase,
+  'rod-orientation': RodOrientationBase,
+  'rod-clearance': RodClearanceBase,
+  'case-bottom-relief': CaseBottomReliefBase,
+  'case-top-left': CaseTopLeftBase,
+  'cam-timing': CamTimingBase,
+  'oil-pump-exploded': OilPumpExplodedBase,
+  'flywheel-end-play': FlywheelEndPlayBase,
+  'piston-rings': PistonRingsBase,
+  'deck-depth': DeckDepthBase,
+  'deflector-tin': DeflectorTinBase,
+  'rocker-witness': RockerWitnessBase,
+  'dist-drive': DistDriveBase,
+  'alternator-stand-stack': AlternatorStandStackBase,
+  'alternator-fan-stack': AlternatorFanStackBase,
+  'belt-shims': BeltShimsBase,
+  'rocker-geometry': RockerGeometryBase,
+  'cam-bearing-tangs': CamBearingTangsBase,
+  'crank-key-tdc': CrankKeyTdcBase,
+  'head-deflector': HeadDeflectorBase,
 };
