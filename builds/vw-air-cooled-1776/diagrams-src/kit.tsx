@@ -69,7 +69,7 @@ export function Label({
 }) {
   const cls = ['dg-label', `dg-${size}`, tone && `dg-tone-${tone}`, weight && 'dg-bold'].filter(Boolean).join(' ');
   const rows = lines ?? [children ?? ''];
-  const lh = size === 'sm' ? 14 : size === 'lg' ? 22 : 17;
+  const lh = size === 'sm' ? 17 : size === 'lg' ? 26 : 20;
   return (
     <text x={x} y={y} textAnchor={anchor} className={cls}>
       {rows.map((r, i) => (

@@ -1,57 +1,59 @@
-import { Arrow, C, Diagram, Label, Leader, Num, P, R } from './kit';
+import { useId } from 'react';
+import { METALS, outline, path, type V3 } from '../../../scripts/diagram-art';
+import { ALT_R, BELT, beltView, FAN, FAN_X, fanView, PULLEYS, SHIM_X, shimView, STAND, STAND_Z, standView } from './art-cooling';
+import { Arrow, Art, Diagram, Label, Leader, Num, P, R } from './kit';
+import { box2, solids } from './solids';
 
-/** Hex nut seen from the side. */
-function Nut({ x, y, w = 22, h = 12 }: { x: number; y: number; w?: number; h?: number }) {
-  return <R x={x - w / 2} y={y} width={w} height={h} rx={2} />;
-}
-
-/** F5: case, gasket, oil deflector plate, second gasket, stand, spring washers and nuts, exploded upward. */
+/** F5: case, gasket, oil deflector plate, second gasket, stand, spring washers and nuts, apart up the studs. */
 export function AlternatorStandStack() {
-  const cx = 230;
-  const studs = [cx - 110, cx + 110];
+  const v = standView;
+  const top = 8;
+  const Z = STAND_Z;
+  const p = (x: number, y: number, z: number): [number, number] => { const q = v.at(x, y, z); return [q[0], q[1] + top]; };
+  const { Trace } = solids(v);
+  const lx = 412;
+  /** The right-hand corner of each layer. */
+  const corner = (z: number) => p(98, 60, z);
+  const layers: { n: string; z: number; name: string; bold?: boolean; blue?: string; more?: string }[] = [
+    { n: '5', z: Z.nut + 6, name: 'M8 nuts' },
+    { n: '4', z: Z.stand + 8, name: 'alternator stand', bold: true },
+    { n: '3', z: Z.second, name: 'a second gasket if your', more: 'plate takes one' },
+    { n: '2', z: Z.plate + 2, name: 'oil deflector plate', bold: true, blue: 'louvers down' },
+    { n: '1', z: Z.gasket + 1, name: 'gasket' },
+  ];
+  const filler = p(-92, -4, 352);
+  const washer = p(84 + 15, 84, Z.washer + 2);
+  const louver = p(8, -78, Z.plate - 24);
   return (
     <Diagram title="Alternator stand stack: gasket, oil deflector plate, and stand on the case studs" height={520}>
       {({ arrow }) => (
         <>
-          {/* case flange with two of the four studs */}
-          <R x={cx - 160} y={440} width={320} height={46} rx={4} className="dg-part dg-case" />
-          <Label x={cx + 176} y={470} tone="muted">case</Label>
-          {studs.map((sx) => (
-            <R key={sx} x={sx - 4} y={150} width={8} height={290} className="dg-part dg-shaft" />
-          ))}
-          <Label x={cx - 150} y={146} anchor="end" size="sm" tone="muted">four studs</Label>
-          {/* gasket */}
-          <R x={cx - 140} y={400} width={280} height={6} rx={2} className="dg-part dg-gasket" />
-          <Num x={cx - 186} y={403} n="1" />
-          <Label x={cx + 156} y={408}>gasket</Label>
-          {/* oil deflector plate, louvers down */}
-          <P d={`M${cx - 140},366 h280 v8 h-280 z`} className="dg-part dg-hl" />
-          {[-54, -14, 26].map((dx) => <P key={dx} d={`M${cx + dx},374 h28 v12 q-20,0 -28,-12 z`} className="dg-part dg-hl" />)}
-          <Num x={cx - 186} y={370} n="2" />
-          <Label x={cx + 156} y={376} weight="bold">oil deflector plate</Label>
-          <Label x={cx + 156} y={392} size="sm" tone="blue">louvers down</Label>
-          {/* second gasket, only if the plate takes one */}
-          <R x={cx - 140} y={290} width={280} height={6} rx={2} className="dg-part dg-ghost" />
-          <Num x={cx - 186} y={293} n="3" />
-          <Label x={cx + 156} y={298} size="sm" lines={['a second gasket if your', 'plate takes one']} />
-          {/* stand with oil filler */}
-          <P d={`M${cx - 140},262 h280 v-18 h-80 v-70 a60,60 0 0 0 -120,0 v70 h-80 z`} />
-          <R x={cx - 120} y={110} width={40} height={64} rx={4} />
-          <Num x={cx - 186} y={250} n="4" />
-          <Label x={cx + 156} y={258} weight="bold">alternator stand</Label>
-          <Leader x1={cx - 100} y1={112} x2={cx - 60} y2={80} />
-          <Label x={cx - 54} y={78}>oil filler</Label>
-          {/* spring washers and nuts above the stand feet */}
-          {studs.map((sx) => (
-            <g key={sx}>
-              <R x={sx - 12} y={212} width={24} height={4} rx={1} className="dg-part dg-blue" />
-              <Nut x={sx} y={190} />
-            </g>
-          ))}
-          <Num x={cx - 186} y={204} n="5" />
-          <Label x={cx + 156} y={200} lines={['spring washers', 'M8 nuts']} />
-          <Arrow d={`M${cx - 224},430 V196`} id={arrow} />
-          <Label x={30} y={510} size="sm" tone="muted">Shown apart. Each part goes down over the studs onto the one below it.</Label>
+          <g transform={`translate(0 ${top})`}>
+            <Art id="alternator-stand-stack" {...STAND} />
+            {/* second gasket, only if the plate takes one */}
+            <Trace points={box2(-104, -104, 104, 104, 18).map(([x, y]): V3 => [x, y, Z.second])} className="dg-ghost" style={{ strokeWidth: 2 }} />
+          </g>
+          <Label x={p(-92, 0, 352)[0] - 4} y={18} anchor="middle">oil filler</Label>
+          <Leader x1={filler[0]} y1={filler[1] - 2} x2={filler[0]} y2={24} />
+          {layers.map((l) => {
+            const [x, y] = l.n === '5' ? p(84 + 14, 84, l.z) : corner(l.z);
+            return (
+              <g key={l.n}>
+                <Leader x1={x} y1={y} x2={lx - 14} y2={y} />
+                <Num x={lx} y={y} n={l.n} />
+                <Label x={lx + 20} y={y + 5} weight={l.bold ? 'bold' : undefined} size={l.more ? 'sm' : 'md'} lines={[l.name, ...(l.more ? [l.more] : [])]} />
+              </g>
+            );
+          })}
+          <Leader x1={washer[0]} y1={washer[1]} x2={lx + 14} y2={washer[1] + 6} />
+          <Label x={lx + 20} y={washer[1] + 12}>spring washers</Label>
+          <Leader x1={louver[0]} y1={louver[1]} x2={lx + 14} y2={corner(Z.plate)[1] + 24} />
+          <Label x={lx + 20} y={corner(Z.plate)[1] + 27} weight="bold" tone="blue">louvers down</Label>
+          <Label x={lx + 20} y={p(98, 60, -20)[1] + 5} tone="muted">case</Label>
+          <Leader x1={p(-92, -84, 74)[0]} y1={p(-92, -84, 74)[1]} x2={82} y2={p(-92, -84, 74)[1] + 6} />
+          <Label x={12} y={p(-92, -84, 74)[1] + 10} size="sm" tone="muted">four studs</Label>
+          <Arrow d={`M36,${p(-92, -84, 74)[1] - 12} V150`} id={arrow} />
+          <Label x={14} y={478} size="sm" tone="muted" lines={['Shown apart. Each part goes down over the studs', 'onto the one below it.']} />
         </>
       )}
     </Diagram>
@@ -60,41 +62,45 @@ export function AlternatorStandStack() {
 
 /** F4: the alternator shaft from the pulley end: alternator (slots down), backing plate, fan hub, fan, washer, fan nut. */
 export function AlternatorFanStack() {
-  const y = 170;
+  const v = fanView;
+  const top = 40;
+  const X = FAN_X;
+  const p = (x: number, y: number, z: number): [number, number] => { const q = v.at(x, y, z); return [q[0], q[1] + top]; };
+  /** A slot in the bottom of the alternator, on its curved side. */
+  const slot = (deg: number) => {
+    const at = (x: number, d: number) => { const a = ((deg + d) * Math.PI) / 180; return v.at(x, ALT_R * Math.cos(a), ALT_R * Math.sin(a)); };
+    return path([at(X.alt[0] + 14, -5), at(X.alt[0] + 60, -5), at(X.alt[0] + 60, 5), at(X.alt[0] + 14, 5)]);
+  };
+  const slots = [-78, -96, -114, -132];
+  const from = p(X.alt[0] + 40, ALT_R * Math.cos((-114 * Math.PI) / 180), ALT_R * Math.sin((-114 * Math.PI) / 180));
+  const names: [string, [number, number], number, number, 'bold'?][] = [
+    ['strap', p((X.strap[0] + X.strap[1]) / 2, 0, ALT_R + 4), 0, 40],
+    ['backing plate', p(X.plate, 0, 92), 0, 40],
+    ['fan hub', p((X.hub[0] + X.hub[1]) / 2, 0, -28), 16, -76],
+    ['36mm fan', p((X.fan[0] + X.fan[1]) / 2, 0, -106), 0, -30, 'bold'],
+    ['washer', p(X.washer, 0, -24), -6, -66],
+    ['fan nut', p((X.nut[0] + X.nut[1]) / 2, 0, -22), 14, -36],
+  ];
   return (
-    <Diagram title="Alternator, backing plate, fan hub, fan, washer, and fan nut on the alternator shaft" height={360}>
+    <Diagram title="Alternator, backing plate, fan hub, fan, washer, and fan nut on the alternator shaft" height={430}>
       {() => (
         <>
-          {/* shaft */}
-          <line x1={40} y1={y} x2={600} y2={y} className="dg-axis" />
-          {/* pulley */}
-          <P d={`M40,${y - 40} l26,30 v20 l-26,30 z`} className="dg-part dg-ghost" />
-          <Label x={50} y={y - 54} size="sm" tone="muted">pulley</Label>
-          {/* alternator with strap and slots on the bottom */}
-          <R x={80} y={y - 66} width={150} height={132} rx={20} />
-          <Label x={140} y={y - 6} anchor="middle" weight="bold">alternator</Label>
-          <R x={204} y={y - 72} width={14} height={144} rx={3} className="dg-part dg-blue" />
-          <Label x={211} y={y - 82} anchor="middle" size="sm">strap</Label>
-          {[96, 116, 136, 156].map((sx) => (
-            <R key={sx} x={sx} y={y + 54} width={10} height={12} className="dg-slot" />
+          <g transform={`translate(0 ${top})`}>
+            <Art id="alternator-fan-stack" {...FAN} />
+            {slots.map((d) => <path key={d} d={slot(d)} className="dg-part dg-slot" />)}
+            <path d={path(outline([...v.circle('x', [X.pulley - 9, 0, 0], () => 46), ...v.circle('x', [X.pulley + 9, 0, 0], () => 46)]))} className="dg-ghost" />
+          </g>
+          <Label x={8} y={p(X.pulley, 0, 56)[1] - 6} size="sm" tone="muted">pulley</Label>
+          <Label x={p(X.alt[0] + 26, 0, ALT_R)[0]} y={p(X.alt[0] + 26, 0, ALT_R)[1] - 14} anchor="middle" weight="bold">alternator</Label>
+          {names.map(([name, [x, y], dx, dy, weight]) => (
+            <g key={name}>
+              <Leader x1={x} y1={y + (dy > 0 ? 3 : -3)} x2={x + dx} y2={y - dy + (dy > 0 ? 6 : -14)} />
+              <Label x={x + dx} y={y - dy + (dy > 0 ? 0 : 2)} anchor="middle" weight={weight}>{name}</Label>
+            </g>
           ))}
-          <Leader x1={161} y1={y + 66} x2={176} y2={y + 104} />
-          <Label x={120} y={y + 122} weight="bold" tone="blue">cooling slots facing down</Label>
-          {/* backing plate */}
-          <R x={258} y={y - 96} width={10} height={192} rx={3} />
-          <Label x={263} y={y - 108} anchor="middle" size="sm">backing plate</Label>
-          {/* fan hub */}
-          <R x={296} y={y - 30} width={40} height={60} rx={6} className="dg-part dg-alu" />
-          <Label x={316} y={y + 52} anchor="middle" size="sm">fan hub</Label>
-          {/* fan */}
-          <R x={366} y={y - 110} width={44} height={220} rx={8} className="dg-part dg-hl" />
-          <Label x={388} y={y - 122} anchor="middle" weight="bold">36mm fan</Label>
-          {/* washer and nut */}
-          <R x={438} y={y - 22} width={6} height={44} rx={1} />
-          <Label x={441} y={y + 44} anchor="middle" size="sm">washer</Label>
-          <P d={`M470,${y - 18} h22 l8,9 v18 l-8,9 h-22 z`} />
-          <Label x={485} y={y - 30} anchor="middle" size="sm">fan nut</Label>
-          <Label x={30} y={344} size="sm" tone="muted">Shown apart, along the alternator shaft. The shroud is left out.</Label>
+          <Leader x1={from[0]} y1={from[1]} x2={96} y2={350} />
+          <Label x={20} y={370} weight="bold" tone="blue">cooling slots facing down</Label>
+          <Label x={20} y={410} size="sm" tone="muted">Shown apart, along the alternator shaft. The shroud is left out.</Label>
         </>
       )}
     </Diagram>
@@ -103,39 +109,46 @@ export function AlternatorFanStack() {
 
 /** I1: shims between the alternator pulley halves and under the nut, and the belt check halfway between the pulleys. */
 export function BeltShims() {
-  const y = 150;
+  const v = shimView;
+  const top = 44;
+  const X = SHIM_X;
+  const p = (w: typeof v, x: number, y: number, z: number): [number, number] => { const q = w.at(x, y, z); return [q[0], q[1] + top]; };
+  const [a, c] = [PULLEYS.alternator, PULLEYS.crank];
+  // The belt runs around both pulleys, in the plane between their sides. Its outer straight runs leave each pulley at the same angle.
+  const lean = Math.asin((c.r - a.r) / (a.z - c.z));
+  const on = (q: typeof a, deg: number): [number, number] => p(beltView, (q.r - 3) * Math.cos(deg), -11, q.z + (q.r - 3) * Math.sin(deg));
+  const arc = (q: typeof a, from: number, to: number) => Array.from({ length: 19 }, (_x, k) => on(q, from + ((to - from) * k) / 18));
+  const over = arc(a, lean, Math.PI - lean);
+  const under = arc(c, Math.PI - lean, 2 * Math.PI + lean);
+  const [r1, r2] = [under[under.length - 1], over[0]];
+  const mid: [number, number] = [(r1[0] + r2[0]) / 2, (r1[1] + r2[1]) / 2];
+  const press = 20;
+  const run = (qs: [number, number][]) => qs.map((q) => q.map((n) => n.toFixed(1)).join()).join(' L');
+  const belt = `M${run(over)} L${run(under)} Q${mid[0] - press * 2},${mid[1]} ${r2.join()}`;
+  const [halfA, halfB, shims, spare] = [p(v, X.back - 24, 0, 66), p(v, X.front + 28, 0, 66), p(v, X.between[1], 0, -25), p(v, X.spare[0], 0, -25)];
   return (
-    <Diagram title="Alternator pulley shims, and checking the belt halfway between the two pulleys" width={780} height={380}>
+    <Diagram title="Alternator pulley shims, and checking the belt halfway between the two pulleys" width={640} height={440}>
       {({ arrow }) => (
         <>
-          {/* left: pulley halves in section, shims between, spare shims under the nut */}
-          <R x={30} y={y - 6} width={230} height={12} className="dg-part dg-shaft" />
-          <P d={`M70,${y - 80} l30,60 v40 l-30,60 z`} />
-          <P d={`M140,${y - 80} l-30,60 v40 l30,60 z`} />
-          {[0, 1, 2].map((i) => (
-            <R key={i} x={101 + i * 3} y={y - 22} width={2} height={44} className="dg-part dg-blue" />
-          ))}
-          <Label x={105} y={y - 92} anchor="middle" weight="bold">alternator pulley halves</Label>
-          <Leader x1={104} y1={y + 22} x2={104} y2={y + 108} />
-          <Label x={60} y={y + 126} size="sm">shims</Label>
-          {[0, 1].map((i) => (
-            <R key={i} x={150 + i * 3} y={y - 22} width={2} height={44} className="dg-part dg-blue" />
-          ))}
-          <P d={`M162,${y - 18} h22 l8,9 v18 l-8,9 h-22 z`} />
-          <Leader x1={152} y1={y - 22} x2={190} y2={y - 64} />
-          <Label x={160} y={y - 70} size="sm" lines={['spare shims go under', 'the alternator pulley nut']} />
-          {/* right: belt between crank pulley and alternator pulley */}
-          <C cx={520} cy={y - 60} r={34} />
-          <Label x={566} y={y - 56} size="sm">alternator pulley</Label>
-          <C cx={520} cy={y + 150} r={64} />
-          <Label x={596} y={y + 154} size="sm">crank pulley</Label>
-          <P d={`M486,${y - 60} L456,${y + 150}`} className="dg-wire" />
-          <P d={`M554,${y - 60} Q534,${y + 45} 584,${y + 150}`} className="dg-wire" />
-          <P d={`M554,${y - 60} L584,${y + 150}`} className="dg-part dg-ghost" />
-          <Arrow d={`M630,${y + 45} H${586}`} id={arrow} />
-          <Label x={640} y={y + 40} size="sm" lines={['halfway between', 'the two pulleys']} anchor="start" />
-          <Label x={640} y={y + 82} size="sm" weight="bold">belt deflection</Label>
-          <Label x={30} y={366} size="sm" tone="muted">Fewer shims between the halves make the belt tighter.</Label>
+          <g transform={`translate(0 ${top})`}><Art id="belt-shims" {...BELT} /></g>
+          <Label x={150} y={26} anchor="middle" weight="bold">alternator pulley halves</Label>
+          <Leader x1={halfA[0]} y1={halfA[1]} x2={96} y2={34} />
+          <Leader x1={halfB[0]} y1={halfB[1]} x2={204} y2={34} />
+          <Leader x1={shims[0]} y1={shims[1]} x2={shims[0]} y2={300} />
+          <Label x={shims[0]} y={318} anchor="middle" weight="bold" tone="blue">shims</Label>
+          <Leader x1={spare[0]} y1={spare[1]} x2={spare[0]} y2={318} />
+          <Label x={spare[0] + 10} y={338} anchor="middle" size="sm" lines={['spare shims go under', 'the alternator pulley nut']} />
+          <line x1={378} y1={20} x2={378} y2={380} className="dg-axis" />
+
+          {/* the belt, pressed in on one side. The dashes show where it runs when nothing presses on it. */}
+          <path d={`M${r1.join()} L${r2.join()}`} className="dg-ghost" />
+          <path d={belt} className="dg-belt" />
+          <Arrow d={`M${mid[0] + 40},${mid[1]} H${mid[0] - press + 9}`} id={arrow} />
+          <Label x={632} y={mid[1] - 46} anchor="end" size="sm" lines={['halfway between', 'the two pulleys']} />
+          <Label x={632} y={mid[1] + 30} anchor="end" weight="bold" lines={['belt', 'deflection']} />
+          <Label x={478} y={18} anchor="middle">alternator pulley</Label>
+          <Label x={478} y={386} anchor="middle">crank pulley</Label>
+          <Label x={14} y={422} size="sm" tone="muted">Fewer shims between the halves make the belt tighter.</Label>
         </>
       )}
     </Diagram>
@@ -148,6 +161,8 @@ export function BeltShims() {
  * In the drawing, x is toward the 1 and 2 side, y is toward the flywheel end, and z is up.
  */
 export function OilDeflectorPlate() {
+  const uid = useId().replace(/:/g, '');
+  const metal = (k: 'case' | 'plate' | 'louver' | 'stud') => `url(#${uid}${k})`;
   const yaw = (-24 * Math.PI) / 180;
   const tilt = (50 * Math.PI) / 180;
   const at = (x: number, y: number, z = 0) => {
@@ -190,7 +205,7 @@ export function OilDeflectorPlate() {
     return (
       <g key={x}>
         <P d={poly([...curve, ...[...steps].reverse().map((k) => pt(x, y(k), 6))])} className="dg-part dg-slot" />
-        <P d={poly([...curve, ...[...lip].reverse()])} className="dg-part dg-shaft" />
+        <P d={poly([...curve, ...[...lip].reverse()])} style={{ fill: metal('louver') }} />
         <path d={`M${curve.join(' L')}`} className="dg-path" style={{ strokeDasharray: 'none', strokeWidth: 3 }} />
       </g>
     );
@@ -200,9 +215,9 @@ export function OilDeflectorPlate() {
     const top = at(x, y, 62);
     return (
       <g key={`${x},${y}`}>
-        <P d={`M${(foot.x - 10).toFixed(1)},${foot.y.toFixed(1)} V${top.y.toFixed(1)} h20 V${foot.y.toFixed(1)} a10,7.5 0 0 1 -20,0 z`} className="dg-part dg-shaft" />
+        <P d={`M${(foot.x - 10).toFixed(1)},${foot.y.toFixed(1)} V${top.y.toFixed(1)} h20 V${foot.y.toFixed(1)} a10,7.5 0 0 1 -20,0 z`} style={{ fill: metal('stud') }} />
         {[8, 14, 20, 26, 32, 38].map((d) => <path key={d} d={`M${(top.x - 10).toFixed(1)},${(top.y + d).toFixed(1)} a10,5 0 0 0 20,0`} className="dg-hatch" fill="none" />)}
-        <ellipse cx={top.x.toFixed(1)} cy={top.y.toFixed(1)} rx={10} ry={7.5} className="dg-part dg-shaft" />
+        <ellipse cx={top.x.toFixed(1)} cy={top.y.toFixed(1)} rx={10} ry={7.5} className="dg-part" style={{ fill: METALS.steel[0] }} />
       </g>
     );
   };
@@ -215,12 +230,20 @@ export function OilDeflectorPlate() {
     <Diagram title="Which way the oil deflector plate goes" width={800} height={470}>
       {({ arrowBlue }) => (
         <>
+          {/* the metal surfaces: light from the upper left, as in the other diagrams */}
+          <defs>
+            {([['case', 'aluminum', 0, 0, 1, 1], ['plate', 'steel', 0, 0, 1, 1], ['louver', 'steel', 0, 0, 1, 0], ['stud', 'steel', 0, 0, 1, 0]] as const).map(([k, m, x1, y1, x2, y2]) => (
+              <linearGradient key={k} id={`${uid}${k}`} x1={x1} y1={y1} x2={x2} y2={y2}>
+                {(k === 'stud' ? [METALS[m][1], METALS[m][0], METALS[m][1], METALS[m][2]] : k === 'louver' ? [METALS[m][2], METALS[m][1], METALS[m][0]] : [METALS[m][0], METALS[m][1]]).map((c, i, all) => <stop key={i} offset={i / (all.length - 1)} stopColor={c} />)}
+              </linearGradient>
+            ))}
+          </defs>
           <Label x={235} y={30} anchor="middle" size="lg" weight="bold">seen from above the pulley end</Label>
           {/* case flange, gasket, and plate */}
-          <P d={poly(outline([...square(104, 18, 0), ...square(104, 18, -44)]))} className="dg-part dg-case" />
-          <P d={poly(square(104, 18, 0))} className="dg-part dg-case" />
+          <P d={poly(outline([...square(104, 18, 0), ...square(104, 18, -44)]))} style={{ fill: metal('case') }} />
+          <P d={poly(square(104, 18, 0))} style={{ fill: metal('case') }} />
           <P d={poly(square(104, 18, 3))} className="dg-part dg-gasket" />
-          <P d={poly(square(102, 18, 6))} className="dg-part dg-hl" />
+          <P d={poly(square(102, 18, 6))} style={{ fill: metal('plate') }} />
           <path d={poly(ring)} className="dg-hatch" fill="none" strokeLinejoin="round" />
           {louver(-34, -36)}
           {louver(8, -58)}

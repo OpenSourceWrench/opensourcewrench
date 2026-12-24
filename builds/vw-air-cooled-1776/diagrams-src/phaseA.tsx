@@ -1,69 +1,61 @@
-import type { ReactElement } from 'react';
-import { MetalDefs } from '../../../scripts/diagram-art';
+import { MetalDefs, outline, path, type V3 } from '../../../scripts/diagram-art';
+import { EXPLODED, EXPLODED_BEARING_Z, explodedView, FOUR_Y, fourView, GEAR_SEAT, LABELED, LABELED_MAINS, labeledView, MAINS, NOSE, ROD, ROD_TOP, rodView, THROW, THROWS } from './art-crank';
 import { FRONT, FRONT_X, KEYS, frontView } from './art-front';
-import { Arrow, Art, BEARING_TYPE, C, Diagram, Label, Leader, Num, P, R, SplitLine } from './kit';
+import { Arrow, Art, BEARING_TYPE, Diagram, Label, Leader, Num } from './kit';
+import { Shaded } from './solids';
 
-const AXIS = 'dg-axis';
+/** The dowels in the flywheel end of the crank. Only their near ends show past its edge. */
+function Dowels({ v }: { v: typeof explodedView }) {
+  const { Round } = v;
+  return <Shaded>{[13, 0, -13].map((z) => <Round key={z} center={[0, -21 + Math.abs(z) / 4, z]} from={-14} to={-3} r={3.2} metal="black" />)}</Shaded>;
+}
+
+/** The line where a split bearing's two halves meet: along its side, then across its near end. */
+function Split({ v, x, z = 0, r, bore }: { v: typeof explodedView; x: number; z?: number; r: number; bore: number }) {
+  const [a, b, c] = [v.at(x - 18, -r, z), v.at(x + 18, -r, z), v.at(x + 18, -bore, z)];
+  return <path d={`M${a.join()} L${b.join()} L${c.join()}`} fill="none" className="dg-splitline" />;
+}
 
 /** B1: Labeled crank with journals and main bearing positions. #3 sits inboard of the gears, #4 outboard. */
 export function CrankLabeled() {
-  const mains = [
-    { n: '#1', x: 90 },
-    { n: '#2', x: 255 },
-    { n: '#3', x: 420 },
-    { n: '#4', x: 585 },
-  ];
-  const throws = [
-    { x: 145, up: true },
-    { x: 200, up: false },
-    { x: 310, up: false },
-    { x: 365, up: true },
-  ];
-  const y = 130;
+  const v = labeledView;
+  const top = 24;
+  const row = 300;
+  const p = (x: number, y: number, z: number): [number, number] => { const q = v.at(x, y, z); return [q[0], q[1] + top]; };
+  const mains = Object.entries(LABELED_MAINS);
+  const pin = p(THROWS[3].x, 0, THROW + 18);
+  const gears = p((GEAR_SEAT[0] + GEAR_SEAT[1]) / 2, 0, 48);
+  const dowel = p(-14, -21, 0);
   return (
-    <Diagram title="Labeled crank with journals and main bearing positions" height={310}>
+    <Diagram title="Labeled crank with journals and main bearing positions" height={390}>
       {() => (
         <>
-          <line x1={40} y1={y} x2={630} y2={y} className={AXIS} />
-          {/* flywheel end of the crank, with its dowels */}
-          <R x={44} y={y - 24} width={14} height={48} rx={2} />
-          {[-14, 0, 14].map((d) => (
-            <circle key={d} cx={42} cy={y + d} r={3} className="dg-dowel" />
-          ))}
-          <Leader x1={42} y1={y - 14} x2={30} y2={62} />
-          <Label x={24} y={56} size="sm">dowels</Label>
-          {throws.map((t, i) => {
-            const ty = t.up ? y - 46 : y + 46;
+          <g transform={`translate(0 ${top})`}>
+            <Art id="crank-labeled" {...LABELED} />
+            <Dowels v={v} />
+            <Split v={v} x={LABELED_MAINS['#2']} r={27} bore={24} />
+            {/* the seat between #3 and #4: crank gear, spacer, distributor gear, snap ring */}
+            <path d={path(outline([...v.circle('x', [GEAR_SEAT[0] + 12, 0, 0], () => 42), ...v.circle('x', [GEAR_SEAT[1] - 16, 0, 0], () => 42)]))} className="dg-ghost" />
+          </g>
+          <Leader x1={dowel[0]} y1={dowel[1]} x2={24} y2={62} />
+          <Label x={8} y={54} size="sm">dowels</Label>
+          <Label x={gears[0]} y={gears[1] - 8} anchor="middle" size="sm" tone="muted">gears</Label>
+          <Leader x1={pin[0]} y1={pin[1] + 4} x2={372} y2={42} />
+          <Label x={378} y={40}>crank journals</Label>
+          {mains.map(([n, x]) => {
+            const [lx, ly] = p(x, 0, n === '#4' ? -25 : -27);
             return (
-              <g key={i}>
-                <R x={t.x - 26} y={Math.min(y, ty) - 18} width={10} height={Math.abs(ty - y) + 36} rx={3} />
-                <R x={t.x + 16} y={Math.min(y, ty) - 18} width={10} height={Math.abs(ty - y) + 36} rx={3} />
-                <R x={t.x - 16} y={ty - 11} width={32} height={22} rx={4} className="dg-part dg-journal" />
+              <g key={n}>
+                <Leader x1={lx} y1={ly - 5} x2={lx} y2={row - 18} />
+                <Label x={lx} y={row} anchor="middle" weight="bold">{n}</Label>
+                <Label x={lx} y={row + 19} anchor="middle" size="sm" tone="muted">{BEARING_TYPE[n]}</Label>
               </g>
             );
           })}
-          {/* gear seat between #3 and #4: crank gear, spacer, distributor gear, snap ring */}
-          <R x={448} y={y - 10} width={104} height={20} rx={2} className="dg-part dg-shaft" />
-          <rect x={446} y={y - 32} width={108} height={64} rx={4} className="dg-ghost" />
-          <Label x={500} y={y + 52} anchor="middle" size="sm" tone="muted">gears</Label>
-          {mains.map((m) => (
-            <g key={m.n}>
-              <R x={m.x - 18} y={y - 19} width={36} height={38} rx={5} className="dg-part dg-hl" />
-              {BEARING_TYPE[m.n] === 'split' && <SplitLine x={m.x - 18} y={y} w={36} />}
-              <Label x={m.x} y={y - 34} anchor="middle" weight="bold">
-                {m.n}
-              </Label>
-              <Label x={m.x} y={y + 36} anchor="middle" size="sm" tone="muted">
-                {BEARING_TYPE[m.n]}
-              </Label>
-            </g>
-          ))}
-          <path d={`M72,${y + 76} v8 H603 v-8`} className="dg-bracket" />
-          <Label x={337} y={y + 106} anchor="middle">main bearing positions</Label>
-          <Leader x1={365} y1={y - 46} x2={420} y2={44} />
-          <Label x={426} y={44}>crank journals</Label>
-          <Label x={40} y={y + 140} tone="muted">flywheel end</Label>
-          <Label x={630} y={y + 140} anchor="end" tone="muted">pulley end</Label>
+          <path d={`M36,${row + 28} v8 H562 v-8`} className="dg-bracket" />
+          <Label x={299} y={row + 56} anchor="middle" weight="bold">main bearing positions</Label>
+          <Label x={12} y={row + 56} tone="muted">flywheel end</Label>
+          <Label x={628} y={row + 56} anchor="end" tone="muted">pulley end</Label>
         </>
       )}
     </Diagram>
@@ -110,7 +102,7 @@ export function CrankFront() {
               </g>
             );
           })}
-          {[0, 5].map((i) => { const [x, y] = at(FRONT_X[i], 0, reach[i]); return <Label key={i} x={x + 18} y={y - 22} size="sm" tone="muted">full-circle</Label>; })}
+          {[0, 5].map((i) => { const [x, y] = at(FRONT_X[i], 0, reach[i]); return <Label key={i} x={x} y={y - 44} anchor="middle" size="sm" tone="muted">full-circle</Label>; })}
           <Leader x1={key[0]} y1={key[1] - 6} x2={key[0] + 30} y2={58} />
           <Label x={key[0] + 34} y={54} size="sm">key</Label>
           <Leader x1={nose[0]} y1={nose[1] - 6} x2={nose[0] + 2} y2={150} />
@@ -132,51 +124,39 @@ export function CrankFront() {
   );
 }
 
-/** B2: Rod and cap orientation, tang position, numbers up. */
+/** B2: Rod and cap orientation, tang position, numbers up. The rod lies as it does in the engine. */
 export function RodOrientation() {
-  const cx = 230;
-  const cy = 200;
+  const top = 56;
+  const v = rodView;
+  const p = (x: number, y: number, z: number): [number, number] => { const q = v.at(x, y, z); return [q[0], q[1] + top]; };
+  /** The number stamped on the top of the big end, on each side of the joint. */
+  const stamps = (w: typeof rodView, y = 0) => ([[-24, -9], [9, 24]] as const).map(([a, b]) => (
+    <path key={a} d={path([[a, y - 9], [b, y - 9], [b, y + 9], [a, y + 9]].map(([x, q]) => w.at(x, q, ROD_TOP)))} className="dg-part dg-stamp" />
+  ));
+  const [cap, rod] = [p(-20, 0, ROD_TOP), p(16, 0, ROD_TOP)];
+  // On the rod side of the joint, at the bottom of the bore.
+  const tang: V3[] = [[1, -22, -38], [13, -22, -36], [13, -22, -49], [1, -22, -50]];
+  const t = p(7, -22, -44);
   return (
-    <Diagram title="Rod and cap orientation, tang position, numbers up" width={720} height={340}>
+    <Diagram title="Rod and cap orientation, tang position, numbers up" width={600} height={620}>
       {({ arrow }) => (
         <>
-          {/* Rod: small end, beam, big end top half */}
-          <C cx={cx} cy={56} r={26} />
-          <circle cx={cx} cy={56} r={12} className="dg-hole" />
-          <P d={`M${cx - 14},80 L${cx - 30},${cy - 52} L${cx + 30},${cy - 52} L${cx + 14},80 z`} />
-          <P d={`M${cx - 64},${cy} A64,64 0 0 1 ${cx + 64},${cy} z`} />
-          {/* Cap: bottom half */}
-          <P d={`M${cx - 64},${cy + 4} A64,64 0 0 0 ${cx + 64},${cy + 4} z`} className="dg-part dg-cap" />
-          {/* Bearing shells */}
-          <circle cx={cx} cy={cy + 2} r={40} className="dg-shell" />
-          <circle cx={cx} cy={cy + 2} r={34} className="dg-hole" />
-          {/* Tang in the notch, at the bottom of the rod half */}
-          <R x={cx + 34} y={cy - 9} width={9} height={9} rx={1} className="dg-part dg-blue" />
-          <Leader x1={cx + 42} y1={cy - 5} x2={cx + 96} y2={cy - 5} />
-          <Label x={cx + 102} y={cy - 8} lines={['tangs at the bottom of the rod,', 'in the notch']} />
-          {/* Stamped numbers on rod and cap, same side */}
-          <R x={cx - 82} y={cy - 22} width={18} height={18} rx={2} className="dg-part dg-stamp" />
-          <R x={cx - 82} y={cy + 8} width={18} height={18} rx={2} className="dg-part dg-stamp" />
-          <Leader x1={cx - 82} y1={cy + 2} x2={cx - 112} y2={cy + 2} />
-          <Label x={cx - 118} y={cy - 4} anchor="end" lines={['matching', 'numbers']} />
-          <Arrow d={`M${cx - 73},${cy - 30} V${cy - 92}`} id={arrow} />
-          <Label x={cx - 73} y={cy - 100} anchor="middle" weight="bold">numbers up</Label>
-          <Label x={cx} y={cy - 70} anchor="middle" tone="muted">rod</Label>
-          <Label x={cx} y={cy + 92} anchor="middle" tone="muted">cap</Label>
-
-          {/* Four rods on the crank, numbers all on one side */}
-          <line x1={540} y1={150} x2={700} y2={150} className="dg-axis" />
-          {[0, 1, 2, 3].map((i) => {
-            const x = 562 + i * 40;
-            return (
-              <g key={i}>
-                <R x={x - 12} y={110} width={24} height={110} rx={10} />
-                <R x={x - 6} y={184} width={12} height={12} rx={2} className="dg-part dg-stamp" />
-              </g>
-            );
-          })}
-          <Label x={622} y={94} anchor="middle" tone="muted">four rods</Label>
-          <Label x={622} y={250} anchor="middle" lines={['All rod numbers', 'on one side.']} />
+          <g transform={`translate(0 ${top})`}>
+            <Art id="rod-orientation" {...ROD} />
+            {stamps(v)}
+            {FOUR_Y.map((y) => <g key={y}>{stamps(fourView, y)}</g>)}
+            <path d={path(tang.map((q) => v.at(...q)))} className="dg-part dg-blue" />
+          </g>
+          <Arrow d={`M${(cap[0] + rod[0]) / 2},${cap[1] - 20} V46`} id={arrow} />
+          <Label x={(cap[0] + rod[0]) / 2 + 12} y={56} weight="bold">numbers up</Label>
+          <Leader x1={cap[0] - 2} y1={cap[1]} x2={92} y2={104} />
+          <Label x={14} y={86} lines={['matching', 'numbers']} />
+          <Label x={38} y={218} anchor="middle" tone="muted">cap</Label>
+          <Label x={360} y={186} tone="muted">rod</Label>
+          <Leader x1={t[0]} y1={t[1]} x2={226} y2={344} />
+          <Label x={232} y={344} lines={['tangs at the bottom of the rod,', 'in the notch']} />
+          <Label x={440} y={446} tone="muted">four rods</Label>
+          <Label x={440} y={476} weight="bold" lines={['All rod numbers', 'on one side.']} />
         </>
       )}
     </Diagram>
@@ -185,110 +165,57 @@ export function RodOrientation() {
 
 /**
  * Crank exploded view (front gears, main bearings, rods).
- * Flywheel end (dowels) left, pulley end right. #1 and #2 are exploded up; #3
+ * Flywheel end (dowels) left, pulley end right. #1 and #2 are lifted off their journals; #3
  * and #4 slide over the nose and are drawn there, with the gears between them
- * (parts list fig. 34). The nose labels are listed from the pulley end.
+ * (parts list fig. 34). The nose parts are listed from the pulley end, with the numbers diagram 3 gives them.
  */
 export const NOSE_FROM_PULLEY_END = [...CRANK_FRONT_ORDER].reverse() as (typeof CRANK_FRONT_ORDER)[number][];
 
 export function CrankExploded() {
-  const y = 180;
-  const mains = [
-    { n: '#1', x: 90 },
-    { n: '#2', x: 250 },
-  ];
-  const throws = [140, 195, 305, 360];
-  /** Nose parts, flywheel side first; `at` is where its leader starts. */
-  const nose: { label: (typeof CRANK_FRONT_ORDER)[number]; at: [number, number]; draw: ReactElement }[] = [
-    {
-      label: '#3 main bearing',
-      at: [405, y + 35],
-      draw: (
-        <g>
-          <R x={388} y={y - 35} width={34} height={70} rx={5} className="dg-part dg-hl" />
-          <Label x={405} y={y + 5} anchor="middle" size="sm" weight="bold">#3</Label>
-        </g>
-      ),
-    },
-    { label: 'crank gear', at: [445, y + 48], draw: <R x={432} y={y - 48} width={26} height={96} rx={2} /> },
-    { label: 'spacer', at: [470, y + 23], draw: <R x={464} y={y - 23} width={12} height={46} rx={2} /> },
-    { label: 'distributor gear', at: [494, y + 32], draw: <R x={482} y={y - 32} width={24} height={64} rx={2} className="dg-part dg-bronze" /> },
-    { label: 'snap ring', at: [514, y + 21], draw: <R x={512} y={y - 21} width={5} height={42} rx={2} className="dg-part dg-blue" /> },
-    {
-      label: '#4 main bearing',
-      at: [537, y + 24],
-      draw: (
-        <g>
-          <R x={523} y={y - 24} width={28} height={48} rx={4} className="dg-part dg-hl" />
-          <Label x={537} y={y + 4} anchor="middle" size="sm" weight="bold">#4</Label>
-        </g>
-      ),
-    },
-    { label: 'slinger', at: [578, y + 52], draw: <P d={`M570,${y - 60} Q590,${y} 570,${y + 60} h5 Q595,${y} 575,${y - 60} z`} /> },
-  ];
-  const listX = 624;
-  const listY = (label: string) => y + 66 + NOSE_FROM_PULLEY_END.indexOf(label as never) * 19;
+  const v = explodedView;
+  const p = v.at;
+  const down = (x: number, from: number, to: number) => `M${p(x, 0, from).join()} L${p(x, 0, to).join()}`;
+  const dowel = p(-14, -21, -4);
+  const b = EXPLODED_BEARING_Z;
   return (
-    <Diagram title="Crank exploded view (front gears, main bearings, rods)" width={780} height={440}>
+    <Diagram title="Crank exploded view (front gears, main bearings, rods)" width={640} height={500}>
       {({ arrow }) => (
         <>
-          {/* Crank, flywheel end with dowels on the left */}
-          <R x={50} y={y - 13} width={690} height={26} rx={6} className="dg-part dg-shaft" />
-          <R x={40} y={y - 24} width={14} height={48} rx={2} />
-          {[-14, 0, 14].map((d) => (
-            <circle key={d} cx={38} cy={y + d} r={3} className="dg-dowel" />
-          ))}
-          <Leader x1={38} y1={y + 14} x2={30} y2={y + 40} />
-          <Label x={20} y={y + 50} size="sm">dowels</Label>
-          <Label x={20} y={y + 70} size="sm" tone="muted">flywheel end</Label>
-          <Label x={740} y={y - 24} anchor="end" size="sm" tone="muted">pulley end</Label>
-          {throws.map((x, i) => (
-            <R key={i} x={x - 14} y={i % 3 === 0 ? y - 54 : y - 14} width={28} height={68} rx={6} />
-          ))}
+          <Art id="crank-exploded" {...EXPLODED} />
+          <Dowels v={v} />
+          <Split v={v} x={MAINS['#2']} z={b} r={29} bore={22} />
+          {/* #1 and #2, over their journals */}
+          {(['#1', '#2'] as const).map((n) => {
+            const [x, y] = p(MAINS[n], 0, b + 31);
+            return (
+              <g key={n}>
+                <Arrow d={down(MAINS[n], b - 34, 25)} id={arrow} />
+                <Label x={x} y={y - 22} anchor="middle" size="sm" weight="bold">{n}</Label>
+                <Label x={x - (n === '#1' ? 12 : 0)} y={y - 6} anchor="middle" size="sm" tone="muted">{BEARING_TYPE[n]}</Label>
+              </g>
+            );
+          })}
+          <Label x={196} y={40} anchor="middle" weight="bold">main bearings</Label>
+          {THROWS.map((t) => <Arrow key={t.x} d={t.up ? down(t.x, 126, THROW + 24) : down(t.x, -90, -THROW - 24)} id={arrow} />)}
+          <Label x={264} y={420} weight="bold">rods</Label>
+          <Leader x1={dowel[0]} y1={dowel[1]} x2={30} y2={296} />
+          <Label x={8} y={312} size="sm">dowels</Label>
+          <Label x={8} y={336} size="sm" tone="muted">flywheel end</Label>
+          <Label x={632} y={352} anchor="end" size="sm" tone="muted">pulley end</Label>
 
-          {/* Nose: #3, gears, #4, slinger */}
-          {nose.map((p) => (
-            <g key={p.label}>{p.draw}</g>
-          ))}
-          <Label x={475} y={y - 66} anchor="middle" size="sm" weight="bold">front gears</Label>
-          <Label x={405} y={y - 44} anchor="middle" size="sm" tone="muted">full-circle</Label>
-          <Label x={537} y={y - 34} anchor="middle" size="sm" tone="muted">full-circle</Label>
-          {nose.map((p) => (
-            <g key={p.label}>
-              <Leader x1={p.at[0]} y1={p.at[1]} x2={listX - 6} y2={listY(p.label) - 4} />
-              <Label x={listX} y={listY(p.label)} size="sm">
-                {p.label}
-              </Label>
-            </g>
-          ))}
-
-          {/* #1 and #2 exploded up, over their journals */}
-          <Label x={170} y={28} anchor="middle" weight="bold">main bearings</Label>
-          {mains.map((m) => (
-            <g key={m.n}>
-              <R x={m.x - 18} y={46} width={36} height={40} rx={6} className="dg-part dg-hl" />
-              {BEARING_TYPE[m.n] === 'split' && <SplitLine x={m.x - 18} y={70} w={36} />}
-              <Label x={m.x} y={60} anchor="middle" size="sm" weight="bold">
-                {m.n}
-              </Label>
-              <Label x={m.x + 24} y={70} size="sm" tone="muted">
-                {BEARING_TYPE[m.n]}
-              </Label>
-              <Arrow d={`M${m.x},92 V${y - 24}`} id={arrow} />
-            </g>
-          ))}
-
-          {/* Rods exploded down, under the throws */}
-          {throws.map((x, i) => (
-            <g key={i}>
-              <Arrow d={`M${x},${y + (i % 3 === 0 ? 20 : 60)} V${y + 74}`} id={arrow} />
-              <C cx={x} cy={y + 102} r={20} />
-              <circle cx={x} cy={y + 102} r={12} className="dg-hole" />
-              <R x={x - 6} y={y + 120} width={12} height={34} rx={3} />
-              <C cx={x} cy={y + 164} r={10} />
-            </g>
-          ))}
-          <Label x={70} y={y + 106} weight="bold">rods</Label>
+          {/* the nose: #3, gears, #4, and slinger */}
+          <Label x={440} y={190} anchor="middle" weight="bold">front gears</Label>
+          {NOSE.map((q, i) => { const [x, y] = p(q.x, 0, q.r); return <Num key={q.x} x={x} y={y - 14} n={String(i + 1)} r={10} />; })}
+          {NOSE_FROM_PULLEY_END.map((name, k) => {
+            const y = 350 + k * 21;
+            return (
+              <g key={name}>
+                <Num x={398} y={y - 5} n={String(NOSE_FROM_PULLEY_END.length - k)} r={9} />
+                <Label x={414} y={y} size="sm">{name}</Label>
+                {name.startsWith('#') && <Label x={528} y={y} size="sm" tone="muted">{BEARING_TYPE[name.slice(0, 2)]}</Label>}
+              </g>
+            );
+          })}
         </>
       )}
     </Diagram>

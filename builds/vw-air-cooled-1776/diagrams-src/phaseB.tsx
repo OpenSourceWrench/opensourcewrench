@@ -1,88 +1,87 @@
-import { Arrow, BEARING_TYPE, C, Diagram, Label, Leader, Num, P, R, SplitLine, Tag } from './kit';
-
-function Spring({ x, y, length, width = 9 }: { x: number; y: number; length: number; width?: number }) {
-  const coils = Math.round(length / 9);
-  let d = `M${x},${y}`;
-  for (let i = 0; i < coils; i++) d += ` l${i % 2 ? -width : width},${length / coils}`;
-  return <path d={d} className="dg-spring" />;
-}
+import { path, view, type V3 } from '../../../scripts/diagram-art';
+import { HALF, halfView, LIFT, PORT_Y, PORTS, RELIEF, reliefView, SADDLE, SADDLES, TANGS, tangViews } from './art-case';
+import { boltEnd, BOLTS, CAM_GEAR, CLEAR, clearView, CRANK_GEAR, onCrankGear, onRod, SWING, TIMING, timingView, WALL } from './art-crank';
+import { Arrow, Art, BEARING_TYPE, Diagram, Label, Leader, Num, R, Tag } from './kit';
+import { ring, Shaded, solids, type P2 } from './solids';
 
 /** B3 (3) galley plug locations by face (Bob Hoover, late case). */
 const GALLEY = [
-  { face: 'pulley end', x: 70, y: 536, lines: ['the small plug on the #4 main bearing gallery', 'two 14mm plugs on the main oil gallery', 'the 12mm plug on the oil cooler gallery'] },
-  { face: 'top', x: 70, y: 616, lines: ['the 12mm plug beside the oil pressure switch boss'] },
-  { face: 'left side', x: 380, y: 536, lines: ['the small plug between the #3 and #4', 'cylinder spigot bores'] },
-  { face: 'flywheel end', x: 380, y: 602, lines: ['two small plugs for the lifter galleries', 'the 14mm plug at the end of the main oil gallery', 'the small plug below it', 'to the oil pressure control valve'] },
+  { face: 'pulley end', x: 20, y: 676, lines: ['the small plug on the #4 main bearing gallery', 'two 14mm plugs on the main oil gallery', 'the 12mm plug on the oil cooler gallery'] },
+  { face: 'top', x: 20, y: 764, lines: ['the 12mm plug beside', 'the oil pressure switch boss'] },
+  { face: 'left side', x: 336, y: 676, lines: ['the small plug between the #3 and #4', 'cylinder spigot bores'] },
+  { face: 'flywheel end', x: 336, y: 746, lines: ['two small plugs for the lifter galleries', 'the 14mm plug at the end', 'of the main oil gallery', 'the small plug below it', 'to the oil pressure control valve'] },
 ];
 
 /**
- * B3: Bottom view of the case with the two relief ports, plus each port's stack
- * in assembly order (parts list p.67: piston, spring, sealing washer, plug).
+ * B3: The bottom of the case with the two relief ports, plus each port's stack in assembly order
+ * (parts list p.67: piston, spring, sealing washer, plug), and a cut-open piston with its spring.
  */
 export function CaseBottomRelief() {
-  const ports = [
-    {
-      x: 150,
-      side: 'flywheel side',
-      spring: ['shorter spring', '111115425A, 15 x 32.3'],
-      len: 30,
-      labelLeft: false,
-    },
-    {
-      x: 530,
-      side: 'oil pump side',
-      spring: ['longer spring', '111115421A, 15.3 x 82'],
-      len: 76,
-      labelLeft: true,
-    },
+  const v = reliefView;
+  const { Spring } = solids(v);
+  const text = [
+    { side: 'flywheel side', spring: ['shorter spring', '111115425A, 15 x 32.3'], left: false },
+    { side: 'oil pump side', spring: ['longer spring', '111115421A, 15.3 x 82'], left: true },
   ];
+  // The cut-open piston, much larger. Down is away from the case, as in the stacks.
+  const cv = view({ yaw: 0, tilt: -14, scale: 1.7, x: 86, y: 470 });
+  const cut = solids(cv);
+  const closed = cv.at(0, 0, 0);
+  const rim = cv.at(17, 0, -39);
   return (
-    <Diagram title="Bottom view of the case with the two relief ports" width={700} height={700}>
+    <Diagram title="Bottom view of the case with the two relief ports" width={640} height={870}>
       {({ arrow }) => (
         <>
-          <R x={70} y={40} width={560} height={140} rx={28} className="dg-part dg-case" />
-          <line x1={70} y1={110} x2={630} y2={110} className="dg-split" />
-          <Label x={350} y={30} anchor="middle" tone="muted">bottom view of the case</Label>
-          {ports.map((p) => {
-            const lx = p.labelLeft ? p.x - 28 : p.x + 28;
-            const anchor = p.labelLeft ? 'end' : 'start';
-            const springTop = 232;
-            const washerY = springTop + p.len + 4;
+          <g transform="translate(0 24)">
+            <Art id="case-bottom-relief" {...RELIEF} />
+            <path d={`M${v.at(-285, 0, 0).join()} L${v.at(285, 0, 0).join()}`} className="dg-split" />
+            {PORTS.map((p) => <Spring key={p.x} center={[p.x, PORT_Y, 0]} r={11.5} from={p.piston[1] - 2} to={p.end + 2} coils={Math.round(p.spring / 11)} wire={3} />)}
+          </g>
+          <Label x={320} y={18} anchor="middle" tone="muted">bottom view of the case</Label>
+          {PORTS.map((p, i) => {
+            const t = text[i];
+            const [px, top] = v.at(p.x, PORT_Y, 0);
+            const y = (z: number) => v.at(p.x, PORT_Y, z)[1] + 24;
+            const lx = px + (t.left ? -36 : 36);
+            const anchor = t.left ? 'end' : 'start';
             return (
-              <g key={p.side}>
-                <C cx={p.x} cy={145} r={13} className="dg-part dg-hl" />
-                <circle cx={p.x} cy={145} r={5} className="dg-hole" />
-                <Label x={p.x} y={78} anchor="middle" weight="bold">
-                  {p.side}
-                </Label>
-                <Arrow d={`M${p.x},164 V200`} id={arrow} />
-                {/* piston (closed end toward the case, open end down), spring on its rim, sealing washer, plug */}
-                <P d={`M${p.x - 12},232 V210 Q${p.x - 12},208 ${p.x - 10},208 H${p.x + 10} Q${p.x + 12},208 ${p.x + 12},210 V232 H${p.x + 7} V214 H${p.x - 7} V232 z`} className="dg-part dg-blue" />
-                <Spring x={p.x - 10} y={springTop} length={p.len} width={20} />
-                <R x={p.x - 13} y={washerY} width={26} height={4} rx={1} className="dg-part dg-gasket" />
-                <R x={p.x - 16} y={washerY + 8} width={32} height={14} rx={2} />
-                <Label x={lx} y={218} size="sm" anchor={anchor} lines={['relief pistons', '113115411, 16 x 19']} />
-                <Label x={lx} y={springTop + p.len / 2} size="sm" anchor={anchor} lines={p.spring} weight="bold" />
-                <Label x={lx} y={washerY + 10} size="sm" anchor={anchor} lines={['M18 x 1.5', 'C 18 x 22 sealing washers']} />
+              <g key={t.side}>
+                <Label x={px} y={top - 2} anchor="middle" weight="bold">{t.side}</Label>
+                <Arrow d={`M${px},${y(p.piston[0]) - 4} V${y(0) + 14}`} id={arrow} />
+                <Label x={lx} y={y(p.piston[0]) + 12} size="sm" anchor={anchor} lines={['relief pistons', '113115411, 16 x 19']} />
+                <Label x={lx} y={y((p.piston[1] + p.end) / 2) + (i ? 0 : 6)} size="sm" anchor={anchor} lines={t.spring} weight="bold" />
+                <Label x={lx} y={y(p.washer[0]) + (i ? 6 : 14)} size="sm" anchor={anchor} lines={['M18 x 1.5', 'C 18 x 22 sealing washers']} />
               </g>
             );
           })}
-          <Label x={70} y={398} size="sm" lines={['relief pistons', 'the closed end goes in first', 'the spring sits on the rim']} />
+
+          {/* the piston, cut open, with the spring on its rim */}
+          <Label x={20} y={440} weight="bold">relief pistons</Label>
+          <Shaded>
+            <cut.Turn half profile={[[0, 0], [20, 0], [20, -40], [14, -40], [14, -7], [0, -7]]} metal="steel" />
+            <cut.Spring center={[0, 0, 0]} r={16.5} from={-43} to={-76} coils={3} wire={4.5} />
+          </Shaded>
+          <Leader x1={closed[0]} y1={closed[1] + 6} x2={142} y2={474} />
+          <Label x={148} y={472} size="sm" lines={['the closed end', 'goes in first']} />
+          <Leader x1={rim[0]} y1={rim[1]} x2={142} y2={536} />
+          <Label x={148} y={534} size="sm" lines={['the spring sits', 'on the rim']} />
+
+          {/* standard pump in a case tapped for full-flow */}
+          <R x={300} y={462} width={326} height={104} rx={6} className="dg-part dg-card" />
+          <Label x={316} y={488} weight="bold">With the standard pump</Label>
+          <Label x={316} y={518} size="sm" lines={['oil pump outlet port', 'full-flow filter return']} />
+          <Label x={490} y={518} size="sm" weight="bold" lines={['must be open', 'is plugged']} />
+
           {/* galley plugs: none are on the bottom face, so list them by face */}
-          <Label x={70} y={506} weight="bold">galley plug locations</Label>
-          <Label x={260} y={506} size="sm" tone="muted">ten on a late case</Label>
+          <Label x={20} y={634} weight="bold">galley plug locations</Label>
+          <Label x={196} y={634} size="sm" tone="muted">ten on a late case</Label>
+          <path d="M20,646 H620" className="dg-bracket" />
           {GALLEY.map((g) => (
             <g key={g.face}>
               <Label x={g.x} y={g.y} size="sm" weight="bold">{g.face}</Label>
-              <Label x={g.x} y={g.y + 16} size="sm" lines={g.lines} />
+              <Label x={g.x} y={g.y + 18} size="sm" lines={g.lines} />
             </g>
           ))}
-
-          {/* standard pump in a case tapped for full-flow */}
-          <R x={356} y={380} width={300} height={84} rx={6} className="dg-part dg-card" />
-          <Label x={370} y={402} size="sm" weight="bold">With the standard pump</Label>
-          <Label x={370} y={424} size="sm" lines={['oil pump outlet port', 'full-flow filter return']} />
-          <Label x={548} y={424} size="sm" weight="bold" lines={['must be open', 'is plugged']} />
         </>
       )}
     </Diagram>
@@ -91,79 +90,86 @@ export function CaseBottomRelief() {
 
 /** B4: Top view of the left half with bearing positions 1 to 4, dowel pin locations and the thrust surface. */
 export function CaseTopLeft() {
-  const y = 150;
-  const pos = [
-    { n: '#1', x: 120 },
-    { n: '#2', x: 280 },
-    { n: '#3', x: 425 },
-    { n: '#4', x: 540 },
-  ];
+  const v = halfView;
+  const { Round } = v;
+  const { Trace } = solids(v);
+  const top = 26;
+  const p = (x: number, y: number, z: number): [number, number] => { const q = v.at(x, y, z); return [q[0], q[1] + top]; };
+  const [one, two] = SADDLES;
+  /** A thrust surface: the band around the saddle, on one side of its web. */
+  const band = (x: number): V3[] => [...ring([0, 0], one.r, 24, 0, -180).map(([y, z]): V3 => [x, y, z]), ...ring([0, 0], one.r + 12, 24, -180, 0).map(([y, z]): V3 => [x, y, z])];
+  const pins = SADDLES.map((s) => ({ ...s, tip: p(s.x + s.pin, 0, -s.r / 4) }));
+  const thrust = p(one.x + one.w / 2, -one.r - 6, -8);
+  const split = [v.at(two.x - 19, -two.r + 2, LIFT), v.at(two.x + 19, -two.r + 2, LIFT)];
   return (
-    <Diagram title="Top view of the left half with bearing positions 1 to 4" height={356}>
+    <Diagram title="Top view of the left half with bearing positions 1 to 4" height={530}>
       {() => (
         <>
-          <R x={60} y={60} width={530} height={180} rx={24} className="dg-part dg-case" />
-          <line x1={60} y1={y} x2={590} y2={y} className="dg-axis" />
-          <Label x={60} y={46} weight="bold">left half</Label>
-          <Label x={590} y={46} anchor="end" tone="muted">studs facing up</Label>
-          {pos.map((p) => (
-            <g key={p.n}>
-              <R x={p.x - 22} y={y - 40} width={44} height={80} rx={8} className="dg-part dg-hl" />
-              {BEARING_TYPE[p.n] === 'split' && <SplitLine x={p.x - 22} y={y + 22} w={44} />}
-              {/* full-circle bearing holes are offset toward the flywheel (B1, B4) */}
-              <circle cx={BEARING_TYPE[p.n] === 'split' ? p.x : p.x - 12} cy={y - 26} r={5} className="dg-dowel" />
-              <Label x={p.x} y={y + 8} anchor="middle" weight="bold">
-                {p.n}
-              </Label>
-              <Label x={p.x} y={y + 66} anchor="middle" size="sm" tone="muted">
-                {BEARING_TYPE[p.n]}
-              </Label>
-            </g>
-          ))}
-          {/* thrust surface at #1 */}
-          <line x1={96} y1={y - 44} x2={96} y2={y + 44} className="dg-thrust" />
-          <line x1={144} y1={y - 44} x2={144} y2={y + 44} className="dg-thrust" />
-          <Leader x1={96} y1={y + 44} x2={96} y2={278} />
-          <Label x={70} y={294}>thrust surface</Label>
-          <Leader x1={280} y1={y - 26} x2={330} y2={84} />
-          <Label x={336} y={88}>dowel pin</Label>
-          <Leader x1={528} y1={y - 26} x2={520} y2={96} />
-          <Label x={570} y={88} anchor="end" size="sm">offset toward the flywheel</Label>
-          <Label x={60} y={318} tone="muted">flywheel end</Label>
-          <Label x={590} y={318} anchor="end" tone="muted">pulley end</Label>
+          <g transform={`translate(0 ${top})`}>
+            <Art id="case-top-left" {...HALF} />
+            <Shaded>{SADDLES.map((s) => <Round key={s.n} axis="z" center={[s.x + s.pin, 0, 0]} from={-s.r * 0.72} to={-s.r / 4} r={4.5} metal="black" />)}</Shaded>
+            {/* thrust surface, on both sides of the #1 saddle */}
+            <Trace points={band(one.x + one.w / 2)} className="dg-part dg-blue" />
+            {[-1, 1].map((s) => <Trace key={s} closed={false} points={[[one.x - one.w / 2, s * one.r, 0.5], [one.x - one.w / 2, s * (one.r + 12), 0.5]]} className="dg-thrust" />)}
+            <path d={`M${split.map((q) => q.join()).join(' L')}`} fill="none" className="dg-splitline" />
+          </g>
+          <Label x={12} y={26} weight="bold">left half</Label>
+          <Label x={12} y={46} size="sm" tone="muted">studs facing up</Label>
+          {SADDLES.map((s) => {
+            const [x, y] = p(s.x, 0, LIFT + s.r + (s.n === '#2' ? 13 : 0));
+            return (
+              <g key={s.n}>
+                <Label x={x + 6} y={y - 30} anchor="middle" weight="bold">{s.n}</Label>
+                <Label x={x + 6} y={y - 12} anchor="middle" size="sm" tone="muted">{BEARING_TYPE[s.n]}</Label>
+              </g>
+            );
+          })}
+          <Leader x1={thrust[0]} y1={thrust[1]} x2={64} y2={404} />
+          <Label x={12} y={422} weight="bold" tone="blue">thrust surface</Label>
+          <Leader x1={pins[1].tip[0]} y1={pins[1].tip[1]} x2={206} y2={452} />
+          <Label x={176} y={470} weight="bold">dowel pin</Label>
+          {[2, 3].map((i) => <Leader key={i} x1={pins[i].tip[0]} y1={pins[i].tip[1]} x2={i === 2 ? 352 : 366} y2={484} />)}
+          <Label x={300} y={502} size="sm">offset toward the flywheel</Label>
+          <Label x={12} y={520} tone="muted">flywheel end</Label>
+          <Label x={632} y={446} anchor="end" tone="muted">pulley end</Label>
         </>
       )}
     </Diagram>
   );
 }
 
-/** B5: Cross section showing rod bolt head swing against the case wall. */
+/** B5: Cross section showing the rod bolt heads and nuts swinging past the case wall. */
 export function RodClearance() {
-  const cx = 300;
-  const cy = 185;
-  const r = 104;
-  const a = (-130 * Math.PI) / 180;
-  const bx = cx + r * Math.cos(a);
-  const by = cy + r * Math.sin(a);
+  const v = clearView;
+  const { Prism, Trace } = solids(v);
+  const top = 40;
+  const p = (q: P2, y = -14): [number, number] => { const r = v.at(q[0], y, q[1]); return [r[0], r[1] + top]; };
+  const head = p(onRod(BOLTS.head, BOLTS.up));
+  const nut = p(onRod(BOLTS.nut, BOLTS.up));
+  const wall = p([-(WALL.r + WALL.thick / 2) * 0.9, (WALL.r + WALL.thick / 2) * 0.43], -34);
+  const turn = [212, 176].map((d) => p([(SWING + 14) * Math.cos((d * Math.PI) / 180), (SWING + 14) * Math.sin((d * Math.PI) / 180)]));
   return (
-    <Diagram title="Cross section showing rod bolt head swing against the case wall" height={360}>
+    <Diagram title="Cross section showing rod bolt head swing against the case wall" height={440}>
       {({ arrow }) => (
         <>
-          <path d={`M${cx - 127},${cy + 80} A150,150 0 1 1 ${cx + 127},${cy + 80}`} className="dg-wall" />
-          <circle cx={cx} cy={cy} r={r} className="dg-path" />
-          <C cx={cx} cy={cy} r={20} />
-          <P d={`M${cx},${cy} L${bx},${by}`} className="dg-rod" />
-          <R x={bx - 10} y={by - 10} width={20} height={20} rx={3} className="dg-part dg-blue" transform={`rotate(-40 ${bx} ${by})`} />
-          <Arrow d={`M${cx + 70},${cy - 92} A116,116 0 0 1 ${cx + 112},${cy - 30}`} id={arrow} />
-          <Leader x1={bx} y1={by} x2={70} y2={60} />
-          <Label x={30} y={52}>rod bolt heads</Label>
-          <Leader x1={cx + 106} y1={cy - 106} x2={500} y2={58} />
-          <Label x={506} y={54}>case wall</Label>
-          <Label x={cx} y={cy + 60} anchor="middle" size="sm" tone="muted">full stroke</Label>
-          <Label x={30} y={320}>must clear the case at full stroke</Label>
-          <Label x={30} y={344} size="sm">No contact.</Label>
-          <Tag x={130} y={344} kind="stop" text="STOP" />
-          <Label x={180} y={344} size="sm">if there is contact</Label>
+          <g transform={`translate(0 ${top})`}>
+            <Art id="rod-clearance" {...CLEAR} />
+            <Shaded>
+              {[-1, 1].flatMap((d) => [[BOLTS.nut - 4, -22], [22, BOLTS.head + 4]].map(([a, b]) => <Prism key={`${d}${a}`} points={boltEnd(a, b, d * BOLTS.up)} from={-9} to={9} metal="blue" />))}
+            </Shaded>
+            <Trace points={v.circle('y', [0, 0, 0], () => SWING).map((_q, k): V3 => { const a = (k / 72) * 2 * Math.PI; return [SWING * Math.cos(a), -14, SWING * Math.sin(a)]; })} className="dg-path" />
+          </g>
+          <Arrow d={`M${turn[0].join()} Q${(turn[0][0] + turn[1][0]) / 2 - 8},${(turn[0][1] + turn[1][1]) / 2 + 3} ${turn[1].join()}`} id={arrow} />
+          <Leader x1={nut[0]} y1={nut[1]} x2={330} y2={30} />
+          <Leader x1={head[0]} y1={head[1]} x2={350} y2={30} />
+          <Label x={340} y={22}>rod bolt heads and nuts</Label>
+          <Leader x1={wall[0]} y1={wall[1]} x2={56} y2={42} />
+          <Label x={12} y={34}>case wall</Label>
+          <Label x={p([0, -74])[0]} y={p([0, -62])[1]} anchor="middle" size="sm" tone="muted">full stroke</Label>
+          <Label x={12} y={398} weight="bold">must clear the case at full stroke</Label>
+          <Label x={12} y={426}>No contact.</Label>
+          <Tag x={120} y={425} kind="stop" text="STOP" />
+          <Label x={172} y={426}>if there is contact</Label>
         </>
       )}
     </Diagram>
@@ -172,31 +178,26 @@ export function RodClearance() {
 
 /** B6: Timing mark close-up: one dot on the cam gear centered between two punch marks on the crank gear. */
 export function CamTiming() {
-  const crank = { x: 220, y: 170, r: 66 };
-  const cam = { x: 402, y: 170, r: 116 };
-  const meshX = crank.x + crank.r;
+  const v = timingView;
+  const top = 10;
+  const step = 180 / CRANK_GEAR.teeth;
+  const p = (q: V3): [number, number] => { const r = v.at(...q); return [r[0], r[1] + top]; };
+  const punch = [step, -step].map((d) => [onCrankGear(CRANK_GEAR.r - 18, d), onCrankGear(CRANK_GEAR.r - 3, d)].map(p));
+  const dot = p([CAM_GEAR.x - CAM_GEAR.r + 13, -14, 0]);
+  const [cg, cam] = [p([0, -14, -CRANK_GEAR.r]), p([CAM_GEAR.x, -14, 0])];
   return (
-    <Diagram title="Timing mark close-up" height={330}>
+    <Diagram title="Timing mark close-up" width={600} height={460}>
       {() => (
         <>
-          <circle cx={crank.x} cy={crank.y} r={crank.r + 6} className="dg-teeth" />
-          <C cx={crank.x} cy={crank.y} r={crank.r} />
-          <circle cx={crank.x} cy={crank.y} r={16} className="dg-hole" />
-          <circle cx={cam.x} cy={cam.y} r={cam.r + 6} className="dg-teeth" />
-          <C cx={cam.x} cy={cam.y} r={cam.r} className="dg-part dg-alu" />
-          <circle cx={cam.x} cy={cam.y} r={22} className="dg-hole" />
-          {/* two punch marks on crank gear teeth */}
-          <line x1={meshX - 10} y1={crank.y - 13} x2={meshX + 2} y2={crank.y - 13} className="dg-punch" />
-          <line x1={meshX - 10} y1={crank.y + 13} x2={meshX + 2} y2={crank.y + 13} className="dg-punch" />
-          {/* one dot on cam gear, centered between */}
-          <circle cx={meshX + 14} cy={crank.y} r={5} className="dg-mark" />
-          <Leader x1={meshX + 14} y1={crank.y} x2={470} y2={44} />
-          <Label x={476} y={40}>one dot on the cam gear</Label>
-          <Leader x1={meshX - 6} y1={crank.y + 13} x2={150} y2={290} />
-          <Label x={30} y={306}>two punch marks on the crank gear</Label>
-          <Label x={crank.x} y={crank.y + 100} anchor="middle" weight="bold">crank gear</Label>
-          <Label x={cam.x + 40} y={cam.y + 150} anchor="middle" weight="bold">cam gear</Label>
-          <Label x={476} y={60} size="sm" tone="muted">centered between</Label>
+          <g transform={`translate(0 ${top})`}><Art id="cam-timing" {...TIMING} /></g>
+          {punch.map(([a, b]) => <path key={a.join()} d={`M${a.join()} L${b.join()}`} className="dg-punch" style={{ strokeWidth: 5 }} />)}
+          <circle cx={dot[0]} cy={dot[1]} r={5.5} className="dg-mark" />
+          <Leader x1={dot[0]} y1={dot[1]} x2={210} y2={66} />
+          <Label x={14} y={36} weight="bold" lines={['one dot on the cam gear', 'centered between']} />
+          {punch.map(([a]) => <Leader key={a.join()} x1={a[0]} y1={a[1]} x2={190} y2={384} />)}
+          <Label x={14} y={404} weight="bold">two punch marks on the crank gear</Label>
+          <Label x={cg[0]} y={cg[1] + 26} anchor="middle" tone="muted">crank gear</Label>
+          <Label x={cam[0]} y={440} anchor="middle" tone="muted">cam gear</Label>
         </>
       )}
     </Diagram>
@@ -251,41 +252,37 @@ export function CaseNutSequence() {
 
 /** B4: the gear-end cam saddle when only one case half has a notch for the bearing tang. */
 export function CamBearingTangs() {
-  const half = (x0: number, notch: boolean) => {
-    const cx = x0 + 130;
-    const top = 150;
-    const r = 70;
-    return (
-      <>
-        <P d={`M${x0},${top} H${cx - r} A${r},${r} 0 0 0 ${cx + r},${top} H${x0 + 260} V${top + 120} H${x0} z`} className="dg-part dg-case" />
-        <path d={`M${cx - r + 4},${top} A${r - 4},${r - 4} 0 0 0 ${cx + r - 4},${top}`} className="dg-shell" />
-        {notch ? (
-          <>
-            <R x={cx - r - 26} y={top} width={26} height={22} className="dg-hole" />
-            <R x={cx - r - 22} y={top} width={24} height={11} rx={2} className="dg-part dg-blue" />
-            <Leader x1={cx - r - 14} y1={top + 17} x2={x0 + 20} y2={top + 70} />
-            <Label x={x0 + 14} y={top + 88}>notch</Label>
-            <Leader x1={cx - r - 10} y1={top + 5} x2={cx - r - 30} y2={top - 34} />
-            <Label x={cx - r - 30} y={top - 40} anchor="middle" weight="bold" tone="blue">tang</Label>
-          </>
-        ) : (
-          <>
-            <R x={cx - r - 22} y={top} width={24} height={11} rx={2} className="dg-ghost" />
-            <Leader x1={cx - r - 10} y1={top + 5} x2={cx - r - 30} y2={top - 34} />
-            <Label x={cx - r - 30} y={top - 40} anchor="middle" weight="bold" tone="blue">flush with its back</Label>
-          </>
-        )}
-        <Label x={cx} y={top + 150} anchor="middle" weight="bold" lines={notch ? ['the shell for that half', 'keeps its tang'] : ['file the tang off', 'the other shell']} />
-      </>
-    );
-  };
+  const top = 82;
+  const { r, front } = SADDLE;
+  /** A flat shape on the end face of a half, at the top left of its saddle. */
+  const flat = (v: (typeof tangViews)[number], x0: number, x1: number, z0: number, z1: number) => path(([[x0, z0], [x1, z0], [x1, z1], [x0, z1]] as P2[]).map(([x, z]) => v.at(x, front, z)));
+  const [a, b] = tangViews;
+  const p = (v: typeof a, x: number, z: number): [number, number] => { const q = v.at(x, front, z); return [q[0], q[1] + top]; };
+  const tang = p(a, -r - 10, -6);
+  const notch = p(a, -r - 14, -18);
+  const flush = p(b, -r - 2, -6);
   return (
-    <Diagram title="Gear-end cam saddle when only one half has a notch for the tang" width={640} height={360}>
+    <Diagram title="Gear-end cam saddle when only one half has a notch for the tang" width={640} height={390}>
       {() => (
         <>
-          <Label x={320} y={34} anchor="middle" size="lg">gear-end saddle</Label>
-          {half(30, true)}
-          {half(350, false)}
+          <Label x={320} y={30} anchor="middle" size="lg" weight="bold">gear-end saddle</Label>
+          <g transform={`translate(0 ${top})`}>
+            <Art id="cam-bearing-tangs" {...TANGS} />
+            <Shaded>
+              {/* the notch, cut into the saddle's edge, and the tang in it */}
+              <a.Box center={[-r - 13, front + 10, -11]} size={[26, 20, 22]} metal="rubber" />
+              <a.Box center={[-r - 9, front + 10, -5.5]} size={[25, 20, 11]} metal="blue" />
+            </Shaded>
+            <path d={flat(b, -r - 22, -r, -11, 0)} className="dg-ghost" />
+          </g>
+          <Leader x1={tang[0]} y1={tang[1]} x2={64} y2={88} />
+          <Label x={60} y={78} anchor="middle" weight="bold" tone="blue">tang</Label>
+          <Leader x1={notch[0]} y1={notch[1]} x2={56} y2={222} />
+          <Label x={34} y={242}>notch</Label>
+          <Leader x1={flush[0]} y1={flush[1]} x2={390} y2={88} />
+          <Label x={400} y={78} anchor="middle" weight="bold" tone="blue">flush with its back</Label>
+          <Label x={150} y={342} anchor="middle" weight="bold" lines={['the shell for that half', 'keeps its tang']} />
+          <Label x={466} y={342} anchor="middle" weight="bold" lines={['file the tang off', 'the other shell']} />
         </>
       )}
     </Diagram>

@@ -1,43 +1,47 @@
-import { Arrow, C, Diagram, Label, Leader, Num, P, R, Tag } from './kit';
+import { fill, path, type V3 } from '../../../scripts/diagram-art';
+import { DRIVE, DRIVE_Z, driveView, END, ENDPLAY, endView, PUMP, PUMP_TANG, PUMP_X, pumpView } from './art-case';
+import { DECK, DECK_Z, deckView, PISTON, PISTON_R, pistonView, RINGS, TIN, TIN_R, TIN_Y, tinView, TIP_R, TIP_X, TIPS, tipView } from './art-top';
+import { Arrow, Art, C, Diagram, Label, Leader, Num, P, R, Tag } from './kit';
+import { box2, ring, Shaded, solids } from './solids';
 
 /** B8: Pump exploded view with gasket order. */
 export function OilPumpExploded() {
-  const y = 140;
+  const v = pumpView;
+  const top = 44;
+  const X = PUMP_X;
+  const parts = [
+    { n: '1', x: X.inner, name: 'inner gasket', note: 'aviation sealant' },
+    { n: '2', x: X.body, name: 'pump body', note: '' },
+    { n: '3', x: X.outer, name: 'outer gasket', note: 'aviation sealant' },
+    { n: '4', x: X.cover, name: 'cover', note: '' },
+    { n: '5', x: X.nuts, name: 'sealing nuts', note: '' },
+  ];
+  const p = (x: number, y: number, z: number): [number, number] => { const q = v.at(x, y, z); return [q[0], q[1] + top]; };
+  const tang = p(PUMP_TANG.from + 4, 0, -5);
   return (
-    <Diagram title="Pump exploded view with gasket order" height={330}>
+    <Diagram title="Pump exploded view with gasket order" height={480}>
       {() => (
         <>
-          {/* case wall */}
-          <R x={30} y={40} width={60} height={200} rx={4} className="dg-part dg-case" />
-          <Label x={60} y={262} anchor="middle" tone="muted">case</Label>
-          {/* inner gasket */}
-          <R x={130} y={y - 60} width={6} height={120} rx={2} className="dg-part dg-gasket" />
-          <Num x={133} y={44} n="1" />
-          <Label x={133} y={262} anchor="middle" lines={['inner gasket', 'aviation sealant']} size="sm" />
-          {/* pump body with gears and tang */}
-          <R x={176} y={y - 70} width={110} height={140} rx={8} />
-          <C cx={231} cy={y - 26} r={24} className="dg-part dg-alu" />
-          <C cx={231} cy={y + 26} r={24} className="dg-part dg-alu" />
-          <R x={160} y={y - 6} width={16} height={12} rx={2} className="dg-part dg-blue" />
-          <Leader x1={164} y1={y + 6} x2={164} y2={226} />
-          <Label x={168} y={224} size="sm">cam drive tang</Label>
-          <Num x={231} y={44} n="2" />
-          <Label x={231} y={262} anchor="middle" size="sm">pump body</Label>
-          {/* outer gasket */}
-          <R x={330} y={y - 60} width={6} height={120} rx={2} className="dg-part dg-gasket" />
-          <Num x={333} y={44} n="3" />
-          <Label x={333} y={262} anchor="middle" lines={['outer gasket', 'aviation sealant']} size="sm" />
-          {/* cover */}
-          <R x={380} y={y - 70} width={24} height={140} rx={4} />
-          <Num x={392} y={44} n="4" />
-          <Label x={392} y={262} anchor="middle" size="sm">cover</Label>
-          {/* sealing nuts */}
-          {[y - 50, y + 50].map((ny) => (
-            <P key={ny} d={`M452,${ny - 10} l9,-5 l9,5 v10 l-9,5 l-9,-5 z`} />
+          <g transform={`translate(0 ${top})`}>
+            <Art id="oil-pump-exploded" {...PUMP} />
+            {/* the flat end of the drive shaft, which goes into the cam */}
+            <Shaded><v.Box center={[PUMP_TANG.from + 8, 0, 0]} size={[18, 6, 17]} metal="blue" /></Shaded>
+          </g>
+          {parts.map((q) => {
+            const [x, y] = p(q.x, 0, q.n === '5' ? 54 : 62);
+            return <Num key={q.n} x={x} y={y - (q.n === '5' ? 24 : 36)} n={q.n} />;
+          })}
+          <Label x={62} y={276} anchor="middle" tone="muted">case</Label>
+          <Leader x1={tang[0]} y1={tang[1]} x2={204} y2={282} />
+          <Label x={150} y={300} weight="bold" tone="blue">cam drive tang</Label>
+          {parts.map((q, i) => (
+            <g key={q.n}>
+              <Num x={34} y={350 + i * 23} n={q.n} r={10} />
+              <Label x={52} y={355 + i * 23}>{q.name}</Label>
+              {q.note && <Label x={160} y={355 + i * 23} tone="muted">{q.note}</Label>}
+            </g>
           ))}
-          <Num x={461} y={44} n="5" />
-          <Label x={461} y={262} anchor="middle" size="sm">sealing nuts</Label>
-          <Label x={30} y={312} size="sm" tone="muted">Pump body to case gasket seals only.</Label>
+          <Label x={330} y={355} size="sm" tone="muted">Pump body to case gasket seals only.</Label>
         </>
       )}
     </Diagram>
@@ -46,48 +50,44 @@ export function OilPumpExploded() {
 
 /** B10: End play tool (5760) bolted to the case, read with feeler gauges, and the shim stack location. */
 export function FlywheelEndPlay() {
-  const y = 190;
+  const v = endView;
+  const top = 30;
+  const p = (x: number, y: number, z: number): [number, number] => { const q = v.at(x, y, z); return [q[0], q[1] + top]; };
+  const E = END;
+  const [shim, gauge, adjust, bar] = [p(E.shims[1], 0, -34), p(E.wheel[1] + 4, 4, 44), p(E.tool - 40, 20, E.low - 6), p(E.tool, 10, E.high + 24)];
+  const [nut, wheel, crank] = [p(E.wheel[1] + 28, 0, -10), p(E.wheel[1], 60, -72), p(-120, 0, -24)];
+  const ends = [p(E.wheel[1] + 20, 0, -80), p(E.wheel[1] + 84, 0, -80)];
   return (
-    <Diagram title="End play tool setup on the flywheel face and the shim stack location" height={390}>
+    <Diagram title="End play tool setup on the flywheel face and the shim stack location" height={470}>
       {({ arrow }) => (
         <>
-          {/* case, with the crank coming out of it */}
-          <R x={30} y={30} width={190} height={90} rx={6} className="dg-part dg-case" />
-          <Label x={50} y={80} tone="muted">case</Label>
-          <R x={30} y={y - 24} width={250} height={48} rx={6} className="dg-part dg-shaft" />
-          <R x={250} y={y - 40} width={26} height={80} rx={3} />
-          <Label x={60} y={y + 48} tone="muted">crank</Label>
-          {/* shims */}
-          {[0, 1, 2].map((i) => (
-            <R key={i} x={280 + i * 5} y={y - 34} width={4} height={68} rx={1} className="dg-part dg-blue" />
-          ))}
-          <Leader x1={287} y1={y + 34} x2={287} y2={330} />
-          <Label x={232} y={348}>shim stack location</Label>
-          {/* flywheel */}
-          <R x={298} y={78} width={44} height={224} rx={6} />
-          <Leader x1={320} y1={280} x2={366} y2={316} />
-          <Label x={372} y={322} weight="bold">flywheel</Label>
-          {/* gland nut */}
-          <P d={`M342,${y - 18} h22 l8,9 v18 l-8,9 h-22 z`} />
-          <Label x={380} y={y + 6} size="sm">gland nut</Label>
-          {/* end play tool: long bolt to the case, bar, adjusting bolt to the flywheel face */}
-          <R x={190} y={44} width={230} height={12} rx={2} className="dg-part dg-shaft" />
-          <R x={404} y={34} width={20} height={102} rx={3} className="dg-part dg-slot" />
-          <R x={424} y={40} width={14} height={20} rx={2} />
-          <R x={353} y={112} width={84} height={10} rx={2} className="dg-part dg-shaft" />
-          <R x={437} y={107} width={12} height={20} rx={2} />
-          <Label x={456} y={54} weight="bold">end play tool (5760)</Label>
-          <Label x={456} y={122} size="sm">adjusting bolt</Label>
-          {/* feeler gauge in the gap */}
-          <R x={344} y={92} width={7} height={58} rx={1} className="dg-part dg-blue" />
-          <Leader x1={348} y1={146} x2={452} y2={152} />
-          <Label x={456} y={156} size="sm">feeler gauges</Label>
-          {/* push in, pull out */}
-          <Arrow d={`M390,${y + 60} H440`} id={arrow} />
-          <Arrow d={`M390,${y + 60} H350`} id={arrow} />
-          <Label x={448} y={y + 65} size="sm">end play</Label>
-          <Label x={480} y={322} weight="bold">.003 to .005"</Label>
-          <Label x={480} y={344} size="sm">Limit .006"</Label>
+          <g transform={`translate(0 ${top})`}>
+            <Art id="flywheel-end-play" {...ENDPLAY} />
+            <Shaded>
+              {E.shims.map((x) => <v.Round key={x} from={x - 2} to={x + 2} r={34} bore={20} metal="blue" />)}
+              {/* the feeler gauge, between the flywheel and the adjusting bolt */}
+              <v.Box center={[E.wheel[1] + 7, 8, E.low - 12]} size={[3, 40, 52]} metal="blue" />
+            </Shaded>
+          </g>
+          <Label x={14} y={26} tone="muted">case</Label>
+          <Label x={crank[0]} y={crank[1] + 24} anchor="middle" tone="muted">crank</Label>
+          <Leader x1={bar[0]} y1={bar[1]} x2={440} y2={36} />
+          <Label x={420} y={26} weight="bold">end play tool (5760)</Label>
+          <Leader x1={adjust[0]} y1={adjust[1]} x2={506} y2={236} />
+          <Label x={512} y={241}>adjusting bolt</Label>
+          <Leader x1={gauge[0]} y1={gauge[1]} x2={506} y2={272} />
+          <Label x={512} y={277} tone="blue" weight="bold">feeler gauges</Label>
+          <Leader x1={nut[0]} y1={nut[1]} x2={506} y2={308} />
+          <Label x={512} y={313}>gland nut</Label>
+          <Arrow d={`M${(ends[0][0] + ends[1][0]) / 2},${(ends[0][1] + ends[1][1]) / 2} L${ends[1].join()}`} id={arrow} />
+          <Arrow d={`M${(ends[0][0] + ends[1][0]) / 2},${(ends[0][1] + ends[1][1]) / 2} L${ends[0].join()}`} id={arrow} />
+          <Label x={ends[1][0] + 10} y={ends[1][1] + 6} weight="bold">end play</Label>
+          <Label x={ends[1][0] + 10} y={ends[1][1] + 28}>.003 to .005"</Label>
+          <Label x={ends[1][0] + 10} y={ends[1][1] + 49}>Limit .006"</Label>
+          <Leader x1={wheel[0]} y1={wheel[1]} x2={352} y2={434} />
+          <Label x={358} y={442} weight="bold">flywheel</Label>
+          <Leader x1={shim[0]} y1={shim[1]} x2={200} y2={374} />
+          <Label x={196} y={394} anchor="middle" weight="bold" tone="blue">shim stack location</Label>
         </>
       )}
     </Diagram>
@@ -96,60 +96,69 @@ export function FlywheelEndPlay() {
 
 /** C2: Piston crown with arrow, ring groove stack and gap indexing positions. */
 export function PistonRings() {
-  const deg = (d: number) => (d * Math.PI) / 180;
-  const gap = (cx: number, cy: number, r: number, angleFromTop: number) => {
-    const a = deg(angleFromTop - 90);
-    return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
-  };
-  const ringC = { x: 640, y: 150, r: 74 };
-  const g1 = gap(ringC.x, ringC.y, ringC.r, -60);
-  const g2 = gap(ringC.x, ringC.y, ringC.r, 60);
+  const v = pistonView;
+  const top = 20;
+  const at = (z: number, r = PISTON_R): [number, number] => { const q = v.at(r * Math.cos(-0.5), r * Math.sin(-0.5), z); return [q[0], q[1] + top]; };
+  // A slice through the piston's edge, much larger. The cylinder side is on the right.
+  const sx = 300;
+  const edge = sx + 62;
+  const Slice = ({ d, metal }: { d: string; metal: 'aluminum' | 'steel' | 'iron' | 'blue' }) => <path d={d} fill={fill(metal, 'flat')} stroke="#1d2327" strokeWidth={1.6} strokeLinejoin="round" />;
+  const g = [58, 116, 172];
+  const ringC = { x: 150, y: 470, r: 92 };
+  const gap = (deg: number, r = ringC.r - 9): [number, number] => [ringC.x + r * Math.sin((deg * Math.PI) / 180), ringC.y - r * Math.cos((deg * Math.PI) / 180)];
+  const rows: [number, string, string?][] = [
+    [g[0] + 10, 'upper compression ring', 'slanted edge on the upper inner side'],
+    [g[1] + 10, 'lower compression ring', 'notch at the lower outer edge'],
+  ];
   return (
-    <Diagram title="Piston crown with arrow, ring groove stack and gap indexing positions" width={780} height={330}>
+    <Diagram title="Piston crown with arrow, ring groove stack and gap indexing positions" width={640} height={590}>
       {({ arrowBlue }) => (
         <>
-          {/* Crown */}
-          <C cx={110} cy={150} r={76} />
-          <Arrow d="M150,150 H70" id={arrowBlue} className="dg-flow dg-flow-blue" />
-          <Label x={110} y={258} anchor="middle" lines={['arrow on the piston crown', 'toward the flywheel']} size="sm" />
+          <g transform={`translate(0 ${top})`}><Art id="piston-rings" {...PISTON} /></g>
+          <path d={`M${v.at(58, 0, 0)[0]},${v.at(0, 0, 0)[1] + top} H${v.at(-62, 0, 0)[0]}`} className="dg-flow dg-flow-blue" style={{ strokeWidth: 5 }} markerEnd={`url(#${arrowBlue})`} />
+          <Label x={130} y={312} anchor="middle" lines={['arrow on the piston crown', 'toward the flywheel']} size="sm" weight="bold" />
 
-          {/* Ring stack, side section */}
-          <R x={250} y={50} width={80} height={220} rx={6} />
-          {[
-            { y: 80, label: 'upper compression ring', note: 'slanted edge on the upper inner side' },
-            { y: 122, label: 'lower compression ring', note: 'notch at the lower outer edge' },
-          ].map((g) => (
-            <g key={g.label}>
-              <R x={318} y={g.y - 5} width={26} height={10} rx={2} className="dg-part dg-ring" />
-              <Leader x1={344} y1={g.y} x2={364} y2={g.y} />
-              <Label x={370} y={g.y + 4} size="sm" weight="bold">
-                {g.label}
-              </Label>
-              <Label x={370} y={g.y + 19} size="sm" tone="muted">
-                {g.note}
-              </Label>
+          {/* the slice: a groove for each ring, and the ring in it */}
+          <Shaded>
+            <Slice metal="aluminum" d={`M${sx},30 H${edge} V${g[0]} H${edge - 40} V${g[0] + 20} H${edge} V${g[1]} H${edge - 40} V${g[1] + 20} H${edge} V${g[2]} H${edge - 40} V${g[2] + 34} H${edge} V256 H${sx} z`} />
+            <Slice metal="iron" d={`M${edge - 22},${g[0] + 2} H${edge + 8} V${g[0] + 18} H${edge - 32} V${g[0] + 11} z`} />
+            <Slice metal="iron" d={`M${edge - 32},${g[1] + 2} H${edge + 8} V${g[1] + 11} H${edge} V${g[1] + 18} H${edge - 32} z`} />
+            <Slice metal="iron" d={`M${edge - 32},${g[2] + 2} H${edge + 8} V${g[2] + 8} H${edge - 32} z`} />
+            <Slice metal="blue" d={`M${edge - 32},${g[2] + 10} H${edge + 2} V${g[2] + 24} H${edge - 32} z`} />
+            <Slice metal="iron" d={`M${edge - 32},${g[2] + 26} H${edge + 8} V${g[2] + 32} H${edge - 32} z`} />
+          </Shaded>
+          {/* which groove is which on the piston */}
+          {([[RINGS.upper, g[0] + 10], [RINGS.lower, g[1] + 10], [RINGS.expander, g[2] + 17]] as [number[], number][]).map(([[a, b], y]) => {
+            const q = at((a + b) / 2);
+            return <line key={y} x1={q[0]} y1={q[1]} x2={sx - 4} y2={y} className="dg-none-line" style={{ strokeWidth: 1 }} />;
+          })}
+          {rows.map(([y, name, note]) => (
+            <g key={name}>
+              <Leader x1={edge + 4} y1={y} x2={edge + 24} y2={y} />
+              <Label x={edge + 30} y={y + 2} weight="bold">{name}</Label>
+              <Label x={edge + 30} y={y + 20} size="sm" tone="muted">{note!}</Label>
             </g>
           ))}
-          <R x={318} y={160} width={26} height={4} rx={1} className="dg-part dg-ring" />
-          <R x={318} y={166} width={22} height={10} rx={1} className="dg-part dg-blue" />
-          <R x={318} y={178} width={26} height={4} rx={1} className="dg-part dg-ring" />
-          <Leader x1={344} y1={162} x2={364} y2={162} />
-          <Label x={370} y={166} size="sm" weight="bold">oil rails</Label>
-          <Leader x1={340} y1={171} x2={364} y2={186} />
-          <Label x={370} y={190} size="sm" weight="bold">expander</Label>
-          <Leader x1={344} y1={180} x2={364} y2={162} />
+          <Leader x1={edge + 5} y1={g[2] + 5} x2={edge + 24} y2={g[2] + 5} />
+          <Leader x1={edge + 5} y1={g[2] + 29} x2={edge + 24} y2={g[2] + 5} />
+          <Label x={edge + 30} y={g[2] + 8} weight="bold">oil rails</Label>
+          <Leader x1={edge - 1} y1={g[2] + 17} x2={edge + 24} y2={g[2] + 34} />
+          <Label x={edge + 30} y={g[2] + 40} weight="bold" tone="blue">expander</Label>
 
-          {/* Gap indexing, top view */}
-          <circle cx={ringC.x} cy={ringC.y} r={ringC.r} className="dg-ringview" />
-          <circle cx={ringC.x} cy={ringC.y} r={ringC.r - 14} className="dg-ringview dg-ringview-inner" />
-          <Label x={ringC.x} y={42} anchor="middle" size="sm">top of the cylinder</Label>
-          <circle cx={ringC.x - 6} cy={ringC.y - ringC.r + 7} r={5} className="dg-mark dg-mark-blue" />
-          <circle cx={ringC.x + 6} cy={ringC.y - ringC.r + 7} r={5} className="dg-mark dg-mark-blue" />
-          <Label x={ringC.x} y={ringC.y - 30} anchor="middle" size="sm">oil rails</Label>
-          <circle cx={g1.x} cy={g1.y} r={6} className="dg-mark" />
-          <circle cx={g2.x} cy={g2.y} r={6} className="dg-mark" />
-          <Label x={ringC.x} y={ringC.y + 18} anchor="middle" size="sm">compression rings</Label>
-          <Label x={ringC.x} y={262} anchor="middle" size="sm" lines={['just above horizontal', 'about 120 degrees apart']} />
+          {/* where the gaps go, facing the crown, with the top of the cylinder up */}
+          <Label x={ringC.x} y={364} anchor="middle" size="sm" tone="muted">top of the cylinder</Label>
+          <Shaded>
+            <path d={`${path(ring([ringC.x, ringC.y], ringC.r))} ${path(ring([ringC.x, ringC.y], ringC.r - 18))}`} fillRule="evenodd" fill={fill('steel', 'flat')} stroke="#1d2327" strokeWidth={1.6} />
+          </Shaded>
+          <line x1={ringC.x - ringC.r - 16} y1={ringC.y} x2={ringC.x + ringC.r + 16} y2={ringC.y} className="dg-axis" />
+          {[-5, 5].map((d) => <circle key={d} cx={gap(d)[0]} cy={gap(d)[1]} r={6} className="dg-mark dg-mark-blue" />)}
+          {[-60, 60].map((d) => <circle key={d} cx={gap(d)[0]} cy={gap(d)[1]} r={7.5} className="dg-mark" />)}
+          <Leader x1={gap(7)[0]} y1={gap(7)[1]} x2={296} y2={392} />
+          <Label x={302} y={397} weight="bold" tone="blue">oil rails</Label>
+          <Leader x1={gap(60)[0]} y1={gap(60)[1]} x2={296} y2={436} />
+          <Label x={302} y={441} weight="bold">compression rings</Label>
+          <Label x={302} y={464} size="sm" lines={['just above horizontal', 'about 120 degrees apart']} />
+          <path d={`M${gap(-52, 58).join()} A58,58 0 0 1 ${gap(52, 58).join()}`} className="dg-dim" />
         </>
       )}
     </Diagram>
@@ -158,46 +167,33 @@ export function PistonRings() {
 
 /** C3: Cross section showing deck depth, base shim, cylinder, piston and chamber. */
 export function DeckDepth() {
+  const v = deckView;
+  const Z = DECK_Z;
+  const p = v.at;
+  const right = 400;
+  const [chamber, edge, wall, crown, shim] = [p(40, 0, Z.head[0] + 24), p(150, 0, Z.cylinder[1] + 5), p(110, 0, 98), p(0, 0, Z.piston), p(102, 0, 3)];
+  const rows: [[number, number], string, 'bold'?][] = [[chamber, 'chamber'], [edge, 'straightedge', 'bold'], [wall, 'cylinder'], [shim, 'base shim', 'bold']];
+  const under = p(0, 0, Z.cylinder[1]);
   return (
-    <Diagram title="Cross section showing deck depth, base shim, cylinder, piston and chamber" width={700} height={420}>
+    <Diagram title="Cross section showing deck depth, base shim, cylinder, piston and chamber" width={600} height={510}>
       {({ arrow }) => (
         <>
-          {/* head, lifted to show the chamber */}
-          <P d="M180,30 H460 V80 H400 Q320,10 240,80 H180 z" className="dg-part dg-alu" />
-          <Label x={320} y={22} anchor="middle" size="sm" tone="muted">head</Label>
-          <Leader x1={372} y1={64} x2={500} y2={52} />
-          <Label x={506} y={56} size="sm">chamber</Label>
-          {/* straightedge */}
-          <R x={150} y={122} width={340} height={8} rx={2} className="dg-part dg-blue" />
-          <Leader x1={490} y1={126} x2={520} y2={126} />
-          <Label x={526} y={130} size="sm">straightedge</Label>
-          {/* cylinder walls with fins */}
-          {[200, 420].map((x) => (
-            <g key={x}>
-              <R x={x} y={130} width={20} height={190} rx={2} />
-              {Array.from({ length: 8 }, (_, i) => (
-                <line key={i} x1={x === 200 ? x - 14 : x + 20} x2={x === 200 ? x : x + 34} y1={146 + i * 20} y2={146 + i * 20} className="dg-fin" />
-              ))}
+          <Art id="deck-depth" {...DECK} />
+          <Shaded><v.Box center={[0, 6, Z.cylinder[1] + 5]} size={[310, 10, 10]} metal="blue" /></Shaded>
+          {rows.map(([q, name, weight]) => (
+            <g key={name}>
+              <Leader x1={q[0]} y1={q[1]} x2={right + 12} y2={q[1]} />
+              <Label x={right + 18} y={q[1] + 5} weight={weight}>{name}</Label>
             </g>
           ))}
-          <Leader x1={440} y1={230} x2={520} y2={230} />
-          <Label x={526} y={234} size="sm">cylinder</Label>
-          {/* piston below the top */}
-          <R x={222} y={168} width={196} height={120} rx={4} className="dg-part dg-alu" />
-          <Label x={320} y={240} anchor="middle" size="sm">piston</Label>
-          {/* depth */}
-          <Arrow d="M320,132 V164" id={arrow} />
-          <Label x={330} y={156} size="sm" weight="bold">depth</Label>
-          {/* base shim + case */}
-          <R x={186} y={320} width={48} height={7} rx={1} className="dg-part dg-gasket" />
-          <R x={406} y={320} width={48} height={7} rx={1} className="dg-part dg-gasket" />
-          <Leader x1={454} y1={323} x2={520} y2={323} />
-          <Label x={526} y={327} size="sm">base shim</Label>
-          <R x={150} y={327} width={340} height={34} rx={2} className="dg-part dg-case" />
-          <Label x={320} y={350} anchor="middle" size="sm" tone="muted">case</Label>
-
-          <Label x={30} y={390} size="sm" weight="bold">Gap = depth plus base shim thickness</Label>
-          <Label x={30} y={410} size="sm">.040" to .060" on a street engine</Label>
+          <Label x={right + 18} y={p(0, 0, Z.head[1])[1] + 4} tone="muted">head</Label>
+          <Arrow d={`M${under[0]},${under[1]} V${crown[1] - 1}`} id={arrow} />
+          <Leader x1={under[0]} y1={(under[1] + crown[1]) / 2 - 2} x2={right + 12} y2={(under[1] + crown[1]) / 2 + 4} />
+          <Label x={right + 18} y={(under[1] + crown[1]) / 2 + 9} weight="bold">depth</Label>
+          <Label x={under[0]} y={p(0, 0, 90)[1]} anchor="middle" tone="muted">piston</Label>
+          <Label x={right + 18} y={p(0, 0, -30)[1]} tone="muted">case</Label>
+          <Label x={20} y={460} weight="bold">Gap = depth plus base shim thickness</Label>
+          <Label x={20} y={486}>.040" to .060" on a street engine</Label>
         </>
       )}
     </Diagram>
@@ -235,38 +231,34 @@ export function InstallOrder() {
 
 /** C5: Cylinder cool tin and air path, with the "install before pushrod tubes" callout. */
 export function DeflectorTin() {
-  const cx = 250;
-  const cy = 170;
+  const v = tinView;
+  const top = 40;
+  const p = (x: number, y: number, z: number): [number, number] => { const q = v.at(x, y, z); return [q[0], q[1] + top]; };
+  const f = TIN_Y[0];
+  /** Down one side of the cylinder, just outside the fins, in the plane at y. */
+  const air = (s: 1 | -1, y: number, r: number, end: number) => {
+    const arc = Array.from({ length: 17 }, (_x, k) => { const a = ((60 - ((60 - end) * k) / 16) * Math.PI) / 180; return p(s * r * Math.cos(a), y, r * Math.sin(a)); });
+    return `M${p(s * r * 0.5, y, 170).join()} L${arc.map((q) => q.map((n) => n.toFixed(1)).join()).join(' L')}`;
+  };
+  const tin = p(40, f, -TIN_R.tin + 4);
+  const fin = p(TIN_R.fin * 0.8, 20, TIN_R.fin * 0.6);
   return (
-    <Diagram title="Cylinder with the deflector or cool tin in place and the air path through the fins" height={380}>
+    <Diagram title="Cylinder with the deflector or cool tin in place and the air path through the fins" height={440}>
       {({ arrowBlue }) => (
         <>
-          {[96, 86, 76, 66].map((r) => (
-            <circle key={r} cx={cx} cy={cy} r={r} className="dg-finring" />
+          <g transform={`translate(0 ${top})`}><Art id="deflector-tin" {...TIN} /></g>
+          {([[-1, f, 104, -66], [-1, f, 124, 6], [1, TIN_Y[1], 104, 4], [1, TIN_Y[1], 124, 10]] as const).map(([s, y, r, end]) => (
+            <path key={`${s}${r}`} d={air(s, y, r, end)} className="dg-flow dg-flow-blue dg-air" style={{ strokeWidth: 3 }} markerEnd={`url(#${arrowBlue})`} />
           ))}
-          <C cx={cx} cy={cy} r={56} />
-          <circle cx={cx} cy={cy} r={44} className="dg-hole" />
-          <Label x={cx} y={cy + 5} anchor="middle" size="sm" tone="muted">cylinder</Label>
-          {/* cool tin hugging the underside */}
-          <path d={`M${cx - 104},${cy + 18} A106,106 0 0 0 ${cx + 104},${cy + 18}`} className="dg-tin" />
-          <Leader x1={cx} y1={cy + 106} x2={cx + 60} y2={cy + 150} />
-          <Label x={cx + 66} y={cy + 154} weight="bold">deflector or cool tin</Label>
-          <Leader x1={cx - 86} y1={cy - 40} x2={cx - 150} y2={cy - 110} />
-          <Label x={cx - 200} y={cy - 114}>fins</Label>
-          {/* air path */}
-          {[-40, 0, 40].map((dx) => (
-            <path
-              key={dx}
-              d={`M${cx + dx},14 V${cy - 106} ${dx === 0 ? `Q${cx + 112},${cy - 60} ${cx + 92},${cy + 50}` : dx < 0 ? `Q${cx - 120},${cy - 40} ${cx - 92},${cy + 50}` : `Q${cx + 130},${cy - 80} ${cx + 100},${cy - 10}`}`}
-              className="dg-flow dg-flow-blue dg-air"
-              markerEnd={`url(#${arrowBlue})`}
-            />
-          ))}
-          <Label x={cx + 52} y={26} size="sm" tone="blue">air path</Label>
-          {/* callout */}
-          <R x={430} y={110} width={196} height={92} rx={6} className="dg-part dg-callout" />
-          <Tag x={446} y={140} kind="stop" text="STOP" />
-          <Label x={446} y={168} weight="bold" lines={['install before', 'pushrod tubes']} />
+          <Label x={p(0, 0, 172)[0]} y={24} anchor="middle" weight="bold" tone="blue">air path</Label>
+          <Label x={p(0, -82, 0)[0]} y={p(0, -82, 0)[1] + 5} anchor="middle" size="sm" tone="inverse">cylinder</Label>
+          <Leader x1={fin[0]} y1={fin[1]} x2={372} y2={122} />
+          <Label x={378} y={127}>fins</Label>
+          <Leader x1={tin[0]} y1={tin[1]} x2={286} y2={408} />
+          <Label x={292} y={416} weight="bold">deflector or cool tin</Label>
+          <R x={420} y={200} width={204} height={100} rx={6} className="dg-part dg-callout" />
+          <Tag x={436} y={230} kind="stop" text="STOP" />
+          <Label x={436} y={258} weight="bold" lines={['install before', 'pushrod tubes']} />
         </>
       )}
     </Diagram>
@@ -310,34 +302,43 @@ export function HeadNutPattern() {
   );
 }
 
-/** C8: Rocker tip contact pattern: centered, inboard, outboard. */
+/** C8: Rocker tip contact pattern: centered, inboard, outboard. The mark is the line the adjuster screw rubs in the Sharpie. */
 export function RockerWitness() {
+  const v = tipView;
+  const top = 56;
   const tips = [
-    { label: 'centered', dx: 0, note: 'must be centered' },
-    { label: 'inboard', dx: -18, note: 'change the rocker stand shims' },
-    { label: 'outboard', dx: 18, note: 'change the rocker stand shims' },
+    { label: 'centered', dx: 0, note: ['must be centered'] },
+    { label: 'inboard', dx: -20, note: ['change the', 'rocker stand shims'] },
+    { label: 'outboard', dx: 20, note: ['change the', 'rocker stand shims'] },
   ];
+  const { Trace } = solids(v);
   return (
-    <Diagram title="Rocker tip contact pattern: centered, inboard, outboard" height={250}>
+    <Diagram title="Rocker tip contact pattern: centered, inboard, outboard" height={340}>
       {() => (
         <>
+          <g transform={`translate(0 ${top})`}>
+            <Art id="rocker-witness" {...TIPS} />
+            {tips.map((t, i) => {
+              const half = Math.sqrt((TIP_R - 5) ** 2 - (Math.abs(t.dx) + 6) ** 2);
+              return (
+                <g key={t.label}>
+                  <Trace points={ring([TIP_X[i], 0], TIP_R - 3).map(([x, y]): V3 => [x, y, 0])} className="dg-witness" />
+                  <Trace points={box2(TIP_X[i] + t.dx - 6, -half, TIP_X[i] + t.dx + 6, half, 6).map(([x, y]): V3 => [x, y, 0])} className="dg-rubbed" />
+                </g>
+              );
+            })}
+          </g>
           {tips.map((t, i) => {
-            const cx = 110 + i * 210;
+            const x = v.at(TIP_X[i], 0, 0)[0];
             return (
               <g key={t.label}>
-                <C cx={cx} cy={110} r={46} className="dg-part dg-alu" />
-                <rect x={cx + t.dx - 7} y={78} width={14} height={64} rx={7} className="dg-witness" />
-                <Label x={cx} y={46} anchor="middle" weight="bold">
-                  {t.label}
-                </Label>
-                <Label x={cx} y={186} anchor="middle" size="sm" tone={i === 0 ? 'blue' : 'muted'}>
-                  {t.note}
-                </Label>
+                <Label x={x} y={42} anchor="middle" weight="bold">{t.label}</Label>
+                <Label x={x} y={250} anchor="middle" size="sm" tone={i === 0 ? 'blue' : 'muted'} weight={i === 0 ? 'bold' : undefined} lines={t.note} />
               </g>
             );
           })}
-          <Label x={20} y={230} size="sm" tone="muted">Paint each valve tip with a Sharpie.</Label>
-          <Label x={300} y={230} size="sm" tone="muted">Inspect the witness mark on each tip.</Label>
+          <Label x={20} y={300} size="sm">Paint each valve tip with a Sharpie.</Label>
+          <Label x={20} y={320} size="sm">Inspect the witness mark on each tip.</Label>
         </>
       )}
     </Diagram>
@@ -391,77 +392,74 @@ export function ValveOrder() {
  * as in J1 (2) washers, (3) drive shaft, (4) spring, (5) distributor.
  */
 export function DistDrive() {
-  const cx = 160;
-  const cy = 170;
-  const r = 50;
-  const slotX = cx + 8; // slot offset toward the pulley
-  const sx = -60; // right panel shift
+  const cx = 110;
+  const cy = 210;
+  const r = 58;
+  const [s0, s1] = [cx + 8, cx + 22]; // the slot is offset toward the pulley
+  const y = (x: number) => Math.sqrt(r * r - (x - cx) ** 2);
+  const v = driveView;
+  const ox = 300;
+  const top = 6;
+  const { Spring } = solids(v);
+  const p = (x: number, z: number): [number, number] => { const q = v.at(x, 0, z); return [q[0] + ox, q[1] + top]; };
+  const Z = DRIVE_Z;
+  const rows: [string, string, number, number][] = [
+    ['5', 'distributor', 14, (Z.dist[0] + Z.dist[1]) / 2],
+    ['4', 'small coil|spring', 9, (Z.spring[0] + Z.spring[1]) / 2],
+    ['3', 'drive shaft', 16, 120],
+    ['2', 'two washers', 36, 4],
+  ];
   return (
-    <Diagram title="Distributor drive shaft" width={720} height={430}>
+    <Diagram title="Distributor drive shaft" width={640} height={520}>
       {({ arrow }) => (
         <>
           {/* ---- left: seen from above ---- */}
-          <Label x={30} y={34} weight="bold">Seen from above</Label>
-          <Label x={30} y={54} size="sm" tone="muted">#1 at firing point</Label>
-          <line x1={30} y1={cy} x2={300} y2={cy} className="dg-split" />
-          <Label x={30} y={cy - 8} size="sm" tone="muted">crankcase split</Label>
-          {/* shaft top with offset slot; the smaller segment is shaded */}
-          <C cx={cx} cy={cy} r={r} />
-          <path
-            d={`M${slotX + 12},${cy - Math.sqrt(r * r - (slotX + 12 - cx) ** 2)} A${r},${r} 0 0 1 ${slotX + 12},${cy + Math.sqrt(r * r - (slotX + 12 - cx) ** 2)} z`}
-            className="dg-part dg-hl"
-          />
-          <R x={slotX} y={cy - r + 4} width={12} height={2 * r - 8} rx={2} className="dg-part dg-slot" />
-          <Leader x1={slotX + 6} y1={cy - r + 8} x2={196} y2={102} />
-          <Label x={30} y={84} size="sm" lines={['slot at right angles to the crankcase split', '(parallel to the crank pulley)']} />
-          <Leader x1={cx + 36} y1={cy + 24} x2={204} y2={282} />
-          <Label x={208} y={290} size="sm" weight="bold">smaller segment</Label>
-          {/* crank pulley, edge on */}
-          <R x={300} y={cy - 50} width={14} height={100} rx={3} />
-          <Label x={307} y={cy - 60} anchor="middle" size="sm">crank pulley</Label>
-          <Arrow d={`M${cx + r + 6},${cy + 30} H292`} id={arrow} />
-          <Label x={cx + r + 6} y={cy + 70} size="sm">toward the crank pulley</Label>
-          <Label x={30} y={318} size="sm" tone="muted">flywheel end</Label>
-          <Label x={330} y={318} anchor="end" size="sm" tone="muted">pulley end</Label>
+          <Label x={14} y={30} weight="bold">Seen from above</Label>
+          <Label x={14} y={50} size="sm" tone="muted">#1 at firing point</Label>
+          <Label x={14} y={84} size="sm" lines={['slot at right angles', 'to the crankcase split', '(parallel to the crank pulley)']} />
+          <Leader x1={(s0 + s1) / 2} y1={cy - y(s1) + 12} x2={(s0 + s1) / 2} y2={128} />
+          <line x1={10} y1={cy} x2={268} y2={cy} className="dg-split" />
+          <Shaded>
+            <path d={`M${s0},${cy - y(s0)} A${r},${r} 0 1 0 ${s0},${cy + y(s0)} z`} fill={fill('steel', 'flat')} stroke="#1d2327" strokeWidth={1.6} />
+            <path d={`M${s1},${cy - y(s1)} A${r},${r} 0 0 1 ${s1},${cy + y(s1)} z`} fill={fill('blue', 'flat')} stroke="#1d2327" strokeWidth={1.6} />
+            <path d={`M${s0},${cy - y(s0)} A${r},${r} 0 0 1 ${s1},${cy - y(s1)} V${cy + y(s1)} A${r},${r} 0 0 1 ${s0},${cy + y(s0)} z`} fill="#23292d" stroke="#1d2327" strokeWidth={1.6} />
+            {/* crank pulley, edge on */}
+            <path d={`M240,${cy - 70} h7 l4,8 h6 l4,-8 h7 v140 h-7 l-4,-8 h-6 l-4,8 h-7 z`} fill={fill('steel', 'flat')} stroke="#1d2327" strokeWidth={1.6} strokeLinejoin="round" />
+          </Shaded>
+          <Label x={14} y={296} size="sm" tone="muted">crankcase split</Label>
+          <Leader x1={24} y1={cy} x2={24} y2={282} />
+          <Label x={254} y={cy - 80} anchor="middle" size="sm">crank pulley</Label>
+          <Leader x1={cx + 40} y1={cy + 16} x2={154} y2={312} />
+          <Label x={136} y={328} weight="bold" tone="blue">smaller segment</Label>
+          <Arrow d={`M${cx + r + 8},${cy + 26} H234`} id={arrow} />
+          <Label x={136} y={348} size="sm">toward the crank pulley</Label>
+          <Label x={14} y={386} size="sm" tone="muted">flywheel end</Label>
+          <Label x={290} y={386} anchor="end" size="sm" tone="muted">pulley end</Label>
 
           {/* ---- right: the stack in the bore ---- */}
-          <line x1={350} y1={20} x2={350} y2={340} className="dg-axis" />
-          <g transform={`translate(${sx} 0)`}>
-            {/* bore walls with the ledge */}
-            <path d="M520,70 V300 H540 V330" className="dg-arm" />
-            <path d="M600,70 V300 H580 V330" className="dg-arm" />
-            {/* (2) washers on the ledge */}
-            <R x={522} y={290} width={76} height={5} rx={1} className="dg-part dg-gasket" />
-            <R x={522} y={284} width={76} height={5} rx={1} className="dg-part dg-gasket" />
-            <Num x={636} y={288} n="2" r={10} />
-            <Label x={652} y={284} size="sm" weight="bold">two washers</Label>
-            <Label x={652} y={300} size="sm" tone="muted">ledge</Label>
-            {/* (3) drive shaft with its gear at the base */}
-            <R x={546} y={150} width={28} height={110} rx={3} />
-            <R x={530} y={248} width={60} height={34} rx={3} className="dg-part dg-bronze" />
-            {Array.from({ length: 5 }, (_, i) => (
-              <line key={i} x1={534 + i * 12} x2={542 + i * 12} y1={250} y2={280} className="dg-hatch" />
-            ))}
-            <Num x={636} y={210} n="3" r={10} />
-            <Label x={652} y={214} size="sm" weight="bold">drive shaft</Label>
-            {/* crank's distributor drive gear meshing from the side */}
-            <C cx={480} cy={292} r={34} className="dg-part dg-bronze" />
-            <Label x={480} y={348} anchor="middle" size="sm" lines={['distributor drive gear', 'on the crank']} />
-            {/* (4) small coil spring in the top of the shaft */}
-            <path d="M560,150 l-8,-4 l16,-6 l-16,-6 l16,-6 l-8,-4" className="dg-spring" />
-            <Num x={636} y={132} n="4" r={10} />
-            <Label x={652} y={136} size="sm" weight="bold">small coil spring</Label>
-            {/* (5) distributor shaft dropping in */}
-            <R x={548} y={40} width={24} height={72} rx={3} className="dg-part dg-alu" />
-            <Arrow d="M560,114 V124" id={arrow} />
-            <Num x={636} y={60} n="5" r={10} />
-            <Label x={652} y={64} size="sm" weight="bold">distributor</Label>
+          <line x1={306} y1={20} x2={306} y2={440} className="dg-axis" />
+          <g transform={`translate(${ox} ${top})`}>
+            <Art id="dist-drive" {...DRIVE} />
+            <Spring center={[0, 0, 0]} r={8} from={Z.spring[0] + 1} to={Z.spring[1] - 8} coils={4} wire={3} />
           </g>
-
-          <Label x={30} y={400} size="sm">
-            Coat the two washers liberally with grease, slide them down a long screwdriver
-          </Label>
-          <Label x={30} y={418} size="sm" tone="muted">They cannot go on the drive shaft first</Label>
+          {/* the washers' near edges, on the ledge under the gear */}
+          {[1, 6].map((z) => <path key={z} d={`M${p(-37, z).join()} A41.5,10.7 0 0 0 ${p(37, z).join()}`} className="dg-washer" />)}
+          <Arrow d={`M${p(0, Z.dist[0] - 6).join()} L${p(0, Z.spring[1] - 2).join()}`} id={arrow} />
+          {rows.map(([n, name, x, z]) => {
+            const [a, b] = p(x, z);
+            const ly = n === '2' ? b + 16 : b;
+            return (
+              <g key={n}>
+                <Leader x1={a} y1={b} x2={514} y2={ly} />
+                <Num x={526} y={ly} n={n} r={11} />
+                <Label x={542} y={ly + 5} size="sm" weight="bold" lines={name.split('|')} />
+                {n === '2' && <Label x={542} y={ly + 23} size="sm" tone="muted">ledge</Label>}
+              </g>
+            );
+          })}
+          <Label x={378} y={430} anchor="middle" size="sm" lines={['distributor drive gear', 'on the crank']} />
+          <Label x={14} y={478} size="sm">Coat the two washers liberally with grease, slide them down a long screwdriver</Label>
+          <Label x={14} y={500} size="sm" weight="bold">They cannot go on the drive shaft first</Label>
         </>
       )}
     </Diagram>
