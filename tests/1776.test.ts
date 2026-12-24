@@ -186,6 +186,14 @@ it('reads the crank key: left for #1 and #3 TDC, right for #2 and #4, up for the
   expect(c9.assets).toContain('crank-key-tdc');
 });
 
+it('does the mock-up with the rings off the pistons', () => {
+  expect(b.step('C2')!.procedure[0]).toContain('leave the rings off');
+  const c3 = b.step('C3')!.procedure;
+  const off = c3.findIndex((l) => l.startsWith('Do the mock-up with the rings off the pistons.'));
+  expect(off).toBeGreaterThan(-1);
+  expect(off).toBeLessThan(c3.findIndex((l) => l.startsWith('With no base shims, set each cylinder on the case dry')));
+});
+
 it('puts the relief piston in closed end first, with the spring on its rim', () => {
   const b3 = b.step('B3')!.procedure.join(' ');
   expect(b3).toContain('The closed end goes in first');
