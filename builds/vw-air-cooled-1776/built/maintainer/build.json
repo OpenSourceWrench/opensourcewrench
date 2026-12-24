@@ -186,7 +186,7 @@
     },
     {
       "step": "C2",
-      "text": "EMPI 98-1952-B flat-top pistons, with the clips. The rings came installed on the pistons, so there was no gapping or filing."
+      "text": "EMPI 98-1952-B flat-top pistons, with the clips. The rings came off to test fit the pistons and measure the deck height, and were then put back on properly."
     },
     {
       "step": "C3",
@@ -290,7 +290,7 @@
     {
       "id": "M5",
       "status": "not-checked",
-      "reason": "The rings come installed on the pistons."
+      "reason": "No ring gap was recorded."
     },
     {
       "id": "M7",

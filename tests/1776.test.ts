@@ -139,6 +139,8 @@ it("has the maintainer's build, with the products, every part, and the moved val
   expect(m.built.summary).toContain('About 8.0:1 compression');
   expect(m.built.summary).toContain('Planned for later: dual carburetors and a freer exhaust');
   const tweak = (id: string) => m.built.tweaks.find((x) => x.step === id)!.text;
+  expect(tweak('C2')).toContain('put back on');
+  expect(JSON.stringify(m.built)).not.toMatch(/no gapping|rings c[oa]me installed/);
   expect(tweak('C3')).toMatch(/\.045" on all four cylinders/);
   expect(tweak('C8')).toMatch(/\.060" of rocker stand shims/);
   expect(JSON.stringify(m.built)).not.toMatch(/deck isn't measured yet|may be short/);
@@ -182,6 +184,14 @@ it('reads the crank key: left for #1 and #3 TDC, right for #2 and #4, up for the
   // Left and right match the guide's own cylinder numbering: 4 is left and 2 is right at the pulley end.
   expect(b.build.conventions.cylinderNumbering).toMatch(/2 right at the pulley end.*4 left at the pulley end/);
   expect(c9.assets).toContain('crank-key-tdc');
+});
+
+it('does the mock-up with the rings off the pistons', () => {
+  expect(b.step('C2')!.procedure[0]).toContain('leave the rings off');
+  const c3 = b.step('C3')!.procedure;
+  const off = c3.findIndex((l) => l.startsWith('Do the mock-up with the rings off the pistons.'));
+  expect(off).toBeGreaterThan(-1);
+  expect(off).toBeLessThan(c3.findIndex((l) => l.startsWith('With no base shims, set each cylinder on the case dry')));
 });
 
 it('puts the relief piston in closed end first, with the spring on its rim', () => {

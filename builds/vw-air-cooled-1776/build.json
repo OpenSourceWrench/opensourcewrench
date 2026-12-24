@@ -2,6 +2,12 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 14,
+      "changes": [
+        "C2 and C3: do the mock-up and measure the deck height with the rings off the pistons, then put them on."
+      ]
+    },
+    {
       "number": 13,
       "date": "2026-12-24",
       "changes": [

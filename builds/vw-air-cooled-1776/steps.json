@@ -464,6 +464,7 @@
       ],
       "tools": [],
       "procedure": [
+        "Jumping ahead: leave the rings off until you've done the mock-up in {C3}, which is easier without them. If yours came on the pistons, take them off for it.",
         "Fit the rings the way the piston or ring maker's sheet shows. If they don't come gapped, gap them to {M5}. {diagram:piston-rings} shows how the rings sat on one set of pistons that came with them installed: the expander in the bottom groove with the painted marks lined up, not overlapped; the upper and lower oil rails above and below the expander; the lower compression ring with its notch at the lower outer edge; the upper compression ring with the slanted edge on the upper inner side.",
         "Lube pistons and rings with light oil.",
         "Index the gaps: oil rails at the top of the cylinder and the two compression rings offset (JBugs: just above horizontal on the piston, about 120 degrees apart in factory manuals).",
@@ -505,6 +506,7 @@
         "Know your heads' chamber volume: measure it (cc the heads), or use the head maker's figure.",
         "How to work out the compression, per cylinder, in cm and cc: swept volume = 0.7854 × bore × bore × stroke. Deck volume = 0.7854 × bore × bore × deck height. Compression = (swept volume + chamber + deck volume) ÷ (chamber + deck volume). A 90.5mm bore is 9.05 cm, a 69mm stroke is 6.9 cm, and .001\" is .00254 cm. A dish or valve reliefs in the piston add to the volume at TDC. A calculator such as JBugs' does the same sum. {src:jbugs-engine-calculator}",
         "Example, for a 90.5 × 69mm 1776 with flat-top pistons and 56cc chambers: the swept volume is about 444cc, and each .001\" of deck height adds about .16cc. At .040\" that's about 8.1:1, at .045\" about 8.0:1, at .050\" about 7.9:1, and at .060\" about 7.75:1.",
+        "Do the mock-up with the rings off the pistons. It's easier and better: the pistons slide in and out of the cylinders freely. Put the rings on afterward, as in {C2}.",
         "With no base shims, set each cylinder on the case dry (no sealant) with its piston and rod.",
         "Turn the crank to TDC for that cylinder.",
         "Lay a straightedge across the top of the cylinder and measure how far the piston crown sits below the cylinder top with a depth gauge. Do this on all four.",
