@@ -186,6 +186,21 @@ it('reads the crank key: left for #1 and #3 TDC, right for #2 and #4, up for the
   expect(c9.assets).toContain('crank-key-tdc');
 });
 
+it('leaves the choice of cylinder deflectors or cool tins to the reader', () => {
+  const c5 = b.step('C5')!;
+  expect(c5.procedure.join(' ')).toContain('the standard lower deflectors or cylinder cool tins, whichever you use');
+  expect(JSON.stringify([b.full.steps, b.build.sheet, b.build.notes])).not.toMatch(/leave those out|are left out|in place of the standard lower/);
+});
+
+it('credits forum posts to the site, not to the poster by name', () => {
+  // Published revisions can't change, so they're left out.
+  const { revisions, ...build } = b.build;
+  const text = JSON.stringify([build, b.full.steps, b.values, b.full.sources, b.full.assets, maintainer().built]);
+  expect(text).not.toMatch(/candelaria/i);
+  expect(JSON.stringify(revisions.filter((r) => r.number > 14))).not.toMatch(/candelaria/i);
+  expect(b.step('C8')!.procedure.join(' ')).toContain('A poster on TheSamba puts one small bubble level');
+});
+
 it('does the mock-up with the rings off the pistons', () => {
   expect(b.step('C2')!.procedure[0]).toContain('leave the rings off');
   const c3 = b.step('C3')!.procedure;
@@ -278,7 +293,7 @@ it('explains rocker geometry and checks pushrod length before the pushrods go in
   for (const s of ['What rocker geometry is', 'Why it matters', 'parallel with the valve tip', 'half of total valve lift']) expect(text).toContain(s);
   expect(text.indexOf('adjustable pushrod')).toBeGreaterThan(-1);
   expect(text.indexOf('adjustable pushrod')).toBeLessThan(text.indexOf('Lube the ends of your pushrods'));
-  expect(c8.procedure.join(' ')).toContain('{src:candelaria-rocker-geometry|p.2}');
+  expect(c8.procedure.join(' ')).toContain('{src:samba-rocker-geometry|p.2}');
   expect(c8.tools.join(' ')).toMatch(/Adjustable pushrod.*Dial indicator/s);
   expect(c8.assets).toEqual(['rocker-geometry', 'rocker-witness']);
   const m8 = b.values.measurements.find((m) => m.id === 'M8')!;

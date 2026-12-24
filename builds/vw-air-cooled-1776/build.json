@@ -2,6 +2,13 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 15,
+      "changes": [
+        "C5, P14, common mistakes, and diagrams 15 and 19: use the standard lower deflectors or cylinder cool tins, whichever you intend to use.",
+        "C8, M8, and Sources: the rocker geometry procedure is credited to TheSamba."
+      ]
+    },
+    {
       "number": 14,
       "date": "2026-12-24",
       "changes": [
@@ -266,8 +273,8 @@
     {
       "id": "P14",
       "item": "Tin",
-      "spec": "Doghouse fan shroud, dual-port cylinder shrouds, rear tin, deflector tins, and cylinder cool tins in place of the standard lower deflector tins",
-      "why": "Cylinder cool tins go on before pushrod tubes and heads."
+      "spec": "Doghouse fan shroud, dual-port cylinder shrouds, rear tin, deflector tins, and the standard lower deflectors or cylinder cool tins",
+      "why": "The lower deflectors or cool tins go on before the pushrod tubes and heads."
     },
     {
       "id": "P15",
@@ -462,7 +469,7 @@
           "heading": "Cooling",
           "items": [
             "Thermostat and cooling flaps: this guide doesn't cover fitting them. Without them the cylinders get full cooling air from startup, so let the engine warm up gently and avoid hard running while cold. If you leave them out, leave out the thermostat rod, flap frame and linkage too. Watch oil temperature, and make sure all the other tin is in place, since the engine relies on it.",
-            "All the tin, every piece. Cylinder cool tins (in place of the standard lower deflector tins), sled tins under the pushrod tubes, the two small deflector tins behind the cylinders, rear tin, upper cylinder shrouds and heater channels. Missing cool tins or the lower rear pair means uneven cooling of cylinders 2 and 4. Never run the engine without them.",
+            "All the tin, every piece. The lower deflectors or cylinder cool tins, sled tins under the pushrod tubes, the two small deflector tins behind the cylinders, rear tin, upper cylinder shrouds and heater channels. Missing these or the lower rear pair means uneven cooling of cylinders 2 and 4. Never run the engine without them.",
             "Leave tin screws loose until the fan housing is bolted up, then tighten everything. Check that tin clears the exhaust ports before tightening."
           ]
         },
