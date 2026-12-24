@@ -969,7 +969,7 @@
       ],
       "procedure": [
         "If you left the crank pulley on after {C9}, check its bolt torque here, then the alternator pulley shims and the belt tension.",
-        "The crank pulley goes on the crank nose over its woodruff key, then its washer and bolt. Bolt at {T18}. Nothing else goes on the crank nose: the shims are for the alternator pulley. There's no seal there either. The oil slinger inside ({B1}) and the Archimedes effect at the pulley keep the oil in.",
+        "The crank pulley goes on the crank nose over its woodruff key, then its washer and bolt. Bolt at {T18}. The crank nose has no seal: the oil slinger inside ({B1}) and the Archimedes effect at the pulley keep the oil in.",
         "Belt on. Shims between the alternator pulley halves set the tension. Take shims out from between the pulley halves to tighten the belt, and put them back to loosen it. Spare shims go under the alternator pulley nut, so the stack stays the same. {src:intereurope-manual|p.9}",
         "To hold the alternator pulley while you turn its nut, put a large screwdriver in a notch in the back half of the pulley and brace it against a screw on the alternator. {src:intereurope-manual|p.9}",
         "Check {M10}: press the belt with your thumb halfway between the two pulleys."

@@ -135,11 +135,12 @@ it("has the maintainer's build, with the products, every part, and the moved val
   expect(b.full.sources.map((s) => s.id)).not.toContain('ss-aircooled-w100');
 });
 
-it('puts nothing on the crank nose but the pulley, its key, washer and bolt; the shims are on the alternator pulley', () => {
+it('puts the crank pulley on its key with its washer and bolt, and the shims on the alternator pulley', () => {
   const i1 = b.step('I1')!;
   const text = [...i1.parts, ...i1.procedure, ...i1.checks].join(' ');
-  expect(text).toContain('Nothing else goes on the crank nose: the shims are for the alternator pulley.');
-  expect(text).toContain("There's no seal there either.");
+  expect(text).toContain('The crank pulley goes on the crank nose over its woodruff key, then its washer and bolt.');
+  expect(text).toContain('The crank nose has no seal');
+  expect(text).toContain('Shims between the alternator pulley halves set the tension.');
   expect(text).not.toMatch(/(?<!alternator )pulley nut/);
 });
 
