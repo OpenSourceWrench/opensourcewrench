@@ -1,8 +1,8 @@
-import { fill, path, type V3 } from '../../../scripts/diagram-art';
+import { fill, path, view, type V3 } from '../../../scripts/diagram-art';
 import { DRIVE, DRIVE_Z, driveView, END, ENDPLAY, endView, PUMP, PUMP_TANG, PUMP_X, pumpView } from './art-case';
 import { DECK, DECK_Z, deckView, PISTON, PISTON_R, pistonView, RINGS, TIN, TIN_R, TIN_Y, tinView, TIP_R, TIP_X, TIPS, tipView } from './art-top';
 import { Arrow, Art, C, Diagram, Label, Leader, Num, P, R, Tag } from './kit';
-import { box2, ring, Shaded, solids } from './solids';
+import { box2, ring, Shaded, solids, useMetal } from './solids';
 
 /** B8: Pump exploded view with gasket order. */
 export function OilPumpExploded() {
@@ -202,27 +202,36 @@ export function DeckDepth() {
 
 /** C4: Order: ring compressor, cylinder over piston, shim, wrist pin, clip. */
 export function InstallOrder() {
-  const steps = ['ring compressor', 'cylinder over piston', 'shim', 'wrist pin', 'clip'];
-  const w = 118;
+  const w = 116;
+  const icon = view({ yaw: -24, tilt: 24, scale: 1 });
+  const { Round } = icon;
+  const { Prism } = solids(icon);
+  const Piston = ({ from, to, r }: { from: number; to: number; r: number }) => <Round axis="z" from={from} to={to} r={r} metal="aluminum" />;
+  const steps = [
+    { name: ['ring compressor'], draw: <><Piston from={-34} to={-16} r={24} /><Round axis="z" from={-16} to={14} r={28} bore={25} /></> },
+    { name: ['cylinder', 'over piston'], draw: <><Piston from={-40} to={-14} r={22} />{[-14, -5, 4, 13].map((z) => <g key={z}><Round axis="z" from={z} to={z + 5} r={24} /><Round axis="z" from={z + 5} to={z + 8} r={32} /></g>)}<Round axis="z" from={21} to={29} r={24} bore={20} /></> },
+    { name: ['shim'], draw: <Round axis="z" from={-1} to={1} r={38} bore={27} metal="bronze" /> },
+    { name: ['wrist pin'], draw: <Round from={-34} to={34} r={13} bore={7} /> },
+    { name: ['clip'], draw: <Prism from={-2} to={2} metal="iron" points={[...ring([0, 0], 28, 40, 115, 425), ...ring([0, 0], 23, 40, 425, 115)]} /> },
+  ];
   return (
-    <Diagram title="Order: ring compressor, cylinder over piston, shim, wrist pin, clip" width={700} height={190}>
+    <Diagram title="Order: ring compressor, cylinder over piston, shim, wrist pin, clip" width={640} height={270}>
       {({ arrow }) => (
         <>
           {steps.map((s, i) => {
-            const x = 20 + i * (w + 18);
+            const x = 4 + i * (w + 13);
             return (
-              <g key={s}>
-                <R x={x} y={50} width={w} height={64} rx={6} className="dg-part dg-card" />
-                <Num x={x + 18} y={50} n={String(i + 1)} />
-                <Label x={x + w / 2} y={88} anchor="middle" size="sm" weight="bold">
-                  {s}
-                </Label>
-                {i < steps.length - 1 && <Arrow d={`M${x + w + 2},82 h14`} id={arrow} />}
+              <g key={s.name[0]}>
+                <R x={x} y={30} width={w} height={160} rx={6} className="dg-part dg-card" />
+                <g transform={`translate(${x + w / 2} 98)`}><Shaded>{s.draw}</Shaded></g>
+                <Num x={x + 18} y={30} n={String(i + 1)} />
+                <Label x={x + w / 2} y={s.name.length > 1 ? 162 : 170} anchor="middle" size="sm" weight="bold" lines={s.name} />
+                {i < steps.length - 1 && <Arrow d={`M${x + w + 1},110 h11`} id={arrow} />}
               </g>
             );
           })}
-          <Label x={20} y={150} size="sm">Arrow toward the flywheel on all four.</Label>
-          <Label x={300} y={150} size="sm">Clips seated.</Label>
+          <Label x={6} y={222}>Arrow toward the flywheel on all four.</Label>
+          <Label x={6} y={246}>Clips seated.</Label>
         </>
       )}
     </Diagram>
@@ -267,14 +276,17 @@ export function DeflectorTin() {
 
 /** C7: Eight-nut pattern, both passes, with numbers. */
 export function HeadNutPattern() {
+  const m = useMetal();
+  const Nut = ({ x, y }: { x: number; y: number }) => <P d={path(ring([x, y], 26, 6, 30, 390))} style={m.fill('steel-round')} />;
   const passes = [
     { title: 'Pattern 1, to 7 ft-lb', top: ['7', '5', '6', '8'], bottom: ['4', '2', '1', '3'] },
     { title: 'Pattern 2, to 18 ft-lb', top: ['8', '2', '4', '6'], bottom: ['5', '3', '1', '7'] },
   ];
   return (
-    <Diagram title="Eight-nut pattern, both passes, with numbers" height={290}>
+    <Diagram title="Eight-nut pattern, both passes, with numbers" height={310}>
       {() => (
         <>
+          <m.Defs of={['aluminum-flat', 'steel-round']} />
           {passes.map((p, pi) => {
             const ox = 24 + pi * 312;
             return (
@@ -285,17 +297,17 @@ export function HeadNutPattern() {
                 <Label x={ox + 136} y={62} anchor="middle" size="sm" tone="muted">
                   top of the engine
                 </Label>
-                <R x={ox} y={72} width={272} height={170} rx={18} className="dg-part dg-alu" />
+                <R x={ox} y={72} width={272} height={170} rx={18} style={m.fill('aluminum-flat')} />
                 {p.top.map((n, i) => (
-                  <Num key={`t${i}`} x={ox + 46 + i * 60} y={118} n={n} r={15} tone={pi ? 'blue' : 'ink'} />
+                  <g key={`t${i}`}><Nut x={ox + 46 + i * 60} y={118} /><Num x={ox + 46 + i * 60} y={118} n={n} r={15} tone={pi ? 'blue' : 'ink'} /></g>
                 ))}
                 {p.bottom.map((n, i) => (
-                  <Num key={`b${i}`} x={ox + 46 + i * 60} y={196} n={n} r={15} tone={pi ? 'blue' : 'ink'} />
+                  <g key={`b${i}`}><Nut x={ox + 46 + i * 60} y={196} /><Num x={ox + 46 + i * 60} y={196} n={n} r={15} tone={pi ? 'blue' : 'ink'} /></g>
                 ))}
               </g>
             );
           })}
-          <Label x={24} y={272} size="sm" tone="muted">If a nut is over-torqued, loosen all of that head and start the sequence over.</Label>
+          <Label x={24} y={270} size="sm" tone="muted">If a nut is over-torqued, loosen all of that head and start the sequence over.</Label>
         </>
       )}
     </Diagram>
@@ -345,40 +357,54 @@ export function RockerWitness() {
   );
 }
 
+/** Four cylinders on the case, from above: 3 and 4 on the left, and 1 and 2 on the right. The fins run across each one. */
+function CylinderBlock({ x, y, w, h, side, fill: f }: { x: number; y: number; w: number; h: number; side: 1 | -1; fill: ReturnType<ReturnType<typeof useMetal>['fill']> }) {
+  // The fins are on the end next to the case, so the number has a plain place on the head.
+  return (
+    <>
+      <R x={x} y={y + 5} width={w} height={h - 10} rx={6} style={f} />
+      {[0, 1, 2, 3].map((k) => <R key={k} x={side > 0 ? x + 4 + k * 8 : x + w - 8 - k * 8} y={y} width={4} height={h} rx={1} style={f} />)}
+    </>
+  );
+}
+
 /** Valve adjustment order 1-4-3-2. */
 export function ValveOrder() {
+  const m = useMetal();
+  const w = 128;
   const cyl: Record<string, { x: number; y: number }> = {
-    '3': { x: 200, y: 90 },
-    '1': { x: 420, y: 90 },
-    '4': { x: 200, y: 220 },
-    '2': { x: 420, y: 220 },
+    '3': { x: 180, y: 96 },
+    '1': { x: 460, y: 96 },
+    '4': { x: 180, y: 226 },
+    '2': { x: 460, y: 226 },
   };
   const c = (n: string, dx = 0, dy = 0) => `${cyl[n].x + dx},${cyl[n].y + dy}`;
   return (
-    <Diagram title="Valve adjustment order 1-4-3-2" height={400}>
+    <Diagram title="Valve adjustment order 1-4-3-2" height={430}>
       {({ arrowBlue }) => (
         <>
-          <Label x={310} y={30} anchor="middle" size="sm" tone="muted">flywheel end</Label>
-          <Label x={310} y={300} anchor="middle" size="sm" tone="muted">pulley end</Label>
-          <Label x={110} y={160} anchor="middle" size="sm" tone="muted">left</Label>
-          <Label x={510} y={160} anchor="middle" size="sm" tone="muted">right</Label>
+          <m.Defs of={['aluminum-flat', 'steel-round']} />
+          <R x={244} y={44} width={152} height={234} rx={12} style={m.fill('aluminum-flat')} />
+          <Label x={320} y={32} anchor="middle" tone="muted">flywheel end</Label>
+          <Label x={320} y={300} anchor="middle" tone="muted">pulley end</Label>
+          <Label x={40} y={166} anchor="middle" tone="muted">left</Label>
+          <Label x={600} y={166} anchor="middle" tone="muted">right</Label>
           {Object.entries(cyl).map(([n, p]) => (
             <g key={n}>
-              <R x={p.x - 50} y={p.y - 36} width={100} height={72} rx={10} />
-              <Label x={p.x} y={p.y + 9} anchor="middle" size="lg" weight="bold">
-                {n}
-              </Label>
+              <CylinderBlock x={p.x - w / 2} y={p.y - 42} w={w} h={84} side={p.x > 320 ? 1 : -1} fill={m.fill('steel-round')} />
+              <circle cx={p.x + (p.x > 320 ? 18 : -18)} cy={p.y} r={20} className="dg-part dg-gauge" />
+              <Label x={p.x + (p.x > 320 ? 18 : -18)} y={p.y + 8} anchor="middle" size="lg" weight="bold">{n}</Label>
             </g>
           ))}
-          <path d={`M${c('1', -40, 30)} L${c('4', 40, -30)}`} className="dg-flow dg-flow-blue" markerEnd={`url(#${arrowBlue})`} />
-          <path d={`M${c('4', 0, -40)} L${c('3', 0, 40)}`} className="dg-flow dg-flow-blue" markerEnd={`url(#${arrowBlue})`} />
-          <path d={`M${c('3', 40, 30)} L${c('2', -40, -30)}`} className="dg-flow dg-flow-blue" markerEnd={`url(#${arrowBlue})`} />
-          <Label x={30} y={332} size="sm" weight="bold">Firing order 1-4-3-2</Label>
-          <Label x={220} y={332} size="sm">Rotate the crank pulley 180 degrees between cylinders</Label>
-          <Label x={30} y={354} size="sm" tone="muted">(right and left as seen from the driver's seat)</Label>
-          <Label x={30} y={376} size="sm" weight="bold">intake and exhaust</Label>
-          <Label x={215} y={376} size="sm" tone="muted">with a feeler gauge</Label>
-          <Label x={520} y={354} size="sm" tone="muted">both valves closed</Label>
+          {[`M${c('1', -8, 14)} L${c('4', 10, -14)}`, `M${c('4', -18, -24)} L${c('3', -18, 24)}`, `M${c('3', 10, 14)} L${c('2', -10, -14)}`].map((d) => (
+            <path key={d} d={d} className="dg-flow dg-flow-blue" style={{ strokeWidth: 3.5 }} markerEnd={`url(#${arrowBlue})`} />
+          ))}
+          <Label x={20} y={334} weight="bold">Firing order 1-4-3-2</Label>
+          <Label x={196} y={334} size="sm" tone="muted">(right and left as seen from the driver's seat)</Label>
+          <Label x={20} y={360} size="sm">Rotate the crank pulley 180 degrees between cylinders</Label>
+          <Label x={20} y={388} size="sm" weight="bold">intake and exhaust</Label>
+          <Label x={156} y={388} size="sm" tone="muted">with a feeler gauge</Label>
+          <Label x={20} y={410} size="sm" tone="muted">both valves closed</Label>
         </>
       )}
     </Diagram>
@@ -468,12 +494,14 @@ export function DistDrive() {
 
 /** J5: Ignition and carburetor wiring, redrawn from docs/references/ignition-wiring.jpg. */
 export function IgnitionWiring() {
+  const m = useMetal();
   return (
     <Diagram title="Ignition and carburetor wiring" width={720} height={400}>
       {() => (
         <>
+          <m.Defs of={['aluminum-flat', 'steel-flat', 'blue-round', 'red-side', 'bronze-flat', 'steel-side']} />
           {/* battery */}
-          <R x={30} y={170} width={100} height={130} rx={6} className="dg-part dg-case" />
+          <R x={30} y={170} width={100} height={130} rx={6} style={m.fill('steel-flat')} />
           <Label x={80} y={240} anchor="middle" weight="bold">battery</Label>
           <C cx={58} cy={170} r={8} className="dg-part dg-gauge" />
           <Label x={58} y={196} anchor="middle">+</Label>
@@ -489,7 +517,7 @@ export function IgnitionWiring() {
           <Label x={182} y={74} anchor="middle" size="sm" weight="bold">ignition switch</Label>
           <path d="M212,110 H310 V162" className="dg-wire" />
           {/* coil */}
-          <R x={296} y={178} width={76} height={120} rx={10} className="dg-part dg-blue" />
+          <R x={296} y={178} width={76} height={120} rx={10} style={m.fill('blue-round')} />
           <R x={322} y={152} width={24} height={26} rx={3} className="dg-part dg-slot" />
           <C cx={310} cy={170} r={8} className="dg-part dg-gauge" />
           <C cx={358} cy={170} r={8} className="dg-part dg-gauge" />
@@ -500,18 +528,18 @@ export function IgnitionWiring() {
           <path d="M310,110 H520" className="dg-wire" />
           <path d="M310,110 V50 H680 V110 H660" className="dg-wire" />
           <C cx={310} cy={110} r={4} className="dg-part dg-slot" />
-          <R x={550} y={74} width={70} height={84} rx={6} />
-          <R x={520} y={100} width={30} height={20} rx={3} className="dg-part dg-bronze" />
-          <C cx={640} cy={110} r={20} />
+          <R x={550} y={74} width={70} height={84} rx={6} style={m.fill('aluminum-flat')} />
+          <R x={520} y={100} width={30} height={20} rx={3} style={m.fill('bronze-flat')} />
+          <C cx={640} cy={110} r={20} style={m.fill('steel-flat')} />
           <Label x={585} y={180} anchor="middle" weight="bold">carburetor</Label>
           <Label x={530} y={138} anchor="end" size="sm">idle cutoff solenoid</Label>
-          <Label x={640} y={148} anchor="middle" size="sm">choke</Label>
+          <Label x={650} y={150} anchor="middle" size="sm">choke</Label>
           {/* coil - to the distributor */}
           <path d="M366,170 H430 V300 H518" className="dg-wire dg-wire-green" />
           <Label x={438} y={236} size="sm">green wire</Label>
-          <P d="M530,274 V236 h12 v14 h14 v-22 h14 v22 h14 v-14 h12 v38 z" className="dg-part dg-redcap" />
-          <R x={526} y={274} width={74} height={44} rx={4} />
-          <R x={552} y={318} width={22} height={34} rx={2} className="dg-part dg-shaft" />
+          <P d="M530,274 V236 h12 v14 h14 v-22 h14 v22 h14 v-14 h12 v38 z" style={m.fill('red-side')} />
+          <R x={526} y={274} width={74} height={44} rx={4} style={m.fill('aluminum-flat')} />
+          <R x={552} y={318} width={22} height={34} rx={2} style={m.fill('steel-side')} />
           <R x={514} y={293} width={14} height={14} rx={2} className="dg-part dg-slot" />
           <Label x={612} y={300} weight="bold">distributor</Label>
         </>
@@ -522,10 +550,12 @@ export function IgnitionWiring() {
 
 /** K1 and K2: from the 1968-69 factory diagram and the JBugs alternator diagram. */
 export function ChargingStartingWiring() {
+  const m = useMetal();
   return (
     <Diagram title="Alternator and starter wiring" width={720} height={500}>
       {() => (
         <>
+          <m.Defs of={['aluminum-flat', 'steel-flat', 'bronze-flat', 'steel-round']} />
           {/* where the regulator was */}
           <rect x={222} y={186} width={158} height={104} rx={6} className="dg-removed" />
           <Label x={301} y={306} anchor="middle" size="sm" tone="muted">old regulator is removed</Label>
@@ -545,16 +575,16 @@ export function ChargingStartingWiring() {
           <path d="M324,264 H408 V352" className="dg-wire dg-wire-red" />
           <path d="M505,87 H560" className="dg-wire dg-wire-red" />
           <Label x={144} y={250} size="sm">red wire</Label>
-          <R x={272} y={207} width={56} height={16} rx={4} className="dg-part dg-bronze" />
-          <R x={272} y={250} width={56} height={16} rx={4} className="dg-part dg-bronze" />
+          <R x={272} y={207} width={56} height={16} rx={4} style={m.fill('bronze-flat')} />
+          <R x={272} y={250} width={56} height={16} rx={4} style={m.fill('bronze-flat')} />
           <Label x={336} y={219} size="sm">splice</Label>
           <Label x={300} y={282} anchor="middle" size="sm">splice</Label>
           {/* switches */}
-          <R x={415} y={62} width={90} height={50} rx={6} />
-          <Label x={460} y={54} anchor="middle" weight="bold">light switch</Label>
+          <R x={415} y={62} width={90} height={50} rx={6} style={m.fill('steel-flat')} />
+          <Label x={460} y={54} anchor="middle" size="sm" weight="bold">light switch</Label>
           <Label x={460} y={92} anchor="middle">30</Label>
-          <R x={560} y={62} width={100} height={50} rx={6} />
-          <Label x={620} y={54} weight="bold">ignition switch</Label>
+          <R x={560} y={62} width={100} height={50} rx={6} style={m.fill('steel-flat')} />
+          <Label x={618} y={54} size="sm" weight="bold">ignition switch</Label>
           <Label x={568} y={92}>30</Label>
           <Label x={632} y={104} anchor="middle">50</Label>
           {/* ignition switch 50 to starter 50 */}
@@ -562,7 +592,7 @@ export function ChargingStartingWiring() {
           <path d="M632,112 V230" className="dg-wire dg-wire-stripe" />
           <Label x={622} y={172} anchor="end" size="sm">red and black</Label>
           {/* alternator */}
-          <R x={40} y={352} width={130} height={92} rx={22} className="dg-part dg-case" />
+          <R x={40} y={352} width={130} height={92} rx={22} style={m.fill('aluminum-flat')} />
           <C cx={75} cy={346} r={8} className="dg-part dg-gauge" />
           <C cx={135} cy={346} r={8} className="dg-part dg-gauge" />
           <Label x={62} y={340} anchor="end" weight="bold">D+</Label>
@@ -570,7 +600,7 @@ export function ChargingStartingWiring() {
           <Label x={105} y={404} anchor="middle" weight="bold">alternator</Label>
           {/* battery */}
           <path d="M416,360 H548" className="dg-wire dg-wire-cable" />
-          <R x={290} y={368} width={140} height={76} rx={6} className="dg-part dg-case" />
+          <R x={290} y={368} width={140} height={76} rx={6} style={m.fill('steel-flat')} />
           <C cx={408} cy={360} r={9} className="dg-part dg-gauge" />
           <Label x={408} y={386} anchor="middle">+</Label>
           <C cx={316} cy={444} r={8} className="dg-part dg-gauge" />
@@ -580,8 +610,8 @@ export function ChargingStartingWiring() {
           <Label x={342} y={482} size="sm">ground</Label>
           <Label x={484} y={348} anchor="middle" size="sm">black cable</Label>
           {/* starter */}
-          <R x={548} y={346} width={110} height={34} rx={6} />
-          <R x={536} y={380} width={150} height={64} rx={12} className="dg-part dg-case" />
+          <R x={548} y={346} width={110} height={34} rx={6} style={m.fill('steel-round')} />
+          <R x={536} y={380} width={150} height={64} rx={12} style={m.fill('steel-round')} />
           <C cx={552} cy={360} r={8} className="dg-part dg-gauge" />
           <C cx={632} cy={346} r={6} className="dg-part dg-gauge" />
           <Label x={568} y={368} weight="bold">30</Label>
@@ -595,6 +625,7 @@ export function ChargingStartingWiring() {
 
 /** Firing order: the engine and the distributor cap, both from above. Cylinders are placed as in ValveOrder. */
 export function FiringOrder() {
+  const m = useMetal();
   const cyl = [
     { n: '1', x: 245, y: 130, fires: 'fires first' },
     { n: '4', x: 79, y: 260, fires: 'fires second' },
@@ -613,21 +644,22 @@ export function FiringOrder() {
     <Diagram title="Firing order 1-4-3-2" width={600} height={365}>
       {({ arrowBlue }) => (
         <>
+          <m.Defs of={['aluminum-flat', 'steel-flat', 'red-flat']} />
           <Label x={162} y={30} anchor="middle" weight="bold">engine</Label>
           <Label x={162} y={62} anchor="middle" size="sm" tone="muted">flywheel end</Label>
           <Label x={162} y={332} anchor="middle" size="sm" tone="muted">pulley end</Label>
           <Label x={79} y={199} anchor="middle" size="sm" tone="muted">left</Label>
           <Label x={245} y={199} anchor="middle" size="sm" tone="muted">right</Label>
-          <R x={132} y={78} width={60} height={234} rx={8} className="dg-part dg-case" />
+          <R x={132} y={78} width={60} height={234} rx={8} style={m.fill('aluminum-flat')} />
           {cyl.map((c) => (
             <g key={c.n}>
-              <R x={c.x - 53} y={c.y - 42} width={106} height={84} rx={10} />
+              <R x={c.x - 53} y={c.y - 42} width={106} height={84} rx={10} style={m.fill('steel-flat')} />
               <Label x={c.x} y={c.y + 4} anchor="middle" size="lg" weight="bold">{c.n}</Label>
               <Label x={c.x} y={c.y + 27} anchor="middle" size="sm">{c.fires}</Label>
             </g>
           ))}
           <Label x={cap.x} y={30} anchor="middle" weight="bold">distributor cap</Label>
-          <C cx={cap.x} cy={cap.y} r={92} className="dg-part dg-redcap" />
+          <C cx={cap.x} cy={cap.y} r={92} style={m.fill('red-flat')} />
           <path d={`M${cap.x - 72},${cap.y - 72} l14,14`} className="dg-arm" />
           <Leader x1={cap.x - 70} y1={cap.y - 70} x2={cap.x - 96} y2={cap.y - 104} />
           <Label x={cap.x - 98} y={cap.y - 110} anchor="middle" size="sm" weight="bold">#1 mark</Label>

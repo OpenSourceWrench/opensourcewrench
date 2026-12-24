@@ -1,8 +1,8 @@
 import { path, view, type V3 } from '../../../scripts/diagram-art';
 import { HALF, halfView, LIFT, PORT_Y, PORTS, RELIEF, reliefView, SADDLE, SADDLES, TANGS, tangViews } from './art-case';
 import { boltEnd, BOLTS, CAM_GEAR, CLEAR, clearView, CRANK_GEAR, onCrankGear, onRod, SWING, TIMING, timingView, WALL } from './art-crank';
-import { Arrow, Art, BEARING_TYPE, Diagram, Label, Leader, Num, R, Tag } from './kit';
-import { ring, Shaded, solids, type P2 } from './solids';
+import { Arrow, Art, BEARING_TYPE, Diagram, Label, Leader, Num, P, R, Tag } from './kit';
+import { ring, Shaded, solids, useMetal, type P2 } from './solids';
 
 /** B3 (3) galley plug locations by face (Bob Hoover, late case). */
 const GALLEY = [
@@ -34,6 +34,8 @@ export function CaseBottomRelief() {
         <>
           <g transform="translate(0 24)">
             <Art id="case-bottom-relief" {...RELIEF} />
+            {/* the plugs' flat ends */}
+            <Shaded>{PORTS.map((p) => <v.Face key={p.x} metal="steel" points={ring([p.x, PORT_Y], 20).map(([x, y]): V3 => [x, y, p.plug[1]])} />)}</Shaded>
             <path d={`M${v.at(-285, 0, 0).join()} L${v.at(285, 0, 0).join()}`} className="dg-split" />
             {PORTS.map((p) => <Spring key={p.x} center={[p.x, PORT_Y, 0]} r={11.5} from={p.piston[1] - 2} to={p.end + 2} coils={Math.round(p.spring / 11)} wire={3} />)}
           </g>
@@ -157,6 +159,11 @@ export function RodClearance() {
             <Shaded>
               {[-1, 1].flatMap((d) => [[BOLTS.nut - 4, -22], [22, BOLTS.head + 4]].map(([a, b]) => <Prism key={`${d}${a}`} points={boltEnd(a, b, d * BOLTS.up)} from={-9} to={9} metal="blue" />))}
             </Shaded>
+            {/* where the cap meets the rod, at the top and the bottom of the big end */}
+            {[1, -1].map((d) => {
+              const [a, b, c] = [onRod(0, d * 26), onRod(0, d * 40)].flatMap((q, k) => (k ? [v.at(q[0], -14, q[1]), v.at(q[0], 14, q[1])] : [v.at(q[0], -14, q[1])]));
+              return <path key={d} d={`M${a.join()} L${b.join()}${d > 0 ? ` L${c.join()}` : ''}`} fill="none" stroke="#1d2327" strokeWidth={2} />;
+            })}
             <Trace points={v.circle('y', [0, 0, 0], () => SWING).map((_q, k): V3 => { const a = (k / 72) * 2 * Math.PI; return [SWING * Math.cos(a), -14, SWING * Math.sin(a)]; })} className="dg-path" />
           </g>
           <Arrow d={`M${turn[0].join()} Q${(turn[0][0] + turn[1][0]) / 2 - 8},${(turn[0][1] + turn[1][1]) / 2 + 3} ${turn[1].join()}`} id={arrow} />
@@ -184,9 +191,9 @@ export function CamTiming() {
   const p = (q: V3): [number, number] => { const r = v.at(...q); return [r[0], r[1] + top]; };
   const punch = [step, -step].map((d) => [onCrankGear(CRANK_GEAR.r - 18, d), onCrankGear(CRANK_GEAR.r - 3, d)].map(p));
   const dot = p([CAM_GEAR.x - CAM_GEAR.r + 13, -14, 0]);
-  const [cg, cam] = [p([0, -14, -CRANK_GEAR.r]), p([CAM_GEAR.x, -14, 0])];
+  const cg = p([0, -14, -CRANK_GEAR.r]);
   return (
-    <Diagram title="Timing mark close-up" width={600} height={460}>
+    <Diagram title="Timing mark close-up" width={600} height={500}>
       {() => (
         <>
           <g transform={`translate(0 ${top})`}><Art id="cam-timing" {...TIMING} /></g>
@@ -194,56 +201,61 @@ export function CamTiming() {
           <circle cx={dot[0]} cy={dot[1]} r={5.5} className="dg-mark" />
           <Leader x1={dot[0]} y1={dot[1]} x2={210} y2={66} />
           <Label x={14} y={36} weight="bold" lines={['one dot on the cam gear', 'centered between']} />
-          {punch.map(([a]) => <Leader key={a.join()} x1={a[0]} y1={a[1]} x2={190} y2={384} />)}
-          <Label x={14} y={404} weight="bold">two punch marks on the crank gear</Label>
-          <Label x={cg[0]} y={cg[1] + 26} anchor="middle" tone="muted">crank gear</Label>
-          <Label x={cam[0]} y={440} anchor="middle" tone="muted">cam gear</Label>
+          {punch.map(([a]) => <Leader key={a.join()} x1={a[0]} y1={a[1]} x2={250} y2={426} />)}
+          <Label x={14} y={444} weight="bold">two punch marks on the crank gear</Label>
+          <Label x={cg[0]} y={cg[1] + 22} anchor="middle" tone="muted">crank gear</Label>
+          <Label x={590} y={462} anchor="end" tone="muted">cam gear</Label>
         </>
       )}
     </Diagram>
   );
 }
 
+/** A hex nut from its end, under a number. */
+const hexNut = (x: number, y: number, r: number) => path(ring([x, y], r, 6, 30, 390));
+
 /** B7: Case nut sequence with positions numbered and the cam studs marked. */
 export function CaseNutSequence() {
+  const m = useMetal();
   const top = ['4', '2', '5'];
   const bottom = ['6', '1', '3'];
-  const xs = [200, 320, 440];
+  const xs = [180, 320, 460];
   const perimeter: [number, number][] = [
-    [96, 70], [96, 230], [160, 54], [480, 54], [544, 70], [544, 230], [160, 246], [480, 246], [320, 50], [320, 250],
+    [56, 72], [56, 252], [124, 56], [516, 56], [584, 72], [584, 252], [124, 268], [516, 268], [320, 54], [320, 270],
   ];
+  const cam: [number, number][] = [[526, 206], [546, 240]];
+  const Nut = ({ x, y, r }: { x: number; y: number; r: number }) => <P d={hexNut(x, y, r)} style={m.fill('steel-round')} />;
   return (
-    <Diagram title="Case nut sequence" height={380}>
+    <Diagram title="Case nut sequence" height={400}>
       {() => (
         <>
-          <R x={80} y={40} width={480} height={220} rx={26} className="dg-part dg-case" />
-          {perimeter.map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r={4} className="dg-perimeter" />
-          ))}
-          {top.map((n, i) => (
-            <Num key={n} x={xs[i]} y={110} n={n} r={15} />
-          ))}
-          {bottom.map((n, i) => (
-            <Num key={n} x={xs[i]} y={190} n={n} r={15} />
-          ))}
+          <m.Defs of={['aluminum-flat', 'steel-round']} />
+          <R x={36} y={36} width={568} height={250} rx={28} style={m.fill('aluminum-flat')} />
+          {perimeter.map(([x, y]) => <Nut key={`${x}${y}`} x={x} y={y} r={8} />)}
+          {[top, bottom].map((row, k) => row.map((n, i) => (
+            <g key={n}>
+              <Nut x={xs[i]} y={k ? 208 : 114} r={29} />
+              <Num x={xs[i]} y={k ? 208 : 114} n={n} r={17} />
+            </g>
+          )))}
           {/* two cam stud nuts, low at the flywheel end */}
-          <Num x={500} y={200} n="" tone="outline" r={9} />
-          <Num x={516} y={232} n="" tone="outline" r={9} />
-          <Label x={80} y={30} size="sm" weight="bold">right half</Label>
-          <Label x={560} y={30} anchor="end" size="sm" tone="muted">case top up</Label>
-          <Label x={80} y={278} size="sm" tone="muted">pulley end</Label>
-          <Label x={560} y={278} anchor="end" size="sm" tone="muted">flywheel end</Label>
+          {cam.map(([x, y]) => <g key={y}><Nut x={x} y={y} r={15} /><Num x={x} y={y} n="" tone="outline" r={7} /></g>)}
+          <Label x={36} y={26} weight="bold">right half</Label>
+          <Label x={604} y={26} anchor="end" tone="muted">case top up</Label>
+          <Label x={36} y={306} tone="muted">pulley end</Label>
+          <Label x={604} y={306} anchor="end" tone="muted">flywheel end</Label>
 
-          <Num x={40} y={300} n="" tone="outline" r={8} />
-          <Label x={56} y={305} size="sm" weight="bold">cam stud nuts</Label>
-          <Label x={56} y={322} size="sm">13mm</Label>
-          <Label x={56} y={339} size="sm">to 14</Label>
-          <Num x={250} y={300} n="" r={8} />
-          <Label x={266} y={305} size="sm" weight="bold">main nuts</Label>
-          <Label x={266} y={322} size="sm">in stages</Label>
-          <circle cx={440} cy={300} r={4} className="dg-perimeter" />
-          <Label x={456} y={305} size="sm" weight="bold">perimeter nuts and bolts</Label>
-          <Label x={456} y={322} size="sm">to 14</Label>
+          <Nut x={46} y={344} r={13} />
+          <Num x={46} y={344} n="" tone="outline" r={6} />
+          <Label x={66} y={341} size="sm" weight="bold">cam stud nuts</Label>
+          <Label x={66} y={358} size="sm" lines={['13mm', 'to 14']} />
+          <Nut x={232} y={344} r={15} />
+          <Num x={232} y={344} n="" r={8} />
+          <Label x={254} y={341} size="sm" weight="bold">main nuts</Label>
+          <Label x={254} y={358} size="sm">in stages</Label>
+          <Nut x={396} y={342} r={8} />
+          <Label x={412} y={341} size="sm" weight="bold">perimeter nuts and bolts</Label>
+          <Label x={412} y={358} size="sm">to 14</Label>
         </>
       )}
     </Diagram>

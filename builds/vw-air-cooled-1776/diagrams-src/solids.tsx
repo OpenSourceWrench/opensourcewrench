@@ -26,6 +26,29 @@ export function Shaded({ children }: { children: ReactNode }) {
   return <g dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
+/** The same metal fills, for the flat shapes in kit.tsx: `const m = useMetal()`, then `<m.Defs of={['steel-flat']} />` and `<R style={m.fill('steel-flat')} />`. */
+export function useMetal() {
+  const uid = useId().replace(/:/g, '');
+  return {
+    fill: (name: Fill) => ({ fill: `url(#${uid}${name})` }),
+    Defs: ({ of }: { of: Fill[] }) => (
+      <defs>
+        {of.map((name) => {
+          const [metal, kind] = name.split('-') as [Metal, 'flat' | 'round' | 'side'];
+          const [light, mid, dark] = METALS[metal];
+          const stops = kind === 'flat' ? [light, mid] : kind === 'side' ? [mid, dark] : [mid, light, mid, dark];
+          return (
+            <linearGradient key={name} id={`${uid}${name}`} x1="0" y1="0" x2={kind === 'flat' ? 1 : 0} y2="1">
+              {stops.map((c, i) => <stop key={i} offset={i / (stops.length - 1)} stopColor={c} />)}
+            </linearGradient>
+          );
+        })}
+      </defs>
+    ),
+  };
+}
+type Fill = `${Metal}-${'flat' | 'round' | 'side'}`;
+
 /** Points around a circle, in the plane across an axis. `n` of 6 gives a hex. */
 export const ring = (c: P2, r: number, n = 48, from = 0, to = 360): P2[] => {
   const full = Math.abs(to - from) === 360;

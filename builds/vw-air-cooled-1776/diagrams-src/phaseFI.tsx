@@ -251,7 +251,7 @@ export function OilDeflectorPlate() {
           {[[84, 84], [-84, 84], [84, -84], [-84, -84]].map(([x, y]) => stud(x, y))}
           {/* labels */}
           <Leader x1={curved.x} y1={curved.y} x2={70} y2={118} />
-          <Label x={12} y={110} size="sm" weight="bold" tone="blue">curved edges on the left</Label>
+          <Label x={12} y={92} size="sm" weight="bold" tone="blue" lines={['curved edges', 'on the left']} />
           <Leader x1={straight.x} y1={straight.y} x2={400} y2={318} />
           <Label x={404} y={326} size="sm" weight="bold" tone="blue" lines={['straight, open edges', 'on the right']} />
           <Leader x1={long.x} y1={long.y} x2={250} y2={420} />

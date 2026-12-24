@@ -1,4 +1,5 @@
 import { Arrow, C, Diagram, Label, Num, R, Tag } from './kit';
+import { useMetal } from './solids';
 
 /** Illustration list: Tin installation order (C5, then category F). */
 export function TinOrder() {
@@ -38,6 +39,7 @@ export function TinOrder() {
 
 /** Sealant map overlay on the case halves and cylinder base. */
 export function SealantMap() {
+  const m = useMetal();
   const studs: [number, number][] = [
     [120, 110], [190, 110], [260, 110], [120, 190], [190, 190], [260, 190],
   ];
@@ -45,11 +47,12 @@ export function SealantMap() {
     <Diagram title="Sealant map overlay on the case halves and cylinder base" width={760} height={420}>
       {() => (
         <>
+          <m.Defs of={['aluminum-flat', 'steel-round', 'blue-round']} />
           {/* case halves, opened */}
-          <R x={60} y={60} width={250} height={180} rx={22} className="dg-part dg-case" />
+          <R x={60} y={60} width={250} height={180} rx={22} style={m.fill('aluminum-flat')} />
           <R x={300} y={60} width={14} height={180} rx={2} className="dg-sealant" />
           <R x={340} y={60} width={14} height={180} rx={2} className="dg-sealant" />
-          <R x={354} y={60} width={110} height={180} rx={22} className="dg-part dg-case" />
+          <R x={354} y={60} width={110} height={180} rx={22} style={m.fill('aluminum-flat')} />
           <Label x={185} y={46} anchor="middle" size="sm" tone="muted">case halves</Label>
           {studs.map(([x, y], i) => (
             <g key={i}>
@@ -65,15 +68,15 @@ export function SealantMap() {
           <Label x={60} y={340} size="sm" weight="bold">Cam plug</Label>
 
           {/* cylinder base, shim, pushrod tube, head */}
-          <R x={540} y={40} width={140} height={34} rx={4} className="dg-part dg-alu" />
+          <R x={540} y={40} width={140} height={34} rx={4} style={m.fill('aluminum-flat')} />
           <Label x={610} y={30} anchor="middle" size="sm" tone="muted">head</Label>
           <line x1={540} y1={78} x2={680} y2={78} className="dg-none-line" />
           <Label x={690} y={82} size="sm" weight="bold">None</Label>
           <Label x={540} y={100} size="sm" tone="muted">Cylinder to head</Label>
-          <R x={560} y={110} width={100} height={150} rx={4} />
+          <R x={560} y={110} width={100} height={150} rx={4} style={m.fill('steel-round')} />
           <R x={548} y={262} width={124} height={10} rx={2} className="dg-sealant" />
           <Label x={540} y={292} size="sm" weight="bold">Cylinder base and base shims</Label>
-          <R x={700} y={120} width={14} height={140} rx={6} className="dg-part dg-blue" />
+          <R x={700} y={120} width={14} height={140} rx={6} style={m.fill('blue-round')} />
           <R x={697} y={114} width={20} height={10} rx={3} className="dg-sealant" />
           <R x={697} y={256} width={20} height={10} rx={3} className="dg-sealant" />
           <Label x={540} y={316} size="sm" weight="bold">Pushrod tube seals</Label>
