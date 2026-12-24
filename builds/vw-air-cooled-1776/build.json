@@ -2,6 +2,17 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 10,
+      "changes": [
+        "C9: the crank's woodruff key shows TDC: left for #1 and #3, right for #2 and #4. New diagram 30.",
+        "C9: watch the valves through the ports, and find the top with a wooden dowel through the spark plug hole.",
+        "C9: set both cylinders on one side at once, where all four valves on that side are closed.",
+        "C8: shimming solid rocker shafts on the bench takes time: no side-to-side play, with each rocker lined up and moving smoothly.",
+        "C8: get rocker stand shims before you start.",
+        "J2: the smaller fuel pumps made for alternator stands take a shorter drive rod."
+      ]
+    },
+    {
       "number": 9,
       "date": "2026-12-24",
       "changes": [

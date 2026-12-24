@@ -656,7 +656,8 @@
       "parts": [
         "{P12}",
         "{P13}, with the shaft shims",
-        "Lash caps, if your heads need them ({P9})"
+        "Lash caps, if your heads need them ({P9})",
+        "Rocker stand shims. Get some before you start: the geometry check often needs them, and the build waits until you have them."
       ],
       "tools": [
         "Adjustable pushrod (a checking tool you set to any length)",
@@ -671,6 +672,7 @@
         "Why it matters: right geometry gets the most from each valve and wears the valve guides the least. The height of the rockers moves their pivot point, so it changes lift and duration too. {src:candelaria-rocker-geometry|p.1 to 2}",
         "Why you have to check it: base shims raise the heads, and heads, cams, and rockers differ from stock, so stock-length pushrods may be too short or too long. Rocker stand shims, under the rocker shaft's mounting blocks, raise the rockers. Pushrods of the right length finish the job.",
         "First, the side-to-side position of each rocker. Do it on the bench, without pushrods: bolt the rocker assembly to the head, torque the nuts, and look where each rocker meets its valve tip. Move the shims between the rockers and spacers on the shaft until each one is right, refitting and checking each time. {src:candelaria-rocker-geometry|p.1}",
+        "With solid shafts this takes time. You want no side-to-side play, with each rocker still lined up on its valve and moving smoothly.",
         "Check pushrod length before your pushrods go in. Leave them all out except an adjustable pushrod under the rocker you're checking. Fit the rocker assembly with your best guess of stand shims and set the lash. {src:candelaria-rocker-geometry|p.2}",
         "Turn the engine by hand and measure that valve's total lift with the dial indicator, its tip on the valve spring retainer and in line with the valve stem. Then turn the engine until the valve is at half of total valve lift. {src:candelaria-rocker-geometry|p.3 to 4}",
         "At half of total valve lift, check that the end of the adjuster screw is parallel with the valve tip ({M8}). Candelaria puts one small bubble level on the adjuster screw and another on a valve tip whose adjuster screw is out, and gets both bubbles centered. If they aren't parallel, change the stand shims, set the lash again to the same gap, and check again. It can take several tries. {src:candelaria-rocker-geometry|p.2 and p.4}",
@@ -721,9 +723,12 @@
         "Valve lash is the small gap between the adjuster screw and the valve tip, or its lash cap, when the valve is closed. The gap changes as the engine heats up, so it's set with the engine cold.",
         "Do this with the engine fully cold and the valve covers off.",
         "Jumping ahead: fit the crank pulley now, so you can turn the engine and use the mark. Either put the breast plate on first ({F3}) and leave the pulley on ({I1}), or fit the pulley for now and take it off again before the tin goes on.",
+        "The crank's woodruff key shows which pistons are at the top, even with no pulley on. Face the pulley end, so left and right are the same as from the driver's seat. At #1 and #3 TDC the key points left, at 9 o'clock, toward cylinder 4. {src:samba-finding-tdc} At #2 and #4 TDC it points right, at 3 o'clock, toward cylinder 2. Of the two pistons at the top, the one with both valves closed is ready to fire. See {diagram:crank-key-tdc}.",
+        "Before the intake and exhaust go on, you can look into the ports and watch each valve close. To find the top exactly, put a wooden dowel through the spark plug hole onto the piston and watch it rise until it stops. Use a dowel long enough to hold on to.",
         "Set #1 at firing point. The TDC notch on the crank pulley lines up with the crankcase split, with both valves closed on #1. The #3 intake valve is just opening and its exhaust valve just closing. The distributor isn't in yet, so go by the valves.",
         "Set intake and exhaust to {M9} with a feeler gauge.",
         "Rotate the crank pulley 180 degrees between cylinders and go in the firing order 1-4-3-2.",
+        "You can also set both cylinders on one side at once. There's a crank position where all four valves on that side are closed: #3 and #4 together, and #1 and #2 together. Turn the engine until all four rockers on that side have play, and set all four.",
         "Check the lash again just before the valve covers go on ({J4}), and after break-in ({L4})."
       ],
       "checks": [
@@ -733,7 +738,8 @@
         "At TDC both valves of the cylinder being set are closed. If both are partly open, you are 360 degrees off. {src:jbugs-valve-adjustment} {src:samba-valve-adjustment}"
       ],
       "assets": [
-        "valve-order"
+        "valve-order",
+        "crank-key-tdc"
       ]
     },
     {
@@ -1036,7 +1042,7 @@
         "J1"
       ],
       "parts": [
-        "Fuel pump, flange and drive rod",
+        "Fuel pump, flange, and the drive rod (the fuel pump pushrod) made for your pump",
         "Lower gasket and spacer gaskets"
       ],
       "tools": [
@@ -1052,6 +1058,9 @@
       },
       "checks": [
         "The drive rod went in point end first."
+      ],
+      "gotchas": [
+        "The smaller fuel pumps made for alternator stands take a shorter drive rod. Use the drive rod made for your pump."
       ]
     },
     {
