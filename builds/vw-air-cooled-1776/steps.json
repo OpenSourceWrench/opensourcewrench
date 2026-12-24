@@ -237,6 +237,7 @@
         "Lube the lobes and journals with the cam lube.",
         "Lube the lifters and put them in their bores in both case halves. Fit the lifter retaining clips (5759) to the lifters in the right half, so they do not fall out when that half is turned over onto the left half.",
         "Install the cam so that the dot on the cam gear sits between the two marked teeth on the crank gear.",
+        "Check it with the crank's woodruff key. The marks on the crank gear are directly opposite the key, so when they meet the cam gear's dot on the case seam, the woodruff key points straight at the top of the case. {src:samba-crank-cam-timing}",
         "Check cam end play, {M6}."
       ],
       "torque": {
@@ -723,12 +724,15 @@
         "Valve lash is the small gap between the adjuster screw and the valve tip, or its lash cap, when the valve is closed. The gap changes as the engine heats up, so it's set with the engine cold.",
         "Do this with the engine fully cold and the valve covers off.",
         "Jumping ahead: fit the crank pulley now, so you can turn the engine and use the mark. Either put the breast plate on first ({F3}) and leave the pulley on ({I1}), or fit the pulley for now and take it off again before the tin goes on.",
-        "The crank's woodruff key shows which pistons are at the top, even with no pulley on. Face the pulley end, so left and right are the same as from the driver's seat. At #1 and #3 TDC the key points left, at 9 o'clock, toward cylinder 4. {src:samba-finding-tdc} At #2 and #4 TDC it points right, at 3 o'clock, toward cylinder 2. Of the two pistons at the top, the one with both valves closed is ready to fire. See {diagram:crank-key-tdc}.",
+        "The crank's woodruff key tells you where the pistons are, even with no pulley on. Its slot is cut into the crank, so it never moves. Pulleys get changed, and their marks can differ. Face the pulley end, so left and right are the same as from the driver's seat, and turn the crank clockwise. {diagram:crank-key-tdc} shows the four positions.",
+        "At #1 and #3 TDC the key points left, at 9 o'clock, toward cylinder 4. {src:samba-finding-tdc} At #2 and #4 TDC it points right, at 3 o'clock, toward cylinder 2. {src:samba-svda-timing} Of the two pistons at the top, the one with both valves closed is ready to fire.",
+        "Key straight up, at 12 o'clock on the case seam: the timing marks line up on the seam, crank gear to cam gear, every other turn ({B6}). {src:samba-crank-cam-timing} Every piston is about halfway along its stroke, and each side has a valve open.",
+        "Key straight down, at 6 o'clock on the case seam: every piston is about halfway again, and all four valves on one side are closed. This is where you can set one whole side at once.",
         "Before the intake and exhaust go on, you can look into the ports and watch each valve close. To find the top exactly, put a wooden dowel through the spark plug hole onto the piston and watch it rise until it stops. Use a dowel long enough to hold on to.",
         "Set #1 at firing point. The TDC notch on the crank pulley lines up with the crankcase split, with both valves closed on #1. The #3 intake valve is just opening and its exhaust valve just closing. The distributor isn't in yet, so go by the valves.",
         "Set intake and exhaust to {M9} with a feeler gauge.",
         "Rotate the crank pulley 180 degrees between cylinders and go in the firing order 1-4-3-2.",
-        "You can also set both cylinders on one side at once. There's a crank position where all four valves on that side are closed: #3 and #4 together, and #1 and #2 together. Turn the engine until all four rockers on that side have play, and set all four.",
+        "You can also set both cylinders on one side at once. Point the crank key straight down and find the side where all four rockers have play: all four valves on that side are closed, #3 and #4 together or #1 and #2 together. Set all four. Then turn the crank one full turn, so the key points down again, and set the other side.",
         "Check the lash again just before the valve covers go on ({J4}), and after break-in ({L4})."
       ],
       "checks": [

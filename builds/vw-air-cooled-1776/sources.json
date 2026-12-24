@@ -420,6 +420,24 @@
         "vw-type1"
       ],
       "url": "https://www.thesamba.com/vw/forum/viewtopic.php?t=647073"
+    },
+    {
+      "id": "samba-svda-timing",
+      "title": "TheSamba, SVDA Timing",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/viewtopic.php?p=9860547"
+    },
+    {
+      "id": "samba-crank-cam-timing",
+      "title": "TheSamba, Setting initial crank / cam timing",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/archive/index.php/o-t--t-135282--.html"
     }
   ]
 }

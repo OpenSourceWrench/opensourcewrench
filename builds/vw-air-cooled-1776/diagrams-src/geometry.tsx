@@ -47,32 +47,41 @@ export function RockerGeometry() {
   );
 }
 
-/** C9: where the crank's woodruff key points at TDC, facing the pulley end (cylinder 4 left, cylinder 2 right). */
+/** C9: the four positions of the crank's woodruff key, facing the pulley end (cylinder 4 left, cylinder 2 right). */
 export function CrankKeyTdc() {
-  const y = 170;
   const r = 34;
-  const panel = (cx: number, side: -1 | 1, tdc: string, clock: string) => (
-    <>
-      <Label x={cx} y={70} anchor="middle" size="lg" weight="bold">{tdc}</Label>
-      <R x={cx - 72} y={y - 62} width={144} height={124} rx={14} className="dg-part dg-case" />
-      {([-1, 1] as const).map((s) => (
-        <R key={s} x={s < 0 ? cx - 122 : cx + 72} y={y - 34} width={50} height={68} rx={4} />
-      ))}
-      <Label x={cx - 97} y={y + 7} anchor="middle" size="lg">4</Label>
-      <Label x={cx + 97} y={y + 7} anchor="middle" size="lg">2</Label>
-      <C cx={cx} cy={y} r={r} className="dg-part dg-shaft" />
-      <R x={cx + side * r - 11} y={y - 6} width={22} height={12} rx={2} className="dg-part dg-blue" />
-      <Leader x1={cx + side * r} y1={y + 6} x2={cx + side * r} y2={y + 80} />
-      <Label x={cx + side * r} y={y + 98} anchor="middle" weight="bold" tone="blue">{clock}</Label>
-    </>
-  );
+  const panel = (cx: number, y: number, [dx, dy]: [number, number], clock: string, what: string) => {
+    const kx = cx + dx * r;
+    const ky = y + dy * r;
+    return (
+      <>
+        <Label x={cx} y={y - 86} anchor="middle" size="lg" weight="bold">{what}</Label>
+        <R x={cx - 72} y={y - 62} width={144} height={124} rx={14} className="dg-part dg-case" />
+        <line x1={cx} y1={y - 62} x2={cx} y2={y + 62} className="dg-split" />
+        <R x={cx - 122} y={y - 34} width={50} height={68} rx={4} />
+        <R x={cx + 72} y={y - 34} width={50} height={68} rx={4} />
+        <Label x={cx - 97} y={y + 7} anchor="middle" size="lg">4</Label>
+        <Label x={cx + 97} y={y + 7} anchor="middle" size="lg">2</Label>
+        <C cx={cx} cy={y} r={r} className="dg-part dg-shaft" />
+        <R x={kx - (dx ? 11 : 6)} y={ky - (dx ? 6 : 11)} width={dx ? 22 : 12} height={dx ? 12 : 22} rx={2} className="dg-part dg-blue" />
+        <Label x={cx} y={y + 84} anchor="middle" weight="bold" tone="blue">{clock}</Label>
+      </>
+    );
+  };
   return (
-    <Diagram title="Where the woodruff key points at TDC, facing the pulley end" width={640} height={320}>
-      {() => (
+    <Diagram title="The four positions of the crank's woodruff key, facing the pulley end" width={640} height={530}>
+      {({ arrow }) => (
         <>
-          <Label x={320} y={30} anchor="middle" size="sm" tone="muted">facing the pulley end</Label>
-          {panel(165, -1, '#1 and #3 TDC', "9 o'clock")}
-          {panel(475, 1, '#2 and #4 TDC', "3 o'clock")}
+          <Label x={320} y={26} anchor="middle" size="sm" tone="muted">facing the pulley end</Label>
+          {panel(160, 160, [-1, 0], "Key left, at 9 o'clock", '#1 and #3 TDC')}
+          {panel(480, 160, [0, -1], "Key up, at 12 o'clock", 'timing marks line up')}
+          {panel(480, 400, [1, 0], "Key right, at 3 o'clock", '#2 and #4 TDC')}
+          {panel(160, 400, [0, 1], "Key down, at 6 o'clock", 'set one whole side')}
+          <Arrow d="M294,160 H346" id={arrow} />
+          <Arrow d="M480,256 V292" id={arrow} />
+          <Arrow d="M346,400 H294" id={arrow} />
+          <Arrow d="M160,292 V256" id={arrow} />
+          <Label x={320} y={284} anchor="middle" size="sm" tone="muted">turning clockwise</Label>
         </>
       )}
     </Diagram>
