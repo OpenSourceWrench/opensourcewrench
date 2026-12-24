@@ -1,0 +1,6 @@
+{
+  "model": "Z-Image-Turbo",
+  "prompt": "Cross section of an air cooled engine cylinder cut in half: a cast aluminum head with a domed chamber above, a finned steel cylinder with a plain aluminum piston inside it, a flat bronze shim ring under the cylinder, and a cast aluminum base",
+  "strength": 0.4,
+  "seed": 11
+}
