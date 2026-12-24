@@ -489,6 +489,7 @@ OpenSourceWrench
 ### 4.2 How it's built
 
 - Astro builds static files into `dist/`, with no server code. Pages are made from whatever folders are in `builds/`.
+- A diagram can have art behind its labels. A base component draws the parts in perspective, with `scripts/diagram-art.tsx`, and decides what goes where. An image model then repaints the base lightly, for the metal surfaces only. The result is `diagrams-src/art/<id>.webp`, with its settings in `<id>.json`. A person or an agent checks it against the base before it's kept, because a repaint can drop or invent parts. Never make a mechanical part from a prompt alone. Labels, numbers, leaders, and small parts that matter are drawn over the art, as vectors.
 - React is only a development tool, to draw the diagrams. Each diagram's SVG carries its own styles, so a download looks right and a new build needs no site CSS. They're drawn with the flywheel end on the left and the pulley end on the right.
 - The only browser code is the phone menu. Everything else works with JavaScript off.
 - Every page has its own title and description, including the build's name.

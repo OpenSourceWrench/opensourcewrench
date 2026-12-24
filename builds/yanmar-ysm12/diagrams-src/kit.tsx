@@ -1,8 +1,24 @@
 // Shared drawing kit. Every visible word in a diagram goes through <Label>, so
 // tests/diagrams.test.ts can check that each one is in the build's own text.
 import { useId, type ReactNode, type SVGProps } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { artFrom } from '../../../scripts/diagram-art';
 
 export const NOT_TO_SCALE = 'not to scale';
+
+/**
+ * The shared metals have fixed gradient IDs, and one page can hold several diagrams. This gives each diagram its own,
+ * and leaves out the ones it doesn't use.
+ */
+function ownIds(children: ReactNode, uid: string) {
+  // Drawn inside an <svg>, so React knows these are SVG elements, then taken back out of it.
+  const markup = renderToStaticMarkup(<svg>{children}</svg>).slice('<svg>'.length, -'</svg>'.length);
+  const used = new Set([...markup.matchAll(/url\(#([^)]+)\)/g)].map((m) => m[1]));
+  return markup
+    .replace(/<(linearGradient|radialGradient) id="([^"]+)".*?<\/\1>/g, (all, _tag, id) => (used.has(id) ? all : ''))
+    .replace(/<g><\/g>/g, '')
+    .replace(/(id="|url\(#)(m-|steel-ball|tang)/g, `$1${uid}$2`);
+}
 
 export function Diagram({
   title,
@@ -34,7 +50,7 @@ export function Diagram({
           <path d="M0,0 L10,5 L0,10 z" className="dg-arrowhead-blue" />
         </marker>
       </defs>
-      {children(ids)}
+      <g dangerouslySetInnerHTML={{ __html: ownIds(children(ids), uid) }} />
       <g className="dg-nts" transform={`translate(${width - 10} ${height - 10})`}>
         <text textAnchor="end" className="dg-nts-text">
           {NOT_TO_SCALE}
@@ -68,7 +84,7 @@ export function Label({
 }) {
   const cls = ['dg-label', `dg-${size}`, tone && `dg-tone-${tone}`, weight && 'dg-bold'].filter(Boolean).join(' ');
   const rows = lines ?? [children ?? ''];
-  const lh = size === 'sm' ? 14 : size === 'lg' ? 22 : 17;
+  const lh = size === 'sm' ? 18 : size === 'lg' ? 26 : 20;
   return (
     <text x={x} y={y} textAnchor={anchor} className={cls}>
       {rows.map((r, i) => (
@@ -104,11 +120,11 @@ export function Num({ x, y, n, tone = 'ink', r = 12 }: { x: number; y: number; n
 
 /** A tag drawn like the site's badges: CONFIRM (amber) or STOP (red). */
 export function Tag({ x, y, kind, text, anchor = 'start' }: { x: number; y: number; kind: 'confirm' | 'stop'; text: string; anchor?: Anchor }) {
-  const w = text.length * 6.6 + 14;
+  const w = text.length * 10 + 16;
   const left = anchor === 'start' ? x : anchor === 'middle' ? x - w / 2 : x - w;
   return (
     <g className={`dg-tag dg-tag-${kind}`}>
-      <rect x={left} y={y - 13} width={w} height={19} rx={3} />
+      <rect x={left} y={y - 17} width={w} height={24} rx={3} />
       <text x={left + w / 2} y={y} textAnchor="middle">
         {text}
       </text>
@@ -123,3 +139,6 @@ export function Arrow({ d, id, className = 'dg-flow' }: { d: string; id: string;
 export const P = (props: SVGProps<SVGPathElement>) => <path className="dg-part" {...props} />;
 export const R = (props: SVGProps<SVGRectElement>) => <rect className="dg-part" {...props} />;
 export const C = (props: SVGProps<SVGCircleElement>) => <circle className="dg-part" {...props} />;
+
+/** Finished art from diagrams-src/art/. See scripts/diagram-art.tsx. */
+export const Art = artFrom(import.meta.url);

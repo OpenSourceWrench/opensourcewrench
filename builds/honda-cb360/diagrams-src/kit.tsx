@@ -1,8 +1,23 @@
 // Shared drawing kit. Every visible word in a diagram goes through <Label>, so
 // tests/diagrams.test.ts can check that each one is in the build's own text.
 import { useId, type ReactNode, type SVGProps } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { artFrom } from '../../../scripts/diagram-art';
 
 export const NOT_TO_SCALE = 'not to scale';
+
+/**
+ * The shared metals have fixed gradient IDs, and one page can hold several diagrams. This gives each diagram its own,
+ * and leaves out the ones it doesn't use.
+ */
+function ownIds(children: ReactNode, uid: string) {
+  const markup = renderToStaticMarkup(<svg>{children}</svg>).slice('<svg>'.length, -'</svg>'.length);
+  const used = new Set([...markup.matchAll(/url\(#([^)]+)\)/g)].map((m) => m[1]));
+  return markup
+    .replace(/<linearGradient id="([^"]+)".*?<\/linearGradient>/g, (all, id) => (used.has(id) ? all : ''))
+    .replace(/<g><\/g>/g, '')
+    .replace(/(id="|url\(#)m-/g, `$1${uid}m-`);
+}
 
 export function Diagram({
   title,
@@ -34,7 +49,7 @@ export function Diagram({
           <path d="M0,0 L10,5 L0,10 z" className="dg-arrowhead-blue" />
         </marker>
       </defs>
-      {children(ids)}
+      <g dangerouslySetInnerHTML={{ __html: ownIds(children(ids), uid) }} />
       <g className="dg-nts" transform={`translate(${width - 10} ${height - 10})`}>
         <text textAnchor="end" className="dg-nts-text">
           {NOT_TO_SCALE}
@@ -68,7 +83,7 @@ export function Label({
 }) {
   const cls = ['dg-label', `dg-${size}`, tone && `dg-tone-${tone}`, weight && 'dg-bold'].filter(Boolean).join(' ');
   const rows = lines ?? [children ?? ''];
-  const lh = size === 'sm' ? 14 : size === 'lg' ? 22 : 17;
+  const lh = size === 'sm' ? 17 : size === 'lg' ? 22 : 19;
   return (
     <text x={x} y={y} textAnchor={anchor} className={cls}>
       {rows.map((r, i) => (
@@ -123,3 +138,6 @@ export function Arrow({ d, id, className = 'dg-flow' }: { d: string; id: string;
 export const P = (props: SVGProps<SVGPathElement>) => <path className="dg-part" {...props} />;
 export const R = (props: SVGProps<SVGRectElement>) => <rect className="dg-part" {...props} />;
 export const C = (props: SVGProps<SVGCircleElement>) => <circle className="dg-part" {...props} />;
+
+/** Finished art from diagrams-src/art/. See scripts/diagram-art.tsx. */
+export const Art = artFrom(import.meta.url);
