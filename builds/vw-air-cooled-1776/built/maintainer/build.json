@@ -1,7 +1,7 @@
 {
   "label": "The maintainer's build",
   "guideRevision": 5,
-  "summary": "A dual-port 1776 with a single 34 PICT-3 carburetor and a vacuum advance distributor. Dual-relief AS41 case (90.5mm bore, step cut, tapped for full-flow, 8mm case savers). Original German 69mm crank and rods, with new bearings. EMPI 98-1952-B flat-top pistons and cylinders. EMPI GTV-2 98-1334-B dual-port, dual-spring heads. About 8.0:1 compression, with a .045\" deck height. Engle W100 cam, Scat lifters and pushrods, stock German 1.1:1 rockers on solid shafts. Schadek 26mm flat-cam pump, with the stock oil strainer and no oil filter. Doghouse cooling.",
+  "summary": "A dual-port 1776 with a single 34 PICT-3 carburetor and a vacuum advance distributor. Dual-relief AS41 case (90.5mm bore, step cut, tapped for full-flow, 8mm case savers). Original German 69mm crank and rods, with new bearings. EMPI 98-1952-B flat-top pistons and cylinders. EMPI GTV-2 98-1334-B dual-port, dual-spring heads. About 8.0:1 compression, with a .045\" deck height. Engle W100 cam, Scat lifters and pushrods, stock German 1.1:1 rockers on solid shafts. Schadek 26mm flat-cam pump, with the stock oil strainer and no oil filter. Doghouse cooling. Planned for later: dual carburetors and a freer exhaust. Both bolt on, with no need to open the engine.",
   "installedIn": {
     "name": "The car: a 1969 Beetle",
     "about": [

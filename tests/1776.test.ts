@@ -137,6 +137,7 @@ it("has the maintainer's build, with the products, every part, and the moved val
   const top = 56 + area * 0.045 * 2.54;
   expect(((area * 6.9 + top) / top).toFixed(1)).toBe('8.0');
   expect(m.built.summary).toContain('About 8.0:1 compression');
+  expect(m.built.summary).toContain('Planned for later: dual carburetors and a freer exhaust');
   const tweak = (id: string) => m.built.tweaks.find((x) => x.step === id)!.text;
   expect(tweak('C3')).toMatch(/\.045" on all four cylinders/);
   expect(tweak('C8')).toMatch(/\.060" of rocker stand shims/);
