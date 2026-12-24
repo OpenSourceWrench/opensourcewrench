@@ -723,6 +723,7 @@
         "Valve lash is the small gap between the adjuster screw and the valve tip, or its lash cap, when the valve is closed. The gap changes as the engine heats up, so it's set with the engine cold.",
         "Do this with the engine fully cold and the valve covers off.",
         "Jumping ahead: fit the crank pulley now, so you can turn the engine and use the mark. Either put the breast plate on first ({F3}) and leave the pulley on ({I1}), or fit the pulley for now and take it off again before the tin goes on.",
+        "The crank's woodruff key shows which pistons are at the top, even with no pulley on. Face the pulley end, so left and right are the same as from the driver's seat. At #1 and #3 TDC the key points left, at 9 o'clock, toward cylinder 4. {src:samba-finding-tdc} At #2 and #4 TDC it points right, at 3 o'clock, toward cylinder 2. Of the two pistons at the top, the one with both valves closed is ready to fire. See {diagram:crank-key-tdc}.",
         "Before the intake and exhaust go on, you can look into the ports and watch each valve close. To find the top exactly, put a wooden dowel through the spark plug hole onto the piston and watch it rise until it stops. Use a dowel long enough to hold on to.",
         "Set #1 at firing point. The TDC notch on the crank pulley lines up with the crankcase split, with both valves closed on #1. The #3 intake valve is just opening and its exhaust valve just closing. The distributor isn't in yet, so go by the valves.",
         "Set intake and exhaust to {M9} with a feeler gauge.",
@@ -737,7 +738,8 @@
         "At TDC both valves of the cylinder being set are closed. If both are partly open, you are 360 degrees off. {src:jbugs-valve-adjustment} {src:samba-valve-adjustment}"
       ],
       "assets": [
-        "valve-order"
+        "valve-order",
+        "crank-key-tdc"
       ]
     },
     {

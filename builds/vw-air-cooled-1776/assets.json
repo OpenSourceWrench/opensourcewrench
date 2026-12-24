@@ -237,6 +237,14 @@
       "alt": "End view of the gear-end saddle in both case halves, seen along the cam. In the half with a notch, the shell for that half keeps its tang, and the tang sits in the notch. The other half has no notch, so you file the tang off the other shell, flush with its back.",
       "caption": "Gear-end cam saddle when only one half has a notch for the tang.",
       "number": 29
+    },
+    {
+      "id": "crank-key-tdc",
+      "type": "diagram",
+      "file": "diagrams/crank-key-tdc.svg",
+      "alt": "The crank nose, facing the pulley end, with cylinder 4 on the left and cylinder 2 on the right. At #1 and #3 TDC the woodruff key points left, at 9 o'clock. At #2 and #4 TDC it points right, at 3 o'clock.",
+      "caption": "Where the crank's woodruff key points at TDC, facing the pulley end.",
+      "number": 30
     }
   ]
 }
