@@ -4,7 +4,7 @@ import { Arrow, C, Diagram, Label, Num, R, Tag } from './kit';
 export function TinOrder() {
   const steps = [
     { id: 'C5', lines: ['Cylinder deflectors', 'or cool tins'] },
-    { id: 'F1', lines: ['small head deflector tin'] },
+    { id: 'F1', lines: ['Small head deflector tins'] },
     { id: 'F2', lines: ['dual-port cylinder shrouds (8990)', 'heater channel tins'] },
     { id: 'F3', lines: ['Breast plate', 'Lower air deflector tin'] },
     { id: 'F4', lines: ['Fan shroud'] },

@@ -11,7 +11,7 @@ it('has every step, value, part and diagram, in order', () => {
   expect(b.values.measurements.map((m) => m.id)).toEqual(ids('M', 11));
   expect(b.values.sealant.map((s) => s.id)).toEqual(ids('S', 12));
   expect(b.build.sheet.map((p) => p.id)).toEqual(ids('P', 20));
-  expect(b.diagrams().map((d) => d.number)).toEqual(Array.from({ length: 30 }, (_x, i) => i + 1));
+  expect(b.diagrams().map((d) => d.number)).toEqual(Array.from({ length: 32 }, (_x, i) => i + 1));
 });
 
 it('says which steps come first', () =>
@@ -201,6 +201,18 @@ it('credits forum posts to the site, not to the poster by name', () => {
   expect(b.step('C8')!.procedure.join(' ')).toContain('A poster on TheSamba puts one small bubble level');
 });
 
+it('says what the small head deflector tins are, where they go, and shows it', () => {
+  const f1 = b.step('F1')!;
+  expect(f1.parts.join(' ')).toContain('one for each head');
+  expect(f1.procedure.join(' ')).toMatch(/underside of each head, in the middle/);
+  expect(f1.procedure.join(' ')).toMatch(/slot for the thermostat rod goes on the 1 and 2 side/);
+  expect(f1.assets).toEqual(['head-deflector']);
+  expect(b.step('C7')!.procedure[0]).toContain('{F1}');
+  expect(f1.procedure[0]).toContain('New heads come without them');
+  const save = 'Save your old head studs and small head deflector tins, even if you intend to scrap the heads.';
+  for (const where of [b.step('A1')!.procedure, f1.gotchas, b.build.notes]) expect(JSON.stringify(where)).toContain(save);
+});
+
 it('does the mock-up with the rings off the pistons', () => {
   expect(b.step('C2')!.procedure[0]).toContain('leave the rings off');
   const c3 = b.step('C3')!.procedure;
@@ -244,8 +256,10 @@ it('puts the alternator stand and oil deflector plate on before the shroud, and 
   expect(order.every((i) => i >= 0)).toBe(true);
   expect(order).toEqual([...order].sort((p, q) => p - q));
   expect(stand.torque!.ids).toEqual(['T15']);
-  expect(stand.assets).toEqual(['alternator-stand-stack']);
-  expect(stand.gotchas!.join(' ')).toMatch(/wrong way.*CCC.*\{src:mam-deflector-plate\}/s);
+  expect(stand.gotchas!.join(' ')).toMatch(/wrong way.*Louvers down, open edges toward cylinders 1 and 2/s);
+  expect(stand.procedure.join(' ')).toMatch(/louvers pointing down into the case.*curved edges are on the left.*open edges are on the right, toward cylinders 1 and 2/s);
+  expect(JSON.stringify([stand, b.full.assets])).not.toMatch(/CCC|Mid America/);
+  expect(stand.assets).toEqual(['alternator-stand-stack', 'oil-deflector-plate']);
   expect(stand.procedure.join(' ')).toContain('{src:vw-parts-list-1973|vol. 1, p.19 to 20}');
   expect(b.step('F4')!.procedure.join(' ')).not.toMatch(/deflector plate|alternator stand,/);
   expect(b.step('E2')!.procedure.join(' ')).toContain('{F5}');

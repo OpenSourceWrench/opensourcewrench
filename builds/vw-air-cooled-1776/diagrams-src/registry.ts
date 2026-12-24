@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 import { SealantMap, TinOrder } from './overview';
 import { CrankExploded, CrankFront, CrankLabeled, RodOrientation } from './phaseA';
-import { CrankKeyTdc, RockerGeometry } from './geometry';
-import { AlternatorFanStack, AlternatorStandStack, BeltShims } from './phaseFI';
+import { CrankKeyTdc, HeadDeflector, RockerGeometry } from './geometry';
+import { AlternatorFanStack, AlternatorStandStack, BeltShims, OilDeflectorPlate } from './phaseFI';
 import { CamBearingTangs, CamTiming, CaseBottomRelief, CaseNutSequence, CaseTopLeft, RodClearance } from './phaseB';
 import { ChargingStartingWiring, DeckDepth, DeflectorTin, DistDrive, FiringOrder, FlywheelEndPlay, HeadNutPattern, IgnitionWiring, InstallOrder, OilPumpExploded, PistonRings, RockerWitness, ValveOrder } from './phaseCD';
 
@@ -38,4 +38,6 @@ export const diagrams: Record<string, FC> = {
   'rocker-geometry': RockerGeometry,
   'cam-bearing-tangs': CamBearingTangs,
   'crank-key-tdc': CrankKeyTdc,
+  'head-deflector': HeadDeflector,
+  'oil-deflector-plate': OilDeflectorPlate,
 };

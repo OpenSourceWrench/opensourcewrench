@@ -341,15 +341,6 @@
       "url": "https://www.heritagepartscentre.com/uk/blog/understanding-aircooled-vw-ignition-timing.html"
     },
     {
-      "id": "mam-deflector-plate",
-      "title": "Mid America Motorworks, generator or alternator stand baffle (113101221B)",
-      "type": "vendor",
-      "appliesTo": [
-        "vw-type1"
-      ],
-      "url": "https://mamotorworks.com/vw/product/vw-1956-1979-generator-or-alternator-stand-baffle-for-1200cc-1600cc-378860"
-    },
-    {
       "id": "samba-deflector-thread",
       "title": "TheSamba, missing oil deflector in generator stand",
       "type": "forum",
@@ -438,6 +429,42 @@
         "vw-type1"
       ],
       "url": "https://www.thesamba.com/vw/forum/archive/index.php/o-t--t-135282--.html"
+    },
+    {
+      "id": "samba-head-deflector",
+      "title": "TheSamba, Small cylinder head deflector tin?",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/archive/index.php/o-t--t-504027--.html"
+    },
+    {
+      "id": "vw-resource-engine-tin",
+      "title": "vw-resource.com, Engine Tin",
+      "type": "builder",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "http://vw-resource.com/engine_tin.html"
+    },
+    {
+      "id": "jbugs-deflector-plate",
+      "title": "JBugs 113101221B, oil deflector plate",
+      "type": "vendor",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.jbugs.com/product/113101221B.html"
+    },
+    {
+      "id": "samba-baffle-direction",
+      "title": "TheSamba, Oil filler breather and air filter type",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/viewtopic.php?p=6802170"
     }
   ]
 }
