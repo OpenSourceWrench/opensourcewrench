@@ -3,6 +3,7 @@
   "revisions": [
     {
       "number": 12,
+      "date": "2026-12-24",
       "changes": [
         "C9 and diagram 30: the key-down position is now called \"all 4 valves closed on one side\". It's not TDC: the two pistons are about halfway, going opposite ways. Always check that all four rockers have play."
       ]
