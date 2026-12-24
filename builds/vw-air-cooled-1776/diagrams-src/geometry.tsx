@@ -50,12 +50,12 @@ export function RockerGeometry() {
 /** C9: the four positions of the crank's woodruff key, facing the pulley end (cylinder 4 left, cylinder 2 right). */
 export function CrankKeyTdc() {
   const r = 34;
-  const panel = (cx: number, y: number, [dx, dy]: [number, number], clock: string, what: string) => {
+  const panel = (cx: number, y: number, [dx, dy]: [number, number], clock: string, what: string[], notes: string[] = []) => {
     const kx = cx + dx * r;
     const ky = y + dy * r;
     return (
       <>
-        <Label x={cx} y={y - 86} anchor="middle" size="lg" weight="bold">{what}</Label>
+        <Label x={cx} y={y - 80 - (what.length - 1) * 22} anchor="middle" size="lg" weight="bold" lines={what} />
         <R x={cx - 72} y={y - 62} width={144} height={124} rx={14} className="dg-part dg-case" />
         <line x1={cx} y1={y - 62} x2={cx} y2={y + 62} className="dg-split" />
         <R x={cx - 122} y={y - 34} width={50} height={68} rx={4} />
@@ -65,23 +65,24 @@ export function CrankKeyTdc() {
         <C cx={cx} cy={y} r={r} className="dg-part dg-shaft" />
         <R x={kx - (dx ? 11 : 6)} y={ky - (dx ? 6 : 11)} width={dx ? 22 : 12} height={dx ? 12 : 22} rx={2} className="dg-part dg-blue" />
         <Label x={cx} y={y + 84} anchor="middle" weight="bold" tone="blue">{clock}</Label>
+        {notes.length > 0 && <Label x={cx} y={y + 106} anchor="middle" size="sm" lines={notes} />}
       </>
     );
   };
   return (
-    <Diagram title="The four positions of the crank's woodruff key, facing the pulley end" width={640} height={530}>
+    <Diagram title="The four positions of the crank's woodruff key, facing the pulley end" width={640} height={610}>
       {({ arrow }) => (
         <>
           <Label x={320} y={26} anchor="middle" size="sm" tone="muted">facing the pulley end</Label>
-          {panel(160, 160, [-1, 0], "Key left, at 9 o'clock", '#1 and #3 TDC')}
-          {panel(480, 160, [0, -1], "Key up, at 12 o'clock", 'timing marks line up')}
-          {panel(480, 400, [1, 0], "Key right, at 3 o'clock", '#2 and #4 TDC')}
-          {panel(160, 400, [0, 1], "Key down, at 6 o'clock", 'set one whole side')}
+          {panel(160, 160, [-1, 0], "Key left, at 9 o'clock", ['#1 and #3 TDC'])}
+          {panel(480, 160, [0, -1], "Key up, at 12 o'clock", ['timing marks line up'])}
+          {panel(480, 430, [1, 0], "Key right, at 3 o'clock", ['#2 and #4 TDC'])}
+          {panel(160, 430, [0, 1], "Key down, at 6 o'clock", ['all 4 valves closed', 'on one side'], ['Not TDC: pistons halfway, going opposite ways.', 'Check that all four rockers have play.'])}
           <Arrow d="M294,160 H346" id={arrow} />
-          <Arrow d="M480,256 V292" id={arrow} />
-          <Arrow d="M346,400 H294" id={arrow} />
-          <Arrow d="M160,292 V256" id={arrow} />
-          <Label x={320} y={284} anchor="middle" size="sm" tone="muted">turning clockwise</Label>
+          <Arrow d="M480,258 V318" id={arrow} />
+          <Arrow d="M346,430 H294" id={arrow} />
+          <Arrow d="M160,300 V258" id={arrow} />
+          <Label x={320} y={290} anchor="middle" size="sm" tone="muted">turning clockwise</Label>
         </>
       )}
     </Diagram>
