@@ -69,10 +69,10 @@ export function AlternatorFanStack() {
   /** A slot in the bottom of the alternator, on its curved side. */
   const slot = (deg: number) => {
     const at = (x: number, d: number) => { const a = ((deg + d) * Math.PI) / 180; return v.at(x, ALT_R * Math.cos(a), ALT_R * Math.sin(a)); };
-    return path([at(X.alt[0] + 14, -5), at(X.alt[0] + 60, -5), at(X.alt[0] + 60, 5), at(X.alt[0] + 14, 5)]);
+    return path([at(X.alt[0] + 14, -4), at(X.alt[0] + 60, -4), at(X.alt[0] + 60, 4), at(X.alt[0] + 14, 4)]);
   };
-  const slots = [-86, -104, -122, -140];
-  const from = p(X.alt[0] + 40, ALT_R * Math.cos((-122 * Math.PI) / 180), ALT_R * Math.sin((-122 * Math.PI) / 180));
+  const slots = [-92, -108, -124, -140];
+  const from = p(X.alt[0] + 40, ALT_R * Math.cos((-124 * Math.PI) / 180), ALT_R * Math.sin((-124 * Math.PI) / 180));
   const names: [string, [number, number], number, number, 'bold'?][] = [
     ['strap', p((X.strap[0] + X.strap[1]) / 2, 0, ALT_R + 4), 0, 40],
     ['backing plate', p(X.plate, 0, 92), 0, 40],
