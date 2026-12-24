@@ -123,7 +123,7 @@
         "Install the galley plugs with thread sealant. Galley plug locations, ten on a late case: pulley end, the small plug on the #4 main bearing gallery, two 14mm plugs on the main oil gallery and the 12mm plug on the oil cooler gallery; top, the 12mm plug beside the oil pressure switch boss; left side, the small plug between the #3 and #4 cylinder spigot bores; flywheel end, two small plugs for the lifter galleries, the 14mm plug at the end of the main oil gallery and the small plug below it to the oil pressure control valve. {src:hoover-pulling-the-plug}",
         "If the case is tapped for full flow but you run the stock strainer and no oil filter, plug the port tapped for the full-flow filter return. With the standard pump, the oil pump outlet port in the pump bore must be open, so don't plug that one. Look into the pump bore before fitting the pump: the standard pump has no other outlet. {src:samba-full-flow} {src:samba-full-flow-plugs} If you fit a full-flow filter, follow its maker's instructions for which ports to plug.",
         "Install the main bearing dowel pins.",
-        "Dual relief: check that the relief pistons are flat on top and the seats in the case are flat. Both pistons are the same part (113115411, 16 x 19). The shorter spring (111115425A, 15 x 32.3) goes in the port next to the flywheel. The longer spring (111115421A, 15.3 x 82) goes in the port next to the oil pump. Each port takes the piston first, then the spring, then the plug. The stock piston is solid and not grooved, and the parts list draws both ends the same, so either end can go in first. Use 18 x 1.5 mm plugs with new C 18 x 22 sealing washers, {T19}. There is no factory torque. {src:vw-parts-list|p.67 and p.74 to 76} {src:jbugs-9200} {src:heritage-relief-piston}",
+        "Dual relief: check that the relief pistons are flat on top and the seats in the case are flat. Both pistons are the same part (113115411, 16 x 19). The shorter spring (111115425A, 15 x 32.3) goes in the port next to the flywheel. The longer spring (111115421A, 15.3 x 82) goes in the port next to the oil pump. Each port takes the piston first, then the spring, then the plug. The stock piston is hollow, like an engine piston: one end is closed and flat, and the other is open. {src:samba-relief-plunger} The closed end goes in first, toward the case, and the spring sits on the rim of the open end. The spring doesn't fit inside the piston. See {diagram:case-bottom-relief}. Use 18 x 1.5 mm plugs with new C 18 x 22 sealing washers, {T19}. There is no factory torque. {src:vw-parts-list|p.67 and p.74 to 76} {src:jbugs-9200} {src:heritage-relief-piston}",
         "Seal the cam plug in the case with sealant and seat it fully."
       ],
       "torque": {
@@ -960,17 +960,17 @@
       "id": "I1",
       "title": "Crank pulley and belt",
       "parts": [
-        "Stock crank pulley",
-        "Shim set from the alternator kit ({P20})",
+        "Stock crank pulley, with its washer and bolt",
+        "Shim set for the alternator pulley, from the alternator kit ({P20})",
         "Belt"
       ],
       "tools": [
         "Torque wrench"
       ],
       "procedure": [
-        "If you left the pulley on after {C9}, check the shims, the bolt torque and the belt tension here.",
-        "Stock crank pulley. Bolt at {T18}.",
-        "Belt on. Shims between the alternator pulley halves set the tension. Take shims out from between the pulley halves to tighten the belt, and put them back to loosen it. Spare shims go under the pulley nut, so the stack stays the same. {src:intereurope-manual|p.9}",
+        "If you left the crank pulley on after {C9}, check its bolt torque here, then the alternator pulley shims and the belt tension.",
+        "The crank pulley goes on the crank nose over its woodruff key, then its washer and bolt. Bolt at {T18}. Nothing else goes on the crank nose: the shims are for the alternator pulley.",
+        "Belt on. Shims between the alternator pulley halves set the tension. Take shims out from between the pulley halves to tighten the belt, and put them back to loosen it. Spare shims go under the alternator pulley nut, so the stack stays the same. {src:intereurope-manual|p.9}",
         "To hold the alternator pulley while you turn its nut, put a large screwdriver in a notch in the back half of the pulley and brace it against a screw on the alternator. {src:intereurope-manual|p.9}",
         "Check {M10}: press the belt with your thumb halfway between the two pulleys."
       ],
@@ -981,7 +981,7 @@
       },
       "checks": [
         "The belt deflection is {M10}.",
-        "Every shim is on the pulley: between the halves or under the nut."
+        "Every shim is on the alternator pulley: between its halves or under its nut."
       ],
       "measurements": {
         "ids": [

@@ -117,7 +117,7 @@ export function BeltShims() {
           {[0, 1, 2].map((i) => (
             <R key={i} x={101 + i * 3} y={y - 22} width={2} height={44} className="dg-part dg-blue" />
           ))}
-          <Label x={105} y={y - 92} anchor="middle" weight="bold">pulley halves</Label>
+          <Label x={105} y={y - 92} anchor="middle" weight="bold">alternator pulley halves</Label>
           <Leader x1={104} y1={y + 22} x2={104} y2={y + 108} />
           <Label x={60} y={y + 126} size="sm">shims</Label>
           {[0, 1].map((i) => (
@@ -125,7 +125,7 @@ export function BeltShims() {
           ))}
           <P d={`M162,${y - 18} h22 l8,9 v18 l-8,9 h-22 z`} />
           <Leader x1={152} y1={y - 22} x2={190} y2={y - 64} />
-          <Label x={160} y={y - 70} size="sm" lines={['spare shims go', 'under the pulley nut']} />
+          <Label x={160} y={y - 70} size="sm" lines={['spare shims go under', 'the alternator pulley nut']} />
           {/* right: belt between crank pulley and alternator pulley */}
           <C cx={520} cy={y - 60} r={34} />
           <Label x={566} y={y - 56} size="sm">alternator pulley</Label>

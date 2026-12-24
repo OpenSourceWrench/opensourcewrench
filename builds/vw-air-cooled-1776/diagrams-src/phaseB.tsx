@@ -1,9 +1,9 @@
 import { Arrow, BEARING_TYPE, C, Diagram, Label, Leader, Num, P, R, SplitLine, Tag } from './kit';
 
-function Spring({ x, y, length }: { x: number; y: number; length: number }) {
+function Spring({ x, y, length, width = 9 }: { x: number; y: number; length: number; width?: number }) {
   const coils = Math.round(length / 9);
   let d = `M${x},${y}`;
-  for (let i = 0; i < coils; i++) d += ` l${i % 2 ? -9 : 9},${length / coils}`;
+  for (let i = 0; i < coils; i++) d += ` l${i % 2 ? -width : width},${length / coils}`;
   return <path d={d} className="dg-spring" />;
 }
 
@@ -46,7 +46,7 @@ export function CaseBottomRelief() {
           {ports.map((p) => {
             const lx = p.labelLeft ? p.x - 28 : p.x + 28;
             const anchor = p.labelLeft ? 'end' : 'start';
-            const springTop = 240;
+            const springTop = 232;
             const washerY = springTop + p.len + 4;
             return (
               <g key={p.side}>
@@ -56,9 +56,9 @@ export function CaseBottomRelief() {
                   {p.side}
                 </Label>
                 <Arrow d={`M${p.x},164 V200`} id={arrow} />
-                {/* piston, spring, sealing washer, plug */}
-                <R x={p.x - 12} y={208} width={24} height={24} rx={2} className="dg-part dg-blue" />
-                <Spring x={p.x - 4} y={springTop} length={p.len} />
+                {/* piston (closed end toward the case, open end down), spring on its rim, sealing washer, plug */}
+                <P d={`M${p.x - 12},232 V210 Q${p.x - 12},208 ${p.x - 10},208 H${p.x + 10} Q${p.x + 12},208 ${p.x + 12},210 V232 H${p.x + 7} V214 H${p.x - 7} V232 z`} className="dg-part dg-blue" />
+                <Spring x={p.x - 10} y={springTop} length={p.len} width={20} />
                 <R x={p.x - 13} y={washerY} width={26} height={4} rx={1} className="dg-part dg-gasket" />
                 <R x={p.x - 16} y={washerY + 8} width={32} height={14} rx={2} />
                 <Label x={lx} y={218} size="sm" anchor={anchor} lines={['relief pistons', '113115411, 16 x 19']} />
@@ -67,7 +67,7 @@ export function CaseBottomRelief() {
               </g>
             );
           })}
-          <Label x={70} y={398} size="sm" lines={['relief pistons', 'either end can go in first']} />
+          <Label x={70} y={398} size="sm" lines={['relief pistons', 'the closed end goes in first', 'the spring sits on the rim']} />
           {/* galley plugs: none are on the bottom face, so list them by face */}
           <Label x={70} y={506} weight="bold">galley plug locations</Label>
           <Label x={260} y={506} size="sm" tone="muted">ten on a late case</Label>
