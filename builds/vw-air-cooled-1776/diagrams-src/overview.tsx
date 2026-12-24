@@ -74,7 +74,7 @@ export function SealantMap() {
           <Label x={690} y={82} size="sm" weight="bold">None</Label>
           <Label x={540} y={100} size="sm" tone="muted">Cylinder to head</Label>
           <R x={560} y={110} width={100} height={150} rx={4} style={m.fill('steel-round')} />
-          <R x={548} y={262} width={124} height={10} rx={2} className="dg-sealant" />
+          <R x={548} y={262} width={124} height={12} rx={2} className="dg-silicone" />
           <Label x={540} y={292} size="sm" weight="bold">Cylinder base and base shims</Label>
           <R x={700} y={120} width={14} height={140} rx={6} style={m.fill('blue-round')} />
           <R x={697} y={114} width={20} height={10} rx={3} className="dg-sealant" />
@@ -84,8 +84,10 @@ export function SealantMap() {
           {/* legend */}
           <R x={60} y={372} width={22} height={14} rx={2} className="dg-sealant" />
           <Label x={90} y={384} size="sm">Aviation sealant</Label>
-          <line x1={230} y1={379} x2={256} y2={379} className="dg-none-line" />
-          <Label x={264} y={384} size="sm">Metal to metal.</Label>
+          <R x={230} y={372} width={22} height={14} rx={2} className="dg-silicone" />
+          <Label x={260} y={384} size="sm">Silicone</Label>
+          <line x1={350} y1={379} x2={376} y2={379} className="dg-none-line" />
+          <Label x={384} y={384} size="sm">Metal to metal.</Label>
         </>
       )}
     </Diagram>

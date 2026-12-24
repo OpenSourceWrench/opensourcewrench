@@ -4,7 +4,10 @@
     {
       "number": 17,
       "changes": [
-        "Diagrams 1 to 32: better pictures, with solid parts, metal shading, and bigger text. They show the same facts as before."
+        "Diagrams 1 to 32: better pictures, with solid parts, metal shading, and bigger text. The facts are the same, except in diagrams 5, 20, and 25.",
+        "Diagram 5: the line down the middle of the case is gone, because the guide doesn't say which half the relief ports are in.",
+        "Diagram 20: shows silicone at the cylinder base and base shims, as S4 says. It showed aviation sealant.",
+        "Diagram 25: the oil filler is on the right, toward cylinders 1 and 2. It was on the left."
       ]
     },
     {

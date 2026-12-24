@@ -7,10 +7,10 @@ import { ring, solids, type P2 } from './solids';
 export const STAND = { width: 470, height: 440 };
 export const standView = view({ yaw: -24, tilt: 15, scale: 0.96, x: 226, y: 366 });
 /** The height of the bottom of each part. */
-export const STAND_Z = { gasket: 46, plate: 122, second: 176, stand: 214, washer: 278, nut: 300, stud: 336 };
+export const STAND_Z = { gasket: 46, plate: 122, second: 176, stand: 214, washer: 292, nut: 313, stud: 350 };
 export const STUDS: P2[] = [[84, 84], [-84, 84], [84, -84], [-84, -84]];
-/** Which side the oil filler is drawn on. -1 is the left, toward cylinders 3 and 4, and 1 is the right. */
-const FILLER = -1;
+/** The oil filler is on the right, toward cylinders 1 and 2, as in the guide's cover drawing. */
+export const FILLER: V3 = [76, -4, 352];
 
 export function AlternatorStandStackBase() {
   const { Prism, Turn, Hex } = solids(standView);
@@ -23,6 +23,16 @@ export function AlternatorStandStackBase() {
   const louver = (x: number, front: number) => (
     <Prism key={x} axis="y" from={front} to={46} points={[[x, Z.plate], [x - 32, Z.plate], ...Array.from({ length: 7 }, (_k, k): P2 => { const q = (k / 6) * (Math.PI / 2); return [x - 32 * Math.cos(q), Z.plate - 30 * Math.sin(q)]; })]} />
   );
+  /** A stud above the stand, with its spring washer and nut. */
+  const top = (s: P2) => (
+    <g key={s.join()}>
+      {stud(s, Z.stand + 16, Z.washer)}
+      <Round axis="z" center={[s[0], s[1], 0]} from={Z.washer} to={Z.washer + 4} r={17} bore={9} metal="blue" />
+      {stud(s, Z.washer + 3, Z.nut)}
+      <Hex axis="z" c={s} r={16} from={Z.nut} to={Z.nut + 13} />
+      {stud(s, Z.nut + 13, Z.stud)}
+    </g>
+  );
   return (
     <Base {...STAND}>
       <Prism axis="z" points={square(104)} from={-44} to={0} metal="aluminum" />
@@ -34,19 +44,12 @@ export function AlternatorStandStackBase() {
       <Prism axis="z" points={square(104)} from={Z.plate} to={Z.plate + 5} metal="steel" />
       {studs(Z.plate + 5, Z.stand)}
       <Prism axis="z" points={square(104)} from={Z.stand} to={Z.stand + 16} metal="aluminum" />
-      {STUDS.slice(0, 2).map((s) => stud(s, Z.stand + 16, Z.stud))}
+      {/* the two back studs are behind the pedestal, and the two front ones are in front of it */}
+      {STUDS.slice(0, 2).map(top)}
       {/* the pedestal, with a round seat on top for the alternator */}
-      <Prism axis="y" from={-46} to={46} metal="aluminum" points={[[-50, Z.stand + 16], [50, Z.stand + 16], [62, 330], ...ring([0, 372], 62, 16, -35, -145), [-62, 330]]} />
-      <Turn center={[FILLER * 92, -4, 0] as V3} profile={[[0, Z.stand + 16], [17, Z.stand + 16], [17, 330], [23, 330], [23, 352], [0, 352]]} metal="aluminum" />
-      {STUDS.slice(2).map((s) => stud(s, Z.stand + 16, Z.stud))}
-      {STUDS.map((s) => (
-        <g key={s.join()}>
-          <Round axis="z" center={[s[0], s[1], 0]} from={Z.washer} to={Z.washer + 4} r={17} bore={9} metal="blue" />
-          {stud(s, Z.washer + 3, Z.nut)}
-          <Hex axis="z" c={s} r={16} from={Z.nut} to={Z.nut + 13} />
-          {stud(s, Z.nut + 13, Z.stud)}
-        </g>
-      ))}
+      <Prism axis="y" from={-30} to={30} metal="aluminum" points={[[-44, Z.stand + 16], [44, Z.stand + 16], [52, 300], ...ring([0, 336], 56, 16, -40, -140), [-52, 300]]} />
+      <Turn center={[FILLER[0], FILLER[1], 0]} profile={[[0, Z.stand + 16], [17, Z.stand + 16], [17, 330], [23, 330], [23, FILLER[2]], [0, FILLER[2]]]} metal="aluminum" />
+      {STUDS.slice(2).map(top)}
     </Base>
   );
 }

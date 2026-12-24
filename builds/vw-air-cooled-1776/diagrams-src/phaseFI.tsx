@@ -1,13 +1,13 @@
 import { useId } from 'react';
 import { METALS, outline, path, type V3 } from '../../../scripts/diagram-art';
-import { ALT_R, BELT, beltView, FAN, FAN_X, fanView, PULLEYS, SHIM_X, shimView, STAND, STAND_Z, standView } from './art-cooling';
+import { ALT_R, BELT, beltView, FAN, FAN_X, FILLER, fanView, PULLEYS, SHIM_X, shimView, STAND, STAND_Z, standView } from './art-cooling';
 import { Arrow, Art, Diagram, Label, Leader, Num, P, R } from './kit';
 import { box2, solids } from './solids';
 
 /** F5: case, gasket, oil deflector plate, second gasket, stand, spring washers and nuts, apart up the studs. */
 export function AlternatorStandStack() {
   const v = standView;
-  const top = 8;
+  const top = 26;
   const Z = STAND_Z;
   const p = (x: number, y: number, z: number): [number, number] => { const q = v.at(x, y, z); return [q[0], q[1] + top]; };
   const { Trace } = solids(v);
@@ -21,11 +21,11 @@ export function AlternatorStandStack() {
     { n: '2', z: Z.plate + 2, name: 'oil deflector plate', bold: true, blue: 'louvers down' },
     { n: '1', z: Z.gasket + 1, name: 'gasket' },
   ];
-  const filler = p(-92, -4, 352);
+  const filler = p(...FILLER);
   const washer = p(84 + 15, 84, Z.washer + 2);
   const louver = p(8, -78, Z.plate - 24);
   return (
-    <Diagram title="Alternator stand stack: gasket, oil deflector plate, and stand on the case studs" height={520}>
+    <Diagram title="Alternator stand stack: gasket, oil deflector plate, and stand on the case studs" height={540}>
       {({ arrow }) => (
         <>
           <g transform={`translate(0 ${top})`}>
@@ -33,7 +33,7 @@ export function AlternatorStandStack() {
             {/* second gasket, only if the plate takes one */}
             <Trace points={box2(-104, -104, 104, 104, 18).map(([x, y]): V3 => [x, y, Z.second])} className="dg-ghost" style={{ strokeWidth: 2 }} />
           </g>
-          <Label x={p(-92, 0, 352)[0] - 4} y={18} anchor="middle">oil filler</Label>
+          <Label x={filler[0]} y={18} anchor="middle">oil filler</Label>
           <Leader x1={filler[0]} y1={filler[1] - 2} x2={filler[0]} y2={24} />
           {layers.map((l) => {
             const [x, y] = l.n === '5' ? p(84 + 14, 84, l.z) : corner(l.z);
@@ -53,7 +53,7 @@ export function AlternatorStandStack() {
           <Leader x1={p(-92, -84, 74)[0]} y1={p(-92, -84, 74)[1]} x2={82} y2={p(-92, -84, 74)[1] + 6} />
           <Label x={12} y={p(-92, -84, 74)[1] + 10} size="sm" tone="muted">four studs</Label>
           <Arrow d={`M36,${p(-92, -84, 74)[1] - 12} V150`} id={arrow} />
-          <Label x={14} y={478} size="sm" tone="muted" lines={['Shown apart. Each part goes down over the studs', 'onto the one below it.']} />
+          <Label x={14} y={498} size="sm" tone="muted" lines={['Shown apart. Each part goes down over the studs', 'onto the one below it.']} />
         </>
       )}
     </Diagram>

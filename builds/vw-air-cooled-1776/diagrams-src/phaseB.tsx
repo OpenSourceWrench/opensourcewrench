@@ -34,9 +34,6 @@ export function CaseBottomRelief() {
         <>
           <g transform="translate(0 24)">
             <Art id="case-bottom-relief" {...RELIEF} />
-            {/* the plugs' flat ends */}
-            <Shaded>{PORTS.map((p) => <v.Face key={p.x} metal="steel" points={ring([p.x, PORT_Y], 20).map(([x, y]): V3 => [x, y, p.plug[1]])} />)}</Shaded>
-            <path d={`M${v.at(-285, 0, 0).join()} L${v.at(285, 0, 0).join()}`} className="dg-split" />
             {PORTS.map((p) => <Spring key={p.x} center={[p.x, PORT_Y, 0]} r={11.5} from={p.piston[1] - 2} to={p.end + 2} coils={Math.round(p.spring / 11)} wire={3} />)}
           </g>
           <Label x={320} y={18} anchor="middle" tone="muted">bottom view of the case</Label>
@@ -48,8 +45,8 @@ export function CaseBottomRelief() {
             const anchor = t.left ? 'end' : 'start';
             return (
               <g key={t.side}>
-                <Label x={px} y={top - 2} anchor="middle" weight="bold">{t.side}</Label>
-                <Arrow d={`M${px},${y(p.piston[0]) - 4} V${y(0) + 14}`} id={arrow} />
+                <Label x={lx} y={top + 29} anchor={anchor} weight="bold">{t.side}</Label>
+                <Arrow d={`M${px},${y(p.piston[0]) - 8} V${y(0) + 14}`} id={arrow} />
                 <Label x={lx} y={y(p.piston[0]) + 12} size="sm" anchor={anchor} lines={['relief pistons', '113115411, 16 x 19']} />
                 <Label x={lx} y={y((p.piston[1] + p.end) / 2) + (i ? 0 : 6)} size="sm" anchor={anchor} lines={t.spring} weight="bold" />
                 <Label x={lx} y={y(p.washer[0]) + (i ? 6 : 14)} size="sm" anchor={anchor} lines={['M18 x 1.5', 'C 18 x 22 sealing washers']} />
@@ -193,11 +190,19 @@ export function CamTiming() {
   const punch = [step, -step].map((d) => [onCrankGear(CRANK_GEAR.r - 18, d), onCrankGear(CRANK_GEAR.r - 3, d)].map(p));
   const dot = p([CAM_GEAR.x - CAM_GEAR.r + 13, -14, 0]);
   const cg = p([0, -14, -CRANK_GEAR.r]);
+  // The cam gear is cut off along a break line, from a gap between two teeth at the top to one at the bottom.
+  const gap = (deg: number, r: number) => p([CAM_GEAR.x + r * Math.cos((deg * Math.PI) / 180), -14, r * Math.sin((deg * Math.PI) / 180)]);
+  const root = CAM_GEAR.r - CAM_GEAR.tooth;
+  const [b0, b1] = [gap(135, root), gap(225, root)];
+  const middle = (b0[1] + b1[1]) / 2;
+  const breakLine = `C${b0[0] + 60},${b0[1] + 30} ${b0[0] + 70},${b0[1] + 90} ${b0[0] + 82},${middle - 40} S${b0[0] + 150},${middle + 30} ${b0[0] + 112},${middle + 90} S${b1[0] + 70},${b1[1] - 20} ${b1.join()}`;
   return (
-    <Diagram title="Timing mark close-up" width={600} height={500}>
+    <Diagram title="Timing mark close-up" width={600} height={470}>
       {() => (
         <>
           <g transform={`translate(0 ${top})`}><Art id="cam-timing" {...TIMING} /></g>
+          <path d={`M${b0.join()} ${breakLine} L${gap(225, 400).join()} H640 V-40 H${gap(135, 400)[0]} z`} fill="#fff" />
+          <path d={`M${b0.join()} ${breakLine}`} fill="none" stroke="#23292d" strokeWidth={1.6} />
           {punch.map(([a, b]) => <path key={a.join()} d={`M${a.join()} L${b.join()}`} className="dg-punch" style={{ strokeWidth: 5 }} />)}
           <circle cx={dot[0]} cy={dot[1]} r={5.5} className="dg-mark" />
           <Leader x1={dot[0]} y1={dot[1]} x2={304} y2={31} />
@@ -206,7 +211,7 @@ export function CamTiming() {
           {punch.map(([a]) => <Leader key={a.join()} x1={a[0]} y1={a[1]} x2={302} y2={438} />)}
           <Label x={14} y={444} weight="bold">two punch marks on the crank gear</Label>
           <Label x={cg[0]} y={cg[1] + 22} anchor="middle" tone="muted">crank gear</Label>
-          <Label x={590} y={462} anchor="end" tone="muted">cam gear</Label>
+          <Label x={584} y={middle + 6} anchor="end" tone="muted">cam gear</Label>
         </>
       )}
     </Diagram>

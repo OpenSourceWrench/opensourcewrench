@@ -58,6 +58,7 @@
 .dg-plane { fill: none; stroke: #1d5fa6; stroke-width: 2; stroke-dasharray: 7 4; }
 .dg-washer { fill: none; stroke: #1d5fa6; stroke-width: 3.5; }
 .dg-sealant { fill: #a8642c; stroke: none; }
+.dg-silicone { fill: #4d5a63; stroke: #23292d; }
 .dg-sealant-fill { fill: #a8642c; stroke: #23292d; }
 .dg-sealant-ring { fill: none; stroke: #a8642c; stroke-width: 5; }
 .dg-stud { fill: #23292d; }

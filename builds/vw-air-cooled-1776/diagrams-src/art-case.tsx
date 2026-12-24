@@ -7,7 +7,8 @@ import { around, box2, gear, ring, solids, type P2 } from './solids';
 export const RELIEF = { width: 640, height: 440 };
 /** The tilt is negative, so you look up at the bottom of the case. x runs from the flywheel to the pulley. */
 export const reliefView = view({ yaw: 0, tilt: -24, scale: 1, x: 320, y: 96 });
-export const PORT_Y = 42;
+/** The middle of the bottom. The guide doesn't say which half of the case the ports are in. */
+export const PORT_Y = 14;
 /** Heights are below the case. The springs' lengths are in proportion to their sizes in the guide, 32.3 and 82. */
 export const PORTS = [
   { x: -196, spring: 52 },
