@@ -872,7 +872,8 @@
       ],
       "procedure": [
         "Scrape the old gasket off the case flange and the bottom of the stand. Both faces must be clean and flat. {src:samba-deflector-thread}",
-        "Over the four studs: a gasket, the oil deflector plate, a second gasket if your plate takes one, then the alternator stand. VW's parts list has one gasket and the plate. {src:vw-parts-list-1973|vol. 1, p.19 to 20} Mid America says the paper gaskets above and below its steel plate are optional. {src:mam-deflector-plate}",
+        "Over the four studs: a gasket, the oil deflector plate, a second gasket if your plate takes one, then the alternator stand. VW's parts list has one gasket and the plate. {src:vw-parts-list-1973|vol. 1, p.19 to 20} Some plates have a raised sealing ring around the edge, and the gaskets are optional with those. {src:jbugs-deflector-plate}",
+        "Fit the plate with its louvers pointing down into the case. Seen from above with the pulley end toward you, the curved edges are on the left, and the straight, open edges are on the right, toward cylinders 1 and 2. {src:jbugs-deflector-plate} The middle louver is a little longer at one end, and that end points to the pulley. If the plate is marked \"top\", that goes up. {src:samba-deflector-thread} See {diagram:oil-deflector-plate}.",
         "Four spring washers and M8 nuts. Nuts {T15}.",
         "Fit the oil filler to the stand, as the alternator kit says. The oil filler is also the crankcase breather: its hose goes on with the air cleaner, in {G2}."
       ],
@@ -882,14 +883,15 @@
         ]
       },
       "checks": [
-        "The oil deflector plate is between the case and the stand, the right way up.",
+        "The oil deflector plate is between the case and the stand, with its louvers down and their open edges toward cylinders 1 and 2.",
         "The stand nuts are at {T15}."
       ],
       "gotchas": [
-        "The oil deflector plate goes in the wrong way all the time. Mid America's plate is stamped CCC, and it goes with the stamp facing up, toward the stand. If yours has a different marking, ask whoever sold it. {src:mam-deflector-plate} Without the plate, oil is thrown up into the oil filler. {src:samba-deflector-thread}"
+        "The oil deflector plate goes in the wrong way all the time. Louvers down, open edges toward cylinders 1 and 2. If it's upside down, backward, or missing, oil is thrown up into the oil filler. {src:samba-deflector-thread} {src:samba-baffle-direction}"
       ],
       "assets": [
-        "alternator-stand-stack"
+        "alternator-stand-stack",
+        "oil-deflector-plate"
       ]
     },
     {
