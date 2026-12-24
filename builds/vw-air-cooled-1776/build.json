@@ -3,6 +3,7 @@
   "revisions": [
     {
       "number": 17,
+      "date": "2026-12-24",
       "changes": [
         "Diagrams 1 to 32: better pictures, with solid parts, metal shading, and bigger text. The facts are the same, except in diagrams 5, 20, and 25.",
         "Diagram 5: the line down the middle of the case is gone, because the guide doesn't say which half the relief ports are in.",
