@@ -81,6 +81,12 @@ export function CrankBearingsBase() {
   );
 }
 
+/** The tapered left end, drawn over the art so the taper is always there. */
+export function CrankLeftEnd() {
+  const { Lathe } = solids(crankView);
+  return <Lathe n={36} open profile={[[0, 0], [0, 9], [34, 14], [43, 14], [43, 0]]} />;
+}
+
 // ---- cam-chain-parts: seen from the side, x across, z up. y is away from you.
 export const CHAIN = { width: 640, height: 420 };
 export const chainView = view({ yaw: -10, tilt: 10, scale: 1, x: 320, y: 420 });
@@ -107,30 +113,35 @@ const bezier = (p: P2[], n = 26): P2[] =>
 const flat = (points: P2[]): P2[] => points.map(([x, y]) => [x - 320, 420 - y]);
 export const ARM: P2[] = [...bezier([[370, 334], [362, 372], [336, 384], [306, 384]]), ...bezier([[306, 384], [264, 384], [246, 366], [230, 348]]).slice(1)];
 
+/** A square bar from `a` to `b`. */
+function Slanted({ a, b, r, metal }: { a: P2; b: P2; r: number; metal: 'steel' | 'iron' }) {
+  const { Cut } = solids(chainView);
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const [nx, ny] = [(-r * (b[1] - a[1])) / l, (r * (b[0] - a[0])) / l];
+  return <Cut axis="y" outline={flat([[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]])} sections={[[-r, 1], [r, 1]]} metal={metal} />;
+}
+/** The push bar, along its own slope from the arm down to the front. It's drawn over the art too, so it stays plain. */
+export const PushBar = () => <Slanted a={[235, 352]} b={[176, 411]} r={7} metal="steel" />;
+
 export function CamChainBase() {
   const { Lathe, Cut } = solids(chainView);
   const Plate = ({ points, from = -8, to = 8, metal = 'steel', smooth = true, holes }: { points: P2[]; from?: number; to?: number; metal?: 'steel' | 'aluminum' | 'iron' | 'blue' | 'bronze' | 'black'; smooth?: boolean; holes?: P2[][] }) => (
     <Cut axis="y" outline={flat(points)} sections={[[from, 1], [to, 1]]} metal={metal} smooth={smooth} holes={holes?.map(flat)} />
   );
   const box = (x: number, y: number, w: number, h: number): P2[] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
-  // The push bar, along its own slope from the arm down to the front.
-  const turned = (a: P2, b: P2, r: number, metal: 'steel' | 'iron' = 'steel') => {
-    const dx = b[0] - a[0]; const dy = b[1] - a[1]; const l = Math.hypot(dx, dy); const n: P2 = [-dy / l, dx / l];
-    return <Plate points={[[a[0] + n[0] * r, a[1] + n[1] * r], [b[0] + n[0] * r, b[1] + n[1] * r], [b[0] - n[0] * r, b[1] - n[1] * r], [a[0] - n[0] * r, a[1] - n[1] * r]]} from={-r} to={r} metal={metal} smooth={false} />;
-  };
   return (
     <Base {...CHAIN}>
       <Cut axis="y" center={cp(CAM.x, CAM.y)} outline={teeth(32, CAM.r, 6)} sections={[[-4, 1], [4, 1]]} holes={[ring(12)]} />
       <Cut axis="y" center={cp(CRANK_SPROCKET.x, CRANK_SPROCKET.y)} outline={teeth(16, CRANK_SPROCKET.r, 6)} sections={[[-4, 1], [4, 1]]} />
       <Lathe axis="y" center={cp(CRANK_SPROCKET.x, CRANK_SPROCKET.y)} profile={[[-16, 0], [-16, 9], [-4, 9], [-4, 0]]} />
-      <Plate points={bar(bezier([[262, 146], [270, 180], [277, 250], [283, 306]]), 11)} metal="black" />
+      <Plate points={bar(bezier([[258, 146], [266, 180], [272, 250], [277, 300]]), 11)} metal="black" />
       <Plate points={ARM.length ? bar(ARM, 10) : []} metal="steel" />
       <Plate points={box(358, 312, 26, 20)} from={-11} to={11} metal="bronze" smooth={false} />
       <Plate points={bar(bezier([[377, 96], [350, 190], [354, 250], [370, 318]]), 8)} metal="black" />
       <Plate points={box(364, 82, 36, 24)} from={-12} to={12} metal="blue" smooth={false} />
-      {turned([233, 354], [176, 411], 7)}
-      {turned([166, 354], [192, 380], 6, 'iron')}
-      {turned([158, 346], [169, 357], 12, 'iron')}
+      <PushBar />
+      <Slanted a={[166, 354]} b={[192, 380]} r={6} metal="iron" />
+      <Slanted a={[158, 346]} b={[169, 357]} r={12} metal="iron" />
     </Base>
   );
 }
@@ -163,7 +174,7 @@ export function ClutchBase() {
       <Lathe profile={[[c.stop - 2.5, 50], [c.stop - 2.5, 57], [c.stop + 2.5, 57], [c.stop + 2.5, 50]]} metal="black" />
       <Cut center={[c.center, 0, 0]} outline={teeth(30, 58, 5)} sections={[[-20, 1], [20, 1]]} holes={[ring(14)]} metal="aluminum" />
       {/* the discs and plates B are drawn over the art: see ClutchDiscs */}
-      <Lathe profile={[[c.snap - 2.5, 15], [c.snap - 2.5, 21], [c.snap + 2.5, 21], [c.snap + 2.5, 15]]} metal="black" />
+      <Lathe profile={[[c.snap - 2.5, 15], [c.snap - 2.5, 21], [c.snap + 2.5, 21], [c.snap + 2.5, 15]]} metal="iron" />
       <Lathe profile={[[c.lifter - 9, 0], [c.lifter - 9, 12], [c.lifter + 9, 12], [c.lifter + 9, 0]]} metal="blue" />
       <Lathe profile={[[c.pressure - 8, 0], [c.pressure - 8, 82], [c.pressure - 5, 85], [c.pressure + 5, 85], [c.pressure + 8, 82], [c.pressure + 8, 0]]} metal="aluminum" />
       {[48, -48].map(coil)}
@@ -182,13 +193,13 @@ export function OilFilterBase() {
   return (
     <Base {...FILTER}>
       <Lathe profile={[[0, 0], [0, 15], [x.gear - 13, 15], [x.gear - 13, 0]]} />
-      <Cut center={[x.gear, 0, 0]} outline={teeth(30, 66, 8)} sections={[[-16, 0.8], [-3, 1], [14, 1]]} holes={[ring(15.5)]} />
+      <Cut center={[x.gear, 0, 0]} outline={teeth(30, 66, 8)} sections={[[-17, 0.76], [-1, 1], [15, 1]]} holes={[ring(15.5)]} />
       <Lathe profile={[[x.rotor - 22, 15], [x.rotor - 22, 80], [x.rotor + 40, 80], [x.rotor + 40, 71], [x.rotor - 14, 71], [x.rotor - 14, 15]]} metal="aluminum" />
       <Lathe profile={[[x.washer - 2, 15], [x.washer - 2, 29], [x.washer + 2, 29], [x.washer + 2, 15]]} />
       {/* the lock nut and its chamfer are drawn over the art: see LockNut */}
       <Lathe profile={[[x.oring - 3, 66], [x.oring, 63], [x.oring + 3, 66], [x.oring, 69]]} metal="black" />
       <Lathe profile={[[x.cap - 8, 0], [x.cap - 8, 70], [x.cap + 8, 70], [x.cap + 8, 0]]} metal="aluminum" />
-      <Lathe profile={[[x.snap - 2.5, 68], [x.snap - 2.5, 77], [x.snap + 2.5, 77], [x.snap + 2.5, 68]]} metal="black" />
+      <Lathe profile={[[x.snap - 2.5, 68], [x.snap - 2.5, 77], [x.snap + 2.5, 77], [x.snap + 2.5, 68]]} metal="iron" />
     </Base>
   );
 }

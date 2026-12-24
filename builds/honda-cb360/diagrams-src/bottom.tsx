@@ -1,6 +1,6 @@
 import { fill, MetalDefs } from '../../../scripts/diagram-art';
 import {
-  BEARINGS, CAM, CAM_SPROCKET_X, CHAIN, chainView, CLUTCH, CLUTCH_X, ClutchDiscs, clutchView, cp, CRANK, CRANK_SPROCKET, crankView, DISCS, FILTER, FILTER_X, filterView, LockNut, ROD_TOP, RODS,
+  BEARINGS, CAM, CAM_SPROCKET_X, CHAIN, chainView, CLUTCH, CLUTCH_X, ClutchDiscs, clutchView, cp, CRANK, CRANK_SPROCKET, CrankLeftEnd, crankView, DISCS, FILTER, FILTER_X, filterView, LockNut, PushBar, ROD_TOP, RODS,
 } from './art-bottom';
 import { Arrow, Art, Diagram, Label, Leader } from './kit';
 
@@ -16,12 +16,13 @@ export function CrankBearings() {
   const [sx, sy] = at(CAM_SPROCKET_X, 0, 32);
   const [dx, dy] = at(BEARINGS[3].x, 0, BEARINGS[3].r + 10);
   return (
-    <Diagram title="Crank bearings and cam chain sprocket" width={CRANK.width} height={422}>
+    <Diagram title="Crank bearings and cam chain sprocket" width={CRANK.width} height={436}>
       {() => (
         <>
           <MetalDefs />
           <g transform={`translate(0 ${top})`}>
             <Art id="crank-bearings" {...CRANK} />
+            <CrankLeftEnd />
             {/* the dowels are drawn over the art: they're too small to trust to a repaint */}
             {BEARINGS.map((b) => <Round key={b.x} axis="z" center={[b.x, 0, b.r]} from={-2} to={10} r={5} metal="blue" />)}
           </g>
@@ -80,11 +81,12 @@ export function CamChainParts() {
     <Diagram title="Cam chain, chain guide, and tensioner parts, seen from the right side" height={440}>
       {({ arrow }) => (
         <>
+          <MetalDefs />
+          <Art id="cam-chain-parts" {...CHAIN} />
+          <PushBar />
           <Label x={30} y={30} weight="bold">front</Label>
           <Label x={610} y={30} anchor="end" weight="bold">back</Label>
-          <Label x={320} y={20} anchor="middle" size="sm" tone="muted">seen from the right side</Label>
-
-          <Art id="cam-chain-parts" {...CHAIN} />
+          <Label x={320} y={30} anchor="middle" size="sm" tone="muted">seen from the right side</Label>
           {/* the chain and the spring are drawn over the art, so every link stays the same */}
           <polygon points={chain} fill="none" stroke="#1d2327" strokeWidth={8} strokeLinejoin="round" />
           <polygon points={chain} fill="none" stroke="#c3c9cf" strokeWidth={5} strokeLinejoin="round" />
@@ -94,15 +96,15 @@ export function CamChainParts() {
           <Arrow d={`M${a0.map((v) => v.toFixed(1)).join(',')} L${a1.map((v) => v.toFixed(1)).join(',')}`} id={arrow} />
 
           <L from={[320, 74]} to={[440, 56]}>cam sprocket</L>
-          <L from={[286, 262]} to={[200, 270]} side="end">cam chain</L>
-          <L from={[268, 176]} to={[200, 160]} side="end" bold>cam chain guide</L>
+          <L from={[281, 122]} to={[200, 112]} side="end">cam chain</L>
+          <L from={[269, 214]} to={[200, 214]} side="end" bold>cam chain guide</L>
           <L from={[358, 210]} to={[440, 210]} bold>tensioner slipper</L>
           <L from={[396, 94]} to={[440, 94]}>upper tensioner holder</L>
           <L from={[380, 322]} to={[440, 322]}>lower damper</L>
           <L from={[338, 380]} to={[440, 392]}>tensioner arm</L>
           <L from={[182, 405]} to={[110, 412]} side="end">push bar</L>
           <L from={[162, 352]} to={[110, 340]} side="end">set bolt</L>
-          <L from={[322, 326]} to={[330, 262]}>crank</L>
+          <Label x={p(320, 290)[0]} y={p(320, 290)[1]} anchor="middle" size="sm" tone="muted">crank</Label>
         </>
       )}
     </Diagram>
@@ -166,8 +168,8 @@ export function ClutchStack() {
           <Label x={b.x} y={328} anchor="middle" size="sm" weight="bold">seven plates B</Label>
           <Leader x1={n.x} y1={n.y} x2={n.x + 8} y2={314} />
           <Label x={n.x + 8} y={328} anchor="middle" size="sm">25 mm snap ring</Label>
-          <Leader x1={pr.x} y1={pr.y} x2={pr.x + 14} y2={314} />
-          <Label x={pr.x + 18} y={328} anchor="middle" size="sm" weight="bold">pressure plate</Label>
+          <Leader x1={pr.x} y1={pr.y} x2={pr.x + 20} y2={314} />
+          <Label x={pr.x + 32} y={328} anchor="middle" size="sm" weight="bold">pressure plate</Label>
         </>
       )}
     </Diagram>
@@ -206,17 +208,17 @@ export function OilFilterRotor() {
           <Leader x1={snap[0]} y1={snap[1]} x2={snap[0]} y2={30} />
           <Label x={snap[0]} y={24} anchor="middle" size="sm" weight="bold">45 mm snap ring</Label>
 
-          <Leader x1={chamfer[0]} y1={chamfer[1]} x2={chamfer[0]} y2={254} />
-          <Label x={62} y={268} size="sm" tone="muted">larger chamfer toward the crank</Label>
-          <Leader x1={shaft[0]} y1={shaft[1]} x2={shaft[0]} y2={286} />
-          <Label x={14} y={300} size="sm" tone="muted">right end of the crank</Label>
+          <Leader x1={chamfer[0]} y1={chamfer[1]} x2={chamfer[0]} y2={278} />
+          <Label x={50} y={292} size="sm" tone="muted">larger chamfer toward the crank</Label>
+          <Leader x1={shaft[0]} y1={shaft[1]} x2={shaft[0]} y2={302} />
+          <Label x={14} y={316} size="sm" tone="muted">right end of the crank</Label>
           <Leader x1={washer[0]} y1={washer[1]} x2={washer[0]} y2={254} />
           <Label x={washer[0]} y={268} anchor="middle" size="sm" weight="bold">16 mm lock washer</Label>
           <Label x={washer[0]} y={284} anchor="middle" size="sm" tone="muted">OUTSIDE facing out</Label>
           <Leader x1={oring[0]} y1={oring[1]} x2={oring[0]} y2={318} />
           <Label x={oring[0]} y={332} anchor="middle" size="sm">41 x 2 mm O-ring</Label>
-          <Leader x1={cap[0]} y1={cap[1]} x2={cap[0] + 40} y2={318} />
-          <Label x={cap[0] + 48} y={332} anchor="middle" size="sm" weight="bold">oil filter cap</Label>
+          <Leader x1={cap[0]} y1={cap[1]} x2={cap[0] + 52} y2={318} />
+          <Label x={cap[0] + 64} y={332} anchor="middle" size="sm" weight="bold">oil filter cap</Label>
 
           {/* face view: a rib of the cap on an index mark of the rotor */}
           <circle cx={face.x} cy={face.y} r={face.r} fill={fill('aluminum', 'side')} stroke="#1d2327" strokeWidth={1.6} />

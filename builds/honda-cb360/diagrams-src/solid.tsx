@@ -62,12 +62,12 @@ export function solids(v: View) {
   }
 
   /** A turned part. `profile` is its section, as [along the axis, radius], all the way round. */
-  function Lathe({ axis = 'x', center = [0, 0, 0], profile, metal = 'steel', n = 90, dim }: { axis?: Axis; center?: V3; profile: P2[]; metal?: Metal; n?: number; /** Darker, for a face that would be nearly white. */ dim?: number }) {
+  function Lathe({ axis = 'x', center = [0, 0, 0], profile, metal = 'steel', n = 90, dim, open = false }: { axis?: Axis; center?: V3; profile: P2[]; metal?: Metal; n?: number; /** Darker, for a face that would be nearly white. */ dim?: number; /** Leave the last end open, where it runs into the part next to it. */ open?: boolean }) {
     const s = Math.sign(area(profile));
     const polys: Poly[] = [];
     profile.forEach(([d0, r0], i) => {
       const [d1, r1] = profile[(i + 1) % profile.length];
-      if (r0 === 0 && r1 === 0) return;
+      if ((r0 === 0 && r1 === 0) || (open && i === profile.length - 2)) return;
       const len = Math.hypot(d1 - d0, r1 - r0);
       const cuts = Math.max(1, Math.ceil(len / 14));
       const nd = (s * (r1 - r0)) / len;
@@ -81,7 +81,7 @@ export function solids(v: View) {
           const normal = nrm(k);
           const ink: [number, number][] = [];
           if (c === 0 && r0 > 0) ink.push([0, 1]);
-          if (c === cuts - 1 && r1 > 0) ink.push([2, 3]);
+          if (c === cuts - 1 && r1 > 0 && !(open && i === profile.length - 3)) ink.push([2, 3]);
           // the edge of what you can see
           if (v.near(...nrm(k + 1)) <= 1e-4) ink.push([1, 2]);
           if (v.near(...nrm(k - 1)) <= 1e-4) ink.push([3, 0]);

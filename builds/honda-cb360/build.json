@@ -2,6 +2,12 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 4,
+      "changes": [
+        "Diagrams 1 to 11: redrawn, with solid shaded parts in place of flat shapes. The parts, their order, the marks, and the numbers are the same."
+      ]
+    },
+    {
       "number": 3,
       "date": "2026-12-11",
       "changes": [

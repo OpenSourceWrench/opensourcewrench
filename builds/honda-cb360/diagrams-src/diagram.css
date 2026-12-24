@@ -66,8 +66,8 @@
 .dg-leader line { stroke: #565e64; stroke-width: 1; }
 .dg-leader circle { fill: #565e64; }
 .dg-label { fill: #23292d; }
-.dg-sm { font-size: 12px; }
-.dg-md { font-size: 14px; }
+.dg-sm { font-size: 14px; }
+.dg-md { font-size: 16px; }
 .dg-lg { font-size: 24px; }
 .dg-bold { font-weight: 600; }
 .dg-tone-muted { fill: #565e64; }

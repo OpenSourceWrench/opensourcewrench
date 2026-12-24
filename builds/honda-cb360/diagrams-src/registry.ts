@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { CamChainBase, ClutchBase, CrankBearingsBase, OilFilterBase } from './art-bottom';
-import { CamSprocketBase, PistonRingsBase, PointsPlateBase, SlipperHeightBase, TimingMarksBase, ValveClearanceBase } from './art-top';
+import { CamSprocketBase, PistonRingsBase, PointsPlateBase, TimingMarksBase, ValveClearanceBase } from './art-top';
 import { CamChainParts, ClutchStack, CrankBearings, OilFilterRotor } from './bottom';
 import { CamSprocketMarks, HeadNutOrder, PistonRings, PointsPlate, SlipperHeight, TimingMarks, ValveClearance } from './top';
 
@@ -26,7 +26,6 @@ export const bases: Record<string, FC> = {
   'clutch-stack': ClutchBase,
   'oil-filter-rotor': OilFilterBase,
   'piston-rings': PistonRingsBase,
-  'slipper-height': SlipperHeightBase,
   'timing-marks': TimingMarksBase,
   'cam-sprocket-marks': CamSprocketBase,
   'valve-clearance': ValveClearanceBase,

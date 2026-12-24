@@ -50,7 +50,7 @@ export function CamSprocketBase() {
   const { Box } = camView;
   return (
     <Base {...CAM_MARKS}>
-      <Box center={[0, 50, -55]} size={[540, 80, 110]} metal="aluminum" />
+      <Box center={[0, 50, -55]} size={[540, 80, 110]} metal="steel" />
       <Cut axis="y" outline={teeth(34, CAM_R, 9)} sections={[[-6, 1], [6, 1]]} holes={[ring(16)]} />
       <Lathe axis="y" profile={[[6, 0], [6, 16], [-16, 16], [-18, 14], [-18, 0]]} />
     </Base>
@@ -102,25 +102,24 @@ export function PointsPlateBase() {
   );
 }
 
-// ---- slipper-height: one view for each panel. z is up from the top face of the head.
-export const SLIPPER = { width: 720, height: 250 };
-export const SLIPPERS = [{ x: 122, top: 44, ok: true }, { x: 362, top: 92, ok: false }, { x: 602, top: -22, ok: false }];
-export const slipperView = (x: number) => view({ yaw: 0, tilt: 20, scale: 1, x, y: 150 });
+// ---- slipper-height: boxes only, so it's drawn straight into the diagram. z is up from the top face of the head.
+export const SLIPPERS = [{ x: 118, top: 44, ok: true }, { x: 360, top: 92, ok: false }, { x: 597, top: -32, ok: false }];
+export const slipperView = (x: number) => view({ yaw: 0, tilt: 22, scale: 1, x, y: 216 });
+export const SLIPPER_X = 44;
 
-export function SlipperHeightBase() {
+/** The head, cut open in front of the chain opening, with the slipper standing in it. */
+export function SlipperInHead({ x, top, ok }: (typeof SLIPPERS)[number]) {
+  const { Box, Face } = slipperView(x);
+  const [w, d, h, slot] = [98, 50, 72, 15];
+  const [l, r] = [SLIPPER_X - slot, SLIPPER_X + slot];
   return (
-    <Base {...SLIPPER}>
-      {SLIPPERS.map((s) => {
-        const { Box } = slipperView(s.x);
-        return (
-          <g key={s.x}>
-            <Box center={[0, 40, -35]} size={[190, 40, 70]} />
-            <Box center={[-32, 5, -35]} size={[126, 30, 70]} />
-            <Box center={[44, 5, (s.top - 70) / 2]} size={[13, 7, s.top + 70]} metal={s.ok ? 'blue' : 'red'} />
-            <Box center={[76, 5, -35]} size={[38, 30, 70]} />
-          </g>
-        );
-      })}
-    </Base>
+    <g>
+      <Face points={[[l, 24, 0], [r, 24, 0], [r, 24, -h], [l, 24, -h]]} metal="iron" kind="side" />
+      <Face points={[[l, 24, -h], [r, 24, -h], [r, 0, -h], [l, 0, -h]]} metal="iron" />
+      <Face points={[[-w, 0, 0], [l, 0, 0], [l, 24, 0], [r, 24, 0], [r, 0, 0], [w, 0, 0], [w, d, 0], [-w, d, 0]]} metal="aluminum" />
+      <Box center={[SLIPPER_X, 7, (top - h) / 2]} size={[13, 7, top + h]} metal={ok ? 'blue' : 'red'} />
+      <Face points={[[-w, 0, 0], [l, 0, 0], [l, 0, -h], [-w, 0, -h]]} metal="aluminum" kind="side" />
+      <Face points={[[r, 0, 0], [w, 0, 0], [w, 0, -h], [r, 0, -h]]} metal="aluminum" kind="side" />
+    </g>
   );
 }
