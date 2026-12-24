@@ -246,8 +246,8 @@ export function OilPumpChecks() {
           <Clearance n="4" a={holeEdge(ax + 2)} b={shaftTop(ax + 2)} out={76} inside={28} />
           <Leader x1={holeEdge(ax + 18)[0]} y1={(holeEdge(ax + 18)[1] + shaftTop(ax + 18)[1]) / 2} x2={452} y2={300} />
           <Label x={434} y={274} size="sm" weight="bold" lines={['hole in the', 'side cover']} />
-          <clipPath id="ysm12-tang"><path clipRule="evenodd" d={`M0,0 H640 V492 H0 z ${path(tangEnd)}`} /></clipPath>
-          <g clipPath="url(#ysm12-tang)"><g transform={`translate(0 ${top})`}>
+          <clipPath id="tang"><path clipRule="evenodd" d={`M0,0 H640 V492 H0 z ${path(tangEnd)}`} /></clipPath>
+          <g clipPath="url(#tang)"><g transform={`translate(0 ${top})`}>
             <cut4.Box center={[(CUT4.to + CUT4.tang) / 2, 0, z]} size={[CUT4.tang - CUT4.to, 40, CUT4.slotHalf * 2 - 3]} metal="blue" />
           </g></g>
           <path d={`M${p4(CUT4.tang + 3, 0, z)} L${p4(CUT4.cam - 1, 0, z)}`} className="dg-axis" />
@@ -285,7 +285,7 @@ export function OilRegulator() {
         {open && <Arrow d={`M${d(mid - 6, 0)} L${d(V.port - 2, 0)} C${d(V.port - 12, -1)} ${d(V.seat, -19.5)} ${d(ball + 2, -19.8)} C${d(ball - 14, -20)} ${d(drain, -18)} ${d(drain, -40)} V${at(0, V.bottom)[1] + 26}`} id={ids.arrowBlue} className="dg-oil-line dg-oil-back" />}
         <Label x={at(mid)[0]} y={56} anchor="middle" size="sm" tone="blue">to the bearings</Label>
         <Label x={at(mid)[0]} y={at(0, V.bottom)[1] + 43} anchor="middle" size="sm" tone="blue">from the oil filter</Label>
-        {open && <Label x={at(drain)[0]} y={at(0, V.bottom)[1] + 43} anchor="middle" size="sm" tone="blue">to the oil pan</Label>}
+        {open && <Label x={at(drain)[0] - 9} y={at(0, V.bottom)[1] + 43} anchor="middle" size="sm" tone="blue">to the oil pan</Label>}
       </g>
     );
   };
