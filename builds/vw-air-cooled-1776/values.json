@@ -607,7 +607,7 @@
       "status": "sourced",
       "sources": [
         {
-          "id": "candelaria-rocker-geometry",
+          "id": "samba-rocker-geometry",
           "at": "p.2 and p.4",
           "says": "adjust the height of the rocker arm assembly using shims under the mounting blocks so that the push rod length will extend the valve to the point of half of the Total Valve Lift and the plane on the end of the adjuster screw should be parallel to any unaffected valve stem plane"
         }
