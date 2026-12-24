@@ -139,6 +139,7 @@ it('puts nothing on the crank nose but the pulley, its key, washer and bolt; the
   const i1 = b.step('I1')!;
   const text = [...i1.parts, ...i1.procedure, ...i1.checks].join(' ');
   expect(text).toContain('Nothing else goes on the crank nose: the shims are for the alternator pulley.');
+  expect(text).toContain("There's no seal there either.");
   expect(text).not.toMatch(/(?<!alternator )pulley nut/);
 });
 
