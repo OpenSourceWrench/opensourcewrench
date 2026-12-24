@@ -245,6 +245,14 @@
       "alt": "The crank nose, facing the pulley end, with cylinder 4 on the left and cylinder 2 on the right, in the four key positions, turning clockwise. Key left, at 9 o'clock: #1 and #3 TDC. Key up, at 12 o'clock on the case seam: timing marks line up. Key right, at 3 o'clock: #2 and #4 TDC. Key down, at 6 o'clock on the case seam: all 4 valves closed on one side. Not TDC: pistons halfway, going opposite ways. Check that all four rockers have play.",
       "caption": "What the crank's woodruff key tells you, facing the pulley end and turning the crank clockwise.",
       "number": 30
+    },
+    {
+      "id": "head-deflector",
+      "type": "diagram",
+      "file": "diagrams/head-deflector.svg",
+      "number": 31,
+      "alt": "Left: the underside of the head, with the fins on both sides of the gap between the two cylinders, and the small head deflector tin over the gap with four legs between the fins. Right: a side view of the air path, straight down the gap, then turned both ways along the bottom of the head by the tin. Below: the 1 and 2 side tin has a slot for the thermostat rod, and the 3 and 4 side tin is solid.",
+      "caption": "Small head deflector tin, one in the underside of each head. It turns the air along the bottom of the head."
     }
   ]
 }

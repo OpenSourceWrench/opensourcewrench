@@ -11,7 +11,7 @@ it('has every step, value, part and diagram, in order', () => {
   expect(b.values.measurements.map((m) => m.id)).toEqual(ids('M', 11));
   expect(b.values.sealant.map((s) => s.id)).toEqual(ids('S', 12));
   expect(b.build.sheet.map((p) => p.id)).toEqual(ids('P', 20));
-  expect(b.diagrams().map((d) => d.number)).toEqual(Array.from({ length: 30 }, (_x, i) => i + 1));
+  expect(b.diagrams().map((d) => d.number)).toEqual(Array.from({ length: 31 }, (_x, i) => i + 1));
 });
 
 it('says which steps come first', () =>
@@ -199,6 +199,18 @@ it('credits forum posts to the site, not to the poster by name', () => {
   expect(text).not.toMatch(/candelaria/i);
   expect(JSON.stringify(revisions.filter((r) => r.number > 14))).not.toMatch(/candelaria/i);
   expect(b.step('C8')!.procedure.join(' ')).toContain('A poster on TheSamba puts one small bubble level');
+});
+
+it('says what the small head deflector tins are, where they go, and shows it', () => {
+  const f1 = b.step('F1')!;
+  expect(f1.parts.join(' ')).toContain('one for each head');
+  expect(f1.procedure.join(' ')).toMatch(/underside of each head, in the middle/);
+  expect(f1.procedure.join(' ')).toMatch(/slot for the thermostat rod goes on the 1 and 2 side/);
+  expect(f1.assets).toEqual(['head-deflector']);
+  expect(b.step('C7')!.procedure[0]).toContain('{F1}');
+  expect(f1.procedure[0]).toContain('New heads come without them');
+  const save = 'Save your old head studs and small head deflector tins, even if you intend to scrap the heads.';
+  for (const where of [b.step('A1')!.procedure, f1.gotchas, b.build.notes]) expect(JSON.stringify(where)).toContain(save);
 });
 
 it('does the mock-up with the rings off the pistons', () => {

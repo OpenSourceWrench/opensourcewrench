@@ -438,6 +438,24 @@
         "vw-type1"
       ],
       "url": "https://www.thesamba.com/vw/forum/archive/index.php/o-t--t-135282--.html"
+    },
+    {
+      "id": "samba-head-deflector",
+      "title": "TheSamba, Small cylinder head deflector tin?",
+      "type": "forum",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "https://www.thesamba.com/vw/forum/archive/index.php/o-t--t-504027--.html"
+    },
+    {
+      "id": "vw-resource-engine-tin",
+      "title": "vw-resource.com, Engine Tin",
+      "type": "builder",
+      "appliesTo": [
+        "vw-type1"
+      ],
+      "url": "http://vw-resource.com/engine_tin.html"
     }
   ]
 }

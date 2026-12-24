@@ -88,3 +88,65 @@ export function CrankKeyTdc() {
     </Diagram>
   );
 }
+
+/** F1: the small deflector tin in the underside of each head, seen from below, and the air path it makes. */
+export function HeadDeflector() {
+  const fins = [0, 1, 2, 3, 4, 5, 6, 7];
+  /** The tin: a plate with two legs on each side. */
+  const tin = (cx: number, cy: number, slot = false) => (
+    <>
+      {[-1, 1].flatMap((sx) => [-14, 14].map((dy) => (
+        <R key={`${sx}${dy}`} x={sx < 0 ? cx - 50 : cx + 28} y={cy + dy - 4} width={22} height={8} rx={2} className="dg-part dg-blue" />
+      )))}
+      <R x={cx - 30} y={cy - 30} width={60} height={60} rx={4} className="dg-part dg-blue" />
+      {slot && <R x={cx - 5} y={cy - 32} width={10} height={36} rx={4} className="dg-hole" />}
+    </>
+  );
+  const cx = 180;
+  const cy = 160;
+  const ax = 530;
+  return (
+    <Diagram title="Small head deflector tin in the underside of the head" width={720} height={450}>
+      {({ arrowBlue }) => (
+        <>
+          <Label x={cx} y={34} anchor="middle" size="lg" weight="bold">underside of the head</Label>
+          <R x={40} y={90} width={280} height={140} rx={10} className="dg-part dg-case" />
+          {/* the open gap in the middle, and the fins on both sides of it */}
+          <R x={cx - 24} y={96} width={48} height={128} className="dg-hole" />
+          {fins.map((i) => (
+            <g key={i}>
+              <line x1={52} y1={104 + i * 16} x2={cx - 24} y2={104 + i * 16} className="dg-hatch" />
+              <line x1={cx + 24} y1={104 + i * 16} x2={308} y2={104 + i * 16} className="dg-hatch" />
+            </g>
+          ))}
+          {tin(cx, cy)}
+          <Leader x1={cx} y1={216} x2={cx - 46} y2={262} />
+          <Label x={cx - 50} y={278} anchor="middle" size="sm">gap between the two cylinders</Label>
+          <Leader x1={cx + 42} y1={146} x2={cx + 90} y2={76} />
+          <Label x={cx + 94} y={70} anchor="middle" size="sm">four legs</Label>
+          <Leader x1={76} y1={120} x2={66} y2={78} />
+          <Label x={62} y={70} anchor="middle" size="sm">fins</Label>
+
+          <Label x={ax} y={34} anchor="middle" size="lg" weight="bold">air path</Label>
+          <Label x={ax} y={56} anchor="middle" size="sm" tone="muted">side view</Label>
+          <R x={ax - 140} y={96} width={116} height={100} rx={8} className="dg-part dg-case" />
+          <R x={ax + 24} y={96} width={116} height={100} rx={8} className="dg-part dg-case" />
+          <Label x={ax - 82} y={150} anchor="middle" tone="muted">head</Label>
+          <Label x={ax + 82} y={150} anchor="middle" tone="muted">head</Label>
+          <R x={ax - 34} y={218} width={68} height={7} rx={2} className="dg-part dg-blue" />
+          {[-1, 1].map((s) => (
+            <path key={s} d={`M${ax + s * 8},72 V198 Q${ax + s * 8},208 ${ax + s * 20},208 H${ax + s * 136}`} className="dg-flow dg-flow-blue dg-air" markerEnd={`url(#${arrowBlue})`} />
+          ))}
+          <Label x={ax} y={250} anchor="middle" size="sm" lines={['small head deflector tin', 'turns the air along the bottom of the head']} />
+
+          {tin(130, 350, true)}
+          <Label x={196} y={346} weight="bold">1 and 2 side</Label>
+          <Label x={196} y={364} size="sm">slot for the thermostat rod</Label>
+          {tin(460, 350)}
+          <Label x={526} y={346} weight="bold">3 and 4 side</Label>
+          <Label x={526} y={364} size="sm">solid</Label>
+        </>
+      )}
+    </Diagram>
+  );
+}

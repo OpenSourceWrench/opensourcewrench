@@ -14,7 +14,8 @@
       "procedure": [
         "Lay out every part and check it off against the parts list. Check the part numbers and sizes too.",
         "Clean every part with parts cleaner and blow it dry. Do not use rags that shed lint. You'll clean them again before final assembly.",
-        "Look over every part for damage, wear and debris. Sort out anything that isn't right now, not halfway through the build."
+        "Look over every part for damage, wear and debris. Sort out anything that isn't right now, not halfway through the build.",
+        "Save your old head studs and small head deflector tins, even if you intend to scrap the heads. New heads come without the tins ({F1})."
       ],
       "checks": [
         "Nothing is missing, and every part is clean and the right one."
@@ -629,6 +630,7 @@
         "Torque wrench"
       ],
       "procedure": [
+        "Jumping ahead: the small head deflector tins ({F1}) are easiest to press in now, before the heads go on.",
         "Set each head on its cylinders, aligning the four pushrod tubes. Rotate the tubes slightly for a good seal.",
         "Apply assembly lube to the head studs and all head washers and set the washers.",
         "Thread all eight nuts on by hand.",
@@ -793,16 +795,31 @@
     },
     {
       "id": "F1",
-      "title": "Small head deflector tin",
+      "title": "Small head deflector tins",
       "parts": [
-        "Small head deflector tin ({P14})"
+        "Two small head deflector tins, one for each head ({P14})"
       ],
-      "tools": [],
+      "tools": [
+        "Small flat screwdriver, to press the legs in"
+      ],
       "procedure": [
-        "This guide doesn't cover the thermostat rod or flaps (see Thermostat and cooling flaps). Fit the small head deflector tin (press the four legs between the head fins)."
+        "Check that you have them. Each is a little plate, about an inch across, with four legs. New heads come without them, so take them out of your old heads and move them over. {src:jbugs-turn-key-video} Old heads are often missing them too. {src:samba-head-deflector}",
+        "Look at the underside of each head, in the middle. There's a gap between its two cylinders, and the plate goes over it, as in {diagram:head-deflector}. The one with a slot for the thermostat rod goes on the 1 and 2 side. The 3 and 4 side one is solid. {src:samba-head-deflector}",
+        "Press the four legs in between the head fins, two on each side of the gap. With the heads already on, turn the engine over on the stand to reach them. {src:jbugs-turn-key-video}",
+        "What they do: cooling air rushes straight down the gap. The plate turns it fore and aft, through the fins along the bottom of the head. Without it, the heads run very hot underneath. {src:vw-resource-engine-tin}",
+        "This guide doesn't cover the thermostat rod or flaps (see Thermostat and cooling flaps)."
       ],
       "checks": [
-        "All four legs are pressed between the head fins."
+        "There's one in each head, and all four legs are pressed between the head fins.",
+        "Neither one pulls out by hand."
+      ],
+      "goal": "One small deflector tin in the underside of each head, so the air cools the bottom of the head.",
+      "gotchas": [
+        "Save your old head studs and small head deflector tins, even if you intend to scrap the heads.",
+        "They can work loose and fall out. Posters on TheSamba hold them with a small dab of high-temperature silicone on the legs, or with safety wire. {src:samba-head-deflector}"
+      ],
+      "assets": [
+        "head-deflector"
       ]
     },
     {
