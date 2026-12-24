@@ -144,6 +144,12 @@ it('puts the crank pulley on its key with its washer and bolt, and the shims on 
   expect(text).not.toMatch(/(?<!alternator )pulley nut/);
 });
 
+it('finds the top by the valves and a dowel, and can set lash on one side at once', () => {
+  const c9 = b.step('C9')!.procedure.join(' ');
+  expect(c9).toContain('put a wooden dowel through the spark plug hole');
+  expect(c9).toContain('all four valves on that side are closed');
+});
+
 it('puts the relief piston in closed end first, with the spring on its rim', () => {
   const b3 = b.step('B3')!.procedure.join(' ');
   expect(b3).toContain('The closed end goes in first');

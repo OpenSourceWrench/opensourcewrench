@@ -721,9 +721,11 @@
         "Valve lash is the small gap between the adjuster screw and the valve tip, or its lash cap, when the valve is closed. The gap changes as the engine heats up, so it's set with the engine cold.",
         "Do this with the engine fully cold and the valve covers off.",
         "Jumping ahead: fit the crank pulley now, so you can turn the engine and use the mark. Either put the breast plate on first ({F3}) and leave the pulley on ({I1}), or fit the pulley for now and take it off again before the tin goes on.",
+        "Before the intake and exhaust go on, you can look into the ports and watch each valve close. To find the top exactly, put a wooden dowel through the spark plug hole onto the piston and watch it rise until it stops. Use a dowel long enough to hold on to.",
         "Set #1 at firing point. The TDC notch on the crank pulley lines up with the crankcase split, with both valves closed on #1. The #3 intake valve is just opening and its exhaust valve just closing. The distributor isn't in yet, so go by the valves.",
         "Set intake and exhaust to {M9} with a feeler gauge.",
         "Rotate the crank pulley 180 degrees between cylinders and go in the firing order 1-4-3-2.",
+        "You can also set both cylinders on one side at once. There's a crank position where all four valves on that side are closed: #3 and #4 together, and #1 and #2 together. Turn the engine until all four rockers on that side have play, and set all four.",
         "Check the lash again just before the valve covers go on ({J4}), and after break-in ({L4})."
       ],
       "checks": [
