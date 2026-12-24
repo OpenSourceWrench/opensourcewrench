@@ -71,8 +71,8 @@ export function AlternatorFanStack() {
     const at = (x: number, d: number) => { const a = ((deg + d) * Math.PI) / 180; return v.at(x, ALT_R * Math.cos(a), ALT_R * Math.sin(a)); };
     return path([at(X.alt[0] + 14, -5), at(X.alt[0] + 60, -5), at(X.alt[0] + 60, 5), at(X.alt[0] + 14, 5)]);
   };
-  const slots = [-78, -96, -114, -132];
-  const from = p(X.alt[0] + 40, ALT_R * Math.cos((-114 * Math.PI) / 180), ALT_R * Math.sin((-114 * Math.PI) / 180));
+  const slots = [-86, -104, -122, -140];
+  const from = p(X.alt[0] + 40, ALT_R * Math.cos((-122 * Math.PI) / 180), ALT_R * Math.sin((-122 * Math.PI) / 180));
   const names: [string, [number, number], number, number, 'bold'?][] = [
     ['strap', p((X.strap[0] + X.strap[1]) / 2, 0, ALT_R + 4), 0, 40],
     ['backing plate', p(X.plate, 0, 92), 0, 40],

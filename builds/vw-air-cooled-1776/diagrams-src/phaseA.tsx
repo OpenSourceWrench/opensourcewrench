@@ -178,7 +178,7 @@ export function CrankExploded() {
   const dowel = p(-14, -21, -4);
   const b = EXPLODED_BEARING_Z;
   return (
-    <Diagram title="Crank exploded view (front gears, main bearings, rods)" width={640} height={500}>
+    <Diagram title="Crank exploded view (front gears, main bearings, rods)" width={640} height={512}>
       {({ arrow }) => (
         <>
           <Art id="crank-exploded" {...EXPLODED} />

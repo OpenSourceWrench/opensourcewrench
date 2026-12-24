@@ -69,6 +69,7 @@
 .dg-arrowhead-blue { fill: #1d5fa6; }
 .dg-leader line { stroke: #565e64; stroke-width: 1; }
 .dg-leader circle { fill: #565e64; }
+.dg-leaderline { stroke: #565e64; stroke-width: 1; }
 .dg-label { fill: #23292d; }
 .dg-sm { font-size: 14px; }
 .dg-md { font-size: 16px; }

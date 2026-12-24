@@ -53,9 +53,11 @@ describe('crank nose', () => {
 
   it('is listed from the pulley end in the exploded view', () => {
     expect([...NOSE_FROM_PULLEY_END]).toEqual([...CRANK_FRONT_ORDER].reverse());
-    const listed = [...svg('crank-exploded').matchAll(/<text x="624" y="([\d.]+)"[^>]*><tspan[^>]*>([^<]+)</g)]
-      .sort((p, q) => Number(p[1]) - Number(q[1]))
-      .map((m) => decode(m[2]));
+    const listed = [...svg('crank-exploded').matchAll(/<text x="[\d.]+" y="([\d.]+)"[^>]*><tspan[^>]*>([^<]+)</g)]
+      .map((m) => ({ y: Number(m[1]), t: decode(m[2]) }))
+      .filter((l) => (CRANK_FRONT_ORDER as readonly string[]).includes(l.t))
+      .sort((p, q) => p.y - q.y)
+      .map((l) => l.t);
     expect(listed).toEqual([...NOSE_FROM_PULLEY_END]);
   });
 });

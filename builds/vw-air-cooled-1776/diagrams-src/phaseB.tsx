@@ -102,7 +102,7 @@ export function CaseTopLeft() {
   const band = (x: number): V3[] => [...ring([0, 0], one.r, 24, 0, -180).map(([y, z]): V3 => [x, y, z]), ...ring([0, 0], one.r + 12, 24, -180, 0).map(([y, z]): V3 => [x, y, z])];
   const pins = SADDLES.map((s) => ({ ...s, tip: p(s.x + s.pin, 0, -s.r / 4) }));
   const thrust = p(one.x + one.w / 2, -one.r - 6, -8);
-  const split = [v.at(two.x - 19, -two.r + 2, LIFT), v.at(two.x + 19, -two.r + 2, LIFT)];
+  const split = [v.at(two.x - 27, -two.r + 2, LIFT), v.at(two.x + 27, -two.r + 2, LIFT)];
   return (
     <Diagram title="Top view of the left half with bearing positions 1 to 4" height={530}>
       {() => (
@@ -112,8 +112,9 @@ export function CaseTopLeft() {
             <Shaded>{SADDLES.map((s) => <Round key={s.n} axis="z" center={[s.x + s.pin, 0, 0]} from={-s.r * 0.72} to={-s.r / 4} r={4.5} metal="black" />)}</Shaded>
             {/* thrust surface, on both sides of the #1 saddle */}
             <Trace points={band(one.x + one.w / 2)} className="dg-part dg-blue" />
-            {[-1, 1].map((s) => <Trace key={s} closed={false} points={[[one.x - one.w / 2, s * one.r, 0.5], [one.x - one.w / 2, s * (one.r + 12), 0.5]]} className="dg-thrust" />)}
-            <path d={`M${split.map((q) => q.join()).join(' L')}`} fill="none" className="dg-splitline" />
+            <Trace closed={false} points={[[one.x - one.w / 2, one.r + 12, 0], ...ring([0, 0], one.r, 12, 0, -50).map(([y, z]): V3 => [one.x - one.w / 2, y, z])]} className="dg-thrust" style={{ fill: 'none' }} />
+            <Trace closed={false} points={[[one.x - one.w / 2, -one.r, 0], [one.x - one.w / 2, -one.r - 12, 0]]} className="dg-thrust" />
+            <path d={`M${split.map((q) => q.join()).join(' L')}`} fill="none" className="dg-splitline" style={{ strokeWidth: 1.6, strokeDasharray: '6 3' }} />
           </g>
           <Label x={12} y={26} weight="bold">left half</Label>
           <Label x={12} y={46} size="sm" tone="muted">studs facing up</Label>
@@ -199,9 +200,10 @@ export function CamTiming() {
           <g transform={`translate(0 ${top})`}><Art id="cam-timing" {...TIMING} /></g>
           {punch.map(([a, b]) => <path key={a.join()} d={`M${a.join()} L${b.join()}`} className="dg-punch" style={{ strokeWidth: 5 }} />)}
           <circle cx={dot[0]} cy={dot[1]} r={5.5} className="dg-mark" />
-          <Leader x1={dot[0]} y1={dot[1]} x2={210} y2={66} />
+          <Leader x1={dot[0]} y1={dot[1]} x2={304} y2={31} />
+          <line x1={304} y1={31} x2={216} y2={31} className="dg-leaderline" />
           <Label x={14} y={36} weight="bold" lines={['one dot on the cam gear', 'centered between']} />
-          {punch.map(([a]) => <Leader key={a.join()} x1={a[0]} y1={a[1]} x2={250} y2={426} />)}
+          {punch.map(([a]) => <Leader key={a.join()} x1={a[0]} y1={a[1]} x2={302} y2={438} />)}
           <Label x={14} y={444} weight="bold">two punch marks on the crank gear</Label>
           <Label x={cg[0]} y={cg[1] + 22} anchor="middle" tone="muted">crank gear</Label>
           <Label x={590} y={462} anchor="end" tone="muted">cam gear</Label>

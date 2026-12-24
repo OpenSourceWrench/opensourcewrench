@@ -256,7 +256,7 @@ export function DeflectorTin() {
       {({ arrowBlue }) => (
         <>
           <g transform={`translate(0 ${top})`}><Art id="deflector-tin" {...TIN} /></g>
-          {([[-1, f, 104, -66], [-1, f, 124, 6], [1, TIN_Y[1], 104, 4], [1, TIN_Y[1], 124, 10]] as const).map(([s, y, r, end]) => (
+          {([[-1, f, 104, -6], [-1, f, 124, 8], [1, TIN_Y[1], 104, 4], [1, TIN_Y[1], 124, 10]] as const).map(([s, y, r, end]) => (
             <path key={`${s}${r}`} d={air(s, y, r, end)} className="dg-flow dg-flow-blue dg-air" style={{ strokeWidth: 3 }} markerEnd={`url(#${arrowBlue})`} />
           ))}
           <Label x={p(0, 0, 172)[0]} y={24} anchor="middle" weight="bold" tone="blue">air path</Label>
