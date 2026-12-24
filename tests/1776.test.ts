@@ -135,6 +135,22 @@ it("has the maintainer's build, with the products, every part, and the moved val
   expect(b.full.sources.map((s) => s.id)).not.toContain('ss-aircooled-w100');
 });
 
+it('puts the crank pulley on its key with its washer and bolt, and the shims on the alternator pulley', () => {
+  const i1 = b.step('I1')!;
+  const text = [...i1.parts, ...i1.procedure, ...i1.checks].join(' ');
+  expect(text).toContain('The crank pulley goes on the crank nose over its woodruff key, then its washer and bolt.');
+  expect(text).toContain('The crank nose has no seal');
+  expect(text).toContain('Shims between the alternator pulley halves set the tension.');
+  expect(text).not.toMatch(/(?<!alternator )pulley nut/);
+});
+
+it('puts the relief piston in closed end first, with the spring on its rim', () => {
+  const b3 = b.step('B3')!.procedure.join(' ');
+  expect(b3).toContain('The closed end goes in first');
+  expect(b3).toContain('the spring sits on the rim of the open end');
+  expect(b3).not.toMatch(/either end/);
+});
+
 it('says which cam bearing shell the maintainer filed the tang off', () => {
   const b4 = maintainer().built.tweaks.find((t) => t.step === 'B4')!.text;
   expect(b4).toContain('The tang was filed off the plain shell');
@@ -183,7 +199,7 @@ it('sets the belt with the pulley shims and checks it by thumb, from the Intereu
   const i1 = b.step('I1')!;
   expect(i1.measurements!.ids).toEqual(['M10']);
   expect(i1.assets).toEqual(['belt-shims']);
-  expect(b.plain(i1.procedure.join(' '))).toMatch(/Take shims out from between the pulley halves to tighten the belt.*Spare shims go under the pulley nut/s);
+  expect(b.plain(i1.procedure.join(' '))).toMatch(/Take shims out from between the pulley halves to tighten the belt.*Spare shims go under the alternator pulley nut/s);
   expect(b.full.sources.find((s) => s.id === 'intereurope-manual')!.url).toBe('https://www.thesamba.com/vw/archives/manuals/1968_intereurope_manual.php');
 });
 

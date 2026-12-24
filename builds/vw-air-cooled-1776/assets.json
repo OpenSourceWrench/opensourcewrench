@@ -218,7 +218,7 @@
       "id": "belt-shims",
       "type": "diagram",
       "file": "diagrams/belt-shims.svg",
-      "alt": "Shims between the alternator pulley halves and spare shims under the pulley nut, and the belt pressed in halfway between the alternator pulley and the crank pulley",
+      "alt": "Shims between the alternator pulley halves and spare shims under the alternator pulley nut, and the belt pressed in halfway between the alternator pulley and the crank pulley",
       "caption": "Belt tension. Fewer shims between the halves make the belt tighter. Check the belt deflection halfway between the two pulleys.",
       "number": 27
     },
