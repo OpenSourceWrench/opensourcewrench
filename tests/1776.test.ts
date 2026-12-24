@@ -186,6 +186,12 @@ it('reads the crank key: left for #1 and #3 TDC, right for #2 and #4, up for the
   expect(c9.assets).toContain('crank-key-tdc');
 });
 
+it('leaves the choice of cylinder deflectors or cool tins to the reader', () => {
+  const c5 = b.step('C5')!;
+  expect(c5.procedure.join(' ')).toContain('the standard lower deflectors or cylinder cool tins, whichever you use');
+  expect(JSON.stringify([b.full.steps, b.build.sheet, b.build.notes])).not.toMatch(/leave those out|are left out|in place of the standard lower/);
+});
+
 it('does the mock-up with the rings off the pistons', () => {
   expect(b.step('C2')!.procedure[0]).toContain('leave the rings off');
   const c3 = b.step('C3')!.procedure;

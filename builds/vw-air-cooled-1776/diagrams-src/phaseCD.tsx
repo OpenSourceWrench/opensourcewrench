@@ -238,7 +238,7 @@ export function DeflectorTin() {
   const cx = 250;
   const cy = 170;
   return (
-    <Diagram title="Cylinder with the cool tin in place and the air path through the fins" height={380}>
+    <Diagram title="Cylinder with the deflector or cool tin in place and the air path through the fins" height={380}>
       {({ arrowBlue }) => (
         <>
           {[96, 86, 76, 66].map((r) => (
@@ -250,7 +250,7 @@ export function DeflectorTin() {
           {/* cool tin hugging the underside */}
           <path d={`M${cx - 104},${cy + 18} A106,106 0 0 0 ${cx + 104},${cy + 18}`} className="dg-tin" />
           <Leader x1={cx} y1={cy + 106} x2={cx + 60} y2={cy + 150} />
-          <Label x={cx + 66} y={cy + 154} weight="bold">cool tin</Label>
+          <Label x={cx + 66} y={cy + 154} weight="bold">deflector or cool tin</Label>
           <Leader x1={cx - 86} y1={cy - 40} x2={cx - 150} y2={cy - 110} />
           <Label x={cx - 200} y={cy - 114}>fins</Label>
           {/* air path */}

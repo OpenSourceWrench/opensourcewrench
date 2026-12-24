@@ -376,14 +376,14 @@ describe('the 1776', () => {
   it('shows the top end in order, with what comes first', () => {
     const d = doc(real, `${ENGINE}/top-end`);
     expect(d.querySelectorAll('.step').map((s) => s.id)).toEqual(['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9']);
-    expect(words(d.querySelector('#C6 .do-first')!.text)).toBe('Do first: C5 Cylinder cool tins');
+    expect(words(d.querySelector('#C6 .do-first')!.text)).toBe('Do first: C5 Cylinder deflectors or cool tins');
     expect(d.querySelector('#C5 .badge-stop')).toBeTruthy();
     expect(doc(real, `${ENGINE}/wrap-up`).querySelector('#L4 .badge-confirm')).toBeTruthy();
   });
   it('has all 12 categories in the menu, and links to steps done elsewhere', () => {
     const letters = doc(real, ENGINE).querySelectorAll('.nav-cat-id').map((x) => x.text).join('');
     expect(letters).toBe('ABCDEFGHIJKL');
-    expect(doc(real, `${ENGINE}/cooling`).querySelector('.elsewhere')!.text).toContain('Cylinder cool tins');
+    expect(doc(real, `${ENGINE}/cooling`).querySelector('.elsewhere')!.text).toContain('Cylinder deflectors or cool tins');
     const cam = doc(real, `${ENGINE}/cam-and-timing`);
     expect(cam.querySelectorAll('.step')).toHaveLength(0);
     expect(cam.querySelector('.elsewhere')!.text).toContain('Valve lash');
@@ -406,7 +406,7 @@ describe('the 1776', () => {
   });
   it('gives every step its own page', () => {
     const d = doc(real, `${ENGINE}/step/C5`);
-    expect(d.querySelector('h1')!.text).toBe('Cylinder cool tins');
+    expect(d.querySelector('h1')!.text).toBe('Cylinder deflectors or cool tins');
     expect(d.querySelectorAll('.step').map((s) => s.id)).toEqual(['C5']);
     expect(d.querySelector('.page-head a')!.getAttribute('href')).toBe(`/${ENGINE}/top-end`);
     expect(d.querySelectorAll('.pager a').map((a) => a.getAttribute('href'))).toEqual([`/${ENGINE}/step/C4`, `/${ENGINE}/step/C6`]);

@@ -570,24 +570,23 @@
     },
     {
       "id": "C5",
-      "title": "Cylinder cool tins",
-      "goal": "Cylinder cool tins installed. They cannot go in after the heads and pushrod tubes.",
+      "title": "Cylinder deflectors or cool tins",
+      "goal": "The tins under the cylinders are on. They can't go in after the heads and pushrod tubes.",
       "parts": [
-        "Cylinder cool tins ({P14})"
+        "The standard lower deflectors or cylinder cool tins, whichever you use ({P14})"
       ],
       "tools": [
         "Hand tools that fit the tin's fasteners"
       ],
       "procedure": [
         "Jumping ahead: these are cooling tin, but they go on now, before the pushrod tubes. The rest of the tin is in {F1} to {F4}.",
-        "Fit the cylinder cool tins under the cylinders on both sides. They replace the standard lower deflector tins, so leave those out."
+        "Fit your tins under the cylinders on both sides: the standard lower deflectors or cylinder cool tins, whichever you use."
       ],
       "checks": [
-        "The tins are on both sides before any pushrod tube goes in.",
-        "The standard lower deflector tins are left out."
+        "The tins are on both sides before any pushrod tube goes in."
       ],
       "gotchas": [
-        "STOP. Do not install pushrod tubes until the cool tins are on. This is the step most often forgotten. {src:jbugs-top-end-video}"
+        "STOP. Do not install pushrod tubes until these tins are on. This is the step most often forgotten. {src:jbugs-top-end-video}"
       ],
       "assets": [
         "deflector-tin"
