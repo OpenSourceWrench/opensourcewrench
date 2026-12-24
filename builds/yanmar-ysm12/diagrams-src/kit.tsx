@@ -11,7 +11,8 @@ export const NOT_TO_SCALE = 'not to scale';
  * and leaves out the ones it doesn't use.
  */
 function ownIds(children: ReactNode, uid: string) {
-  const markup = renderToStaticMarkup(children);
+  // Drawn inside an <svg>, so React knows these are SVG elements, then taken back out of it.
+  const markup = renderToStaticMarkup(<svg>{children}</svg>).slice('<svg>'.length, -'</svg>'.length);
   const used = new Set([...markup.matchAll(/url\(#([^)]+)\)/g)].map((m) => m[1]));
   return markup
     .replace(/<(linearGradient|radialGradient) id="([^"]+)".*?<\/\1>/g, (all, _tag, id) => (used.has(id) ? all : ''))
