@@ -10,7 +10,7 @@ export function RockerGeometry() {
   const top = 50;
   const q = ROCKER_P;
   const p = (x: number, y: number, z: number): [number, number] => { const r = v.at(x, y, z); return [r[0], r[1] + top]; };
-  const [shaft, push, screw, tip, shim] = [p(4, -34, 6), p(q.push - 12, 0, -66), p(q.valve + 9, 0, -34), p(q.valve - 9, 0, -78), p(40, 20, -110)];
+  const [shaft, push, screw, tip, shim] = [p(4, -34, 6), p(q.push - 12, 0, -66), p(q.valve + 9, 0, -34), p(q.valve + 9, 0, -62), p(40, 20, -110)];
   const plane = (z: number) => [p(q.valve - 40, 0, z), p(q.valve + 62, 0, z)];
   const [a, b] = [plane(q.tip + 3), plane(q.tip - 4)];
   return (
@@ -30,8 +30,8 @@ export function RockerGeometry() {
           <Label x={506} y={134}>adjuster screw</Label>
           <Label x={b[1][0] + 8} y={a[1][1] - 12} weight="bold" tone="blue" lines={['parallel with', 'the valve tip']} />
           <Label x={b[1][0] + 8} y={a[1][1] + 27} size="sm" lines={['at half of', 'total valve lift']} />
-          <Leader x1={tip[0]} y1={tip[1]} x2={tip[0] - 20} y2={tip[1] + 2} />
-          <Label x={tip[0] - 23} y={tip[1] + 6} size="sm" anchor="end">valve tip</Label>
+          <Leader x1={tip[0]} y1={tip[1]} x2={534} y2={346} />
+          <Label x={540} y={352}>valve tip</Label>
           <Arrow d={`M${p(-52, 34, -98).join()} L${p(-52, 34, -34).join()}`} id={arrow} />
           <Label x={p(-60, 34, -70)[0]} y={p(-60, 34, -70)[1]} anchor="end" size="sm" lines={['raise the', 'rockers']} />
           <Leader x1={shim[0]} y1={shim[1]} x2={326} y2={392} />
