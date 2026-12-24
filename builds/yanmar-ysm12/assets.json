@@ -34,7 +34,7 @@
       "id": "oil-regulator",
       "type": "diagram",
       "file": "diagrams/oil-regulator.svg",
-      "alt": "Two cutaways of the side cover. Oil comes up a passage from the oil filter and goes on to the bearings. Beside the passage is the regulator valve: a plug, a spring, and a steel ball. Below the set pressure, the spring holds the ball on its seat and all the oil goes to the bearings. Above the set pressure, the ball lifts off its seat and some of the oil goes past it to the oil pan.",
+      "alt": "Two cutaways of the side cover. Oil comes up a passage from the oil filter and goes on to the bearings. The regulator valve is a hollow part that screws into the side cover from the left, with its head outside. The spring is inside it, and pushes a steel ball to the right, onto a seat that opens into the passage. Below the set pressure, the spring holds the ball on its seat and all the oil goes to the bearings. Above the set pressure, the ball lifts off its seat, and some of the oil goes around it, along the spring inside the regulator valve, and out through a hole in the valve's head to the oil pan.",
       "caption": "The pressure regulator valve, after the manual's figure on p.6-7.",
       "number": 4
     }

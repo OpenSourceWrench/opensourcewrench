@@ -162,53 +162,59 @@ export function PumpChecksBase() {
 
 /* ---------- E2: the regulator, shut and open ---------- */
 
-/** The cover is the same in both panels, so it's painted once. The spring, the ball, and the oil are drawn over it. */
-export const REG = { width: 300, height: 206 };
-/** One panel. x is from the cover's left side, z is up from the middle of the valve's bore, and the cut is at y = 0. */
+/**
+ * The regulator, cut at y = 0. x is from the left end of the valve's head, and z is up from the middle of the ball.
+ * The valve is one hollow part: its head is outside the cover, and its thread screws into the cover's boss.
+ */
 export const V = {
-  wide: 276, top: 58, bottom: -96, deep: 44,
-  plug: 44, bore: 24, seat: 176, port: 190, portHalf: 10, passage: [208, 242] as const,
-  drain: [104, 122] as const, ball: 15, shut: 178.8, open: 150,
+  top: 58, bottom: -84, deep: 44, wall: [164, 276] as const, passage: [208, 242] as const,
+  boss: 62, bossHalf: 46, chamber: 24, seat: 176, port: 190, portHalf: 10,
+  head: 40, headDeep: 23, thread: 27, threadEnd: 120, hollow: 17.5, hollowEnd: 44, point: 29,
+  drain: [31, 42] as const, ball: 15, shut: 178.8, open: 151,
 };
-export const regView = (x = 0, y = 0) => view({ yaw: 0, tilt: 18, scale: 1, x: x + 12, y: y + 78 });
+export const regView = (x = 0, y = 0) => view({ yaw: 0, tilt: 18, scale: 1, x, y });
+const both = (half: P2[]): P2[] => [...half, ...[...half].reverse().map(([x, z]): P2 => [x, -z])];
+/** The bottom of the hollow, at x, where the drill's point left a cone. */
+const coneAt = (x: number) => -(V.hollow * (x - V.point)) / (V.hollowEnd - V.point);
+/** The hollow and the hole in the head, and the chamber and seat in the cover. `inset` keeps the oil off their edges. */
+export const hollowShape = (i = 0): P2[] => [
+  [V.point + i, 0], [V.hollowEnd + i / 2, V.hollow - i], [V.threadEnd, V.hollow - i], [V.threadEnd, i - V.hollow], [V.hollowEnd, i - V.hollow],
+  [V.drain[1] - i, coneAt(V.drain[1])], [V.drain[1] - i, i - V.head], [V.drain[0] + i, i - V.head], [V.drain[0] + i, coneAt(V.drain[0])],
+];
+export const chamberShape = (i = 0): P2[] => both([[V.threadEnd, V.chamber - i], [V.seat, V.chamber - i], [V.port, V.portHalf - i], [V.passage[0] + i, V.portHalf - i]]);
+export const passageShape = (i = 0): P2[] => [[V.passage[0] + i, V.bottom + i], [V.passage[1] - i, V.bottom + i], [V.passage[1] - i, V.top], [V.passage[0] + i, V.top]];
 
-/** A round hole cut in half along its length: dark at its edges, light in the middle. */
-const Bore = ({ id, d }: { id: 'across' | 'up'; d: string }) => <path d={d} fill={`url(#bore-${id})`} {...INK} />;
-const BoreDefs = () => (
-  <defs>
-    {(['across', 'up'] as const).map((id) => (
-      <linearGradient key={id} id={`bore-${id}`} x1="0" y1="0" x2={id === 'up' ? 1 : 0} y2={id === 'up' ? 0 : 1}>
-        <stop offset="0" stopColor="#4d5358" /><stop offset=".6" stopColor="#b9bebf" /><stop offset="1" stopColor="#868c8f" />
-      </linearGradient>
-    ))}
-    <linearGradient id="cut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#eceeee" /><stop offset="1" stopColor="#cdd2d3" /></linearGradient>
-  </defs>
-);
-
-/** The side cover, cut through the passage, the valve's bore, and the hole to the pan, with the plug in the bore. */
-function Cover() {
-  const { at, Box, Round, circle } = regView();
-  const flat = (pts: P2[]) => path(pts.map(([x, z]) => at(x, 0, z)));
+/** The side cover and the regulator valve, without the spring, the ball, and the oil. The <svg> needs <MetalDefs />, and `RegulatorDefs` once. */
+export function RegulatorBody({ x, y }: { x: number; y: number }) {
+  const { at, Box, circle } = regView(x, y);
+  const flat = (pts: P2[]) => path(pts.map(([a, z]) => at(a, 0, z)));
   const mid = (V.passage[0] + V.passage[1]) / 2;
-  const half = (V.passage[1] - V.passage[0]) / 2;
+  const [w1, w2] = V.wall;
+  // the thread, as a saw edge that the valve and the cover share
+  const thread: P2[] = Array.from({ length: 19 }, (_x, i) => [V.boss + 3 + i * 3, V.thread + (i % 2 ? 2 : -2)]);
   return (
     <g>
-      <Box center={[V.wide / 2, V.deep / 2, (V.top + V.bottom) / 2]} size={[V.wide, V.deep, V.top - V.bottom]} metal="aluminum" />
-      <path d={flat([[0, V.bottom], [V.wide, V.bottom], [V.wide, V.top], [0, V.top]])} fill="url(#cut)" {...INK} />
-      {/* the passage comes out through the top */}
-      <path d={path(circle('z', [mid, 0, V.top], () => half).slice(0, 37))} fill="#4d5358" {...INK} />
-      <Bore id="up" d={flat([[V.drain[0], V.bottom], [V.drain[1], V.bottom], [V.drain[1], -V.bore + 2], [V.drain[0], -V.bore + 2]])} />
-      <Bore id="across" d={flat([[V.port - 2, -V.portHalf], [V.passage[0] + 4, -V.portHalf], [V.passage[0] + 4, V.portHalf], [V.port - 2, V.portHalf]])} />
-      <Bore id="up" d={flat([[V.passage[0], V.bottom], [V.passage[1], V.bottom], [V.passage[1], V.top], [V.passage[0], V.top]])} />
-      <Bore id="across" d={flat([[V.plug - 4, -V.bore], [V.seat, -V.bore], [V.port, -V.portHalf], [V.port, V.portHalf], [V.seat, V.bore], [V.plug - 4, V.bore]])} />
-      <Round from={0} to={V.plug} r={V.bore} />
+      <Box center={[(w1 + w2) / 2, V.deep / 2, (V.top + V.bottom) / 2]} size={[w2 - w1, V.deep, V.top - V.bottom]} metal="aluminum" />
+      <Box center={[(V.boss + w1) / 2, V.deep / 2, 0]} size={[w1 - V.boss, V.deep, V.bossHalf * 2]} metal="aluminum" />
+      <Box center={[V.boss / 2, V.headDeep / 2, 0]} size={[V.boss, V.headDeep, V.head * 2]} metal="steel" />
+      <path d={path(circle('z', [mid, 0, V.top], () => mid - V.passage[0]).slice(0, 37))} fill="#4d5358" {...INK} />
+      {/* the cover's cut face, with its boss */}
+      <path d={flat([[V.boss, V.bossHalf], [w1, V.bossHalf], [w1, V.top], [w2, V.top], [w2, V.bottom], [w1, V.bottom], [w1, -V.bossHalf], [V.boss, -V.bossHalf]])} fill="url(#m-cover-cut)" {...INK} />
+      <path d={flat(passageShape())} fill="url(#m-bore-up)" {...INK} />
+      <path d={flat(both([[V.threadEnd - 6, V.chamber], ...chamberShape().slice(1, 4)]))} fill="url(#m-bore-across)" {...INK} />
+      <path d={flat([[V.passage[0] - 1.5, V.portHalf - 0.8], [V.passage[0] + 1.5, V.portHalf - 0.8], [V.passage[0] + 1.5, 0.8 - V.portHalf], [V.passage[0] - 1.5, 0.8 - V.portHalf]])} fill="#8d9396" />
+      {/* the valve's cut face: its head against the boss, and its thread in it */}
+      <path d={flat(both([[0, V.head], [V.boss, V.head], [V.boss, V.thread - 2], ...thread, [V.threadEnd, V.thread - 2]]))} fill="url(#m-valve-cut)" {...INK} />
+      <path d={flat(hollowShape())} fill="url(#m-bore-across)" {...INK} />
     </g>
   );
 }
-
-export const RegulatorBase = () => (
-  <Base {...REG}>
-    <BoreDefs />
-    <Cover />
-  </Base>
+export const RegulatorDefs = () => (
+  <defs>
+    {([['m-bore-across', 0, 1], ['m-bore-up', 1, 0]] as const).map(([id, x2, y2]) => (
+      <linearGradient key={id} id={id} x1="0" y1="0" x2={x2} y2={y2}><stop offset="0" stopColor="#4d5358" /><stop offset=".6" stopColor="#b9bebf" /><stop offset="1" stopColor="#868c8f" /></linearGradient>
+    ))}
+    <linearGradient id="m-cover-cut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f0f1f0" /><stop offset="1" stopColor="#ccd1d1" /></linearGradient>
+    <linearGradient id="m-valve-cut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c3ced8" /><stop offset="1" stopColor="#8b99a6" /></linearGradient>
+  </defs>
 );

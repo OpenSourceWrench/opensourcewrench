@@ -1,5 +1,5 @@
 import { fill, MetalDefs, path, type V3 } from '../../../scripts/diagram-art';
-import { CHECKS, CUT3, cut3, CUT4, cut4, FRONT_AT, PUMP, REG, regView, V } from './art-oil';
+import { chamberShape, CHECKS, CUT3, cut3, CUT4, cut4, FRONT_AT, hollowShape, passageShape, PUMP, RegulatorBody, RegulatorDefs, regView, V } from './art-oil';
 import { Ball, BallDefs, Icon, Spring, type IconName } from './icons';
 import { Arrow, Art, Diagram, Label, Leader, Num, R, Tag } from './kit';
 
@@ -263,54 +263,69 @@ export function OilPumpChecks() {
 
 /** E2: the pressure regulator valve, shut and open, after the manual's figure on p.6-7. */
 export function OilRegulator() {
-  const top = 96;
-  const X = [10, 330];
-  const mid = (V.passage[0] + V.passage[1]) / 2;
+  const axis = 178; // the middle of the ball
+  const X = [20, 344];
+  const passage = (V.passage[0] + V.passage[1]) / 2;
   const drain = (V.drain[0] + V.drain[1]) / 2;
-  const panel = (left: number, open: boolean, ids: { arrowBlue: string }) => {
-    const at = (x: number, z = 0) => regView(left, top).at(x, 0, z);
-    const flat = (pts: P2[]) => path(pts.map(([x, z]) => at(x, z)));
+  const at = (panel: number, x: number, z = 0): P2 => regView(X[panel], axis).at(x, 0, z);
+  const bottom = at(0, 0, V.bottom)[1];
+  const panel = (n: 0 | 1, ids: { arrowBlue: string }) => {
+    const open = n === 1;
     const ball = open ? V.open : V.shut;
-    const [bx, by] = at(ball);
-    const d = (x: number, z: number) => at(x, z).map((n) => n.toFixed(1)).join(',');
-    const in1 = 1.5; // keeps the oil inside the passage's own edges
+    const flat = (pts: P2[]) => path(pts.map(([x, z]) => at(n, x, z)));
+    const d = (x: number, z: number) => at(n, x, z).map((v) => v.toFixed(1)).join(',');
+    const px = at(n, passage)[0];
+    // around the ball on one side, and back to the middle of the spring
+    const around = (s: 1 | -1) => `M${d(V.port, 0)} C${d(V.port - 8, 0)} ${d(V.seat + 1, s * 19)} ${d(ball + 6, s * 19.5)} C${d(ball - 15, s * 20)} ${d(ball - 20, s * 3)} ${d(ball - 40, 0)}`;
     return (
-      <g>
-        <Art id="oil-regulator" x={left} y={top} {...REG} />
-        {/* the oil: up the passage and against the ball, and past it to the pan once it's open */}
-        <path d={flat([[V.passage[0] + in1, V.bottom + in1], [V.passage[1] - in1, V.bottom + in1], [V.passage[1] - in1, V.top], [V.passage[0] + in1, V.top], [V.passage[0] + in1, V.portHalf - in1], [V.port, V.portHalf - in1], ...(open ? [] : [[V.port, 1 - V.portHalf] as P2]), ...(open ? ([[V.seat, V.bore - in1], [V.plug + 2, V.bore - in1], [V.plug + 2, in1 - V.bore], [V.drain[0] + in1, in1 - V.bore], [V.drain[0] + in1, V.bottom + in1], [V.drain[1] - in1, V.bottom + in1], [V.drain[1] - in1, in1 - V.bore], [V.seat, in1 - V.bore]] as P2[]) : []), [V.port, in1 - V.portHalf], [V.passage[0] + in1, in1 - V.portHalf]])} className="dg-oil" />
-        <Spring x1={at(V.plug + 4)[0]} x2={bx - 10} y={by} r={13} turns={6} wire={3.4} />
-        <Ball x={bx} y={by} r={V.ball} />
-        <Arrow d={`M${at(mid)[0]},${at(0, V.bottom)[1] + 26} V${at(0, V.top)[1] - 50}`} id={ids.arrowBlue} className="dg-oil-line" />
-        {open && <Arrow d={`M${d(mid - 6, 0)} L${d(V.port - 2, 0)} C${d(V.port - 12, -1)} ${d(V.seat, -19.5)} ${d(ball + 2, -19.8)} C${d(ball - 14, -20)} ${d(drain, -18)} ${d(drain, -40)} V${at(0, V.bottom)[1] + 26}`} id={ids.arrowBlue} className="dg-oil-line dg-oil-back" />}
-        <Label x={at(mid)[0]} y={56} anchor="middle" size="sm" tone="blue">to the bearings</Label>
-        <Label x={at(mid)[0]} y={at(0, V.bottom)[1] + 43} anchor="middle" size="sm" tone="blue">from the oil filter</Label>
-        {open && <Label x={at(drain)[0] - 9} y={at(0, V.bottom)[1] + 43} anchor="middle" size="sm" tone="blue">to the oil pan</Label>}
+      <g key={n}>
+        <RegulatorBody x={X[n]} y={axis} />
+        {/* the oil: up the passage and against the ball, and past it into the hollow valve once it's open */}
+        <path d={flat(passageShape(1.2))} className="dg-oil" />
+        {open ? (
+          <><path d={flat(chamberShape(1.2))} className="dg-oil" /><path d={flat(hollowShape(1.2))} className="dg-oil" /></>
+        ) : (
+          <path d={flat([[V.port, V.portHalf - 1.2], [V.passage[0] + 1.2, V.portHalf - 1.2], [V.passage[0] + 1.2, 1.2 - V.portHalf], [V.port, 1.2 - V.portHalf]])} className="dg-oil" />
+        )}
+        <Spring x1={at(n, V.hollowEnd + 1)[0]} x2={at(n, ball - 10)[0]} y={axis} r={12.5} turns={9} wire={3.2} />
+        <Ball x={at(n, ball)[0]} y={axis} r={V.ball} />
+        <Arrow d={`M${px},${bottom + 28} V72`} id={ids.arrowBlue} className="dg-oil-line" />
+        {open && (
+          <>
+            <path d={`M${d(passage, 0)} L${d(V.port, 0)}`} className="dg-oil-line dg-oil-back" />
+            <path d={around(1)} className="dg-oil-line dg-oil-back" />
+            <path d={around(-1)} className="dg-oil-line dg-oil-back" />
+            <Arrow d={`M${d(ball - 40, 0)} L${d(drain + 8, 0)} Q${d(drain, 0)} ${d(drain, -9)} V${bottom + 28}`} id={ids.arrowBlue} className="dg-oil-line dg-oil-back" />
+            <Label x={at(n, 0)[0] - 8} y={bottom + 46} size="sm" tone="blue">to the oil pan</Label>
+          </>
+        )}
+        <Label x={px} y={62} anchor="middle" size="sm" tone="blue">to the bearings</Label>
+        <Label x={px} y={bottom + 46} anchor="middle" size="sm" tone="blue">from the oil filter</Label>
       </g>
     );
   };
-  const at = (x: number, z = 0) => regView(X[0], top).at(x, 0, z);
-  const parts: [string, number, number, number][] = [['plug', V.plug / 2, V.plug / 2, 10], ['spring', 84, 84, 10], ['steel ball', V.shut - 4, 150, 8]];
+  const lead = (n: number, x: number, z: number, x2: number, y2: number) => <Leader x1={at(n, x, z)[0]} y1={at(n, x, z)[1]} x2={at(n, x2)[0]} y2={y2} />;
   return (
-    <Diagram title="The pressure regulator valve: shut below the set pressure, open above it" width={640} height={360}>
+    <Diagram title="The pressure regulator valve: shut below the set pressure, open above it" width={640} height={362}>
       {(ids) => (
         <>
+          <MetalDefs />
           <BallDefs />
-          {panel(X[0], false, ids)}
-          {panel(X[1], true, ids)}
-          <Label x={X[0] + 150} y={24} anchor="middle" weight="bold">below the set pressure</Label>
-          <Label x={X[1] + 150} y={24} anchor="middle" weight="bold">above the set pressure</Label>
-          {/* the three parts of the valve */}
-          <Label x={at(84)[0]} y={56} anchor="middle" size="sm" weight="bold">regulator valve</Label>
-          <path d={`M${at(2)[0]},70 V63 H${at(184)[0]} V70`} className="dg-brace" />
-          {parts.map(([name, x, label, z]) => (
-            <g key={name}>
-              <Leader x1={at(x)[0]} y1={at(x, z)[1]} x2={at(label)[0] + (name === 'steel ball' ? 14 : 0)} y2={92} />
-              <Label x={at(label)[0]} y={86} anchor="middle" size="sm">{name}</Label>
-            </g>
-          ))}
-          <Label x={X[0] + 12} y={344} size="sm" tone="muted">the ball is held on its seat by the spring</Label>
-          <Label x={X[1] + 12} y={344} size="sm" tone="muted">the ball lifts off its seat</Label>
+          <RegulatorDefs />
+          {panel(0, ids)}
+          {panel(1, ids)}
+          <Label x={X[0] + 138} y={24} anchor="middle" weight="bold">below the set pressure</Label>
+          <Label x={X[1] + 138} y={24} anchor="middle" weight="bold">above the set pressure</Label>
+          {lead(0, 20, 28, 20, 72)}
+          <Label x={X[0] - 10} y={64} size="sm" weight="bold">regulator valve</Label>
+          {lead(0, 91, 9, 91, 100)}
+          <Label x={at(0, 91)[0]} y={94} anchor="middle" size="sm" weight="bold">spring</Label>
+          {lead(0, V.shut - 3, 8, 164, 100)}
+          <Label x={at(0, 158)[0]} y={94} anchor="middle" size="sm" weight="bold">steel ball</Label>
+          {lead(1, 100, 37, 84, 100)}
+          <Label x={at(1, 80)[0]} y={94} anchor="middle" size="sm" weight="bold">side cover</Label>
+          <Label x={X[0] - 8} y={346} size="sm" tone="muted">the ball is held on its seat by the spring</Label>
+          <Label x={X[1] - 8} y={346} size="sm" tone="muted">the ball lifts off its seat</Label>
         </>
       )}
     </Diagram>
