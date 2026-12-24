@@ -10,7 +10,7 @@
       "id": "engine-layout",
       "type": "diagram",
       "file": "diagrams/engine-layout.svg",
-      "alt": "The engine seen from above, with the front, the pulley end, on the left and the flywheel end on the right. Cylinders No. 1 to No. 4 run from front to back. Above them are the valves, from the front: exhaust, intake, intake, exhaust, exhaust, intake, intake, exhaust. Firing order 1-3-4-2. The crank turns clockwise, seen from the front.",
+      "alt": "The engine block seen from above and to one side, with the front, the pulley end, on the left and the flywheel end on the right. Cylinders No. 1 to No. 4 run from front to back. The eight valves are drawn lifted out above their cylinders, two to each, from the front: exhaust, intake, intake, exhaust, exhaust, intake, intake, exhaust. Firing order 1-3-4-2. The crank turns clockwise, seen from the front, as the arrow at the pulley shows.",
       "caption": "The cylinder numbers and firing order are from the TM, p.1-3; the valves are from the Pisces book, p.22.",
       "number": 1
     },
@@ -18,7 +18,7 @@
       "id": "main-caps",
       "type": "diagram",
       "file": "diagrams/main-caps.svg",
-      "alt": "The five main bearing caps seen from below, from No. 1 at the front, the pulley end, to No. 5 at the flywheel end. Each cap's arrow points to the front. Each cap has two bolts, numbered in the order to tighten them: 1 and 2 on No. 3, the center main; 3 and 4 on No. 2; 5 and 6 on No. 4; 7 and 8 on No. 1; 9 and 10 on No. 5. The thrust bearings sit either side of the center main. The lettered cap goes at No. 2, and there are arch gaskets on No. 1 and No. 5.",
+      "alt": "The block upside down with the crankshaft in it, and the five main bearing caps seen from below, from No. 1 at the front, the pulley end, to No. 5 at the flywheel end. Each cap's arrow points to the front. Each cap has two bolts, numbered in the order to tighten them: 1 and 2 on No. 3, the center main; 3 and 4 on No. 2; 5 and 6 on No. 4; 7 and 8 on No. 1; 9 and 10 on No. 5. The thrust bearings sit either side of the center main. The lettered cap goes at No. 2, and there are arch gaskets on No. 1 and No. 5.",
       "caption": "The main caps and the order to tighten their bolts, a little at a time, from the TM, p.3-144 and p.3-145.",
       "number": 2
     },
@@ -26,7 +26,7 @@
       "id": "head-bolts",
       "type": "diagram",
       "file": "diagrams/head-bolts.svg",
-      "alt": "The head seen from above, with the front, the pulley end, on the left. Nineteen bolts: three rows of five, and four more along one edge between them. The order: 1, 2, and 3 down the middle; 4 and 5 on the edge either side of the middle; 6, 7, and 8 in the next column toward the flywheel; 9, 10, and 11 in the next column toward the front; 12 and 13 on the edge further out; 14, 15, and 16 at the flywheel end; and 17, 18, and 19 at the front end.",
+      "alt": "The head on the block, seen from above, with the front, the pulley end, on the left. Nineteen bolts: three rows of five, and four more along one edge between them. The order: 1, 2, and 3 down the middle; 4 and 5 on the edge either side of the middle; 6, 7, and 8 in the next column toward the flywheel; 9, 10, and 11 in the next column toward the front; 12 and 13 on the edge further out; 14, 15, and 16 at the flywheel end; and 17, 18, and 19 at the front end.",
       "caption": "Tighten in this order, every bolt to the first step, then every bolt to the second step. The order is the TM's, from p.3-126, drawn with the front on the left like the other diagrams. The Pisces book numbers the bolts differently.",
       "number": 3
     },
@@ -35,14 +35,14 @@
       "type": "diagram",
       "file": "diagrams/timing-marks.svg",
       "alt": "The timing gears seen from the front. The crank gear meshes with the idler gear, the idler gear with the camshaft gear, and the camshaft gear with the pump gear, which drives the injection pump. The idler's X meets X-X on the crank gear, its Y meets Y-Y on the camshaft gear, and the pump gear's Z meets Z-Z on the camshaft gear.",
-      "caption": "Which gear meets which, and the marks that line up where they mesh, from the TM, p.3-63 and p.3-158. The gears' sizes and places are not drawn as they are on the engine.",
+      "caption": "Which gear meets which, and the marks that line up where they mesh, from the TM, p.3-63 and p.3-158. The gears' sizes, teeth, and places are not drawn as they are on the engine.",
       "number": 4
     },
     {
       "id": "valve-adjust",
       "type": "diagram",
       "file": "diagrams/valve-adjust.svg",
-      "alt": "Two rows of the eight valves, front on the left: exhaust, intake, intake, exhaust, exhaust, intake, intake, exhaust. With No. 1 at TDC on its compression stroke, set both valves of No. 1, the intake of No. 2, and the exhaust of No. 3. With No. 4 at TDC on its compression stroke, set both valves of No. 4, the exhaust of No. 2, and the intake of No. 3.",
+      "alt": "The eight valves with their springs, standing in the head, drawn twice, front on the left: exhaust, intake, intake, exhaust, exhaust, intake, intake, exhaust. With No. 1 at TDC on its compression stroke, set both valves of No. 1, the intake of No. 2, and the exhaust of No. 3. With No. 4 at TDC on its compression stroke, set both valves of No. 4, the exhaust of No. 2, and the intake of No. 3.",
       "caption": "Set these valves at each of the two positions: E exhaust, I intake, front on the left. From the Pisces book, p.20 and p.22.",
       "number": 5
     }

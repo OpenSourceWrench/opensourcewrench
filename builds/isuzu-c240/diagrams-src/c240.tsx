@@ -1,4 +1,4 @@
-import { path } from '../../../scripts/diagram-art';
+import { outline, path } from '../../../scripts/diagram-art';
 import {
   BORE_X, CAP, CAP_X, CAPS, capsView, GEARS, HEAD, HEAD_COLS, HEAD_EDGE_COLS, HEAD_ROW_Y, HEAD_TOP, headView, LAYOUT, layoutView, onGear, PULLEY,
   ROW, ROW_X, rowView, SPRING, TIMING, timingView, toward, VALVE_TOP, VALVE_X, type GearSpec,
@@ -34,7 +34,7 @@ function ValveTag({ x, y, v, r = 12 }: { x: number; y: number; v: string; r?: nu
   return (
     <g>
       <C cx={x} cy={y} r={r} className={v === 'E' ? 'dg-part dg-callout' : 'dg-part dg-hl'} />
-      <Label x={x} y={y + 5} anchor="middle" weight="bold">{v}</Label>
+      <Label x={x} y={y + 5.6} anchor="middle" weight="bold">{v}</Label>
     </g>
   );
 }
@@ -44,13 +44,13 @@ export function EngineLayout() {
   const { at } = layoutView;
   // Clockwise seen from the front: over the top, and down on the side toward you.
   const turn = Array.from({ length: 25 }, (_x, i) => {
-    const q = ((-50 + i * 6.5) * Math.PI) / 180;
-    const [x, y] = at(PULLEY.x - 10, -Math.sin(q) * (PULLEY.r + 13), PULLEY.z + Math.cos(q) * (PULLEY.r + 13));
+    const q = ((-110 + i * 9) * Math.PI) / 180;
+    const [x, y] = at(PULLEY.x - 30, -Math.sin(q) * (PULLEY.r + 6), PULLEY.z + Math.cos(q) * (PULLEY.r + 6));
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   });
   return (
     <Diagram title="The C240 from above: cylinder numbers, valves, and firing order" width={640} height={440}>
-      {({ arrow }) => (
+      {({ arrowBlue }) => (
         <>
           <Art id="engine-layout" y={14} {...LAYOUT} />
           <g transform="translate(0 14)">
@@ -62,16 +62,16 @@ export function EngineLayout() {
               const [x, y] = at(bx, 0, 0);
               return <Label key={i} x={x} y={y + 6} anchor="middle" weight="bold" tone="inverse">{`No. ${i + 1}`}</Label>;
             })}
-            <Arrow d={`M${turn.join(' L')}`} id={arrow} className="dg-flow dg-turn" />
+            <Arrow d={`M${turn.join(' L')}`} id={arrowBlue} className="dg-flow dg-flow-blue dg-turn" />
           </g>
-          <Label x={14} y={190} lines={['front', 'pulley end']} tone="muted" />
+          <Label x={14} y={160} lines={['front', 'pulley end']} tone="muted" />
           <Label x={626} y={352} anchor="end" tone="muted">flywheel end</Label>
           <Label x={14} y={404} lines={['turns clockwise,', 'seen from the front']} />
-          <Label x={190} y={404} weight="bold">firing order 1-3-4-2</Label>
-          <ValveTag x={366} y={399} v="E" />
-          <Label x={384} y={404}>exhaust</Label>
-          <ValveTag x={470} y={399} v="I" />
-          <Label x={488} y={404}>intake</Label>
+          <Label x={188} y={404} weight="bold">firing order 1-3-4-2</Label>
+          <ValveTag x={390} y={399} v="E" />
+          <Label x={407} y={404}>exhaust</Label>
+          <ValveTag x={496} y={399} v="I" />
+          <Label x={513} y={404}>intake</Label>
         </>
       )}
     </Diagram>
@@ -82,25 +82,25 @@ export function EngineLayout() {
 export function MainCaps() {
   const { at, circle } = capsView;
   const Y = 44;
-  /** The top half of a thrust bearing, standing at x along the crank. */
+  /** The half of a thrust bearing you can see, standing at x along the crank. */
   const thrust = (x: number) => {
     const arc = (d: number) => circle('x', [x + d, 0, 0], () => 29, 48).slice(0, 25);
-    return [...arc(-2.5), ...arc(2.5).reverse()];
+    return outline([...arc(-3), ...arc(3)]);
   };
   return (
     <Diagram title="The five main caps from below, which way they face, and the order to tighten their bolts" width={640} height={404}>
       {({ arrow }) => {
         const label = (i: number) => {
-          const [x, y] = at(CAP_X[i], -77, 0);
+          const [x, y] = at(CAP_X[i], 95, 0);
           return [x, y + Y] as const;
         };
-        const [tx, ty] = at(28, -24, 8);
+        const ends = [-25, 25].map((x) => at(x, -24, 6));
         const [lx, ly] = at(CAP_X[1], -77, 10);
         return (
           <>
             <Art id="main-caps" y={Y} {...CAPS} />
             <g transform={`translate(0 ${Y})`}>
-              {[-28, 28].map((x) => <path key={x} d={path(thrust(x))} className="dg-part dg-blue" />)}
+              {[-25, 25].map((x) => <path key={x} d={path(thrust(x))} className="dg-part dg-blue" />)}
               {MAIN_CAP_BOLTS.map((pair, i) => (
                 <g key={i}>
                   {pair.map((n, k) => {
@@ -113,15 +113,15 @@ export function MainCaps() {
             </g>
             {CAP_X.map((_x, i) => {
               const [x, y] = label(i);
-              return <Label key={i} x={x} y={y + 14} anchor="middle" weight="bold" tone="inverse">{`No. ${i + 1}`}</Label>;
+              return <Label key={i} x={x} y={y - 12} anchor="middle" weight="bold">{`No. ${i + 1}`}</Label>;
             })}
             <Label x={14} y={26} lines={['front', 'pulley end']} tone="muted" />
             <Label x={626} y={26} anchor="end" tone="muted">flywheel end</Label>
-            <Leader x1={lx} y1={ly + Y} x2={lx - 34} y2={336} />
+            <Leader x1={lx} y1={ly + Y} x2={lx - 60} y2={336} />
             <Label x={14} y={352} lines={['lettered cap at No. 2', 'arrows to the front']} />
-            <Leader x1={tx} y1={ty + Y} x2={330} y2={336} />
-            <Label x={250} y={352} tone="blue" lines={['thrust bearings', 'at the center main']} />
-            <Label x={450} y={352} lines={['arch gaskets on', 'No. 1 and No. 5']} />
+            {ends.map(([x, y], k) => <Leader key={k} x1={x} y1={y + Y} x2={k ? 374 : 310} y2={336} />)}
+            <Label x={336} y={352} anchor="middle" tone="blue" lines={['thrust bearings', 'at the center main']} />
+            <Label x={478} y={352} lines={['arch gaskets on', 'No. 1 and No. 5']} />
           </>
         );
       }}
@@ -187,7 +187,7 @@ export function TimingMarks() {
           <Label {...name(crank, -42)} anchor="middle" weight="bold">crank gear</Label>
           <Label {...name(idler, 32)} anchor="middle" weight="bold">idler gear</Label>
           <Label {...name(camshaft, 40)} anchor="middle" weight="bold">camshaft gear</Label>
-          <Label {...name(pump, -36)} anchor="middle" weight="bold">pump gear</Label>
+          <Label {...name(pump, -82)} anchor="middle" weight="bold">pump gear</Label>
           <Label x={14} y={24} lines={['X meets X-X, Y meets Y-Y,', 'and Z meets Z-Z']} />
           <Label x={626} y={24} anchor="end" tone="muted">seen from the front</Label>
         </>
@@ -211,7 +211,7 @@ export function ValveAdjust() {
             <g key={i}>
               {set[i] && <rect x={x - 26} y={top - 28} width={52} height={foot - top + 42} rx={8} className="dg-set" />}
               <circle cx={x} cy={top - 12} r={12} className={set[i] ? 'dg-part dg-blue' : 'dg-part dg-card'} />
-              <Label x={x} y={top - 7} anchor="middle" weight="bold" tone={set[i] ? 'inverse' : 'muted'}>{v}</Label>
+              <Label x={x} y={top - 6.4} anchor="middle" weight="bold" tone={set[i] ? 'inverse' : 'muted'}>{v}</Label>
             </g>
           );
         })}

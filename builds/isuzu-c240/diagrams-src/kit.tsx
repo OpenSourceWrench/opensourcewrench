@@ -69,7 +69,7 @@ export function Label({
 }) {
   const cls = ['dg-label', `dg-${size}`, tone && `dg-tone-${tone}`, weight && 'dg-bold'].filter(Boolean).join(' ');
   const rows = lines ?? [children ?? ''];
-  const lh = size === 'sm' ? 14 : size === 'lg' ? 22 : 17;
+  const lh = size === 'sm' ? 14 : size === 'lg' ? 22 : 19;
   return (
     <text x={x} y={y} textAnchor={anchor} className={cls}>
       {rows.map((r, i) => (
@@ -85,6 +85,7 @@ export function Label({
 export function Leader({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: number }) {
   return (
     <g className="dg-leader">
+      <line x1={x1} y1={y1} x2={x2} y2={y2} className="dg-leader-halo" />
       <line x1={x1} y1={y1} x2={x2} y2={y2} />
       <circle cx={x1} cy={y1} r={2.5} />
     </g>

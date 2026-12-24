@@ -63,18 +63,19 @@
 .dg-flow-blue { stroke: #1d5fa6; }
 .dg-arrowhead { fill: #23292d; }
 .dg-arrowhead-blue { fill: #1d5fa6; }
-.dg-leader line { stroke: #565e64; stroke-width: 1; }
-.dg-leader circle { fill: #565e64; }
+.dg-leader line { stroke: #23292d; stroke-width: 1; }
+.dg-leader circle { fill: #23292d; stroke: #fff; stroke-width: 1; }
+.dg-leader .dg-leader-halo { stroke: #fff; stroke-width: 3; }
 .dg-label { fill: #23292d; }
 .dg-sm { font-size: 12px; }
-.dg-md { font-size: 14px; }
+.dg-md { font-size: 16px; }
 .dg-lg { font-size: 24px; }
 .dg-bold { font-weight: 600; }
 .dg-tone-muted { fill: #565e64; }
 .dg-tone-blue { fill: #1d5fa6; }
 .dg-tone-inverse { fill: #f6f7f4; }
 .dg-num circle { fill: #23292d; }
-.dg-num text { fill: #f6f7f4; font-size: 13px; font-weight: 700; }
+.dg-num text { fill: #f6f7f4; font-size: 14px; font-weight: 700; }
 .dg-num-blue circle { fill: #1d5fa6; }
 .dg-num-outline circle { fill: #fff; stroke: #23292d; stroke-width: 2; }
 .dg-num-outline text { fill: #23292d; }
@@ -83,6 +84,6 @@
 .dg-tag-confirm text { fill: #4d3800; }
 .dg-tag-stop rect { fill: #c3311f; }
 .dg-tag-stop text { fill: #fff; }
-.dg-nts-text { font-size: 11px; font-style: italic; fill: #565e64; }
+.dg-nts-text { font-size: 12px; font-style: italic; fill: #565e64; }
 .dg-turn { stroke-width: 2.4; }
 .dg-set { fill: #2a6db5; fill-opacity: 0.22; stroke: #1d5fa6; stroke-width: 2; }

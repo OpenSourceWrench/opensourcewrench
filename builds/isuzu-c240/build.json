@@ -5,7 +5,8 @@
       "number": 1,
       "changes": [
         "The first guide for the Isuzu C240: a full rebuild of the four-cylinder diesel, from teardown to first start and its 25-hour check, built from the US Army TM for the C-240PW-28 and the Pisces book for the Pisces 60. Sixteen of its values, where the two books disagree or the TM is misprinted, still need checking, and each one says what.",
-        "It now covers the C240 wherever it's installed, in generator sets, forklifts, jeepneys, and boats. The values that depend on the installation, such as the oil and coolant capacities, the thermostat, the belt tension, the injection timing, and the glow plugs, give both books' figures, and the marine parts moved to the maintainer's build. Five diagrams show the engine's layout, the main caps, the head bolt order, the timing gear marks, and the valve clearance positions."
+        "It now covers the C240 wherever it's installed, in generator sets, forklifts, jeepneys, and boats. The values that depend on the installation, such as the oil and coolant capacities, the thermostat, the belt tension, the injection timing, and the glow plugs, give both books' figures, and the marine parts moved to the maintainer's build. Five diagrams show the engine's layout, the main caps, the head bolt order, the timing gear marks, and the valve clearance positions.",
+        "Diagrams 1 to 5: redrawn with solid, shaded parts behind the labels. They show the same numbers, orders, and marks as before."
       ]
     }
   ],
