@@ -139,6 +139,8 @@ it("has the maintainer's build, with the products, every part, and the moved val
   expect(m.built.summary).toContain('About 8.0:1 compression');
   expect(m.built.summary).toContain('Planned for later: dual carburetors and a freer exhaust');
   const tweak = (id: string) => m.built.tweaks.find((x) => x.step === id)!.text;
+  expect(tweak('C2')).toContain('put back on');
+  expect(JSON.stringify(m.built)).not.toMatch(/no gapping|rings c[oa]me installed/);
   expect(tweak('C3')).toMatch(/\.045" on all four cylinders/);
   expect(tweak('C8')).toMatch(/\.060" of rocker stand shims/);
   expect(JSON.stringify(m.built)).not.toMatch(/deck isn't measured yet|may be short/);
