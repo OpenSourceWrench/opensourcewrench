@@ -157,12 +157,13 @@ it('warns about solid rocker shaft shimming, stand shims, and the shorter fuel p
   expect(b.step('J2')!.gotchas!.join(' ')).toContain('take a shorter drive rod');
 });
 
-it('reads the crank key: left for #1 and #3 TDC, right for #2 and #4, up for halfway, down for one whole side', () => {
+it('reads the crank key: left for #1 and #3 TDC, right for #2 and #4, up for the timing marks, down for one whole side', () => {
   const c9 = b.step('C9')!;
   const text = c9.procedure.join(' ');
   expect(text).toMatch(/At #1 and #3 TDC the key points left, at 9 o'clock, toward cylinder 4/);
   expect(text).toMatch(/At #2 and #4 TDC it points right, at 3 o'clock, toward cylinder 2/);
-  expect(text).toMatch(/straight up, at 12 o'clock on the case seam: every piston is about halfway/);
+  expect(text).toMatch(/straight up, at 12 o'clock on the case seam: the timing marks line up/);
+  expect(b.step('B6')!.procedure.join(' ')).toMatch(/woodruff key points straight at the top of the case/);
   expect(text).toMatch(/straight down, at 6 o'clock on the case seam: .*all four valves on one side are closed/);
   // Left and right match the guide's own cylinder numbering: 4 is left and 2 is right at the pulley end.
   expect(b.build.conventions.cylinderNumbering).toMatch(/2 right at the pulley end.*4 left at the pulley end/);

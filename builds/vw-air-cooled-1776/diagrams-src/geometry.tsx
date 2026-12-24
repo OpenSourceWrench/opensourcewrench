@@ -74,7 +74,7 @@ export function CrankKeyTdc() {
         <>
           <Label x={320} y={26} anchor="middle" size="sm" tone="muted">facing the pulley end</Label>
           {panel(160, 160, [-1, 0], "Key left, at 9 o'clock", '#1 and #3 TDC')}
-          {panel(480, 160, [0, -1], "Key up, at 12 o'clock", 'pistons halfway')}
+          {panel(480, 160, [0, -1], "Key up, at 12 o'clock", 'timing marks line up')}
           {panel(480, 400, [1, 0], "Key right, at 3 o'clock", '#2 and #4 TDC')}
           {panel(160, 400, [0, 1], "Key down, at 6 o'clock", 'set one whole side')}
           <Arrow d="M294,160 H346" id={arrow} />
