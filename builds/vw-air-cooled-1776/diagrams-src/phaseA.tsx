@@ -1,5 +1,7 @@
 import type { ReactElement } from 'react';
-import { Arrow, BEARING_TYPE, C, Diagram, Label, Leader, Num, P, R, SplitLine } from './kit';
+import { MetalDefs } from '../../../scripts/diagram-art';
+import { FRONT, FRONT_X, KEYS, frontView } from './art-front';
+import { Arrow, Art, BEARING_TYPE, C, Diagram, Label, Leader, Num, P, R, SplitLine } from './kit';
 
 const AXIS = 'dg-axis';
 
@@ -85,98 +87,45 @@ export const CRANK_FRONT_ORDER = [
 ] as const;
 
 export function CrankFront() {
-  const y = 150;
-  const parts: { label: (typeof CRANK_FRONT_ORDER)[number]; x: number; draw: () => ReactElement }[] = [
-    {
-      label: '#3 main bearing',
-      x: 120,
-      draw: () => (
-        <g>
-          <R x={96} y={y - 46} width={48} height={92} rx={6} className="dg-part dg-hl" />
-          <circle cx={106} cy={y + 34} r={4} className="dg-hole" />
-          <Label x={120} y={y + 5} anchor="middle" size="sm" weight="bold">#3</Label>
-        </g>
-      ),
-    },
-    {
-      label: 'crank gear',
-      x: 206,
-      draw: () => (
-        <g>
-          <R x={186} y={y - 66} width={40} height={132} rx={3} />
-          {Array.from({ length: 11 }, (_, i) => (
-            <line key={i} x1={186} x2={226} y1={y - 58 + i * 11} y2={y - 50 + i * 11} className="dg-hatch" />
-          ))}
-          {/* key in the keyway, under the gear */}
-          <R x={190} y={y - 22} width={50} height={9} rx={2} className="dg-part dg-blue" />
-        </g>
-      ),
-    },
-    { label: 'spacer', x: 272, draw: () => <R x={262} y={y - 30} width={20} height={60} rx={3} /> },
-    {
-      label: 'distributor gear',
-      x: 338,
-      draw: () => (
-        <g>
-          <R x={318} y={y - 44} width={40} height={88} rx={4} className="dg-part dg-bronze" />
-          {Array.from({ length: 6 }, (_, i) => (
-            <line key={i} x1={318} x2={358} y1={y - 36 + i * 14} y2={y - 26 + i * 14} className="dg-hatch" />
-          ))}
-        </g>
-      ),
-    },
-    { label: 'snap ring', x: 402, draw: () => <R x={398} y={y - 28} width={8} height={56} rx={3} className="dg-part dg-blue" /> },
-    {
-      label: '#4 main bearing',
-      x: 470,
-      draw: () => (
-        <g>
-          <R x={450} y={y - 32} width={40} height={64} rx={6} className="dg-part dg-hl" />
-          <circle cx={460} cy={y + 20} r={4} className="dg-hole" />
-          <Label x={470} y={y + 4} anchor="middle" size="sm" weight="bold">#4</Label>
-        </g>
-      ),
-    },
-    {
-      label: 'slinger',
-      x: 556,
-      draw: () => <P d={`M548,${y - 74} Q574,${y} 548,${y + 74} h6 Q580,${y} 554,${y - 74} z`} />,
-    },
-  ];
+  const { at, Box } = frontView;
+  // How far each part reaches above and below the crank, to place its number and name clear of it.
+  const reach = [42, 60, 27, 41, 25, 31, 66];
+  const nose = at(...KEYS[1]);
+  const key = at(...KEYS[0]);
   return (
-    <Diagram title="Exploded front of crank" width={740} height={380}>
+    <Diagram title="Exploded front of crank" width={740} height={470}>
       {() => (
         <>
-          {/* crank web and nose */}
-          <R x={20} y={y - 56} width={40} height={112} rx={4} />
-          <R x={60} y={y - 13} width={640} height={26} rx={4} className="dg-part dg-shaft" />
-          {/* pulley key on the nose */}
-          <R x={630} y={y - 21} width={26} height={8} rx={2} className="dg-part dg-blue" />
-          <Label x={643} y={y - 30} anchor="middle" size="sm">pulley key</Label>
-          {parts.map((p, i) => (
-            <g key={p.label}>
-              {p.draw()}
-              <Num x={p.x} y={36} n={String(i + 1)} />
-              <Label x={p.x} y={i % 2 === 0 ? y + 100 : y + 122} anchor="middle" size="sm">
-                {p.label}
-              </Label>
-            </g>
-          ))}
-          <Label x={120} y={y - 56} anchor="middle" size="sm" tone="muted">full-circle</Label>
-          <Label x={470} y={y - 42} anchor="middle" size="sm" tone="muted">full-circle</Label>
-          <Leader x1={194} y1={y - 18} x2={160} y2={y - 84} />
-          <Label x={154} y={y - 88} anchor="end" size="sm">key</Label>
-          <Label x={20} y={y + 122} size="sm" tone="muted">flywheel end</Label>
-          <Label x={720} y={y + 122} anchor="end" size="sm" tone="muted">pulley end</Label>
+          <MetalDefs />
+          <Art id="crank-front" {...FRONT} />
+          {KEYS.map((k) => <Box key={k[0]} center={k} size={[30, 8, 8]} metal="blue" />)}
+          {CRANK_FRONT_ORDER.map((name, i) => {
+            const [nx, ny] = at(FRONT_X[i], 0, reach[i]);
+            const [fx, fy] = at(FRONT_X[i], 0, -reach[i]);
+            return (
+              <g key={name}>
+                <Num x={nx} y={ny - 26} n={String(i + 1)} />
+                <Leader x1={fx} y1={fy - 4} x2={fx} y2={338 + (i % 2) * 20} />
+                <Label x={fx} y={352 + (i % 2) * 20} anchor="middle" size="sm" weight="bold">{name}</Label>
+              </g>
+            );
+          })}
+          {[0, 5].map((i) => { const [x, y] = at(FRONT_X[i], 0, reach[i]); return <Label key={i} x={x + 18} y={y - 22} size="sm" tone="muted">full-circle</Label>; })}
+          <Leader x1={key[0]} y1={key[1] - 6} x2={key[0] + 30} y2={58} />
+          <Label x={key[0] + 34} y={54} size="sm">key</Label>
+          <Leader x1={nose[0]} y1={nose[1] - 6} x2={nose[0] + 2} y2={150} />
+          <Label x={nose[0] + 4} y={142} anchor="middle" size="sm">pulley key</Label>
+          <Label x={14} y={226} size="sm" tone="muted">flywheel end</Label>
+          <Label x={728} y={300} anchor="end" size="sm" tone="muted">pulley end</Label>
 
-          <Num x={30} y={y + 160} n="1" r={9} />
-          <Label x={46} y={y + 164} size="sm">dowel pin hole goes over the dowel pin, which is down, and is offset toward the flywheel</Label>
-          <Num x={30} y={y + 186} n="2" r={9} />
-          <Label x={46} y={y + 190} size="sm">timing marks facing the pulley side</Label>
-          <Num x={350} y={y + 186} n="6" r={9} />
-          <Label x={366} y={y + 190} size="sm">dowel pin hole must be offset toward the flywheel</Label>
-          <Num x={30} y={y + 212} n="7" r={9} />
-          <Label x={46} y={y + 216} size="sm">dish toward the pulley</Label>
+          <Num x={30} y={398} n="1" r={9} />
+          <Label x={46} y={402} size="sm">dowel pin hole goes over the dowel pin, which is down, and is offset toward the flywheel</Label>
+          <Num x={30} y={422} n="2" r={9} />
+          <Label x={46} y={426} size="sm">timing marks facing the pulley side</Label>
+          <Num x={350} y={422} n="6" r={9} />
+          <Label x={366} y={426} size="sm">dowel pin hole must be offset toward the flywheel</Label>
+          <Num x={30} y={446} n="7" r={9} />
+          <Label x={46} y={450} size="sm">dish toward the pulley</Label>
         </>
       )}
     </Diagram>

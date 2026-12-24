@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import { CrankFrontBase } from './art-front';
 import { SealantMap, TinOrder } from './overview';
 import { CrankExploded, CrankFront, CrankLabeled, RodOrientation } from './phaseA';
 import { CrankKeyTdc, HeadDeflector, RockerGeometry } from './geometry';
@@ -40,4 +41,9 @@ export const diagrams: Record<string, FC> = {
   'crank-key-tdc': CrankKeyTdc,
   'head-deflector': HeadDeflector,
   'oil-deflector-plate': OilDeflectorPlate,
+};
+
+/** Base drawings for the diagrams with art, by asset ID. They have no words. */
+export const bases: Record<string, FC> = {
+  'crank-front': CrankFrontBase,
 };
