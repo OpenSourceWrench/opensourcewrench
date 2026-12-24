@@ -656,7 +656,8 @@
       "parts": [
         "{P12}",
         "{P13}, with the shaft shims",
-        "Lash caps, if your heads need them ({P9})"
+        "Lash caps, if your heads need them ({P9})",
+        "Rocker stand shims. Get some before you start: the geometry check often needs them, and the build waits until you have them."
       ],
       "tools": [
         "Adjustable pushrod (a checking tool you set to any length)",
@@ -671,6 +672,7 @@
         "Why it matters: right geometry gets the most from each valve and wears the valve guides the least. The height of the rockers moves their pivot point, so it changes lift and duration too. {src:candelaria-rocker-geometry|p.1 to 2}",
         "Why you have to check it: base shims raise the heads, and heads, cams, and rockers differ from stock, so stock-length pushrods may be too short or too long. Rocker stand shims, under the rocker shaft's mounting blocks, raise the rockers. Pushrods of the right length finish the job.",
         "First, the side-to-side position of each rocker. Do it on the bench, without pushrods: bolt the rocker assembly to the head, torque the nuts, and look where each rocker meets its valve tip. Move the shims between the rockers and spacers on the shaft until each one is right, refitting and checking each time. {src:candelaria-rocker-geometry|p.1}",
+        "With solid shafts this takes time. You want no side-to-side play, with each rocker still lined up on its valve and moving smoothly.",
         "Check pushrod length before your pushrods go in. Leave them all out except an adjustable pushrod under the rocker you're checking. Fit the rocker assembly with your best guess of stand shims and set the lash. {src:candelaria-rocker-geometry|p.2}",
         "Turn the engine by hand and measure that valve's total lift with the dial indicator, its tip on the valve spring retainer and in line with the valve stem. Then turn the engine until the valve is at half of total valve lift. {src:candelaria-rocker-geometry|p.3 to 4}",
         "At half of total valve lift, check that the end of the adjuster screw is parallel with the valve tip ({M8}). Candelaria puts one small bubble level on the adjuster screw and another on a valve tip whose adjuster screw is out, and gets both bubbles centered. If they aren't parallel, change the stand shims, set the lash again to the same gap, and check again. It can take several tries. {src:candelaria-rocker-geometry|p.2 and p.4}",
@@ -1038,7 +1040,7 @@
         "J1"
       ],
       "parts": [
-        "Fuel pump, flange and drive rod",
+        "Fuel pump, flange, and the drive rod (the fuel pump pushrod) made for your pump",
         "Lower gasket and spacer gaskets"
       ],
       "tools": [
@@ -1054,6 +1056,9 @@
       },
       "checks": [
         "The drive rod went in point end first."
+      ],
+      "gotchas": [
+        "The smaller fuel pumps made for alternator stands take a shorter drive rod. Use the drive rod made for your pump."
       ]
     },
     {

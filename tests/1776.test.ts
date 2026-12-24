@@ -150,6 +150,13 @@ it('finds the top by the valves and a dowel, and can set lash on one side at onc
   expect(c9).toContain('all four valves on that side are closed');
 });
 
+it('warns about solid rocker shaft shimming, stand shims, and the shorter fuel pump drive rod', () => {
+  const c8 = b.step('C8')!;
+  expect(c8.procedure.join(' ')).toContain('no side-to-side play, with each rocker still lined up');
+  expect(c8.parts.join(' ')).toContain('Rocker stand shims');
+  expect(b.step('J2')!.gotchas!.join(' ')).toContain('take a shorter drive rod');
+});
+
 it('puts the relief piston in closed end first, with the spring on its rim', () => {
   const b3 = b.step('B3')!.procedure.join(' ');
   expect(b3).toContain('The closed end goes in first');
