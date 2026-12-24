@@ -196,7 +196,7 @@ export function OilFilterBase() {
       <Cut center={[x.gear, 0, 0]} outline={teeth(30, 66, 8)} sections={[[-17, 0.76], [-1, 1], [15, 1]]} holes={[ring(15.5)]} />
       <Lathe profile={[[x.rotor - 22, 15], [x.rotor - 22, 80], [x.rotor + 40, 80], [x.rotor + 40, 71], [x.rotor - 14, 71], [x.rotor - 14, 15]]} metal="aluminum" />
       <Lathe profile={[[x.washer - 2, 15], [x.washer - 2, 29], [x.washer + 2, 29], [x.washer + 2, 15]]} />
-      {/* the lock nut and its chamfer are drawn over the art: see LockNut */}
+      {/* the lock nut is drawn over the art: see LockNut */}
       <Lathe profile={[[x.oring - 3, 66], [x.oring, 63], [x.oring + 3, 66], [x.oring, 69]]} metal="black" />
       <Lathe profile={[[x.cap - 8, 0], [x.cap - 8, 70], [x.cap + 8, 70], [x.cap + 8, 0]]} metal="aluminum" />
       <Lathe profile={[[x.snap - 2.5, 68], [x.snap - 2.5, 77], [x.snap + 2.5, 77], [x.snap + 2.5, 68]]} metal="iron" />
@@ -204,9 +204,12 @@ export function OilFilterBase() {
   );
 }
 
-/** The lock nut, with its larger chamfer facing out. It takes its own wrench, so it's drawn as a plain round nut. */
+/**
+ * The lock nut, drawn plain. It takes its own wrench, and the guide doesn't say which part "toward the filter" means,
+ * so neither its shape nor its chamfer shows one.
+ */
 export function LockNut() {
   const { Lathe } = solids(filterView);
   const x = FILTER_X.nut;
-  return <Lathe n={40} profile={[[x - 15, 13], [x - 15, 28], [x + 4, 28], [x + 15, 18], [x + 15, 13]]} />;
+  return <Lathe n={40} profile={[[x - 15, 13], [x - 15, 28], [x + 15, 28], [x + 15, 13]]} />;
 }

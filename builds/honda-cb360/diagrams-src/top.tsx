@@ -1,6 +1,6 @@
 import { fill, MetalDefs } from '../../../scripts/diagram-art';
 import {
-  CAM_MARKS, CAM_R, camView, crownView, onRotor, PISTON, plateView, POINTS, RING_R, ringView, ROTOR, ROTOR_R, SETS, SLIPPER_X, SlipperInHead, SLIPPERS, slipperView, VALVE, valveView, vp,
+  CAM_END, CAM_MARKS, CAM_R, camView, crownView, onRotor, PISTON, plateView, POINTS, RING_R, ringView, ROTOR, ROTOR_R, SETS, SLIPPER_X, SlipperInHead, SLIPPERS, slipperView, VALVE, valveView, vp,
 } from './art-top';
 import { Art, C, Diagram, Label, Leader, Num, P, Tag } from './kit';
 
@@ -247,7 +247,7 @@ export function CamSprocketMarks() {
 
 /** D7: Where the feeler gauge goes. */
 export function ValveClearance() {
-  const { at, Box } = valveView;
+  const { at, Box, Round } = valveView;
   const L = ({ from, to, y, muted, children }: { from: P2; to: number; y: number; muted?: string; children: string }) => {
     const [px, py] = at(...vp(from[0], from[1], 0));
     return (
@@ -258,18 +258,22 @@ export function ValveClearance() {
       </>
     );
   };
-  const arm = at(...vp(300, 112, -18));
+  const arm = at(...vp(356, 112, -18));
+  const cam = at(...vp(CAM_END.x - 24, CAM_END.y + 66, -20));
   return (
     <Diagram title="Valve clearance: feeler gauge between the adjusting screw and the valve stem" height={350}>
       {() => (
         <>
           <MetalDefs />
           <Art id="valve-clearance" {...VALVE} />
-          {/* feeler gauge in the gap */}
+          {/* the flat end of the valve stem, then the feeler gauge in the gap */}
+          <Round axis="z" center={vp(426, 224)} from={-4} to={0} r={9} />
           <Box center={vp(452, 218)} size={[150, 20, 4]} metal="blue" />
 
           <Leader x1={arm[0]} y1={arm[1]} x2={arm[0]} y2={48} />
           <Label x={arm[0]} y={40} anchor="middle" weight="bold">rocker arm</Label>
+          <Leader x1={cam[0]} y1={cam[1]} x2={78} y2={228} />
+          <Label x={72} y={232} anchor="end" size="sm">cam</Label>
           <L from={[442, 92]} to={500} y={76}>lock nut</L>
           <L from={[432, 180]} to={500} y={170}>adjusting screw</L>
           <L from={[522, 218]} to={534} y={246} muted="drag slightly">feeler gauge</L>

@@ -57,7 +57,7 @@ export function CrankBearings() {
   );
 }
 
-/** B4, D1, D6: The cam chain and tensioner parts, seen from the right side, front on the left. */
+/** B4, D1, D6: The cam chain and tensioner parts, seen from the left side, front on the left. */
 export function CamChainParts() {
   const p = (x: number, y: number) => chainView.at(...cp(x, y, -6));
   const L = ({ from, to, side = 'start', bold, children }: { from: [number, number]; to: [number, number]; side?: 'start' | 'end'; bold?: boolean; children: string }) => {
@@ -78,7 +78,7 @@ export function CamChainParts() {
   const spring = points(Array.from({ length: 13 }, (_x, i) => { const t = i / 12; const s = (i % 2 ? 1 : -1) * 8; return p(ax + (bx - ax) * t + s, ay + (by - ay) * t + s); }));
   const [a0, a1] = [p(200, 412), p(232, 380)];
   return (
-    <Diagram title="Cam chain, chain guide, and tensioner parts, seen from the right side" height={440}>
+    <Diagram title="Cam chain, chain guide, and tensioner parts, seen from the left side" height={440}>
       {({ arrow }) => (
         <>
           <MetalDefs />
@@ -86,7 +86,7 @@ export function CamChainParts() {
           <PushBar />
           <Label x={30} y={30} weight="bold">front</Label>
           <Label x={610} y={30} anchor="end" weight="bold">back</Label>
-          <Label x={320} y={30} anchor="middle" size="sm" tone="muted">seen from the right side</Label>
+          <Label x={320} y={30} anchor="middle" size="sm" tone="muted">seen from the left side</Label>
           {/* the chain and the spring are drawn over the art, so every link stays the same */}
           <polygon points={chain} fill="none" stroke="#1d2327" strokeWidth={8} strokeLinejoin="round" />
           <polygon points={chain} fill="none" stroke="#c3c9cf" strokeWidth={5} strokeLinejoin="round" />

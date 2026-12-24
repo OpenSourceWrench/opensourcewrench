@@ -63,6 +63,10 @@ export const valveView = view({ yaw: -14, tilt: 12, scale: 1, x: 300, y: 340 });
 /** Old page positions, so every part stays where it was. */
 export const vp = (x: number, y: number, depth = 0): V3 => [x - 300, depth, 340 - y];
 
+/** The middle of the rocker's shaft, and of the end that rides on the cam. */
+export const ROCKER = { x: 290, y: 116 };
+export const CAM_END = { x: 156, y: 130 };
+
 export function ValveClearanceBase() {
   const { Lathe, Cut } = solids(valveView);
   const local = (pts: P2[]): P2[] => pts.map(([x, y]) => [x - 300, 340 - y]);
@@ -70,15 +74,16 @@ export function ValveClearanceBase() {
   const upright = (x: number, top: number, bottom: number, r: number, chamfer = 2) => (
     <Lathe axis="z" center={vp(x, bottom)} profile={[[0, 0], [0, r - chamfer], [chamfer, r], [bottom - top - chamfer, r], [bottom - top, r - chamfer], [bottom - top, 0]]} />
   );
-  const arm = [...arc(160, 122, 32, 75, 285), ...arc(270, 108, 34, 250, 290, 8), [396, 142] as P2, ...arc(426, 126, 24, 222, 360, 8), ...arc(426, 126, 24, 0, 82, 8), [330, 100] as P2];
+  // The arm turns on its shaft, in the middle: the cam lifts one end, and the other end pushes down on the valve stem.
+  const arm = [...arc(ROCKER.x, ROCKER.y, 34, 62, 118, 10), ...arc(CAM_END.x, CAM_END.y, 20, 82, 278), ...arc(ROCKER.x, ROCKER.y, 34, 242, 298, 10), ...arc(426, 126, 24, 222, 360, 8), ...arc(426, 126, 24, 0, 82, 8)];
   return (
     <Base {...VALVE}>
-      <Lathe axis="y" center={vp(160, 122)} profile={[[60, 0], [60, 17], [-16, 17], [-16, 0]]} />
-      <Lathe axis="y" center={vp(270, 178)} profile={[[34, 0], [34, 34], [-20, 34], [-22, 32], [-22, 0]]} metal="iron" />
+      <Lathe axis="y" center={vp(ROCKER.x, ROCKER.y)} profile={[[60, 0], [60, 17], [-16, 17], [-16, 0]]} />
+      <Lathe axis="y" center={vp(CAM_END.x, CAM_END.y + 54)} profile={[[34, 0], [34, 34], [-20, 34], [-22, 32], [-22, 0]]} metal="iron" />
       {upright(426, 224, 332, 9)}
       {upright(426, 150, 212, 9)}
-      <Cut axis="y" outline={local(arm)} sections={[[-18, 1], [18, 1]]} holes={[local(ring(17, 160, 122))]} metal="aluminum" smooth />
-      <Lathe axis="y" center={vp(160, 122)} profile={[[-18, 0], [-18, 17], [-34, 17], [-36, 15], [-36, 0]]} />
+      <Cut axis="y" outline={local(arm)} sections={[[-18, 1], [18, 1]]} holes={[local(ring(17, ROCKER.x, ROCKER.y))]} metal="aluminum" smooth />
+      <Lathe axis="y" center={vp(ROCKER.x, ROCKER.y)} profile={[[-18, 0], [-18, 17], [-34, 17], [-36, 15], [-36, 0]]} />
       <Cut axis="z" center={vp(426, 102)} outline={ring(19, 0, 0, 6)} sections={[[0, 1], [15, 1], [19, 0.9]]} metal="blue" />
       {upright(426, 62, 84, 9)}
     </Base>
