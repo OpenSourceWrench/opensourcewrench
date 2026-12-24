@@ -69,7 +69,7 @@ export function Label({
 }) {
   const cls = ['dg-label', `dg-${size}`, tone && `dg-tone-${tone}`, weight && 'dg-bold'].filter(Boolean).join(' ');
   const rows = lines ?? [children ?? ''];
-  const lh = size === 'sm' ? 14 : size === 'lg' ? 22 : 17;
+  const lh = size === 'sm' ? 18 : size === 'lg' ? 26 : 20;
   return (
     <text x={x} y={y} textAnchor={anchor} className={cls}>
       {rows.map((r, i) => (
@@ -105,11 +105,11 @@ export function Num({ x, y, n, tone = 'ink', r = 12 }: { x: number; y: number; n
 
 /** A tag drawn like the site's badges: CONFIRM (amber) or STOP (red). */
 export function Tag({ x, y, kind, text, anchor = 'start' }: { x: number; y: number; kind: 'confirm' | 'stop'; text: string; anchor?: Anchor }) {
-  const w = text.length * 6.6 + 14;
+  const w = text.length * 10 + 16;
   const left = anchor === 'start' ? x : anchor === 'middle' ? x - w / 2 : x - w;
   return (
     <g className={`dg-tag dg-tag-${kind}`}>
-      <rect x={left} y={y - 13} width={w} height={19} rx={3} />
+      <rect x={left} y={y - 17} width={w} height={24} rx={3} />
       <text x={left + w / 2} y={y} textAnchor="middle">
         {text}
       </text>

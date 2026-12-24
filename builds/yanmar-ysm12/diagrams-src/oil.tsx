@@ -1,87 +1,103 @@
-import { Arrow, C, Diagram, Label, Leader, Num, P, R, Tag } from './kit';
+import { fill, MetalDefs, path, type V3 } from '../../../scripts/diagram-art';
+import { CHECKS, CUT3, cut3, CUT4, cut4, FRONT_AT, PUMP, REG, regView, V } from './art-oil';
+import { Ball, BallDefs, Icon, Spring, type IconName } from './icons';
+import { Arrow, Art, Diagram, Label, Leader, Num, R, Tag } from './kit';
 
-/** A box with one or more centered lines of text. */
-function Box({ cx, y, w, lines, tone }: { cx: number; y: number; w: number; lines: string[]; tone?: 'hl' | 'callout' }) {
-  const h = 20 + lines.length * 14;
+const LINE = 18;
+/** How tall a box is with n lines of text. */
+const boxH = (n: number) => 20 + n * LINE;
+
+/** A box with a picture of its part on the left, and one or more lines of text. */
+function Box({ cx, y, w, lines, icon, tone, h = boxH(Math.max(lines.length, icon ? 2 : 1)) }: { cx: number; y: number; w: number; h?: number; lines: string[]; icon?: IconName; tone?: 'hl' | 'callout' }) {
   const cls = tone === 'hl' ? 'dg-part dg-hl' : tone === 'callout' ? 'dg-part dg-callout' : 'dg-part dg-card';
+  const left = cx - w / 2;
+  const first = y + h / 2 - ((lines.length - 1) * LINE) / 2 + 5.5;
   return (
     <>
-      <R x={cx - w / 2} y={y} width={w} height={h} rx={5} className={cls} />
-      <Label x={cx} y={y + 21} anchor="middle" size="sm" lines={lines} />
+      <R x={left} y={y} width={w} height={h} rx={6} className={cls} />
+      {icon && <Icon x={left + 27} y={y + h / 2} name={icon} />}
+      {icon ? <Label x={left + 53} y={first} size="sm" lines={lines} /> : <Label x={cx} y={first} anchor="middle" size="sm" lines={lines} />}
     </>
   );
 }
-const boxH = (n: number) => 20 + n * 14;
 
 /** Category E: where the oil goes, after the manual's chart on p.6-2. */
 export function OilPath() {
-  const mid = 390;
-  const A = 85;
-  const B = 230;
-  const G = 600;
-  const bar = 130;
-  const pan = 440;
+  const A = 87;
+  const B = 259;
+  const M = 431;
+  const G = 640;
+  const w = 160;
+  const pipe = (A + B) / 2;
+  const bar = 122;
+  const row = [152, 238, 324, 410]; // the tops of the boxes
+  const two = boxH(2);
+  const pan = 518; // the pan's rim
+  const oil = pan + 14; // the top of the oil in it
   return (
-    <Diagram title="Where the oil goes, from the pan through the pump, filter, and regulator to the bearings and the rocker arms" width={700} height={500}>
+    <Diagram title="Where the oil goes, from the pan through the pump, filter, and regulator to the bearings and the rocker arms" width={730} height={616}>
       {({ arrowBlue }) => {
-        const up = (x: number, y1: number, y2: number) => <Arrow d={`M${x},${y1} V${y2}`} id={arrowBlue} className="dg-flow dg-flow-blue" />;
-        const back = (x: number, y1: number) => <Arrow d={`M${x},${y1} V${pan}`} id={arrowBlue} className="dg-path" />;
+        const go = (d: string) => <Arrow d={d} id={arrowBlue} className="dg-oil-line" />;
+        const back = (d: string) => <Arrow d={d} id={arrowBlue} className="dg-oil-line dg-oil-back" />;
         return (
           <>
-            <R x={20} y={pan} width={660} height={40} rx={4} className="dg-part dg-case" />
-            <Label x={350} y={pan + 25} anchor="middle" weight="bold">oil pan</Label>
+            <MetalDefs />
+            <BallDefs />
+            {/* the oil pan, with oil in it */}
+            <path d={`M10,${pan} H22 V${oil + 42} Q22,${oil + 46} 26,${oil + 46} H704 Q708,${oil + 46} 708,${oil + 42} V${pan} H720 V${oil + 46} Q720,${oil + 57} 709,${oil + 57} H21 Q10,${oil + 57} 10,${oil + 46} z`} fill={fill('aluminum', 'side')} stroke="#1d2327" strokeWidth={1.5} />
+            <path d={`M22.8,${oil} H707.2 V${oil + 42} Q707.2,${oil + 45.2} 704,${oil + 45.2} H26 Q22.8,${oil + 45.2} 22.8,${oil + 42} z`} className="dg-oil" />
+            <path d={`M22.8,${oil} H707.2`} className="dg-oil-line" />
+            <Label x={365} y={oil + 30} anchor="middle" weight="bold">oil pan</Label>
 
-            {/* the pump column, from the pan up */}
-            <Box cx={mid} y={350} w={120} lines={['suction pipe']} />
-            <Box cx={mid} y={290} w={120} lines={['oil pump']} tone="hl" />
-            <Box cx={mid} y={230} w={120} lines={['oil filter']} tone="hl" />
-            <Box cx={mid} y={156} w={120} lines={['pressure', 'regulator valve']} tone="hl" />
-            {up(mid, pan, 350 + boxH(1))}
-            {up(mid, 350, 290 + boxH(1))}
-            {up(mid, 290, 230 + boxH(1))}
-            {up(mid, 230, 156 + boxH(2))}
-            {up(mid, 156, bar)}
+            {/* from the pan up: suction pipe, pump, filter, and regulator */}
+            {go(`M${M},${oil + 20} V${row[3] + two + 1}`)}
+            <Box cx={M} y={row[3]} w={w} icon="suction" lines={['suction pipe']} />
+            {go(`M${M},${row[3]} V${row[2] + two + 1}`)}
+            <Box cx={M} y={row[2]} w={w} icon="pump" lines={['oil pump']} tone="hl" />
+            {go(`M${M},${row[2]} V${row[1] + two + 1}`)}
+            <Box cx={M} y={row[1]} w={w} icon="filter" lines={['oil filter']} tone="hl" />
+            {go(`M${M},${row[1]} V${row[0] + two + 9}`)}
+            <Box cx={M} y={row[0]} w={w} icon="regulator" lines={['pressure', 'regulator', 'valve']} h={two + 8} tone="hl" />
 
             {/* the regulator's extra oil */}
-            <Arrow d={`M${mid + 60},${156 + 24} H470 V${pan}`} id={arrowBlue} className="dg-path" />
-            <Label x={478} y={392} size="sm" tone="blue" lines={['extra oil goes', 'back to the pan']} />
+            {back(`M${M + w / 2},${row[0] + 30} H533 V${oil - 1}`)}
+            <Label x={543} y={430} size="sm" tone="blue" lines={['extra oil goes', 'back to the pan']} />
 
-            {/* the sender, on the same oil */}
-            <Box cx={mid} y={50} w={150} lines={['oil pressure sender']} />
-            {up(mid, bar, 50 + boxH(1))}
+            {/* the oil after the regulator: the sender reads it, and one bar takes it the three ways it goes */}
+            {go(`M${M},${row[0]} V${20 + boxH(1) + 1}`)}
+            <Box cx={M} y={20} w={176} lines={['oil pressure sender']} />
+            <path d={`M${pipe},${bar} H${G}`} className="dg-oil-line" />
+            <circle cx={M} cy={bar} r={4.5} fill="#1d5fa6" />
 
-            {/* the oil after the regulator: one bar out to the three ways it goes */}
-            <line x1={(A + B) / 2} y1={bar} x2={G} y2={bar} className="dg-flow dg-flow-blue" />
+            {/* external oil pipe: rocker arms and flywheel end bearing */}
+            {go(`M${pipe + 0.01},${bar} V${row[0] - 1}`)}
+            <Box cx={pipe} y={row[0]} w={176} icon="pipe" lines={['external', 'oil pipe']} />
+            <path d={`M${pipe},${row[0] + two} V${row[0] + two + 11}`} className="dg-oil-line" />
+            {[A, B].map((x) => <g key={x}>{go(`M${pipe},${row[0] + two + 11} H${x} V${row[1] - 1}`)}</g>)}
 
-            {/* external oil pipe: flywheel end bearing and rocker arms */}
-            {up((A + B) / 2, bar, 160)}
-            <Box cx={(A + B) / 2} y={160} w={150} lines={['external oil pipe']} />
-            <Arrow d={`M${(A + B) / 2},${160 + boxH(1)} V206 H${A} V226`} id={arrowBlue} className="dg-flow dg-flow-blue" />
-            <Arrow d={`M${(A + B) / 2},206 H${B} V226`} id={arrowBlue} className="dg-flow dg-flow-blue" />
+            <Box cx={A} y={row[1]} w={w} icon="rockerShaft" lines={['rocker arm', 'shaft']} />
+            {go(`M${A},${row[1] + two} V${row[2] - 1}`)}
+            <Box cx={A} y={row[2]} w={w} icon="pushRods" lines={['push rods', 'and valves']} />
+            {go(`M${A},${row[2] + two} V${row[3] - 1}`)}
+            <Box cx={A} y={row[3]} w={w} icon="cam" lines={['tappets', 'and cam']} />
+            {back(`M${A},${row[3] + two} V${oil - 1}`)}
 
-            <Box cx={A} y={226} w={130} lines={['rocker arm shaft']} />
-            {up(A, 226 + boxH(1), 280)}
-            <Box cx={A} y={280} w={130} lines={['push rods', 'and valves']} />
-            {up(A, 280 + boxH(2), 348)}
-            <Box cx={A} y={348} w={130} lines={['tappets and cam']} />
-            {back(A, 348 + boxH(1))}
-
-            <Box cx={B} y={226} w={130} lines={['flywheel end', 'main bearing']} />
-            {up(B, 226 + boxH(2), 290)}
-            <Box cx={B} y={290} w={130} lines={['crank pin bearing']} />
-            {up(B, 290 + boxH(1), 340)}
-            <Box cx={B} y={340} w={130} lines={['splashes the piston,', 'rings, and cylinder']} />
-            {back(B, 340 + boxH(2))}
+            <Box cx={B} y={row[1]} w={w} icon="ring" lines={['flywheel end', 'main bearing']} />
+            {go(`M${B},${row[1] + two} V${row[2] - 1}`)}
+            <Box cx={B} y={row[2]} w={w} icon="halves" lines={['crank pin', 'bearing']} />
+            {go(`M${B},${row[2] + two} V${row[3] - 1}`)}
+            <Box cx={B} y={row[3]} w={w} icon="piston" lines={['splashes the', 'piston, rings,', 'and cylinder']} h={boxH(3)} />
+            {back(`M${B},${row[3] + boxH(3)} V${oil - 1}`)}
 
             {/* drillings in the side cover and block: gear end bearing */}
-            {up(G, bar, 170)}
-            <Label x={G + 8} y={146} size="sm" tone="muted" lines={['drillings in', 'the side cover']} />
-            <Box cx={G} y={170} w={150} lines={['gear end', 'main bearing']} />
-            {up(G, 170 + boxH(2), 240)}
-            <Box cx={G} y={240} w={150} lines={['splashes the P.T.O.', 'shaft bearing, the gears,', 'and the fuel pump']} />
-            {back(G, 240 + boxH(3))}
+            {go(`M${G},${bar} V${row[0] - 1}`)}
+            <Label x={G - 68} y={92} size="sm" tone="muted" lines={['drillings in', 'the side cover']} />
+            <Box cx={G} y={row[0]} w={164} icon="ring" lines={['gear end', 'main bearing']} />
+            {go(`M${G},${row[0] + two} V${row[1] - 1}`)}
+            <Box cx={G} y={row[1]} w={164} icon="gears" lines={['splashes the', 'P.T.O. shaft', 'bearing, the', 'gears, and the', 'fuel pump']} h={boxH(5)} />
+            {back(`M${G + 44},${row[1] + boxH(5)} V${oil - 1}`)}
 
-            <Label x={20} y={30} size="sm" tone="muted" lines={['Solid lines are oil under pressure;', 'dashed lines drain back to the oil pan.']} />
+            <Label x={10} y={32} size="sm" tone="muted" lines={['Solid lines are oil under pressure;', 'dashed lines drain back to the oil pan.']} />
           </>
         );
       }}
@@ -100,102 +116,145 @@ export const LOW_PRESSURE_CHECKS = [
   'gas leaking into the crankcase',
 ] as const;
 
+const CHECK_ICONS: IconName[] = ['dipstick', 'gauge', 'oil', 'leak', 'filter', 'regulator', 'pump', 'ring', 'piston'];
+
 export function LowOilPressure() {
-  const x = 70;
-  const w = 330;
-  const row = (i: number) => 150 + i * 56;
+  const x = 48;
+  const w = 356;
+  const h = 46;
+  const row = (i: number) => 156 + i * 64 + (i > 1 ? 8 : 0); // room for "if it's low"
+  const mid = x + w / 2;
   return (
-    <Diagram title="Low oil pressure: what to check, cheapest first" width={700} height={680}>
+    <Diagram title="Low oil pressure: what to check, cheapest first" width={640} height={744}>
       {({ arrow }) => (
         <>
-          <Box cx={x + w / 2} y={16} w={w} lines={['the oil pressure lamp is on', 'with the engine running']} tone="callout" />
-          <Arrow d={`M${x + w / 2},64 V92`} id={arrow} />
-          <Tag x={x + w / 2} y={110} kind="stop" text="STOP" anchor="middle" />
-          <Label x={x + w / 2 + 30} y={110} size="sm" weight="bold">stop the engine</Label>
-          <Arrow d={`M${x + w / 2},120 V${row(0) - 4}`} id={arrow} />
-          <Label x={470} y={40} size="sm" tone="muted" lines={['what to check,', 'cheapest first']} />
+          <MetalDefs />
+          <BallDefs />
+          <Box cx={mid} y={12} w={w} lines={['the oil pressure lamp is on', 'with the engine running']} tone="callout" />
+          <Arrow d={`M${mid},${12 + boxH(2)} V88`} id={arrow} />
+          <Tag x={mid} y={108} kind="stop" text="STOP" anchor="middle" />
+          <Label x={mid + 38} y={109} size="sm" weight="bold">stop the engine</Label>
+          <Arrow d={`M${mid},117 V${row(0) - 2}`} id={arrow} />
+          <Label x={436} y={34} size="sm" tone="muted" lines={['what to check,', 'cheapest first']} />
 
           {['oil level on the dipstick', 'measure the pressure with a test gauge', ...LOW_PRESSURE_CHECKS].map((t, i) => (
             <g key={t}>
-              <Num x={x - 30} y={row(i) + 17} n={String(i + 1)} />
-              <R x={x} y={row(i)} width={w} height={34} rx={5} className="dg-part dg-card" />
-              <Label x={x + 12} y={row(i) + 22} size="sm">{t}</Label>
-              {i < 8 && <Arrow d={`M${x + w / 2},${row(i) + 34} V${row(i + 1) - 4}`} id={arrow} />}
+              <Num x={22} y={row(i) + h / 2} n={String(i + 1)} r={15} />
+              <R x={x} y={row(i)} width={w} height={h} rx={6} className="dg-part dg-card" />
+              <Icon x={x + 28} y={row(i) + h / 2} name={CHECK_ICONS[i]} />
+              <Label x={x + 58} y={row(i) + h / 2 + 5.5} size="sm">{t}</Label>
+              {i < 8 && <Arrow d={`M${mid},${row(i) + h} V${row(i + 1) - 2}`} id={arrow} />}
             </g>
           ))}
 
           {/* the two early ways out */}
-          <Arrow d={`M${x + w},${row(0) + 17} H448`} id={arrow} />
-          <Box cx={560} y={row(0) - 8} w={220} lines={["if it's low,", 'add oil and find the leak']} />
-          <Arrow d={`M${x + w},${row(1) + 17} H448`} id={arrow} />
-          <Box cx={560} y={row(1) - 4} w={220} lines={["if it's normal,", 'check the oil pressure', 'switch and its wiring']} />
-          <Label x={x + w / 2 + 10} y={row(2) - 8} size="sm" tone="muted">if it's low</Label>
+          <Arrow d={`M${x + w},${row(0) + h / 2} H433`} id={arrow} />
+          <Box cx={533} y={row(0) + h / 2 - boxH(2) / 2} w={196} lines={["if it's low,", 'add oil and find the leak']} />
+          <Arrow d={`M${x + w},${row(1) + h / 2} H433`} id={arrow} />
+          <Box cx={533} y={row(1) + h / 2 - 28} w={196} lines={["if it's normal,", 'check the oil pressure', 'switch and its wiring']} />
+          <Label x={mid + 12} y={row(2) - 8} size="sm" tone="muted">if it's low</Label>
         </>
       )}
     </Diagram>
   );
 }
 
-/** A closed curve r(θ) = r0 + a·cos(nθ), as a path. */
-function lobes(cx: number, cy: number, r0: number, a: number, n: number, turn = 0) {
-  const pts = Array.from({ length: 120 }, (_x, i) => {
-    const t = (i / 120) * 2 * Math.PI;
-    const r = r0 + a * Math.cos(n * (t - turn));
-    return `${(cx + r * Math.sin(t)).toFixed(1)},${(cy - r * Math.cos(t)).toFixed(1)}`;
-  });
-  return `M${pts.join(' L')} z`;
+type P2 = [number, number];
+/** An arrow with a white edge, so it shows on metal. It ends at `to`. */
+function Dim({ from, to }: { from: P2; to: P2 }) {
+  const d = Math.hypot(to[0] - from[0], to[1] - from[1]);
+  const [ux, uy] = [(to[0] - from[0]) / d, (to[1] - from[1]) / d];
+  const back = (k: number, side = 0): P2 => [to[0] - ux * k - uy * side, to[1] - uy * k + ux * side];
+  const line = `M${from.map((n) => n.toFixed(1)).join(',')} L${back(8).map((n) => n.toFixed(1)).join(',')}`;
+  const head = path([to, back(10, 4.5), back(10, -4.5)]);
+  return (
+    <g>
+      <path d={line} className="dg-halo" /><path d={head} className="dg-halo" style={{ strokeWidth: 3 }} />
+      <path d={line} className="dg-dimline" /><path d={head} className="dg-dimhead" />
+    </g>
+  );
+}
+/** One clearance: its number, and two arrows that point at the gap from each side of it. `a` and `b` are the gap's two edges. */
+function Clearance({ n, a, b, out, inside = 30 }: { n: string; a: P2; b: P2; out: number; inside?: number }) {
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const [ux, uy] = [(b[0] - a[0]) / d, (b[1] - a[1]) / d];
+  const start: P2 = [a[0] - ux * out, a[1] - uy * out];
+  return (
+    <g>
+      <Dim from={start} to={a} />
+      <Dim from={[b[0] + ux * inside, b[1] + uy * inside]} to={b} />
+      <Num x={start[0]} y={start[1]} n={n} r={14} />
+    </g>
+  );
 }
 
-/** E1: the four oil pump checks, numbered as in the step. */
+/** E1: the four oil pump checks, numbered as in the step. The art is under everything, and each red gap is drawn from the art's own sizes. */
 export function OilPumpChecks() {
-  const f = { x: 150, y: 190 };
-  const e = 9;
+  const top = 24; // the art's top edge
+  const [fx, fy] = [FRONT_AT[0], FRONT_AT[1] + top];
+  const polar = (deg: number, r: number): P2 => [fx + r * Math.sin((deg * Math.PI) / 180), fy - r * Math.cos((deg * Math.PI) / 180)];
+  const p3 = (...p: V3): P2 => { const [x, y] = cut3.at(...p); return [x, y + top]; };
+  const p4 = (...p: V3): P2 => { const [x, y] = cut4.at(...p); return [x, y + top]; };
+  const flat = (at: typeof p3, pts: V3[]) => path(pts.map((p) => at(...p)));
+  const wedge = [-9, -6, -3, 0, 3, 6, 9];
+  const one = 52; // where check 1 is, in degrees from the top
+  const z = CUT4.shaft - CUT4.hole; // the shaft's center, resting on the bottom of its hole
+  // the top edge of the shaft as you see it, straight below the edge of the hole
+  const holeTop = p4(0, 0, CUT4.hole);
+  const [ax, ay] = p4(0, 0, z);
+  const [bx, by] = p4(10, 0, z);
+  const slope = (by - ay) / (bx - ax);
+  const shaftTop = (x: number): P2 => [x, ay + slope * (x - ax) - CUT4.shaft * Math.hypot(1, slope)];
+  const holeEdge = (x: number): P2 => [x, holeTop[1] + slope * (x - holeTop[0])];
+  const tangEnd = cut4.circle('x', [CUT4.to, 0, z], () => CUT4.shaft).map(([x, y]) => [x, y + top] as P2);
+  const names = 446;
   return (
-    <Diagram title="The oil pump's four clearance checks" width={720} height={400}>
+    <Diagram title="The oil pump's four clearance checks" width={CHECKS.width} height={492}>
       {() => (
         <>
-          {/* 1 and 2: face view with the lid off */}
-          <C cx={f.x} cy={f.y} r={112} className="dg-part dg-case" />
-          <C cx={f.x} cy={f.y} r={101} className="dg-hole" />
-          <C cx={f.x} cy={f.y} r={95} className="dg-part dg-alu" />
-          <path d={lobes(f.x, f.y, 66, 9, 5, Math.PI / 5)} className="dg-hole" />
-          <path d={lobes(f.x, f.y + e, 48, 9, 4)} className="dg-part dg-shaft" />
-          <C cx={f.x} cy={f.y + e} r={9} className="dg-hole" />
-          <Leader x1={f.x + 98} y1={f.y} x2={f.x + 128} y2={f.y - 70} />
-          <Num x={f.x + 134} y={f.y - 82} n="1" r={10} />
-          <Leader x1={f.x} y1={f.y - 52} x2={f.x + 60} y2={f.y - 128} />
-          <Num x={f.x + 68} y={f.y - 138} n="2" r={10} />
-          <Leader x1={f.x - 70} y1={f.y + 80} x2={30} y2={348} />
-          <Label x={24} y={362} size="sm" weight="bold">pump body</Label>
-          <Leader x1={f.x + 60} y1={f.y + 70} x2={250} y2={340} />
-          <Label x={196} y={354} size="sm" weight="bold">outer rotor</Label>
-          <Leader x1={f.x + 18} y1={f.y + 30} x2={130} y2={370} />
-          <Label x={100} y={386} size="sm" weight="bold">inner rotor</Label>
+          <MetalDefs />
+          <Art id="oil-pump-checks" y={top} {...CHECKS} />
 
-          {/* 3: rotors' side clearance, under a straightedge */}
-          <P d="M300,170 V290 H460 V170 H444 V274 H316 V170 z" className="dg-part dg-case" />
-          <R x={318} y={190} width={124} height={82} rx={2} className="dg-part dg-alu" />
-          <R x={290} y={162} width={180} height={6} rx={1} className="dg-part dg-blue" />
-          <R x={372} y={168} width={18} height={20} className="dg-part dg-gasket" />
-          <Num x={420} y={130} n="3" r={10} />
-          <Leader x1={470} y1={165} x2={490} y2={130} />
-          <Label x={494} y={122} size="sm" weight="bold">straightedge</Label>
-          <Leader x1={374} y1={180} x2={340} y2={150} />
-          <Label x={290} y={144} size="sm" weight="bold">feeler gauge</Label>
-          <Label x={380} y={236} anchor="middle" size="sm">rotors</Label>
+          {/* 1 and 2: from the front, with the lid off */}
+          <path d={path([...wedge.map((d) => polar(one + d, PUMP.bore)), ...[...wedge].reverse().map((d) => polar(one + d, PUMP.outer))])} className="dg-gap" />
+          <Clearance n="1" a={polar(one, PUMP.bore)} b={polar(one, PUMP.outer)} out={52} />
+          <rect x={fx - 9} y={fy - PUMP.outerTip} width={18} height={PUMP.outerTip - PUMP.innerTip} className="dg-gap" />
+          <Clearance n="2" a={[fx, fy - PUMP.outerTip]} b={[fx, fy - PUMP.innerTip]} out={112} />
+          <Leader x1={polar(222, 131)[0]} y1={polar(222, 131)[1]} x2={52} y2={names - 16} />
+          <Label x={10} y={names} size="sm" weight="bold">pump body</Label>
+          <Leader x1={fx} y1={fy + 62} x2={fx} y2={names - 16} />
+          <Label x={fx} y={names} anchor="middle" size="sm" weight="bold">inner rotor</Label>
+          <Leader x1={polar(140, 104)[0]} y1={polar(140, 104)[1]} x2={260} y2={names - 16} />
+          <Label x={220} y={names} size="sm" weight="bold">outer rotor</Label>
 
-          {/* 4: rotor shaft in its hole in the side cover, driven by the camshaft */}
-          <R x={560} y={150} width={40} height={150} rx={3} className="dg-part dg-case" />
-          <R x={556} y={208} width={110} height={34} rx={3} className="dg-part dg-shaft" />
-          <R x={666} y={216} width={10} height={18} rx={1} className="dg-part dg-blue" />
-          <P d="M680,196 H712 V254 H680 V234 H690 V216 H680 z" className="dg-part dg-shaft" />
-          <Num x={580} y={130} n="4" r={10} />
-          <Leader x1={580} y1={300} x2={580} y2={330} />
-          <Label x={540} y={346} size="sm" weight="bold" lines={['hole in the', 'side cover']} />
-          <Leader x1={630} y1={242} x2={650} y2={300} />
-          <Label x={640} y={314} size="sm" weight="bold">rotor shaft</Label>
-          <Leader x1={700} y1={196} x2={700} y2={170} />
-          <Label x={712} y={150} anchor="end" size="sm" lines={['slot in the end', 'of the camshaft']} />
+          {/* 3: the rotors' side clearance, under a straightedge */}
+          <path d={flat(p3, [[42, 0, CUT3.rotors], [72, 0, CUT3.rotors], [72, 0, CUT3.face], [42, 0, CUT3.face]])} className="dg-gap" />
+          <g transform={`translate(0 ${top})`}>
+            <cut3.Box center={[-28, -16, (CUT3.face + CUT3.rotors) / 2]} size={[24, 60, CUT3.face - CUT3.rotors]} metal="paper" />
+            <cut3.Box center={[0, 0, CUT3.face + 7]} size={[304, 5, 14]} metal="blue" />
+          </g>
+          <Clearance n="3" a={p3(57, 0, CUT3.face)} b={p3(57, 0, CUT3.rotors)} out={82} inside={26} />
+          <Leader x1={p3(-146, 0, CUT3.face + 7)[0]} y1={p3(0, 0, CUT3.face + 7)[1]} x2={376} y2={62} />
+          <Label x={340} y={54} size="sm" weight="bold">straightedge</Label>
+          <Leader x1={p3(-28, -45, 60)[0]} y1={p3(-28, -45, 60)[1]} x2={430} y2={220} />
+          <Label x={366} y={236} size="sm" weight="bold">feeler gauge</Label>
+          <Leader x1={p3(24, 0, 28)[0]} y1={p3(24, 0, 28)[1]} x2={528} y2={220} />
+          <Label x={506} y={236} size="sm" weight="bold">rotors</Label>
+
+          {/* 4: the rotor shaft in its hole in the side cover, driven by the camshaft */}
+          <path d={path([holeEdge(ax - 8), holeEdge(ax + 12), shaftTop(ax + 12), shaftTop(ax - 8)])} className="dg-gap" />
+          <Clearance n="4" a={holeEdge(ax + 2)} b={shaftTop(ax + 2)} out={76} inside={28} />
+          <Leader x1={holeEdge(ax + 18)[0]} y1={(holeEdge(ax + 18)[1] + shaftTop(ax + 18)[1]) / 2} x2={452} y2={300} />
+          <Label x={434} y={274} size="sm" weight="bold" lines={['hole in the', 'side cover']} />
+          <clipPath id="ysm12-tang"><path clipRule="evenodd" d={`M0,0 H640 V492 H0 z ${path(tangEnd)}`} /></clipPath>
+          <g clipPath="url(#ysm12-tang)"><g transform={`translate(0 ${top})`}>
+            <cut4.Box center={[(CUT4.to + CUT4.tang) / 2, 0, z]} size={[CUT4.tang - CUT4.to, 40, CUT4.slotHalf * 2 - 3]} metal="blue" />
+          </g></g>
+          <path d={`M${p4(CUT4.tang + 3, 0, z)} L${p4(CUT4.cam - 1, 0, z)}`} className="dg-axis" />
+          <Leader x1={p4(62, -20, z - 12)[0]} y1={p4(62, -20, z - 12)[1]} x2={470} y2={430} />
+          <Label x={431} y={names} size="sm" weight="bold">rotor shaft</Label>
+          <Leader x1={p4(CUT4.cam + 2, -26, z)[0]} y1={p4(CUT4.cam + 2, -26, z)[1]} x2={566} y2={430} />
+          <Label x={630} y={names} anchor="end" size="sm" lines={['slot in the end', 'of the camshaft']} />
         </>
       )}
     </Diagram>
@@ -204,50 +263,54 @@ export function OilPumpChecks() {
 
 /** E2: the pressure regulator valve, shut and open, after the manual's figure on p.6-7. */
 export function OilRegulator() {
-  const panel = (ox: number, open: boolean, ids: { arrowBlue: string }) => {
-    const ball = open ? ox + 160 : ox + 176;
+  const top = 96;
+  const X = [10, 330];
+  const mid = (V.passage[0] + V.passage[1]) / 2;
+  const drain = (V.drain[0] + V.drain[1]) / 2;
+  const panel = (left: number, open: boolean, ids: { arrowBlue: string }) => {
+    const at = (x: number, z = 0) => regView(left, top).at(x, 0, z);
+    const flat = (pts: P2[]) => path(pts.map(([x, z]) => at(x, z)));
+    const ball = open ? V.open : V.shut;
+    const [bx, by] = at(ball);
+    const d = (x: number, z: number) => at(x, z).map((n) => n.toFixed(1)).join(',');
+    const in1 = 1.5; // keeps the oil inside the passage's own edges
     return (
       <g>
-        {/* side cover, with the passage from the filter up to the bearings and the valve's bore */}
-        <R x={ox} y={60} width={240} height={220} rx={6} className="dg-part dg-case" />
-        <R x={ox + 190} y={60} width={26} height={220} className="dg-hole" />
-        <R x={ox + 40} y={136} width={152} height={34} className="dg-hole" />
-        {/* the hole to the pan, uncovered once the ball moves back */}
-        <R x={ox + 120} y={170} width={14} height={110} className="dg-hole" />
-        {/* regulator valve: plug, spring, steel ball */}
-        <R x={ox + 30} y={130} width={30} height={46} rx={3} className="dg-part dg-alu" />
-        <path d={`M${ox + 60},153 ${Array.from({ length: 8 }, (_x, i) => `L${ox + 60 + ((ball - 13 - ox - 60) * (i + 0.5)) / 8},${i % 2 ? 140 : 166}`).join(' ')} L${ball - 13},153`} className="dg-spring" />
-        <C cx={ball} cy={153} r={14} className="dg-part dg-shaft" />
-        {/* the seat */}
-        <path d={`M${ox + 190},136 L${ox + 184},143 M${ox + 190},170 L${ox + 184},163`} className="dg-flow" />
-        <Arrow d={`M${ox + 203},300 V64`} id={ids.arrowBlue} className="dg-flow dg-flow-blue" />
-        {open && <Arrow d={`M${ox + 188},153 H${ox + 127} V300`} id={ids.arrowBlue} className="dg-path" />}
+        <Art id="oil-regulator" x={left} y={top} {...REG} />
+        {/* the oil: up the passage and against the ball, and past it to the pan once it's open */}
+        <path d={flat([[V.passage[0] + in1, V.bottom + in1], [V.passage[1] - in1, V.bottom + in1], [V.passage[1] - in1, V.top], [V.passage[0] + in1, V.top], [V.passage[0] + in1, V.portHalf - in1], [V.port, V.portHalf - in1], ...(open ? [] : [[V.port, 1 - V.portHalf] as P2]), ...(open ? ([[V.seat, V.bore - in1], [V.plug + 2, V.bore - in1], [V.plug + 2, in1 - V.bore], [V.drain[0] + in1, in1 - V.bore], [V.drain[0] + in1, V.bottom + in1], [V.drain[1] - in1, V.bottom + in1], [V.drain[1] - in1, in1 - V.bore], [V.seat, in1 - V.bore]] as P2[]) : []), [V.port, in1 - V.portHalf], [V.passage[0] + in1, in1 - V.portHalf]])} className="dg-oil" />
+        <Spring x1={at(V.plug + 4)[0]} x2={bx - 10} y={by} r={13} turns={6} wire={3.4} />
+        <Ball x={bx} y={by} r={V.ball} />
+        <Arrow d={`M${at(mid)[0]},${at(0, V.bottom)[1] + 26} V${at(0, V.top)[1] - 50}`} id={ids.arrowBlue} className="dg-oil-line" />
+        {open && <Arrow d={`M${d(mid - 6, 0)} L${d(V.port - 2, 0)} C${d(V.port - 12, -1)} ${d(V.seat, -19.5)} ${d(ball + 2, -19.8)} C${d(ball - 14, -20)} ${d(drain, -18)} ${d(drain, -40)} V${at(0, V.bottom)[1] + 26}`} id={ids.arrowBlue} className="dg-oil-line dg-oil-back" />}
+        <Label x={at(mid)[0]} y={56} anchor="middle" size="sm" tone="blue">to the bearings</Label>
+        <Label x={at(mid)[0]} y={at(0, V.bottom)[1] + 43} anchor="middle" size="sm" tone="blue">from the oil filter</Label>
+        {open && <Label x={at(drain)[0]} y={at(0, V.bottom)[1] + 43} anchor="middle" size="sm" tone="blue">to the oil pan</Label>}
       </g>
     );
   };
+  const at = (x: number, z = 0) => regView(X[0], top).at(x, 0, z);
+  const parts: [string, number, number, number][] = [['plug', V.plug / 2, V.plug / 2, 10], ['spring', 84, 84, 10], ['steel ball', V.shut - 4, 150, 8]];
   return (
-    <Diagram title="The pressure regulator valve: shut below the set pressure, open above it" width={640} height={380}>
+    <Diagram title="The pressure regulator valve: shut below the set pressure, open above it" width={640} height={360}>
       {(ids) => (
         <>
-          {panel(30, false, ids)}
-          {panel(350, true, ids)}
-          <Label x={150} y={30} anchor="middle" weight="bold">below the set pressure</Label>
-          <Label x={470} y={30} anchor="middle" weight="bold">above the set pressure</Label>
-          {[30, 350].map((ox) => (
-            <g key={ox}>
-              <Label x={ox + 203} y={52} anchor="middle" size="sm" tone="blue">to the bearings</Label>
-              <Label x={ox + 203} y={318} anchor="middle" size="sm" tone="blue">from the oil filter</Label>
+          <BallDefs />
+          {panel(X[0], false, ids)}
+          {panel(X[1], true, ids)}
+          <Label x={X[0] + 150} y={24} anchor="middle" weight="bold">below the set pressure</Label>
+          <Label x={X[1] + 150} y={24} anchor="middle" weight="bold">above the set pressure</Label>
+          {/* the three parts of the valve */}
+          <Label x={at(84)[0]} y={56} anchor="middle" size="sm" weight="bold">regulator valve</Label>
+          <path d={`M${at(2)[0]},70 V63 H${at(184)[0]} V70`} className="dg-brace" />
+          {parts.map(([name, x, label, z]) => (
+            <g key={name}>
+              <Leader x1={at(x)[0]} y1={at(x, z)[1]} x2={at(label)[0] + (name === 'steel ball' ? 14 : 0)} y2={92} />
+              <Label x={at(label)[0]} y={86} anchor="middle" size="sm">{name}</Label>
             </g>
           ))}
-          <Label x={480} y={338} anchor="middle" size="sm" tone="blue">to the oil pan</Label>
-          <Leader x1={60} y1={168} x2={60} y2={196} />
-          <Label x={40} y={210} size="sm" weight="bold">regulator valve</Label>
-          <Leader x1={110} y1={163} x2={84} y2={228} />
-          <Label x={40} y={242} size="sm" weight="bold">spring</Label>
-          <Leader x1={202} y1={164} x2={112} y2={260} />
-          <Label x={40} y={274} size="sm" weight="bold">steel ball</Label>
-          <Label x={30} y={360} size="sm" tone="muted">the ball is held on its seat by the spring</Label>
-          <Label x={350} y={360} size="sm" tone="muted">the ball lifts off its seat</Label>
+          <Label x={X[0] + 12} y={344} size="sm" tone="muted">the ball is held on its seat by the spring</Label>
+          <Label x={X[1] + 12} y={344} size="sm" tone="muted">the ball lifts off its seat</Label>
         </>
       )}
     </Diagram>

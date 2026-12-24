@@ -26,15 +26,15 @@
       "id": "oil-pump-checks",
       "type": "diagram",
       "file": "diagrams/oil-pump-checks.svg",
-      "alt": "Three views of the oil pump. Left, the pump with its lid off: the inner rotor inside the outer rotor, inside the pump body, with 1 marking the gap between the outer rotor and the body and 2 the gap where the rotors' teeth meet tip to tip. Middle, the pump body cut through, with a straightedge across its face and a feeler gauge between it and the rotors, marked 3. Right, the rotor shaft in its hole in the side cover, marked 4, with its end in the slot in the end of the camshaft.",
-      "caption": "The oil pump's four clearance checks, numbered as in E1.",
+      "alt": "Three views of the oil pump, with each gap to measure in red. Left, the pump with its lid off: the inner rotor inside the outer rotor, inside the pump body, with 1 marking the gap between the outer rotor and the body and 2 the gap where the rotors' teeth meet tip to tip. Top right, the pump body cut through, with a straightedge across its face and a feeler gauge between it and the rotors, marked 3. Bottom right, the rotor shaft in its hole in the side cover, with the gap between them marked 4, and its end lined up with the slot in the end of the camshaft.",
+      "caption": "The oil pump's four clearance checks, numbered as in E1. Each gap to measure is in red, and drawn much bigger than it is.",
       "number": 3
     },
     {
       "id": "oil-regulator",
       "type": "diagram",
       "file": "diagrams/oil-regulator.svg",
-      "alt": "Two cutaways of the side cover. Oil comes up a passage from the oil filter and goes on to the bearings. Beside the passage is the regulator valve: a plug, a spring, and a steel ball. Below the set pressure, the spring holds the ball on its seat and all the oil goes to the bearings. Above the set pressure, the ball lifts off its seat and some of the oil goes through it to the oil pan.",
+      "alt": "Two cutaways of the side cover. Oil comes up a passage from the oil filter and goes on to the bearings. Beside the passage is the regulator valve: a plug, a spring, and a steel ball. Below the set pressure, the spring holds the ball on its seat and all the oil goes to the bearings. Above the set pressure, the ball lifts off its seat and some of the oil goes past it to the oil pan.",
       "caption": "The pressure regulator valve, after the manual's figure on p.6-7.",
       "number": 4
     }

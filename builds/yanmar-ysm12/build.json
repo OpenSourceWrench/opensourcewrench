@@ -5,7 +5,8 @@
       "number": 1,
       "changes": [
         "The first guide for the Yanmar YSM12: a full rebuild of the single-cylinder marine diesel, from teardown to first start, built from Yanmar's YSM service manual. Many of its values still need checking against a clean copy of the manual, and each one says what.",
-        "Its oil system comes from the manual's lubrication chapter: the oil pressure, the oil pump's clearances, the pressure regulator valve, the warning switch, the oil capacity, and what to check when the pressure is low, with four diagrams. The rest of its clearances, the flywheel nut, and the injector's two nuts are from the manual too, and four torques are still marked for checking."
+        "Its oil system comes from the manual's lubrication chapter: the oil pressure, the oil pump's clearances, the pressure regulator valve, the warning switch, the oil capacity, and what to check when the pressure is low, with four diagrams. The rest of its clearances, the flywheel nut, and the injector's two nuts are from the manual too, and four torques are still marked for checking.",
+        "Diagrams 1 to 4 are redrawn. The oil pump and the pressure regulator valve are shown as shaded parts, with each pump clearance in red, and the two charts have pictures of the parts."
       ]
     }
   ],
