@@ -159,6 +159,7 @@ it('warns about solid rocker shaft shimming, stand shims, and the shorter fuel p
   const c8 = b.step('C8')!;
   expect(c8.procedure.join(' ')).toContain('no side-to-side play, with each rocker still lined up');
   expect(c8.parts.join(' ')).toContain('Rocker stand shims');
+  expect(c8.procedure.join(' ')).toContain('Lash caps sit on top of the valve tips, so they take up lash.');
   expect(b.step('J2')!.gotchas!.join(' ')).toContain('take a shorter drive rod');
 });
 
