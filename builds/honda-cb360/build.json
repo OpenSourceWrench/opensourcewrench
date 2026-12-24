@@ -2,6 +2,14 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 4,
+      "changes": [
+        "Diagrams 1 to 11: redrawn, with solid shaded parts in place of flat shapes. Apart from the corrections below, the parts, their order, the marks, and the numbers are the same.",
+        "Diagram 2 (cam chain parts), and the introduction to its section: it's the view from the left side. They said the right side.",
+        "Diagram 10 (valve clearance): the rocker's shaft is now between the cam and the adjusting screw. It was at the end of the arm, with the cam on the screw's side."
+      ]
+    },
+    {
       "number": 3,
       "date": "2026-12-11",
       "changes": [
@@ -232,7 +240,7 @@
         "D6",
         "D7"
       ],
-      "intro": "One chain from the middle of the crank drives the camshaft. A slipper on the back run of the chain, pushed by a spring-loaded arm and push bar, keeps it tight, and a guide steadies the front run. {diagram:cam-chain-parts} shows them seen from the right side, with the front on the left. {src:honda-tensioner-supplement|p.1} The cam chain must be adjusted before the valves, and the valves before the timing.",
+      "intro": "One chain from the middle of the crank drives the camshaft. A slipper on the back run of the chain, pushed by a spring-loaded arm and push bar, keeps it tight, and a guide steadies the front run. {diagram:cam-chain-parts} shows them seen from the left side, with the front on the left. {src:honda-tensioner-supplement|p.1} The cam chain must be adjusted before the valves, and the valves before the timing.",
       "assets": [
         "cam-chain-parts"
       ]

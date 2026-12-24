@@ -18,7 +18,7 @@
       "id": "cam-chain-parts",
       "type": "diagram",
       "file": "diagrams/cam-chain-parts.svg",
-      "alt": "Seen from the right side, front on the left: the cam chain runs from the crank up to the cam sprocket. The chain guide is on the front run, the tensioner slipper on the back run, held at the top by the upper tensioner holder and at the bottom by the lower damper on the tensioner arm. The arm runs under the crank to the push bar and set bolt at the front.",
+      "alt": "Seen from the left side, front on the left: the cam chain runs from the crank up to the cam sprocket. The chain guide is on the front run, the tensioner slipper on the back run, held at the top by the upper tensioner holder and at the bottom by the lower damper on the tensioner arm. The arm runs under the crank to the push bar and set bolt at the front.",
       "caption": "The cam chain, chain guide, and tensioner parts, as named in Honda's tensioner supplement.",
       "number": 2
     },
@@ -82,7 +82,7 @@
       "id": "valve-clearance",
       "type": "diagram",
       "file": "diagrams/valve-clearance.svg",
-      "alt": "A rocker arm on its shaft with the adjusting screw and lock nut at its end, and a feeler gauge in the gap between the adjusting screw and the valve stem.",
+      "alt": "A rocker arm that turns on its shaft in the middle, with the cam under one end and the adjusting screw and lock nut at the other, and a feeler gauge in the gap between the adjusting screw and the valve stem.",
       "caption": "The feeler gauge goes between the adjusting screw and the valve stem.",
       "number": 10
     },

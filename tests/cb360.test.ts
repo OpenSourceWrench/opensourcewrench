@@ -75,7 +75,8 @@ it("has the maintainer's build, with its Mikuni carburetors, and keeps them out 
   const m = b.builds().find((x) => x.id === 'maintainer')!;
   expect(m.built.label).toBe("The maintainer's build");
   expect(m.built.guideRevision).toBe(3);
-  expect(b.newerRevision(m)).toBeUndefined();
+  // The guide has moved on since: revision 4 redraws the diagrams.
+  expect(b.newerRevision(m)).toBe(4);
   expect(m.built.summary).toMatch(/1976.*CB360T.*CB360E-2222613 or later/);
   const g1 = m.built.tweaks.find((t) => t.step === 'G1')!;
   expect(g1.text).toMatch(/Dime City Cycles Mikuni VM30/);
