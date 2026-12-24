@@ -125,12 +125,18 @@ it("has the maintainer's build, with the products, every part, and the moved val
   expect(JSON.stringify(m.built)).toMatch(/Engle W100/);
   for (const name of ['Engle', 'W100', 'Schadek', '98-1952-B', '98-1334-B']) expect(JSON.stringify(m.built)).toContain(name);
   expect(m.built.parts.map((p) => p.id).filter((id) => id.startsWith('P'))).toEqual(ids('P', 20));
-  expect(m.built.values.map((v) => v.id).sort()).toEqual(['M2', 'M3', 'M4', 'M5', 'M7', 'M9', 'T2', 'T7'].sort());
+  expect(m.built.values.map((v) => v.id).sort()).toEqual(['M2', 'M3', 'M4', 'M5', 'M7', 'M9', 'M11', 'T2', 'T7'].sort());
   const v = (id: string) => m.built.values.find((x) => x.id === id)!;
   expect(v('T2')).toMatchObject({ status: 'decision', value: { value: '25', unit: 'ft-lb' } });
   expect(v('T7')).toMatchObject({ status: 'decision', value: { value: '220', unit: 'ft-lb' } });
   expect(v('M9')).toMatchObject({ status: 'decision', value: { value: '.002', unit: 'in' } });
   expect(v('M2')).toMatchObject({ status: 'measured', result: { value: '.045', unit: 'in' } });
+  expect(v('M11')).toMatchObject({ status: 'decision', value: { text: 'about 8.0:1' } });
+  // The compression matches the bore, stroke, deck height, and chamber the build gives.
+  const area = 0.7854 * 9.05 ** 2;
+  const top = 56 + area * 0.045 * 2.54;
+  expect(((area * 6.9 + top) / top).toFixed(1)).toBe('8.0');
+  expect(m.built.summary).toContain('About 8.0:1 compression');
   const tweak = (id: string) => m.built.tweaks.find((x) => x.step === id)!.text;
   expect(tweak('C3')).toMatch(/\.045" on all four cylinders/);
   expect(tweak('C8')).toMatch(/\.060" of rocker stand shims/);
