@@ -1,4 +1,9 @@
-import { Arrow, C, Diagram, Label, Num, R } from './kit';
+import { path } from '../../../scripts/diagram-art';
+import {
+  BORE_X, CAP, CAP_X, CAPS, capsView, GEARS, HEAD, HEAD_COLS, HEAD_EDGE_COLS, HEAD_ROW_Y, HEAD_TOP, headView, LAYOUT, layoutView, onGear, PULLEY,
+  ROW, ROW_X, rowView, SPRING, TIMING, timingView, toward, VALVE_TOP, VALVE_X, type GearSpec,
+} from './art';
+import { Arrow, Art, C, Diagram, Label, Leader, Num } from './kit';
 
 /** Front to back, as the Pisces book lists them on p.22. */
 export const VALVES = ['E', 'I', 'I', 'E', 'E', 'I', 'I', 'E'] as const;
@@ -24,52 +29,49 @@ export const MAIN_CAP_BOLTS: [number, number][] = [
   [9, 10],
 ];
 
-function EndLabels({ y, left, right }: { y: number; left: number; right: number }) {
+/** A valve's letter: E in red for exhaust, I in blue for intake. */
+function ValveTag({ x, y, v, r = 12 }: { x: number; y: number; v: string; r?: number }) {
   return (
-    <>
-      <Label x={left} y={y} anchor="start" size="sm" tone="muted" lines={['front', 'pulley end']} />
-      <Label x={right} y={y} anchor="end" size="sm" tone="muted">flywheel end</Label>
-    </>
+    <g>
+      <C cx={x} cy={y} r={r} className={v === 'E' ? 'dg-part dg-callout' : 'dg-part dg-hl'} />
+      <Label x={x} y={y + 5} anchor="middle" weight="bold">{v}</Label>
+    </g>
   );
 }
 
-/** Category A: the engine from above. */
+/** Category A: the engine from above, with the valves lifted out over their cylinders. */
 export function EngineLayout() {
-  const x0 = 110;
-  const pitch = 120;
+  const { at } = layoutView;
+  // Clockwise seen from the front: over the top, and down on the side toward you.
+  const turn = Array.from({ length: 25 }, (_x, i) => {
+    const q = ((-50 + i * 6.5) * Math.PI) / 180;
+    const [x, y] = at(PULLEY.x - 10, -Math.sin(q) * (PULLEY.r + 13), PULLEY.z + Math.cos(q) * (PULLEY.r + 13));
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
   return (
-    <Diagram title="The C240 from above: cylinder numbers, valves, and firing order" width={640} height={300}>
-      {() => (
+    <Diagram title="The C240 from above: cylinder numbers, valves, and firing order" width={640} height={440}>
+      {({ arrow }) => (
         <>
-          <R x={70} y={70} width={500} height={150} rx={8} className="dg-part dg-case" />
-          <R x={30} y={115} width={40} height={60} rx={4} className="dg-part dg-shaft" />
-          <R x={570} y={90} width={24} height={110} rx={4} className="dg-part dg-shaft" />
-          {[0, 1, 2, 3].map((i) => {
-            const cx = x0 + 30 + i * pitch;
-            return (
-              <g key={i}>
-                <C cx={cx} cy={160} r={40} className="dg-part dg-journal" />
-                <Label x={cx} y={165} anchor="middle" weight="bold">{`No. ${i + 1}`}</Label>
-                {[0, 1].map((k) => {
-                  const v = VALVES[i * 2 + k];
-                  const vx = cx - 22 + k * 44;
-                  return (
-                    <g key={k}>
-                      <C cx={vx} cy={98} r={12} className={v === 'E' ? 'dg-part dg-callout' : 'dg-part dg-hl'} />
-                      <Label x={vx} y={103} anchor="middle" size="sm" weight="bold">{v}</Label>
-                    </g>
-                  );
-                })}
-              </g>
-            );
-          })}
-          <EndLabels y={40} left={30} right={600} />
-          <C cx={60} cy={260} r={9} className="dg-part dg-callout" />
-          <Label x={76} y={265} size="sm">exhaust</Label>
-          <C cx={160} cy={260} r={9} className="dg-part dg-hl" />
-          <Label x={176} y={265} size="sm">intake</Label>
-          <Label x={300} y={265} size="sm" weight="bold">firing order 1-3-4-2</Label>
-          <Label x={470} y={265} size="sm" lines={['turns clockwise,', 'seen from the front']} />
+          <Art id="engine-layout" y={14} {...LAYOUT} />
+          <g transform="translate(0 14)">
+            {VALVE_X.map((vx, i) => {
+              const [x, y] = at(vx, 0, VALVE_TOP);
+              return <ValveTag key={i} x={x} y={y - 14} v={VALVES[i]} />;
+            })}
+            {BORE_X.map((bx, i) => {
+              const [x, y] = at(bx, 0, 0);
+              return <Label key={i} x={x} y={y + 6} anchor="middle" weight="bold" tone="inverse">{`No. ${i + 1}`}</Label>;
+            })}
+            <Arrow d={`M${turn.join(' L')}`} id={arrow} className="dg-flow dg-turn" />
+          </g>
+          <Label x={14} y={190} lines={['front', 'pulley end']} tone="muted" />
+          <Label x={626} y={352} anchor="end" tone="muted">flywheel end</Label>
+          <Label x={14} y={404} lines={['turns clockwise,', 'seen from the front']} />
+          <Label x={190} y={404} weight="bold">firing order 1-3-4-2</Label>
+          <ValveTag x={366} y={399} v="E" />
+          <Label x={384} y={404}>exhaust</Label>
+          <ValveTag x={470} y={399} v="I" />
+          <Label x={488} y={404}>intake</Label>
         </>
       )}
     </Diagram>
@@ -78,99 +80,116 @@ export function EngineLayout() {
 
 /** B5: the main caps from below, with the TM's bolt order. */
 export function MainCaps() {
-  const x0 = 90;
-  const pitch = 115;
+  const { at, circle } = capsView;
+  const Y = 44;
+  /** The top half of a thrust bearing, standing at x along the crank. */
+  const thrust = (x: number) => {
+    const arc = (d: number) => circle('x', [x + d, 0, 0], () => 29, 48).slice(0, 25);
+    return [...arc(-2.5), ...arc(2.5).reverse()];
+  };
   return (
-    <Diagram title="The five main caps from below, which way they face, and the order to tighten their bolts" width={640} height={330}>
-      {({ arrow }) => (
-        <>
-          <R x={60} y={70} width={520} height={170} rx={6} className="dg-part dg-case" />
-          <R x={20} y={140} width={40} height={30} rx={3} className="dg-part dg-shaft" />
-          {MAIN_CAP_BOLTS.map(([top, bottom], i) => {
-            const cx = x0 + i * pitch;
-            return (
-              <g key={i}>
-                <R x={cx - 22} y={80} width={44} height={150} rx={4} className="dg-part dg-cap" />
-                <Num x={cx} y={102} n={String(top)} />
-                <Num x={cx} y={208} n={String(bottom)} />
-                <Arrow d={`M${cx + 8},155 H${cx - 12}`} id={arrow} />
-                <Label x={cx} y={262} anchor="middle" size="sm" weight="bold">{`No. ${i + 1}`}</Label>
-              </g>
-            );
-          })}
-          <R x={x0 + 2 * pitch - 34} y={120} width={8} height={70} className="dg-part dg-hl" />
-          <R x={x0 + 2 * pitch + 26} y={120} width={8} height={70} className="dg-part dg-hl" />
-          <EndLabels y={40} left={20} right={610} />
-          <Label x={30} y={295} size="sm" lines={['arrows to the front', 'lettered cap at No. 2']} />
-          <Label x={230} y={295} size="sm" tone="blue" lines={['thrust bearings', 'at the center main']} />
-          <Label x={420} y={295} size="sm" lines={['arch gaskets on', 'No. 1 and No. 5']} />
-        </>
-      )}
+    <Diagram title="The five main caps from below, which way they face, and the order to tighten their bolts" width={640} height={404}>
+      {({ arrow }) => {
+        const label = (i: number) => {
+          const [x, y] = at(CAP_X[i], -77, 0);
+          return [x, y + Y] as const;
+        };
+        const [tx, ty] = at(28, -24, 8);
+        const [lx, ly] = at(CAP_X[1], -77, 10);
+        return (
+          <>
+            <Art id="main-caps" y={Y} {...CAPS} />
+            <g transform={`translate(0 ${Y})`}>
+              {[-28, 28].map((x) => <path key={x} d={path(thrust(x))} className="dg-part dg-blue" />)}
+              {MAIN_CAP_BOLTS.map((pair, i) => (
+                <g key={i}>
+                  {pair.map((n, k) => {
+                    const [x, y] = at(CAP_X[i], k ? -CAP.bolt : CAP.bolt, CAP.top + 13);
+                    return <Num key={n} x={x} y={y} n={String(n)} r={11} />;
+                  })}
+                  <Arrow d={`M${at(CAP_X[i] + 15, 0, CAP.top).join(',')} L${at(CAP_X[i] - 17, 0, CAP.top).join(',')}`} id={arrow} className="dg-flow dg-turn" />
+                </g>
+              ))}
+            </g>
+            {CAP_X.map((_x, i) => {
+              const [x, y] = label(i);
+              return <Label key={i} x={x} y={y + 14} anchor="middle" weight="bold" tone="inverse">{`No. ${i + 1}`}</Label>;
+            })}
+            <Label x={14} y={26} lines={['front', 'pulley end']} tone="muted" />
+            <Label x={626} y={26} anchor="end" tone="muted">flywheel end</Label>
+            <Leader x1={lx} y1={ly + Y} x2={lx - 34} y2={336} />
+            <Label x={14} y={352} lines={['lettered cap at No. 2', 'arrows to the front']} />
+            <Leader x1={tx} y1={ty + Y} x2={330} y2={336} />
+            <Label x={250} y={352} tone="blue" lines={['thrust bearings', 'at the center main']} />
+            <Label x={450} y={352} lines={['arch gaskets on', 'No. 1 and No. 5']} />
+          </>
+        );
+      }}
     </Diagram>
   );
 }
 
 /** C4: the head bolt order. */
 export function HeadBolts() {
-  const cols = [110, 215, 320, 425, 530];
-  const edgeCols = [162, 267, 372, 477];
-  const rows = [95, 150, 205];
+  const Y = 44;
+  const spot = (x: number, r: number) => {
+    const [a, b] = headView.at(x, HEAD_ROW_Y[r], HEAD_TOP + 13);
+    return { x: a, y: b + Y };
+  };
   return (
-    <Diagram title="The order to tighten the 19 head bolts, from the middle out" width={640} height={320}>
+    <Diagram title="The order to tighten the 19 head bolts, from the middle out" width={640} height={374}>
       {() => (
         <>
-          <R x={70} y={70} width={500} height={185} rx={8} className="dg-part dg-alu" />
-          {HEAD_BOLT_ROWS.map((row, r) =>
-            row.map((n, c) => (n === null ? null : <Num key={`${r}-${c}`} x={cols[c]} y={rows[r]} n={String(n)} r={13} />)),
-          )}
-          {HEAD_BOLT_EDGE.map((n, c) => (
-            <Num key={`e${c}`} x={edgeCols[c]} y={240} n={String(n)} r={13} tone="outline" />
-          ))}
-          <EndLabels y={40} left={30} right={600} />
-          <Label x={70} y={290} size="sm" lines={['Tighten in this order, every bolt to the first step,', 'then every bolt to the second step.']} />
+          <Art id="head-bolts" y={Y} {...HEAD} />
+          {HEAD_BOLT_ROWS.map((row, r) => row.map((n, c) => (n === null ? null : <Num key={`${r}-${c}`} {...spot(HEAD_COLS[c], r)} n={String(n)} r={12.5} />)))}
+          {HEAD_BOLT_EDGE.map((n, c) => <Num key={`e${c}`} {...spot(HEAD_EDGE_COLS[c], 3)} n={String(n)} r={12.5} tone="outline" />)}
+          <Label x={14} y={22} lines={['front', 'pulley end']} tone="muted" />
+          <Label x={626} y={22} anchor="end" tone="muted">flywheel end</Label>
+          <Label x={48} y={340} lines={['Tighten in this order, every bolt to the first step,', 'then every bolt to the second step.']} />
         </>
       )}
     </Diagram>
   );
 }
 
-function Gear({ cx, cy, r, name, at, marks }: { cx: number; cy: number; r: number; name: string; at: [number, number, 'start' | 'middle' | 'end']; marks: { text: string; angle: number }[] }) {
-  return (
-    <g>
-      <C cx={cx} cy={cy} r={r} className="dg-part dg-card" />
-      <circle cx={cx} cy={cy} r={r - 4} className="dg-teeth" />
-      <C cx={cx} cy={cy} r={8} className="dg-part dg-shaft" />
-      <Label x={at[0]} y={at[1]} anchor={at[2]} size="sm" weight="bold">{name}</Label>
-      {marks.map((m) => {
-        const a = (m.angle * Math.PI) / 180;
-        const x = cx + Math.cos(a) * (r - 8);
-        const y = cy + Math.sin(a) * (r - 8);
-        return (
-          <g key={m.text}>
-            <circle cx={x} cy={y} r={4} className="dg-mark" />
-            <Label x={cx + Math.cos(a) * (r - 36)} y={cy + Math.sin(a) * (r - 36) + 5} anchor="middle" size="sm" tone="blue" weight="bold">
-              {m.text}
-            </Label>
-          </g>
-        );
-      })}
-    </g>
-  );
-}
-
 /** Category D: which gear meets which, and the marks that line up. */
 export function TimingMarks() {
+  const { crank, idler, camshaft, pump } = GEARS;
+  // Each pair's marks face each other on the line between the two gears.
+  const marks: { on: GearSpec; to: GearSpec; text: string }[] = [
+    { on: crank, to: idler, text: 'X-X' },
+    { on: idler, to: crank, text: 'X' },
+    { on: idler, to: camshaft, text: 'Y' },
+    { on: camshaft, to: idler, text: 'Y-Y' },
+    { on: camshaft, to: pump, text: 'Z-Z' },
+    { on: pump, to: camshaft, text: 'Z' },
+  ];
+  const name = (g: GearSpec, dz: number) => {
+    const [x, y] = timingView.at(g.x, 0, g.z + dz);
+    return { x, y };
+  };
   return (
-    <Diagram title="The timing gears seen from the front, and the marks that must meet" width={640} height={450}>
+    <Diagram title="The timing gears seen from the front, and the marks that must meet" width={640} height={430}>
       {() => (
         <>
-          {/* Each pair touches where it meshes, and its marks face each other there. */}
-          <Gear cx={170} cy={330} r={70} name="crank gear" at={[170, 422, 'middle']} marks={[{ text: 'X-X', angle: -60 }]} />
-          <Gear cx={240} cy={209} r={70} name="idler gear" at={[162, 214, 'end']} marks={[{ text: 'X', angle: 120 }, { text: 'Y', angle: -20 }]} />
-          <Gear cx={390} cy={154} r={90} name="camshaft gear" at={[390, 54, 'middle']} marks={[{ text: 'Y-Y', angle: 160 }, { text: 'Z-Z', angle: 45 }]} />
-          <Gear cx={497} cy={260} r={60} name="pump gear" at={[497, 340, 'middle']} marks={[{ text: 'Z', angle: -135 }]} />
-          <Label x={30} y={40} size="sm" lines={['X meets X-X, Y meets Y-Y,', 'and Z meets Z-Z']} />
-          <Label x={600} y={60} anchor="end" size="sm" tone="muted">seen from the front</Label>
+          <Art id="timing-marks" {...TIMING} />
+          {marks.map(({ on, to, text }) => {
+            const deg = toward(on, to);
+            const [x, y] = onGear(on, deg, on.r - 11);
+            const [lx, ly] = onGear(on, deg, on.r - 31);
+            return (
+              <g key={text}>
+                <circle cx={x} cy={y} r={4.5} className="dg-mark" />
+                <Label x={lx} y={ly + 5} anchor="middle" tone="blue" weight="bold">{text}</Label>
+              </g>
+            );
+          })}
+          <Label {...name(crank, -42)} anchor="middle" weight="bold">crank gear</Label>
+          <Label {...name(idler, 32)} anchor="middle" weight="bold">idler gear</Label>
+          <Label {...name(camshaft, 40)} anchor="middle" weight="bold">camshaft gear</Label>
+          <Label {...name(pump, -36)} anchor="middle" weight="bold">pump gear</Label>
+          <Label x={14} y={24} lines={['X meets X-X, Y meets Y-Y,', 'and Z meets Z-Z']} />
+          <Label x={626} y={24} anchor="end" tone="muted">seen from the front</Label>
         </>
       )}
     </Diagram>
@@ -179,39 +198,44 @@ export function TimingMarks() {
 
 /** D3: which valves to set at each of the two positions. */
 export function ValveAdjust() {
+  const { at } = rowView;
   const panel = (y: number, title: string, set: boolean[]) => (
-    <g>
-      <Label x={30} y={y} weight="bold">{title}</Label>
-      {VALVES.map((v, i) => {
-        const cyl = Math.floor(i / 2);
-        const x = 80 + cyl * 140 + (i % 2) * 50;
-        return (
-          <g key={i}>
-            <R x={x - 20} y={y + 15} width={40} height={40} rx={6} className={set[i] ? 'dg-part dg-hl' : 'dg-part dg-card'} />
-            <Label x={x} y={y + 41} anchor="middle" weight="bold" tone={set[i] ? 'blue' : 'muted'}>{v}</Label>
-          </g>
-        );
-      })}
-      {[0, 1, 2, 3].map((c) => (
-        <Label key={c} x={105 + c * 140} y={y + 75} anchor="middle" size="sm">{`No. ${c + 1}`}</Label>
-      ))}
+    <g transform={`translate(0 ${y})`}>
+      <Label x={20} y={0} weight="bold">{title}</Label>
+      <Art id="valve-adjust" y={26} {...ROW} />
+      <g transform="translate(0 26)">
+        {VALVES.map((v, i) => {
+          const [x, top] = at(ROW_X[i], 0, SPRING.top + 9);
+          const [, foot] = at(ROW_X[i], 0, 0);
+          return (
+            <g key={i}>
+              {set[i] && <rect x={x - 26} y={top - 28} width={52} height={foot - top + 42} rx={8} className="dg-set" />}
+              <circle cx={x} cy={top - 12} r={12} className={set[i] ? 'dg-part dg-blue' : 'dg-part dg-card'} />
+              <Label x={x} y={top - 7} anchor="middle" weight="bold" tone={set[i] ? 'inverse' : 'muted'}>{v}</Label>
+            </g>
+          );
+        })}
+        {[0, 1, 2, 3].map((c) => {
+          const [x, y0] = at((ROW_X[c * 2] + ROW_X[c * 2 + 1]) / 2, -35, -10);
+          return <Label key={c} x={x} y={y0 + 5} anchor="middle" weight="bold">{`No. ${c + 1}`}</Label>;
+        })}
+      </g>
     </g>
   );
   // At No. 1 TDC: both of No. 1, the intake of No. 2, the exhaust of No. 3. At No. 4 TDC: the rest.
   const first = [true, true, true, false, true, false, false, false];
   const second = first.map((x) => !x);
   return (
-    <Diagram title="Which valves to set with No. 1 at TDC on its compression stroke, and which with No. 4" width={640} height={330}>
+    <Diagram title="Which valves to set with No. 1 at TDC on its compression stroke, and which with No. 4" width={640} height={404}>
       {() => (
         <>
-          {panel(40, 'No. 1 at TDC on its compression stroke', first)}
-          {panel(170, 'No. 4 at TDC on its compression stroke', second)}
-          <R x={30} y={290} width={20} height={20} rx={4} className="dg-part dg-hl" />
-          <Label x={58} y={305} size="sm">set these</Label>
-          <Label x={160} y={305} size="sm" tone="muted">E exhaust, I intake, front on the left</Label>
+          {panel(24, 'No. 1 at TDC on its compression stroke', first)}
+          {panel(206, 'No. 4 at TDC on its compression stroke', second)}
+          <rect x={20} y={376} width={20} height={20} rx={4} className="dg-set" />
+          <Label x={48} y={391}>set these</Label>
+          <Label x={150} y={391} tone="muted">E exhaust, I intake, front on the left</Label>
         </>
       )}
     </Diagram>
   );
 }
-
