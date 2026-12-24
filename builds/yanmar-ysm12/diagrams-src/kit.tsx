@@ -1,6 +1,7 @@
 // Shared drawing kit. Every visible word in a diagram goes through <Label>, so
 // tests/diagrams.test.ts can check that each one is in the build's own text.
 import { useId, type ReactNode, type SVGProps } from 'react';
+import { artFrom } from '../../../scripts/diagram-art';
 
 export const NOT_TO_SCALE = 'not to scale';
 
@@ -123,3 +124,6 @@ export function Arrow({ d, id, className = 'dg-flow' }: { d: string; id: string;
 export const P = (props: SVGProps<SVGPathElement>) => <path className="dg-part" {...props} />;
 export const R = (props: SVGProps<SVGRectElement>) => <rect className="dg-part" {...props} />;
 export const C = (props: SVGProps<SVGCircleElement>) => <circle className="dg-part" {...props} />;
+
+/** Finished art from diagrams-src/art/. See scripts/diagram-art.tsx. */
+export const Art = artFrom(import.meta.url);
