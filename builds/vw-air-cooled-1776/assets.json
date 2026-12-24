@@ -242,7 +242,7 @@
       "id": "crank-key-tdc",
       "type": "diagram",
       "file": "diagrams/crank-key-tdc.svg",
-      "alt": "The crank nose, facing the pulley end, with cylinder 4 on the left and cylinder 2 on the right, in the four key positions, turning clockwise. Key left, at 9 o'clock: #1 and #3 TDC. Key up, at 12 o'clock on the case seam: timing marks line up. Key right, at 3 o'clock: #2 and #4 TDC. Key down, at 6 o'clock on the case seam: set one whole side, because all four valves on one side are closed.",
+      "alt": "The crank nose, facing the pulley end, with cylinder 4 on the left and cylinder 2 on the right, in the four key positions, turning clockwise. Key left, at 9 o'clock: #1 and #3 TDC. Key up, at 12 o'clock on the case seam: timing marks line up. Key right, at 3 o'clock: #2 and #4 TDC. Key down, at 6 o'clock on the case seam: all 4 valves closed on one side. Not TDC: pistons halfway, going opposite ways. Check that all four rockers have play.",
       "caption": "What the crank's woodruff key tells you, facing the pulley end and turning the crank clockwise.",
       "number": 30
     }
