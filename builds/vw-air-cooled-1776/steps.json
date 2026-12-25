@@ -1254,13 +1254,17 @@
     {
       "id": "L3",
       "title": "First start and break in",
-      "parts": [],
+      "parts": [
+        "Your cam's break-in instructions"
+      ],
       "tools": [
         "Tachometer",
         "Temperature and oil pressure gauges"
       ],
       "procedure": [
-        "Bring the engine to 1,500 to 2,500 rpm immediately and hold for 20 to 30 minutes. Do not idle. Watch temperature and oil pressure. This seats the flat tappet cam. {confirm:source not recorded}"
+        "Follow your cam maker's break-in instructions. They vary. The point is to seat the cam and lifters.",
+        "Bring the engine up to the break-in speed as soon as it starts, and hold it there. No idling. Typical settings are 20 minutes at 1,500 to 2,000 rpm.",
+        "Watch the temperature and oil pressure the whole time."
       ],
       "checks": [
         "There's oil pressure the whole time, and the engine isn't overheating."

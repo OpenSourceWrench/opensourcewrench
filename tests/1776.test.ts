@@ -213,6 +213,15 @@ it('says what the small head deflector tins are, where they go, and shows it', (
   for (const where of [b.step('A1')!.procedure, f1.gotchas, b.build.notes]) expect(JSON.stringify(where)).toContain(save);
 });
 
+it('sends the reader to their cam instructions for the break-in, with typical figures', () => {
+  const l3 = b.step('L3')!.procedure.join(' ');
+  expect(l3).toContain("Follow your cam maker's break-in instructions");
+  expect(l3).toContain('seat the cam and lifters');
+  expect(l3).toContain('20 minutes at 1,500 to 2,000 rpm');
+  expect(l3).toMatch(/no idling/i);
+  expect(JSON.stringify([b.full.steps, b.build.notes])).not.toMatch(/20 to 30 minutes|1,500 to 2,500 rpm/);
+});
+
 it('does the mock-up with the rings off the pistons', () => {
   expect(b.step('C2')!.procedure[0]).toContain('leave the rings off');
   const c3 = b.step('C3')!.procedure;
