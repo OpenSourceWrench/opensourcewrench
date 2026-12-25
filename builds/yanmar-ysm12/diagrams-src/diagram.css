@@ -83,7 +83,7 @@
 .dg-tag-confirm text { fill: #4d3800; }
 .dg-tag-stop rect { fill: #c3311f; }
 .dg-tag-stop text { fill: #fff; }
-.dg-nts-text { font-size: 13px; font-style: italic; fill: #565e64; }
+.dg-nts-text { font-size: 15px; font-style: italic; fill: #565e64; }
 .dg-gap { fill: #ff4a2e; stroke: none; }
 .dg-dimline { fill: none; stroke: #c3311f; stroke-width: 2; }
 .dg-dimhead { fill: #c3311f; }

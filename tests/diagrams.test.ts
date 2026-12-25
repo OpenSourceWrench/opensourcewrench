@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BEARING_TYPE, NOT_TO_SCALE } from '../builds/vw-air-cooled-1776/diagrams-src/kit';
@@ -30,6 +30,15 @@ it.each(ids)('%s stands on its own', (id) => {
   expect(s).toMatch(/<title>[^<]+<\/title>/);
   expect(s).toContain('<style>');
   expect(s).not.toContain('var(');
+});
+
+it('every diagram in every guide says it is not to scale, and what it is for, in the same words', () => {
+  const files = readdirSync('builds').flatMap((slug) => {
+    const dir = join('builds', slug, 'assets/diagrams');
+    return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.svg')).map((f) => join(dir, f)) : [];
+  });
+  expect(files.length).toBeGreaterThan(50);
+  for (const f of files) expect(drawnText(readFileSync(f, 'utf8')), f).toContain('Not to scale. For order and orientation only.');
 });
 
 it('no ID is used in two files', () => {

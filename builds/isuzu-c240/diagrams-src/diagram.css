@@ -84,6 +84,6 @@
 .dg-tag-confirm text { fill: #4d3800; }
 .dg-tag-stop rect { fill: #c3311f; }
 .dg-tag-stop text { fill: #fff; }
-.dg-nts-text { font-size: 12px; font-style: italic; fill: #565e64; }
+.dg-nts-text { font-size: 15px; font-style: italic; fill: #565e64; }
 .dg-turn { stroke-width: 2.4; }
 .dg-set { fill: #2a6db5; fill-opacity: 0.22; stroke: #1d5fa6; stroke-width: 2; }

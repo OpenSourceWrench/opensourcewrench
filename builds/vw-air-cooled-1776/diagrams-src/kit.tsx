@@ -1,9 +1,9 @@
 // Shared drawing kit. Every visible word in a diagram goes through <Label>, so
 // tests/diagrams.test.ts can check that each one is in the build's own text.
 import { useId, type ReactNode, type SVGProps } from 'react';
-import { artFrom } from '../../../scripts/diagram-art';
+import { artFrom, NOT_TO_SCALE, ScaleTag, TAG_HEIGHT } from '../../../scripts/diagram-art';
 
-export const NOT_TO_SCALE = 'not to scale';
+export { NOT_TO_SCALE };
 
 export function Diagram({
   title,
@@ -21,7 +21,7 @@ export function Diagram({
   return (
     <svg
       className="dg"
-      viewBox={`0 0 ${width} ${height}`}
+      viewBox={`0 0 ${width} ${height + TAG_HEIGHT}`}
       role="img"
       aria-label={`${title} (${NOT_TO_SCALE})`}
       preserveAspectRatio="xMidYMid meet"
@@ -36,11 +36,7 @@ export function Diagram({
         </marker>
       </defs>
       {children(ids)}
-      <g className="dg-nts" transform={`translate(${width - 10} ${height - 10})`}>
-        <text textAnchor="end" className="dg-nts-text">
-          {NOT_TO_SCALE}
-        </text>
-      </g>
+      <ScaleTag width={width} height={height} />
     </svg>
   );
 }

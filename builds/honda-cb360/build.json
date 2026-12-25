@@ -2,6 +2,12 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 5,
+      "changes": [
+        "Every diagram: a clearer tag, \"Not to scale. For order and orientation only.\""
+      ]
+    },
+    {
       "number": 4,
       "date": "2026-12-24",
       "changes": [
