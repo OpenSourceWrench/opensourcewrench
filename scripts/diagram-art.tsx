@@ -10,6 +10,21 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { ReactNode } from 'react';
 
+/** On every diagram: parts are drawn to be told apart, not to size. */
+export const NOT_TO_SCALE = 'Not to scale. For order and orientation only.';
+/** The strip under a drawing that holds the tag, so it never covers a part or a label. Add it to the drawing's height. */
+export const TAG_HEIGHT = 32;
+export function ScaleTag({ width, height }: { width: number; height: number }) {
+  return (
+    <g className="dg-nts">
+      <line x1={10} y1={height + 4} x2={width - 10} y2={height + 4} stroke="#c9cdc8" strokeWidth={1} />
+      <text x={width / 2} y={height + 23} textAnchor="middle" className="dg-nts-text">
+        {NOT_TO_SCALE}
+      </text>
+    </g>
+  );
+}
+
 export type V3 = [number, number, number];
 type P2 = [number, number];
 

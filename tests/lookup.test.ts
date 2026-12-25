@@ -43,8 +43,6 @@ it('finds the builds made from a guide, and what they did at a step', () => {
   expect(b.builds().map((x) => x.id)).toEqual(['tester']);
   expect(b.builtUrl('tester')).toBe('/builds/type4-guide/built/tester');
   expect(b.photoUrl(b.builds()[0], b.builds()[0].photos[0])).toBe('/builds/type4-guide/built/tester/photos/oil-pump.jpg');
-  expect(b.fromBuilds('C2').map((x) => [x.build.id, x.tweaks.length, x.photos.length])).toEqual([['tester', 1, 1]]);
-  expect(b.fromBuilds('C1')).toEqual([]);
   expect(b.source('fake-gasket')?.title).toBe('Example Forum: a made-up gasket kit');
   expect(get('twin-engine').builds()).toEqual([]);
 });

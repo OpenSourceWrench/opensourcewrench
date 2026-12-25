@@ -2,6 +2,13 @@
   "formatVersion": 3,
   "revisions": [
     {
+      "number": 18,
+      "changes": [
+        "L3 and common mistakes: follow your cam maker's break-in instructions, because they vary. Typical settings are 20 minutes at 1,500 to 2,000 rpm, with no idling. The 20 to 30 minutes and 2,500 rpm had no source, and are gone.",
+        "Every diagram: a clearer tag, \"Not to scale. For order and orientation only.\""
+      ]
+    },
+    {
       "number": 17,
       "date": "2026-12-24",
       "changes": [
@@ -511,7 +518,7 @@
             "Verify TDC on the compression stroke. TDC comes around twice per cycle. Confirm #1 valves are closed (or finger over the #1 plug hole feeling pressure), then set the rotor to #1. If it backfires through the carb, the distributor drive may be 180 degrees out.",
             "Prime oil first. With the plugs out and the coil wire off, crank until the oil pressure gauge reads pressure. Do not start without pressure. The manual gauge is for this.",
             "Fuel pump hoses. One builder ran 30 seconds before finding the pump hoses reversed. Check inlet and outlet.",
-            "Break-in. Hold 1,500 to 2,500 rpm (EMPI says 2,200 to 2,500 for the first minute) for 20 to 30 minutes with no idling. Change the break-in oil and recheck valve lash after the first 50 miles (EMPI). After break-in, do not lug the engine.",
+            "Break-in. Follow your cam maker's instructions, because they vary. The point is to seat the cam and lifters. No idling. Typical settings are 20 minutes at 1,500 to 2,000 rpm. Change the break-in oil and recheck valve lash after the first 50 miles (EMPI). After break-in, do not lug the engine.",
             "Initial timing. Builders commonly set static timing around 7.5 to 10 degrees BTDC. For the SVDA, start at 7.5 degrees BTDC with the vacuum hose off and plugged, as in {J1}."
           ]
         }
