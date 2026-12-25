@@ -2,7 +2,7 @@
 import { formatFinal, formatQuantity, formatStage, formatStages } from './format';
 import { engineName } from './labels';
 import { loadBuilds, loadProviders, type FullBuild, type FullBuilt } from './load';
-import { CATEGORIES, type Asset, type Built, type CategoryId, type Photo, type Provider, type Source, type Step } from './schema';
+import { CATEGORIES, type Asset, type CategoryId, type Photo, type Provider, type Source, type Step } from './schema';
 import { parseText, type Token } from './text';
 
 type Ref = Extract<Token, { type: 'ref' }>;
@@ -46,12 +46,6 @@ export class BuildLookup {
   newerRevision(b: FullBuilt): number | undefined {
     const newest = this.build.revisions[0].number;
     return newest > b.built.guideRevision ? newest : undefined;
-  }
-  /** What each build did at a step, and its photos of it: only builds with something there. */
-  fromBuilds(stepId: string): { build: FullBuilt; tweaks: Built['tweaks']; photos: Photo[] }[] {
-    return this.builds()
-      .map((build) => ({ build, tweaks: build.built.tweaks.filter((t) => t.step === stepId), photos: build.photos.filter((p) => p.step === stepId) }))
-      .filter((x) => x.tweaks.length || x.photos.length);
   }
   asset(id: string): Asset | undefined { return this.full.assets.find((a) => a.id === id); }
   assetUrl(a: Asset) { return this.url(`assets/${a.file}`); }

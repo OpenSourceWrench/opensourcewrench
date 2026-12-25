@@ -442,7 +442,7 @@ builds/<slug>/built/<build-id>/
 - A photo's `type` is `photo` unless it says `render`: a render or drawing made on a computer. The page labels
   each one "Rendering", so nobody takes it for the real thing.
 - `parts` fills the guide's parts (`P1`) with what this build used, and can add parts of its own (`X1`).
-- `tweaks` says what the build did differently at a step.
+- `tweaks` says what the build did differently at a step. It's shown only on the build's own page, never on the guide's step pages, so the guide stays about any engine of its kind.
 - `values` holds the build's own calls on the guide's values: `decision` with a reason, `measured` with the
   result, or `not-checked` with a reason.
 - `sources` are the build's own, credited on the guide's Sources page like any other.

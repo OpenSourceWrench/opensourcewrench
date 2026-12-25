@@ -280,8 +280,8 @@ it('opens each guide with the stock engine, then what this build is', () => {
   expect(summary).not.toMatch(/Mikuni/);
   expect(cb.querySelector('#this-build')).toBeNull();
   expect(cb.querySelector('#builds .built-card a')!.getAttribute('href')).toBe('/builds/honda-cb360/built/maintainer');
-  const g1 = doc(real, 'builds/honda-cb360/step/G1').querySelector('.from-builds')!;
-  expect(words(g1.text)).toMatch(/The maintainer's build.*Dime City Cycles Mikuni VM30 carburetors/);
+  const g1 = doc(real, 'builds/honda-cb360/built/maintainer').querySelectorAll('.built-tweaks li').find((li) => li.querySelector('a.built-step')!.text.startsWith('G1.'))!;
+  expect(words(g1.text)).toMatch(/Dime City Cycles Mikuni VM30 carburetors/);
   expect(g1.querySelector('.badge-src')!.text).toMatch(/Dime City Cycles: Mikuni VM30/);
   const dcc = doc(real, 'builds/honda-cb360/sources').querySelector('#provider-dime-city-cycles')!;
   expect(dcc.querySelector('h3 a')!.getAttribute('href')).toBe('https://www.dimecitycycles.com');
@@ -298,7 +298,7 @@ it('opens each guide with the stock engine, then what this build is', () => {
   expect(doc(real, 'builds/vw-air-cooled-1776/print').text).not.toMatch(/Engle W100|Schadek|98-1952-B|98-1334-B/);
   const vwBuild = doc(real, 'builds/vw-air-cooled-1776/built/maintainer');
   expect(words(vwBuild.querySelector('.built-parts')!.text)).toMatch(/Engle W100/);
-  expect(doc(real, 'builds/vw-air-cooled-1776/step/C3').querySelector('.from-builds')!.text).toMatch(/56cc chambers/);
+  expect(vwBuild.querySelector('.built-tweaks')!.text).toMatch(/56cc chambers/);
 });
 
 it('opens the home page with what the site is: open source, no ads, and downloadable', () => {
@@ -529,7 +529,6 @@ describe('builds made from a guide', () => {
     // Click a picture to see it full size.
     expect(fig.querySelector('a.zoom')!.getAttribute('href')).toBe(`/${G}/built/tester/photos/van.jpg`);
     expect(d.querySelector('.built-photos a.zoom')!.getAttribute('href')).toBe(`/${G}/built/tester/photos/oil-pump.jpg`);
-    expect(doc(fixture, `${G}/step/C2`).querySelector('.from-builds a.zoom')!.getAttribute('href')).toBe(`/${G}/built/tester/photos/oil-pump.jpg`);
     // It comes before the engine, which gets its own heading, and its pictures aren't shown again.
     const html = d.toString();
     expect(html.indexOf('built-installed')).toBeLessThan(html.indexOf('A made-up build for testing'));
@@ -548,20 +547,26 @@ describe('builds made from a guide', () => {
     expect(cards[0].querySelector('a')!.getAttribute('href')).toBe(`/${G}/built/tester`);
     expect(cards[0].querySelector('img')!.getAttribute('src')).toBe(`/${G}/built/tester/photos/oil-pump.jpg`);
   });
-  it("shows a build's tweaks and photos on the step they're about, and nowhere else", () => {
-    const from = doc(fixture, `${G}/step/C2`).querySelector('.from-builds')!;
-    expect(from.querySelector('h2')!.text).toBe('From the builds');
-    expect(from.querySelector('a.built-label')!.getAttribute('href')).toBe(`/${G}/built/tester`);
-    expect(words(from.text)).toMatch(/Fitted a made-up spacer/);
-    expect(from.querySelector('img')!.getAttribute('alt')).toBe('A made-up photo of an oil pump');
-    expect(doc(fixture, `${G}/step/C1`).querySelector('.from-builds')).toBeNull();
-    expect(doc(fixture, `${G}/print`).querySelector('.from-builds')).toBeNull();
+  it("keeps what a build did on the build's own page: no guide page says it", () => {
+    expect(words(page().querySelector('.built-tweaks')!.text)).toMatch(/Fitted a made-up spacer/);
+    // The guide's pages: every step, category, and reference page, and the printable version.
+    for (const [root, builds] of [[fixture, ['type4-guide']], [real, ['vw-air-cooled-1776', 'honda-cb360', 'isuzu-c240', 'yanmar-ysm12']]] as const) {
+      for (const slug of builds) {
+        const dir = join(root, 'builds', slug);
+        const pages = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html') && !f.startsWith('built') && f !== 'revisions.html');
+        expect(pages.length, slug).toBeGreaterThan(5);
+        for (const f of pages) {
+          const main = parse(readFileSync(join(dir, f), 'utf8')).querySelector('main')!;
+          expect(main.querySelector('a[href*="/built/"]'), `${slug}/${f}`).toBeNull();
+          expect(words(main.text), `${slug}/${f}`).not.toMatch(/From the builds|maintainer|Fitted a made-up spacer/);
+        }
+      }
+    }
   });
   it('has no builds section or menu link for a guide with no builds', () => {
     for (const slug of ['twin-engine', 'marine-engine']) {
       const d = doc(fixture, `builds/${slug}`);
       expect(d.querySelector('#builds'), slug).toBeNull();
-      expect(d.querySelector('.from-builds'), slug).toBeNull();
       expect(d.querySelectorAll('.nav-group').some((g) => g.text === 'Builds'), slug).toBe(false);
     }
     const nav = doc(fixture, G).querySelector('.nav')!;
